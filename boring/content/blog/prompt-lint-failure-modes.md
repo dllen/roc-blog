@@ -174,6 +174,6 @@ linter 判不了的，正是上表里标 ❌ 的那几行——而且这不是�
 
 ## 出处
 
-- 源笔记：`06-面试/答案/02-提示工程-答案.md`（20 道题的答案集，含 Zero/One/Few-shot、CoT/ToT/ReAct、注入防御、成本与延迟、失败模式、lost in the middle 各节）
+- 源材料：我自己整理的 20 道提示工程题库（含 Zero/One/Few-shot、CoT/ToT/ReAct、注入防御、成本与延迟、失败模式、lost in the middle 各节）
 - Lost in the Middle 原始论文：Liu et al., [*Lost in the Middle: How Language Models Use Long Contexts*](https://arxiv.org/abs/2307.03172)（2023）
 - 相关已发文章：[提示注入与角色混淆](/blog/prompt-injection-role-confusion/)、[多 Agent 团队系统提示](/blog/multi-agent-team-system-prompts/)、[评估阈值不是拍出来的](/blog/eval-threshold-calibration/)、[Eval 设计与自动爬坡](/blog/eval-design-and-hillclimbing/)

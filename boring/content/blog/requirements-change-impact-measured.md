@@ -9,7 +9,7 @@ taxonomies:
   tags: ["软件工程", "需求工程", "架构", "度量"]
 ---
 
-需求工程的第一件事是直面本质复杂性、收缩意图空间里的不确定性。南京大学《生成式软件工程》第 7 讲的原话是：
+「需求改一处要跟几处」这个问题，需求工程的第一件事是直面本质复杂性、收缩意图空间里的不确定性。南京大学《生成式软件工程》第 7 讲的原话是：
 
 > 说「课程容量为 100 人」还不够：候补学生算不算？跨院预留名额能不能借用？特殊批准能不能突破上限？补充这些条件，会减少实现者自行猜测的空间。
 
@@ -200,7 +200,7 @@ Slop 版：规则抄写 2 处，另有 1 处未实现（batch_import.py）；改
 
 ## 出处
 
-- 讲义：南京大学《生成式软件工程》2026 秋第 7 讲「需求和架构 (2)」——<https://jyywiki.cn/GSE/2026/lect7.md>（CC BY-NC 4.0）
-- 练习代码与需求清单：课程作业目录 `02-课程体系/jyywiki/生成式软件工程-GSE/2026-代码/L07-领域建模与事件溯源/`（`course_select.py`、`requirements.md`）
+- 讲义：南京大学《生成式软件工程》2026 秋第 7 讲「需求和架构 (2)」——[jyywiki.cn/GSE/2026/lect7.md](https://jyywiki.cn/GSE/2026/lect7.md)（CC BY-NC 4.0）
+- 练习代码与需求清单：课程第 7 讲配套作业（`course_select.py`、`requirements.md`）
 - 本文第三、四节的输出块均为本地实跑结果；第五节的副本检测器脚本为本文自写，用于演示检测方法的最小实现，与练习代码无对应实现。
 - 相关阅读：[意图、规格与实现之间的缺口](/blog/intent-spec-impl-gap/)、[让结论可解释：事件溯源、CQRS 与需求变化的位置](/blog/event-sourcing-and-explainable-conclusions/)、[生成式软件工程 13 讲地图](/blog/generative-software-engineering-course-map/)

@@ -199,7 +199,6 @@ AlphaZero 的搜索能work，靠的是三个前提：**状态可比较**（同�
 
 ## 出处
 
-- 源笔记：`02-课程体系/jyywiki/生成式软件工程-GSE/2026-逐讲/Lab2-Deeper-Research.md`
 - 一手来源：[实验 (2)：Deeper Research](https://jyywiki.cn/GSE/2026/lab2.md)（GSE 2026，2026-11-24 抓取；两种调用形态、solve state、搜索树、Workspace、effort、上下文工程、双盲评估各节已逐条核对一致）
 - 延伸链接均已核活：[AlphaZero (arXiv:1712.01815)](https://arxiv.org/abs/1712.01815)、[Humanize: Judgement Engineering for Agentic Coding (arXiv:2610.08900)](https://arxiv.org/abs/2610.08900)
 - 本文代码为自写演示（方向质量、深度收益曲线、评审规则均为示例参数），不复刻任何框架；跑法 `python3 effort_loop.py`，输出可逐字节复现。

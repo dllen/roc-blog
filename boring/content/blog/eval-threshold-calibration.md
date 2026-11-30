@@ -9,7 +9,7 @@ taxonomies:
   tags: ["AI Agent", "评估", "LLM 工程"]
 ---
 
-RAG 系统跑了三个月，它变好了还是变差了？这个问题之所以难答，是因为 LLM 输出没有单一数字能抓住质量。2026 年主流的三个评估框架各自给出了不同的切入点：
+RAG 系统跑了三个月，它变好了还是变差了？这个问题之所以难答，是因为 LLM 输出没有单一数字能抓住质量。2026 年主流的三个评估框架各自给出了不同的切入点——而**评估阈值不是拍出来的**，它得从一批人工标注上校准出来：
 
 | 维度 | RAGAS | DeepEval | G-Eval |
 |---|---|---|---|
@@ -32,7 +32,7 @@ RAG 系统跑了三个月，它变好了还是变差了？这个问题之所以�
 - **阈值太低**：坏答案通过。门禁常年全绿，团队以为质量没问题，其实只是门没关上。
 - **阈值太高**：好答案被拦。研发开始怀疑评估本身，最后把门禁用 `--no-verify` 绕过去——评估体系从此形同虚设。
 
-所以「选框架」只是第一步，真正落到生产的是**校准（calibration）**：拿一批人工标注样本，量出「框架分」和「人类判断」在哪个阈值上最吻合。源笔记把这条写成了选型指南里的第 5 条要求，并且明确拒绝两件事：**拒绝无校准的阈值**、**拒绝在无采样策略的生产流量上做全量评估**。
+所以「选框架」只是第一步，真正落到生产的是**校准（calibration）**：拿一批人工标注样本，量出「框架分」和「人类判断」在哪个阈值上最吻合。这条在课程选型指南里是第 5 条要求，并且明确拒绝两件事：**拒绝无校准的阈值**、**拒绝在无采样策略的生产流量上做全量评估**。
 
 ## 二、把校准写成一次可跑的扫描
 
@@ -144,6 +144,6 @@ if __name__ == "__main__":
 
 ## 出处
 
-- 源笔记：`02-课程体系/ai-engineering-from-scratch/phases/05-nlp-foundations-to-advanced/27-llm-evaluation-frameworks.md`（本系列基于 [AI Engineering from Scratch](https://github.com/rohitg00/ai-engineering-from-scratch) 课程制作）
+- 源材料：[AI Engineering from Scratch](https://github.com/rohitg00/ai-engineering-from-scratch) 课程的 LLM 评估框架一节
 - 相关已发文章：[DeepEval v4 深度解析](/blog/deepeval-v4-evaluation-framework/)、[三层 AI 评估指标](/blog/three-layer-ai-evaluation-metrics/)、[Eval 设计与自动爬坡](/blog/eval-design-and-hillclimbing/)、[检索质量：BM25 与 rerank](/blog/retrieval-quality-bm25-rerank/)
 - 本文那两段代码是自写的玩具实现（20 条确定性样本，不含随机数），用于把「阈值要校准」这条定性要求变成可跑的检查；它不是任何框架的官方校准工具。

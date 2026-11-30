@@ -15,7 +15,7 @@ taxonomies:
 
 这篇把五种算法写成可执行的实现，让它们跑**同一条对抗流量**，把差异变成数字。
 
-> 这篇整理自 Alex Xu《System Design Interview — An Insider's Guide》第 4 章「Design a Rate Limiter」的中文笔记（[译本仓库](https://github.com/lukeTheNeuromancer/system-design-notes-zh)，英文原笔记见 [liquidslr/system-design-notes](https://github.com/liquidslr/system-design-notes)）。原文的算法清单与架构描述完整，**但五种算法从未被放在同一个负载下比较过**。本文按译写式处理：只做方法层面的译述与讨论，不转载原书或笔记仓库正文，技术内容以本文自己的实现与实测为依据，许可口径见文末。
+> 这篇整理自 Alex Xu《System Design Interview — An Insider's Guide》第 4 章「Design a Rate Limiter」（[中文译本仓库](https://github.com/lukeTheNeuromancer/system-design-notes-zh)，英文原笔记见 [liquidslr/system-design-notes](https://github.com/liquidslr/system-design-notes)）。原文的算法清单与架构描述完整，**但五种算法从未被放在同一个负载下比较过**。本文只做方法层面的讨论，技术内容以自己的实现与实测为依据，许可口径见文末。
 
 ## 一、先造一条能让算法现原形的流量
 

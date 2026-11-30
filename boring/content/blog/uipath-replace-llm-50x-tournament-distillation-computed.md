@@ -406,7 +406,7 @@ print("      判据：**固化不是免费的：省下的运行成本要用「�
 
 **为什么不直接 fine-tuning 一个分类器？** 旧方案训一个分类器要**几小时到一天**，而且**换一个邮箱就得重来**。新方案每轮交替优化的增量成本只有「一次全量分类」（100 万次判断），而判断本身很便宜。判据：**廉价判断让「多轮迭代」从不可行变可行**——不是让单次判断更准。
 
-**jev 到底是什么定位？** 官方原话：**「It fit right in between a deterministic case and an agent case.」** 它不是「更聪明的 LLM」，而是插在确定性分支（if/else）与自主 agent 之间的**一层**；官方 benchmark 的结论是**「作为完整 LLM 不行，但就智能程度而言相当不错」**。
+**jev 到底是什么定位？** 官方原话：**「It fit right in between a deterministic case and an agent case.」** 它的定位是插在确定性分支（if/else）与自主 agent 之间的**一层**；官方 benchmark 的结论是**「作为完整 LLM 不行，但就智能程度而言相当不错」**。
 
 **这一讲最该带走的一句是什么？** 讲者收尾：**「We are only scratching the surface of this.」** 以及那句更技术的：**「the intelligence squeaked out of Jev just by applying Jev in a different architecture and different call method」**——**瓶颈常在你如何组织调用，而不在模型能力**。
 

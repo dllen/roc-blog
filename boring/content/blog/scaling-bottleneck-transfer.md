@@ -12,11 +12,11 @@ taxonomies:
 
 这篇不复述译文，也不搬运中文译本的任何段落。它做三件事：用自己的话复述这条阶梯的骨架，然后补两个能跑的模型——**一个把「加机器有没有用」写成可计算的判据**，**一个把「缓存什么时候会被打穿」和「LRU/LFU 到底谁好」写成可复现的实验**。
 
-## 口径说明：这是导读，不是改写
+## 数据口径与边界
 
 - 原书：*System Design Interview — An Insider's Guide*（Alex Xu，Vol 1 & 2, 2nd Ed.）。
 - 英文笔记仓库：[liquidslr/system-design-notes](https://github.com/liquidslr/system-design-notes)；中文译本仓库：[lukeTheNeuromancer/system-design-notes-zh](https://github.com/lukeTheNeuromancer/system-design-notes-zh)。
-- 许可状态：2026-11-25 实测，两个仓库的 `LICENSE` 文件在 `main` 与 `master` 分支上用 raw 通道取都返回 **404**，仓库网页本身返回 200；**未能确认上游许可**。原书是商业出版物。因此这篇按导读式处理：只复述章节骨架（章节名与结构属于事实性目录信息），**不引用译文原文、不逐段翻译**，正文主体是自写的模型与判断。
+- 许可状态：2026-11-25 实测，两个仓库的 `LICENSE` 文件在 `main` 与 `master` 分支上用 raw 通道取都返回 **404**，仓库网页本身返回 200；**未能确认上游许可**。原书是商业出版物。因此本文只复述章节骨架（章节名与结构属于事实性目录信息），不逐段翻译，正文主体是自写的模型与判断。
 
 ## 一、扩展阶梯的骨架
 
@@ -332,5 +332,5 @@ A：模型的结论与规模无关，它描述的是**依赖关系**（谁依赖
 
 - 原书：*System Design Interview — An Insider's Guide*（Alex Xu，Vol 1 & 2, 2nd Ed.）——本章骨架（第 1 章 Scale from Zero to Millions of Users）为其目录与要点。
 - 英文笔记仓库：[liquidslr/system-design-notes](https://github.com/liquidslr/system-design-notes)；中文译本仓库：[lukeTheNeuromancer/system-design-notes-zh](https://github.com/lukeTheNeuromancer/system-design-notes-zh)。
-- **许可状态**：2026-11-25 实测，两仓库的 `LICENSE` 在 `main`/`master` 分支经 raw 通道取均 404，仓库网页 200，**上游许可未能确认**；原书为商业出版物。故本篇为导读式：只复述章节骨架，不引用译文原文或原书段落，正文主体为自写模型与判断。
+- **许可状态**：2026-11-25 实测，两仓库的 `LICENSE` 在 `main`/`master` 分支经 raw 通道取均 404，仓库网页 200，**上游许可未能确认**；原书为商业出版物。故本文只复述章节骨架，不搬运原书段落，正文主体为自写模型与判断。
 - 本文两个脚本为自写增量，仅依赖 Python 标准库（`random`、`collections`），在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致。

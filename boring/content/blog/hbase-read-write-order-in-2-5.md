@@ -9,7 +9,7 @@ taxonomies:
   tags: ["HBase", "源码核对", "存储", "课程笔记"]
 ---
 
-《HBase 原理与实践》第三章的讲义笔记里，HBase 读写路径被画成一张三级阶梯：**BlockCache 没有 → MemStore 没有 → 才去读 HFile**；而同一章的面试问答里，写法却是「先检查 MemStore（最新数据）→ 再看 BlockCache → 最后扫 HFile」。同一份材料里，读取顺序出现了两个版本。
+《HBase 原理与实践》第三章里，HBase 读写路径被画成一张三级阶梯：**BlockCache 没有 → MemStore 没有 → 才去读 HFile**；而同一章的面试问答里，写法却是「先检查 MemStore（最新数据）→ 再看 BlockCache → 最后扫 HFile」。同一份材料里，读取顺序出现了两个版本。
 
 这篇要说的是：这两处都不是 HBase 今天的做法，而且**「BlockCache 优先」那个版本不只是慢，它会读出旧值**。核对方式是直接读 HBase 源码（rel/2.5.5，2026-11-24 抓取），HBase 读路径在 2.x 已经不再是三级阶梯，写入路径的锁序也变了。
 
@@ -176,6 +176,5 @@ HBase 2.5.5 的 `HRegion` 里，写路径被写成了带编号的步骤注释（
 
 ## 出处
 
-- 源笔记：`02-课程体系/Hbase原理与实践/03.HBase 写入与读取流程.md`（《HBase 原理与实践》第三章读书笔记）
 - 一手源码：[apache/hbase `rel/2.5.5` 的 `HRegion.java`](https://github.com/apache/hbase/blob/rel/2.5.5/hbase-server/src/main/java/org/apache/hadoop/hbase/regionserver/HRegion.java)（2026-11-24 抓取；对照了 `rel/2.4.17`：get 的 Scan 形态与写路径 11 步顺序两版一致，仅行号不同）
 - 本文代码为自写演示，用于隔离「BlockCache 只装 HFile 的 block」这一条因果，不复刻 HBase 实现；引用的行号对应上述 tag，其他版本需自行核对。
