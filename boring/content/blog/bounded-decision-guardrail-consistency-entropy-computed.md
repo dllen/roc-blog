@@ -422,4 +422,4 @@ print("      但这种情况已经很少」—— **判据：taxonomy 变更越�
 - 演讲：AIE Code Summit 2026 Day 1 · Online Track《Beyond Generation - Fast, Structured AI Decisions with Jev at Glean》，讲者 Chinmay Goyal（Glean · Product Engineering），直播回放 5:34:56–5:48:41，官方录屏 05:09:27–05:25:04（两套时间戳相差约 26 分钟，不可混用）。官方 Day 1 中英对照演讲稿随大会发放；本文按导读式处理，不引用官方译稿原文、不搬附件图。
 - 大会官方页与演讲列表：[AIE Code Summit 2026](https://ai.engineer/code/2026)。
 - 官方稿的转写偏差（"两倍"应为 90%、"Laia" 应为 Llama、"virtue classifier" 应为 virtual classifier、"远超 50%" 应为 "超过 50%"、工程师人数 "500 or 300"、一致性对比对象未点明的 "something like say Luna"）已按上下文校正并在正文说明；其中的官方中译错误以官方英文为准。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.9.6 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

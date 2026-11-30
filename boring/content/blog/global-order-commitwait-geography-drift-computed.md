@@ -321,4 +321,4 @@ TSO（中心化发号）                                    无漂移问题     
   - Google Spanner 论文（TrueTime、外部一致性、commit wait）：[research.google/pubs/pub39966](https://research.google/pubs/pub39966/)
   - CockroachDB 的混合逻辑时钟实现：[cockroachlabs.com/docs — Transaction Layer](https://www.cockroachlabs.com/docs/stable/architecture/transaction-layer#hybrid-logical-clocks)
   - TiDB 的 Timestamp Oracle（PD TSO）：[docs.pingcap.com/tidb/stable/tso](https://docs.pingcap.com/tidb/stable/tso)
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.9.6 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

@@ -425,4 +425,4 @@ m             联合读法 2^m        覆盖 90% 需采样       最坏情况 7-
 - 源（我的精读笔记）：`02-课程体系/AIE-Code-Summit-2026/05-预录插播/07 Rajath Kotyal - Specs Have Bugs Too.md`。
 - 演讲：AIE Code Summit 2026 Day 1 · Online Track 预录插播《Specs Have Bugs Too》，讲者 Rajath Kotyal（Amazon Web Services · Software Developer II，自动化推理团队），录屏 01:25:39–01:33:31；官方议程与 Day 1 回放见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。官方稿为录屏自动转写，专名（Kero specification analyzer、团队成员姓名）沿用官方稿且未经外部核实；本文按导读式处理，不引用官方译稿原文、不搬附件图。
 - 动机数字（提示不明确导致准确率下降 20%–40%、60%–90% 有效代码写完仍错、部署后回归多两倍）为**讲者引用的近期公开研究，官方稿未给出处**，本文一律带此限定。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.9.6 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

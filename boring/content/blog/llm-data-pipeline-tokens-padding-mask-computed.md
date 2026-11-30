@@ -536,4 +536,4 @@ pad 占比              pad 权重和           输出被缩小的比例        
 
 - 源（本地课程材料，讲义笔记）：《大语言模型基础》第 9 讲「LLM 解析 VI：数据模型、运行与代码」——人类视角 vs LLM 视角的数据集、tokenizer 的三种编码 API 与 decode、批处理与 padding/truncation/attention_mask、HF datasets 的批量预处理、Parameter 与 nn.Linear、state_dict 与 safetensors、PEFT 注入 LoRA 的结构。本文按导读式处理：只复述骨架，代码与数字全部自写。
 - 相关一手资料：[HuggingFace · Tokenizers 文档](https://huggingface.co/docs/tokenizers/index)、[HuggingFace · Attention Mask](https://huggingface.co/docs/transformers/attention_mask)、[safetensors 仓库](https://github.com/huggingface/safetensors)。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.9.6 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

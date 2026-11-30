@@ -300,4 +300,4 @@ A：差别在 oracle 的来源。模型自评是循环论证；实验 3 的 orac
 - [Lab2：Deeper Research 的 effort 预算](/blog/effort-budget-and-blind-review/) —— 搜索树、effort 预算与「开放任务的评价本身是难点」
 - [第 9 讲：DeepSeek Harness](/blog/deepseek-harness-agent-runtime/) 与 [harness 工程](/blog/harness-engineering/) —— 机制与策略的分离
 
-本文的两个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.9.6 上实跑通过，输出与正文中的结果块逐行一致。玩具模型的评分函数是自定义的简化解，用来说明口径如何改变结论，不对应任何真实模型的指标。
+本文的两个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文中的结果块逐行一致。玩具模型的评分函数是自定义的简化解，用来说明口径如何改变结论，不对应任何真实模型的指标。

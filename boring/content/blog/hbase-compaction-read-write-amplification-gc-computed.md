@@ -394,4 +394,4 @@ print("    调小的直接后果是 HFile 堆积 -> 读放大上升。")
 
 - 源（本地课程材料，讲义笔记）：《HBase 原理与实践》第 4 讲「Compaction 机制与性能调优」——为什么需要 compaction、minor 与 major 的区别与清理范围、触发条件与策略、压缩线程池、对读写的影响、GC 与 IHOP 调优、读写性能优化、HDFS 调优、设计权衡表、关键配置参数。本文按导读式处理：只复述骨架，代码与数字全部自写。
 - 相关一手资料：[Apache HBase · Compaction 官方文档](https://hbase.apache.org/book.html#compaction)、[Apache HBase · 内存配置与 IHOP](https://hbase.apache.org/book.html#memory)、[HBase 官方 · 性能调优章节](https://hbase.apache.org/book.html#perf_tuning)。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.9.6 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

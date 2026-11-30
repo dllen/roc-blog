@@ -344,4 +344,4 @@ print("    判据：这笔交易的对手是「持久化」——恢复时间与
 - 英文笔记仓库：[liquidslr/system-design-notes](https://github.com/liquidslr/system-design-notes)；中文译本仓库：[lukeTheNeuromancer/system-design-notes-zh](https://github.com/lukeTheNeuromancer/system-design-notes-zh)。
 - **许可状态**：2026-11-27 实测，两仓库的 `LICENSE` 在 `main`/`master` 分支经 raw 通道取均返回 404，仓库网页 200，**上游许可未能确认**；原书为商业出版物。故本篇为导读式：只复述章节骨架与需求数字，不引用译文原文或原书段落，不使用译本配图，正文主体为自写模型与判断。
 - FIX 协议的一手参考：[FIX Trading Community — FIX Protocol](https://www.fixtrading.org/fix-protocol/)（报文格式与行业用法）。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.9.6 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

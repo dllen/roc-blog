@@ -380,4 +380,4 @@ print("      这与「综合分数的真正用途不是排名，而是暴露失�
 - 源（我的精读笔记）：`02-课程体系/AIE-Code-Summit-2026/05-预录插播/13 Ara Khan - Recursively Self-Improvement for Coding Agents.md`；官方演讲稿在 vault 内 `官方演讲稿/13 Ara Khan - Recursively Self-Improvement for Coding Agents`。
 - 演讲：AIE Code Summit 2026 Day 1 · Online Track 预录插播《Recursively Self-Improvement for Coding Agents》，讲者 Ara Khan（Cline），录屏 03:34:42–04:01:03 附近；官方议程见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。官方 Day 1 中英对照演讲稿随大会发放；本文按导读式处理，不引用官方译稿原文、不搬附件图。
 - **口径与证据强度**：**这一讲我的笔记没有做官方稿逐条校对**，因此本文所有引述按笔记记录的官方措辞转述，**不作「官方原句为……」的断言**。官方稿此处英文写作 "we had baseline score of 207%"，**与后文 77.5% 的基线明显冲突**，疑为录屏听写误差，按原样保留不作推断；**GPT-5.6 的 20% / 15% 是转述自 OpenAI 的一篇帖子，本讲未独立验证**；**官方稿未给出爬山的最终分数绝对值**。讲者给的数字（89 个任务与 89 个并行容器、基线 60–70% 与发布时 77.5%、模型发布说明声称 85+、45 分钟单任务预算、评测约 1 小时、爬山 17 小时与 13 小时后回来）均按笔记记录转述。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.9.6 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

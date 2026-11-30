@@ -403,4 +403,4 @@ print("      「我们总把自己塞进流程当审批层」被基础设施替�
 - 演讲：AIE Code Summit 2026 Day 1 · Mainstage《The Rise of the Agent Workforce: Rethinking Agent Infrastructure》，讲者 Ankit Mathur（**Databricks · Member of Technical Staff**，负责 AI 基础设施工程），官方录屏 02:21:29–02:38:06、直播回放 2h45m 起（[YouTube](https://www.youtube.com/watch?v=ZZ19zhYnDKY&t=9900s)；两套时间戳相差约 25 分钟，不可混用）；官方议程见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。官方 Day 1 中英对照演讲稿随大会发放；本文按导读式处理，不引用官方译稿原文、不搬附件图。
 - 官方稿的修正记录（讲者身份按官方表述为 Member of Technical Staff、金句 4 删除 "in the history of software"、金句 5 补全后半句、"copy and write for branching" → copy-on-write、Andrej Karpathy 全名、"we can investigate 10 ideas in parallel"、"teams are going to be the next generation of agents"）已在正文说明。
 - 讲者引用的 Andrej Karpathy 的说法按官方稿转写保留；Databricks「数万条数据管道」「并行验证 10 个假设」「同时追 10 到 20 条线索」为**讲者陈述**，非我的实测、非基准测试。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.9.6 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

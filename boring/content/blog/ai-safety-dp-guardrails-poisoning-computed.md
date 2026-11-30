@@ -388,4 +388,4 @@ print("    而 clean-label 两者都查不出来 —— 只能靠特征层面的
 
 - 源笔记（我的）：`06-面试/答案/10-AI安全与伦理-答案.md`（20 道题的完整答案，本文取 Q2 / Q3 / Q12 / Q17 四题）。
 - 相关一手资料：[DP-SGD 原始论文（arXiv:1610.02527）](https://arxiv.org/abs/1610.02527)（梯度裁剪与噪声乘子）、[Abadi 等人的 DP 定义与 accountant 综述（arXiv:1607.00133）](https://arxiv.org/abs/1607.00133)、[NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)（笔记 Q16 的框架）。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.9.6 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

@@ -413,4 +413,4 @@ print("    审查把 scope 从 60 推到 200，再让审查成本翻三倍。")
 - 演讲：AIE Code Summit 2026 主舞台《Earning Autonomy: From Missions to Workstreams》，讲者 Luke Alvoeiro（Factory 核心 agent 团队负责人），2026-11-12 录屏。官方 Day 1 中英对照演讲稿随大会发放；本文按导读式处理，不引用官方译稿原文、不搬附件图。
 - 大会官方页与演讲列表：[AIE Code Summit 2026](https://ai.engineer/code/2026)。
 - 文中引用的团队数据（800 PR/周、Droid 写 99% 并 review 全部、52% 的 PR 来自 workstream、flaky test workstream 每周约 40 个 PR、code mode 100 万 → 6 万 token）均为**讲者公开陈述**，标注日期引用，非基准测试。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.9.6 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

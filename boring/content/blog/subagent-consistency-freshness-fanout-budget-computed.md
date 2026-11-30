@@ -444,4 +444,4 @@ print("      否则它会在健康度里把自己的成因放大成结果。")
 - 大会官方页与演讲列表：[AIE Code Summit 2026](https://ai.engineer/code/2026)。
 - 一手理论出处（讲者引用、本文按其语境补注）：[Fischer, Lynch & Paterson 1985（FLP）](https://doi.org/10.1145/3149.3419)、[Chandra & Toueg 1996（可出错的故障检测器）](https://doi.org/10.1145/198429.198432)、[Lamport 1978（happens-before）](https://lamport.azurewebsites.net/pubs/time.clocks.pdf)、[Birman & Steglitz 1984（RPC 语义）](https://doi.org/10.1145/357188.357223)。
 - 官方稿的几处转写偏差（three reads、Lamport、idempotency key、Chandra & Toueg、session guarantee）已按上下文校正并在正文说明；Fischer–Lynch–Paterson 1985 为讲者只给年份的补注。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.9.6 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

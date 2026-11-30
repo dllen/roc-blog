@@ -347,4 +347,4 @@ refusal 率 r             无害 skill 被卡住(误伤)              恶意轨�
 - 演讲：AIE Code Summit 2026 Day 1 · Online Track 预录插播《What Happens When You Detonate Thousands of Agent Skills》，讲者 Roey Ben Chaim（Zenity · staff engineer，兼 MATS research fellow），录屏 04:30:27–04:36:17（**在单场视频中途切出，讲者最后一句被切断**）；官方议程见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。官方稿为录屏自动转写并**略去了可复现的操作细节**；本文按导读式处理，不引用官方译稿原文、不搬附件图。
 - 官方稿保留了讲者姓 **Ben Chaim** 与「Grish」（22 讲）等转写误差；本文引用官方措辞时不作「官方原句为……」之外的断言。
 - **这一讲几乎没有量化结果**（无 skill 数量、无检出率、无误报率），本文三个模型的**全部参数均为我设的估值**（下游数、解引用深度、轨迹数、工时、refusal 率），模型的目的是**把讲者没给的量纲补上**，不是复现他的数据；**恶意 skill 的真实 prevalence 讲者未给，而它直接决定这套方法论值不值得建**。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.9.6 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

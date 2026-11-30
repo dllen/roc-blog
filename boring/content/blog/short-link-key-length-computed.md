@@ -407,4 +407,4 @@ m=1600000 bit（16 bit/项，k=4）  假阳性实测 0.0029  理论 0.0024
 - 原书：*System Design Interview — An Insider's Guide*（Alex Xu，Vol 1 & 2, 2nd Ed.）——本章骨架（第 8 章 Design a URL Shortener）为其目录与要点。
 - 英文笔记仓库：[liquidslr/system-design-notes](https://github.com/liquidslr/system-design-notes)；中文译本仓库：[lukeTheNeuromancer/system-design-notes-zh](https://github.com/lukeTheNeuromancer/system-design-notes-zh)。
 - **许可状态**：2026-11-26 实测，两仓库的 `LICENSE` 在 `main`/`master` 分支经 raw 通道取均 404，仓库网页 200，**上游许可未能确认**；原书为商业出版物。故本篇为导读式：只复述章节骨架与需求数字，不引用译文原文或原书段落，不使用译本配图，正文主体为自写模型与判断。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库（`hashlib`、`string`、`base64`、`os`、`math`、`time`），在 Python 3.9.6 上实跑通过，输出与正文结果块逐行一致（唯一非确定性是枚举耗时，取决于机器）。
+- 本文三个脚本为自写增量，仅依赖 Python 标准库（`hashlib`、`string`、`base64`、`os`、`math`、`time`），在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（唯一非确定性是枚举耗时，取决于机器）。

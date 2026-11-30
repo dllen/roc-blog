@@ -381,4 +381,4 @@ print("      少任何一环，「公开」就退化成公开的噪声。")
 - 演讲：AIE Code Summit 2026 Day 1 · Mainstage《How to build an agent that builds the culture》，讲者 Zach Bruggeman（Ramp · Principal Engineer），官方录屏 07:30:04–07:44:08、直播回放 7:50:14–8:03:38（两套时间戳相差约 20 分钟，不可混用）；官方议程见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。官方 Day 1 中英对照演讲稿随大会发放；本文按导读式处理，不引用官方译稿原文、不搬附件图。
 - 官方稿的修正（Frangel、ReviewBuddy 连写与官方内部两种写法并存、**「独狼操作者」属自行补全**、录屏并非出自 verification agent、telemetry library（OTEL）、更新 exporter 显式取消响应体、「数百到上千人的组织」、金句的官方残缺转写）与官方补充（Inspect 自身刚开始 instrumentation、**四方互不信任 "nobody here is really trusting anybody"**、ReviewBuddy 与 Inspect 同源、self-sustaining loop、inspect.com/AIE waitlist、落点是问团队）已在正文说明。
 - **讲者给的数字（约 75% 的代码由 Inspect 撰写并发布、5 秒 sandbox、每人 15 分钟 setup、400 行 diff、2 月的 Andrew bug 事件）均与官方稿核对一致**，属**讲者陈述**，非我的实测、非基准测试。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.9.6 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

@@ -391,4 +391,4 @@ skill 原子数              热门期望有害数       小 skill 期望有害�
 - 演讲：AIE Code Summit 2026 Day 1 · Online Track 预录插播《Your SKILL.md is 70% of Things the Model Already Knows》，讲者 Nikolay Petrov（Intel · AI Engineering Manager），录屏 06:40:56–06:54:57；官方议程与 Day 1 回放见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。官方稿为录屏自动转写，本文按导读式处理，不引用官方译稿原文、不搬附件图。
 - 官方稿的转写勘误（lanyard/strict → loose/strict、Sonnet/Haiku、"14 bucks" → 14 美元、"agents md" → AGENTS.md、"check two arms"）已按上下文校正并在正文说明；**"OPPOS" 与 "docemy" 为官方转写词，原样保留、未另作命名推测**。讲者名与机构按官方场次表使用。
 - 讲者明确承认两点：技能方法在热门 skill 上「rarely」出现退化问题；**对形式化方法/工具在 agent 场景的证据仍薄**，且**novelty 只是优化的初始向量**。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.9.6 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

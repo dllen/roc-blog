@@ -423,4 +423,4 @@ print("    它的收益要单独证明，否则就是纯粹的 token 放大器�
 
 - 源笔记（我的）：`06-面试/答案/04-AI-Agent-答案.md`（20 道题的完整答案，本文取 Q4 / Q5 / Q8 / Q16 四题）。
 - 相关一手资料：[ReAct 论文（arXiv:2210.03629）](https://arxiv.org/abs/2210.03629)（Thought-Action-Observation 循环）、[Reflexion 论文（arXiv:2303.11366）](https://arxiv.org/abs/2303.11366)（自我反思的实证收益）、[ReAct 官方仓库](https://github.com/ysymyth/ReAct)（工具与提示模板）。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.9.6 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

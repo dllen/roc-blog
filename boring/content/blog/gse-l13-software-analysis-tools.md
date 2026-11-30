@@ -459,4 +459,4 @@ A：矩阵给出的答案是它们漏的东西不一样：单元测试的固定�
 - [Detecting large-scale system problems by mining console logs (SOSP 2009)](https://dl.acm.org/doi/10.1145/1629575.1629587) —— Xu / Huang / Fox / Patterson / Jordan；讲义用它代表「从日志学正常模式再找偏离」。ACM 页面有 Cloudflare 挑战，脚本访问返回 403，题录经 Semantic Scholar API 核对
 - [DDD—a free graphical front-end for UNIX debuggers (SIGPLAN 1996)](https://dl.acm.org/doi/10.1145/249094.249108) —— Zeller & Lütkehaus；讲义用它代表「把数据结构投射成人可以查看和探索的图」。注意 DDD 指调试器前端，不是领域驱动设计；同样因 ACM 的 Cloudflare 挑战无法被脚本抓取，题录经 Semantic Scholar API 核对
 
-本文的三个脚本为自写增量，仅依赖 Python 标准库（ast、random），在 Python 3.9.6 上实跑通过，输出与正文中的结果块逐行一致。
+本文的三个脚本为自写增量，仅依赖 Python 标准库（ast、random），在 Python 3.14.9 上实跑通过，输出与正文中的结果块逐行一致。

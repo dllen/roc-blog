@@ -333,4 +333,4 @@ A：模型的结论与规模无关，它描述的是**依赖关系**（谁依赖
 - 原书：*System Design Interview — An Insider's Guide*（Alex Xu，Vol 1 & 2, 2nd Ed.）——本章骨架（第 1 章 Scale from Zero to Millions of Users）为其目录与要点。
 - 英文笔记仓库：[liquidslr/system-design-notes](https://github.com/liquidslr/system-design-notes)；中文译本仓库：[lukeTheNeuromancer/system-design-notes-zh](https://github.com/lukeTheNeuromancer/system-design-notes-zh)。
 - **许可状态**：2026-11-25 实测，两仓库的 `LICENSE` 在 `main`/`master` 分支经 raw 通道取均 404，仓库网页 200，**上游许可未能确认**；原书为商业出版物。故本篇为导读式：只复述章节骨架，不引用译文原文或原书段落，正文主体为自写模型与判断。
-- 本文两个脚本为自写增量，仅依赖 Python 标准库（`random`、`collections`），在 Python 3.9.6 上实跑通过，输出与正文结果块逐行一致。
+- 本文两个脚本为自写增量，仅依赖 Python 标准库（`random`、`collections`），在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致。

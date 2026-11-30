@@ -403,4 +403,4 @@ print("    判据：**过度围栏同时损失产出与 token**，所以它连�
 - 演讲：AIE Code Summit 2026 主舞台《Software Factories: Escape from Trash Mountain》，讲者 Steve Yegge（Gas Town / Beads 作者），2026-11-11 录屏。官方 Day 1 中英对照演讲稿随大会发放；本文按导读式处理，不引用官方译稿原文、不搬附件图。
 - 大会官方页与演讲列表：[AIE Code Summit 2026](https://ai.engineer/code/2026)。
 - 文中引用的团队数据（50 个 agent、22 个账号、稳态 55 个、每月 5,000 美元 inference + 5,000 美元云计算、每天约 50 亿 token、150 万/300 万美元年 API 价、日产 50-100 个 feature、四个月约 60 年 backlog、2000 个 open beads）均为**讲者公开陈述**，标注日期引用，非基准测试；官方译稿的两处疑点（50 亿 token 的单位、2,000 open deeds）已在正文说明并按英文原意处理。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.9.6 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

@@ -344,4 +344,4 @@ print("      所以本讲给的 96% 是**路由**任务的数字，与**简历�
 - 演讲：AIE Code Summit 2026 Day 1 · Mainstage《Autocomplete for Actions - System One from the UI to the DB》，讲者 Scott Roberts（Workday），官方录屏 06:04:52–06:16:53、直播回放 2h45m 附近（两套时间戳相差约 20 分钟，不可混用）；官方议程见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。官方 Day 1 中英对照演讲稿随大会发放；本文按导读式处理，不引用官方译稿原文、不搬附件图。
 - 官方稿的修正（Logan McNeil、Quinn Reranker、plumbing 谐音、模型名统一为 "Jev"、官方中译 "this is against DuckDB" 的误译）与官方补充（"last person on the hype train for Jev"、以 ML 为中心的合成数据、limit 降到 5、官方点名 Quinn Reranker、收尾两问）已在正文说明。
 - **讲者给的数字（11,000+ 家组织、96% 路由准确率、约 20 美元/百万次判断、7 张卡 + just chat、DuckDB LIMIT 20、117 条 2.3 秒、单次调用 20 毫秒）均为讲者陈述**，官方稿数字全部核对一致；但 96% 的分母口径未说明，简历 demo 为合成数据。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.9.6 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

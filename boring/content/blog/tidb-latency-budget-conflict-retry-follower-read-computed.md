@@ -390,4 +390,4 @@ print("    陈旧度是 0，代价是失去读扩展。")
 
 - 源笔记（我的）：`03-技术深度/数据密集型应用设计与实现/TiDB-PACELC深度分析.md`（架构概览、PACELC 定位矩阵、分区时行为、平时的一致性保证与延迟分解、可调一致性设计、场景化选择、实践建议）。
 - 相关一手资料：[TiDB 官方文档 · 事务](https://docs.pingcap.com/tidb/stable/transaction)、[TiDB · Performance Tuning](https://docs.pingcap.com/tidb/stable/performance-tuning)、[Percolator 论文（Google, 2010）](https://research.google/pubs/pub36631/)、[Raft 论文（Ongaro & Ousterhout, 2014）](https://raft.github.io/raft.pdf)。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.9.6 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

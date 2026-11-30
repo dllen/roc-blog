@@ -395,4 +395,4 @@ A：因为它是唯一一类「用户已经拿到成功提示、但系统其实�
 - [Amazon 工程师的复盘：Timeouts, Retries and Backoff with Jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) —— 20 毫秒超时把首次建连算了进去
 - [Google SRE 手册导言](https://sre.google/sre-book/introduction/) —— Site / Reliability / Engineering 三个词
 
-本文的三个脚本为自写增量，仅依赖 Python 标准库（sqlite3、itertools），在 Python 3.9.6 上实跑通过，输出与正文中的结果块逐行一致。
+本文的三个脚本为自写增量，仅依赖 Python 标准库（sqlite3、itertools），在 Python 3.14.9 上实跑通过，输出与正文中的结果块逐行一致。

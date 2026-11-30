@@ -361,4 +361,4 @@ print("    这比陈旧读的期望损失（本模型 $%s/天）更难估计，�
 
 - 源笔记（我的）：`03-技术深度/数据密集型应用设计与实现/CAP与PACELC理论演进.md`（CAP 原始定义与局限、PACELC 的两个核心问题与四象限、现代数据库取舍、一致性光谱、实践决策框架）。
 - 相关一手资料：[Brewer 的 CAP 原文（2000 PODC）](https://people.csail.mit.edu/brewer/caps.pdf)、[PACELC 论文（Daniel Abadi, 2012）](https://db.cs.cmu.edu/~pabiedma/cmu-2009-127.pdf)、[Jepsen 的线性一致性分析](https://jepsen.io/linearizability-not-linear-consistency/)。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.9.6 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
