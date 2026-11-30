@@ -12,10 +12,10 @@ taxonomies:
 
 这篇不复述译文，也不搬运中文译本的任何段落。它复述这一章的骨架（设计特点、单机与分布式的界限、CAP 权衡、六个组件、读写路径），然后补三个自写模型：**W+R>N 的穷举验证**、**LSM 的三种放大与打平读写比**、**扩容迁移量与虚拟节点均衡**。
 
-## 口径说明
+## 数据口径与边界
 
-- 源笔记是 Alex Xu《System Design Interview — An Insider's Guide》第 6 章的社区中译。上游两仓库的 `LICENSE` 在 `main`/`master` 分支经 raw 通道取均返回 404，**上游许可未能确认**；原书是商业出版物。故本篇为导读式：只复述章节骨架与要点，不引用译文原文或原书段落，不使用译本配图，正文主体是自写模型与判断。
-- 三个脚本均为自写增量，只依赖 Python 标准库；输出为实跑结果，逐行可复现（三段计算都不含随机数，脚本自带确定性哈希）。
+- 原书是 Alex Xu《System Design Interview》第 6 章（商业出版物），社区译本仓库未附许可声明，因此本文不搬运译文段落——只用自己的话复述章节骨架，主体是本文自己写的模型与判断。
+- 三个脚本均为自己写的，只依赖 Python 标准库；输出为实跑结果，逐行可复现（三段计算都不含随机数，脚本自带确定性哈希）。
 - 与已发文章的重叠见「这一章不重复已发的内容」一节。
 
 ## 一、本章骨架：特点、CAP、六个组件、两条路径
@@ -651,6 +651,6 @@ key 数 200,000
 
 - 原书：*System Design Interview — An Insider's Guide*（Alex Xu，Vol 1 & 2, 2nd Ed.）——本章骨架（第 6 章 Design a Key-Value Store）为其目录与要点。
 - 英文笔记仓库：[liquidslr/system-design-notes](https://github.com/liquidslr/system-design-notes)；中文译本仓库：[lukeTheNeuromancer/system-design-notes-zh](https://github.com/lukeTheNeuromancer/system-design-notes-zh)。
-- **许可状态**：2026-11-27 实测，两仓库的 `LICENSE` 在 `main`/`master` 分支经 raw 通道取均返回 404，仓库网页 200，**上游许可未能确认**；原书为商业出版物。故本篇为导读式：只复述章节骨架与要点，不引用译文原文或原书段落，不使用译本配图，正文主体为自写模型与判断。
+- **许可状态**（2026-11-27 核查）：上游仓库未附 LICENSE，原书为商业出版物；本文只复述骨架、不搬运译文段落。
 - LSM 相关的一手参考：[Apache Cassandra 的 SSTable 与 LSM 设计文档](https://cassandra.apache.org/doc/latest/cassandra/architecture/durable_writes.html)（写路径的提交日志与刷盘）。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自己写的，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

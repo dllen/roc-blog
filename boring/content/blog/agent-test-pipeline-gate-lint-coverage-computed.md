@@ -1,7 +1,7 @@
 ---
 title: "补测流水线的三笔账：闸门、lint 与覆盖率"
 date: "2026-11-27"
-description: "从我读完的 AIE 2026《How AI Agents Shipped over 200k Lines of Tests》精读笔记出发，补三个可跑的模型：闸门拒绝数推出的误杀率下界、lint 环境不一致烧掉的工时、以及覆盖率的选择器偏差。"
+description: "Duolingo 在 AIE 2026《How AI Agents Shipped over 200k Lines of Tests》晒出 agent 补测的成绩单，本文补三个可跑的模型：闸门拒绝数推出的误杀率下界、lint 环境不一致烧掉的工时、以及覆盖率的选择器偏差。"
 tldr: "无闸门时 agent PR 的端到端可用率只有 **47.4%**（57 个 PR 合并 27 个）；三层闸门后审查通过率 93.9%、拒绝率 6.1%——**但拒绝数比作恶数还多**，所以误杀率有下界：max(0, 拒绝率 − 作恶率)，每 1000 个 PR 至少 41 个冤枉；规则量翻倍，下界涨到 102。lint 侧：**13.6% 的 PR 因 lint 失败，其中 62% 只来自两条规则**——修掉它们失败率降到 5.17%，迁到 Mac runner 期望接近 0；700+ PR 规模上白烧 **40 小时 CI + 71 小时 agent 会话**，而这是纯工程问题。覆盖率侧：整体 11%→24% 反推出**被选中的代码只占约 42%**，剩下 58% 流水线一次都没碰。"
 keywords: ["agent 流水线", "闸门误杀率", "lint 环境一致性", "覆盖率选择器", "补测"]
 taxonomies:
@@ -10,12 +10,11 @@ taxonomies:
 
 补测流水线的三笔账？闸门的误杀率下界、lint 失败烧掉的工时、以及「覆盖率 +13 个百分点」到底覆盖了谁。我读完 AIE Code Summit 2026 那场《How AI Agents Shipped over 200k Lines of Tests on a 1.8M Line Codebase》之后，最想验证的是：这份成绩单里哪些数字可以直接引用、哪些需要加脚注。这篇把它算清楚。
 
-## 口径说明
+## 数据口径与边界
 
-- 源是我自己的精读笔记 `02-课程体系/AIE-Code-Summit-2026/05-预录插播/15 Kush Agrawal - How AI Agents Shipped over 200k Lines of Tests on a 1.8M Line Codebase.md`（约 10,240 字，已按官方 Day 1 中英对照稿校对）。
-- **演讲本身按导读式处理**：只复述机制与公开数据，**不引用官方译稿原文、不搬附件图**。代码与数字均为自写模型。
+- 本文整理自 Kush Agrawal（Duolingo）在 AIE Code Summit 2026 的演讲《How AI Agents Shipped over 200k Lines of Tests on a 1.8M Line Codebase》，只复述机制与公开数据，代码与数字均为本文自己补的。
 - **数据归属**：Duolingo 移动端的规模与流水线结果（覆盖率 11%→24%、合并 700+ 个测试 PR、新增约 225,000 行测试、13.6% 的 PR 因 lint 失败、已审约 1200 个 PR 拒绝 73 个）都是**讲者公开陈述的团队数据**，非我的实测。**注意**：这是**单一团队、单一仓库、单一语言栈**的结果，外推到别的技术栈要重新量。
-- **标题与正文的口径差异**：标题写 1.8M 行、正文写「接近 200 万行」，我的笔记按官方原文两处都保留、未强行统一。
+- **标题与正文的口径差异**：标题写 1.8M 行、正文写「接近 200 万行」，两处都按官方原文保留、未强行统一。
 - **我为了建模补的**（作恶 PR 比例、每次审查耗时、每次 lint 失败的 CI 时间、每 PR 的 agent 会话时间、三层代码规模占比）都标为「估」。
 - 三个脚本只依赖 Python 标准库；输出为实跑结果，逐行可复现（无随机数，两次运行输出逐字一致）。
 - **撞题与边界**：本系列已发《[反 Slop 的三笔账](/blog/anti-slop-constraint-layering-coverage-revert-computed/)》《[自治等级的三笔账](/blog/autonomy-levels-payback-samplescope-computed/)》《[软件工厂的三笔账](/blog/software-factory-fuel-trash-fencing-computed/)》《[撤销按钮的三笔账](/blog/undo-recovery-funnel-defect-multiplier-bottleneck-computed/)》。**那四篇讲的是「治理与边界」，本文是「一条具体的 agent 流水线的运行账」**：闸门误杀、lint 浪费、覆盖率构成。
@@ -45,7 +44,7 @@ taxonomies:
 ```python
 """闸门账：可用率、误杀率，以及「规则只增不减」的代价。
 
-数字取自我的精读笔记（本地批次：第一批 17 个 PR 合并 8 个、第二批 40 个合并 19 个；已审约 1200 个
+数字取自演讲内容（本地批次：第一批 17 个 PR 合并 8 个、第二批 40 个合并 19 个；已审约 1200 个
 PR、拒绝 73 个；修复循环上限 5 次尝试；拒绝后文件进入 30 天冷却期），其余为估。
 只依赖标准库；输出确定性。
 """
@@ -151,7 +150,7 @@ for scale in (1, 2, 4):
 ```python
 """13.6% 的 lint 失败里 62% 只来自两条规则 —— 这不是模型能力问题。
 
-数字取自我的精读笔记（13.6% 的 PR 因 lint 失败、其中 62% 的失败只来自两条 lint 规则；
+数字取自演讲内容（13.6% 的 PR 因 lint 失败、其中 62% 的失败只来自两条 lint 规则；
 agent 跑在没有 Xcode / SwiftLint 的 Linux 机器上，开 PR 后 20-30 分钟才在 CI 上因 lint 挂掉；
 流水线合并 700+ 个测试 PR），其余为估。只依赖标准库；输出确定性。
 """
@@ -231,7 +230,7 @@ print("   判据：**环境一致性问题的 ROI 是确定且一次性；模型
 ```python
 """「覆盖率 +13 个百分点」到底覆盖了谁：选择器偏差的账。
 
-数字取自我的精读笔记（整体覆盖率 11% -> 24%；repositories 11% -> 72%、view models 9% -> 58%、
+数字取自演讲内容（整体覆盖率 11% -> 24%；repositories 11% -> 72%、view models 9% -> 58%、
 data sources 5% -> 41%；选择器对这三类加权 2.5 倍、legacy 降权、UI 代码完全跳过、文件越大越惩罚；
 流水线写出仓库中 34% 的新测试文件、44% 的新测试用例、新增 Swift 代码每 10 行中的 1 行），
 比例参数为估。只依赖标准库；输出确定性。
@@ -377,8 +376,8 @@ print("      要么承认「这层代码要靠别的手段验证」（快照测�
 
 ## 出处
 
-- 源（我的精读笔记，已按官方稿校对）：`02-课程体系/AIE-Code-Summit-2026/05-预录插播/15 Kush Agrawal - How AI Agents Shipped over 200k Lines of Tests on a 1.8M Line Codebase.md`。
-- 演讲：AIE Code Summit 2026 Day 1 · Online Track 预录插播《How AI Agents Shipped over 200k Lines of Tests on a 1.8M Line Codebase》，讲者 Kush Agrawal（Duolingo · Staff Software Engineer），录屏 04:17:48–04:30:26。官方 Day 1 中英对照演讲稿随大会发放；本文按导读式处理，不引用官方译稿原文、不搬附件图。
+- 源材料：Kush Agrawal（Duolingo）在 AIE Code Summit 2026 的演讲《How AI Agents Shipped over 200k Lines of Tests on a 1.8M Line Codebase》。
+- 演讲：AIE Code Summit 2026 Day 1 · Online Track 预录插播《How AI Agents Shipped over 200k Lines of Tests on a 1.8M Line Codebase》，讲者 Kush Agrawal（Duolingo · Staff Software Engineer），录屏 04:17:48–04:30:26。官方 Day 1 中英对照演讲稿随大会发放。
 - 大会官方页与演讲列表：[AIE Code Summit 2026](https://ai.engineer/code/2026)。
 - 文中引用的团队数据（iOS 仓库 20 万 → 近 200 万行、提交者 200 → 250+ 人、覆盖率 11%→24% 与各层明细、合并 700+ PR、新增约 225,000 行测试、13.6% 的 PR 因 lint 失败且 62% 来自两条规则、已审约 1200 PR 拒 73 个、修复循环上限 5 次、拒绝后 30 天冷却期、流水线占新增测试文件 34%/用例 44%）均为**讲者公开陈述**，标注日期引用；属单一团队单一技术栈的结果，外推需重新测量。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本是自己写的，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

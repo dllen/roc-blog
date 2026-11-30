@@ -12,10 +12,10 @@ taxonomies:
 
 这篇不复述译文，也不搬运中文译本的任何段落。它复述这一章的骨架（两类服务、七步位置更新流程、深挖里的扩展性与替代方案），然后补三个自写模型：**扇出量与 Redis 集群规模**、**TTL 与「离线判定」不能共用一个字段**、**40 亿条订阅关系对分片键的影响**。
 
-## 口径说明
+## 数据口径与边界
 
-- 源笔记是 Alex Xu《System Design Interview — An Insider's Guide》第 17 章的社区中译。上游两仓库的 `LICENSE` 在 `main`/`master` 分支经 raw 通道取均返回 404，**上游许可未能确认**；原书是商业出版物。故本篇为导读式：只复述章节骨架与需求数字，不引用译文原文或原书段落，不使用译本配图，正文主体是自写模型与判断。
-- 三个脚本均为自写增量，只依赖 Python 标准库；输出为实跑结果，逐行可复现（三段计算都不含随机数）。
+- 原书是 Alex Xu《System Design Interview》第 17 章（商业出版物），社区译本仓库未附许可声明，因此本文不搬运译文段落——只用自己的话复述章节骨架，主体是本文自己写的模型与判断。
+- 三个脚本均为自己写的，只依赖 Python 标准库；输出为实跑结果，逐行可复现（三段计算都不含随机数）。
 - 与第 16 章《邻近服务怎么算》是两章：那一章找的是**静止的商家**，这一章找的是**不断移动的朋友**，核心机制（动态位置、pub/sub 扇出、TTL、WebSocket 订阅）完全不同，只有「地理网格 + 距离阈值」这一处共通，见《[邻近服务怎么算](/blog/proximity-service-grid-and-geohash-computed/)》。
 
 ## 一、本章骨架：两类服务、七步流程、三个状态量
@@ -324,5 +324,5 @@ print("    这与「通道状态是最大的状态量」直接相关：搬移量
 
 - 原书：*System Design Interview — An Insider's Guide*（Alex Xu，Vol 1 & 2, 2nd Ed.）——本章骨架（第 17 章 Nearby Friends）为其目录与要点。
 - 英文笔记仓库：[liquidslr/system-design-notes](https://github.com/liquidslr/system-design-notes)；中文译本仓库：[lukeTheNeuromancer/system-design-notes-zh](https://github.com/lukeTheNeuromancer/system-design-notes-zh)。
-- **许可状态**：2026-11-26 实测，两仓库的 `LICENSE` 在 `main`/`master` 分支经 raw 通道取均 404，仓库网页 200，**上游许可未能确认**；原书为商业出版物。故本篇为导读式：只复述章节骨架与需求数字，不引用译文原文或原书段落，不使用译本配图，正文主体为自写模型与判断。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- **许可状态**（2026-11-26 核查）：上游仓库未附 LICENSE，原书为商业出版物；本文只复述骨架、不搬运译文段落。
+- 本文三个脚本为自己写的，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

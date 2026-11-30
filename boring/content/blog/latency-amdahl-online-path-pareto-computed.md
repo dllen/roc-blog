@@ -1,8 +1,8 @@
 ---
 title: "延迟的三笔账：加速上限、关键路径与 Pareto"
 date: "2026-11-27"
-description: "从我读完的 AIE 2026《What Will You Build When AI Is 10x Faster》精读笔记出发，补三个可跑的模型：提速 10 倍的端到端上限、延迟如何决定 agent 能不能进关键路径、快慢 token 的混合配比账。"
-tldr: "从我读完的 AIE 2026《What Will You Build When AI Is 10x Faster》精读笔记出发，补三个可跑的模型：inference 占 80% 时**提速 10 倍端到端只快 3.57 倍、上限 5 倍**（讲者说的 67% 落在 64%~69%，取决于口径）；**63 秒的 agent 放在关键路径上等于没有**（每 50 毫秒来一个请求，告警时已放过约 1260 个）；以及快慢 token 的 Pareto——**SLA 覆盖每降 10 个百分点总产出涨 5%~8%**，所以 SLA 模式的最优解必然是混合配比而不是纯快或纯慢。"
+description: "AIE 2026 开场 keynote《What Will You Build When AI Is 10x Faster》提出「inference 已经够快了吗是个错误的问题」；本文补三个可跑的模型：提速 10 倍的端到端上限、延迟如何决定 agent 能不能进关键路径、快慢 token 的混合配比账。"
+tldr: "AIE 2026 开场 keynote《What Will You Build When AI Is 10x Faster》抛出「inference 已经够快了吗是个错误的问题」，本文用三个可跑的模型把它算成账：inference 占 80% 时**提速 10 倍端到端只快 3.57 倍、上限 5 倍**（讲者说的 67% 落在 64%~69%，取决于口径）；**63 秒的 agent 放在关键路径上等于没有**（每 50 毫秒来一个请求，告警时已放过约 1260 个）；以及快慢 token 的 Pareto——**SLA 覆盖每降 10 个百分点总产出涨 5%~8%**，所以 SLA 模式的最优解必然是混合配比而不是纯快或纯慢。"
 keywords: ["推理延迟", "Amdahl", "关键路径", "token 吞吐", "Pareto 前沿"]
 taxonomies:
   tags: ["AI工程", "性能优化", "技术深度", "大会笔记"]
@@ -10,10 +10,9 @@ taxonomies:
 
 延迟的三笔账？推理提速 10 倍到底能省多少时间、agent 能不能放进关键路径、以及「快 token」和「多 token」该怎么选。我读完 AIE Code Summit 2026 那场开场 keynote《What Will You Build When AI Is 10x Faster?》之后，最想验证的是它那句「**inference 已经够快了吗是个错误的问题**」——这到底能不能算成账。这篇把它算出来。
 
-## 口径说明
+## 数据口径与边界
 
-- 源是我自己的精读笔记 `02-课程体系/AIE-Code-Summit-2026/02-System-One-模型/Natalie Serrino - What Will You Build When AI Is 10x Faster.md`（约 22,700 字，已按大会官方「Day 1 中英对照演讲稿」逐条校对）。官方稿是**中英对照全文**，本文按**导读式**处理：**不引用译文原文、不搬附件图**。
-- **官方稿的 11 条修正（我的笔记里有对照表，这里挑要紧的说）**：① **SquirrelMail**（官方稿全篇一个词，开源 webmail，**今天仍然可以跑起来**——这是那个演示能成立的前提）；② 演示站点是 **The Dog Club**；③ node-tar 漏洞官方只说「有个版本会让原本不该被覆盖的文件遭到覆盖」，**未提解压路径**；④ **63 秒**那个数据官方原话是 "From data from June"，**未标年份**，正文不写成「2026 年 6 月」；⑤ 金句 "We **have ended** the time of free lunch transistor scaling"（官方原文是 "Unfortunately, we have ended the time of the free lunch of transistor scaling… So now we have to look to other approaches to make things faster."）；⑥ "the way that we **think about** how to use agents in the first place"；⑦ "**We're in** the low hundreds today"；⑧ "But **we'll** get there"；⑨ **inference 占比口述 80% / 18% 正确，但官方截图注记显示幻灯片上标的是 82%**——两者并列写，不二选一；⑩ 官方稿**已完整收录结尾**（原录屏 00:02:43–00:03:26）；⑪ 主持人把讲者读作 "Natalie Serero"，正名 **Natalie Serrino**。
+- **官方稿的 11 条修正**：① **SquirrelMail**（官方稿全篇一个词，开源 webmail，**今天仍然可以跑起来**——这是那个演示能成立的前提）；② 演示站点是 **The Dog Club**；③ node-tar 漏洞官方只说「有个版本会让原本不该被覆盖的文件遭到覆盖」，**未提解压路径**；④ **63 秒**那个数据官方原话是 "From data from June"，**未标年份**，正文不写成「2026 年 6 月」；⑤ 金句 "We **have ended** the time of free lunch transistor scaling"（官方原文是 "Unfortunately, we have ended the time of the free lunch of transistor scaling… So now we have to look to other approaches to make things faster."）；⑥ "the way that we **think about** how to use agents in the first place"；⑦ "**We're in** the low hundreds today"；⑧ "But **we'll** get there"；⑨ **inference 占比口述 80% / 18% 正确，但官方截图注记显示幻灯片上标的是 82%**——两者并列写，不二选一；⑩ 官方稿**已完整收录结尾**（原录屏 00:02:43–00:03:26）；⑪ 主持人把讲者读作 "Natalie Serero"，正名 **Natalie Serrino**。
 - **官方补充出的细节**：官方简介把 Gimlet 的产品表述为 **KForge**；补录文件以 **2× 播放**录制、转写前音频已放慢到正常节奏；结尾的具体交互设想是 "**think tab complete for everything**"，以及 "We're going to have even maybe **transformers driving robots**"。
 - **我为了建模补的**（请求到达间隔、每天轮数、快 token 的能耗倍数）都标为「估」。
 - 三个脚本只依赖 Python 标准库；输出为实跑结果，逐行可复现（无随机数，两次运行输出一致）。
@@ -42,7 +41,7 @@ taxonomies:
 ```python
 """Amdahl 账：inference 提速 10 倍，端到端只快 3.85 倍，上限 5 倍。
 
-数字取自我的精读笔记：当前 80% 是 inference、18% 是 tool call（官方截图注记：她口述 80%，
+数字取自演讲内容：当前 80% 是 inference、18% 是 tool call（官方截图注记：她口述 80%，
 幻灯片上标的是 82%）；若 inference 提速 10 倍而 tool call 不动，tool call 将占一轮 turn 的 67%。
 只依赖标准库；输出确定性。全部用 f-string。
 """
@@ -133,7 +132,7 @@ print("      按心理阈值（1 秒还接得上思路、10 秒开始转向别�
 ```python
 """延迟是架构约束：63 秒的 agent 在关键路径上等于没有。
 
-数字取自我的精读笔记：延迟心理阈值 ~100ms 即时、~1s 思路还能接上、~10s 心理开始转向别的事；
+数字取自演讲内容：延迟心理阈值 ~100ms 即时、~1s 思路还能接上、~10s 心理开始转向别的事；
 coding agent 一轮 turn 的中位数 63 秒；安全 demo 里普通速度的 defender 只能异步旁路、
 「反应太慢，网站已经沦陷」，超快推理则坐在请求关键路径上实时 block。
 只依赖标准库；输出确定性。全部用 f-string。
@@ -224,7 +223,7 @@ agent 延迟                  检测生效前已通过(并发)      相对 0.1 �
 ```python
 """快 token 与多 token 的 Pareto：SLA 覆盖是一个「混合配比」问题。
 
-数字取自我的精读笔记：更快的 token 单位能耗更高，同样的能耗预算下产量必然更少；
+数字取自演讲内容：更快的 token 单位能耗更高，同样的能耗预算下产量必然更少；
 Token Mint Factory 的三种模式（单个 token 最快产出 / 60 秒内产出总量最大 / SLA 模式：
 每个 token 必须 20 秒内完成才算数）；「快 token 和多 token 的最优策略完全不同」。
 只依赖标准库；输出确定性。全部用 f-string。
@@ -361,7 +360,7 @@ print("      所以它的最优解必然是**混合**而不是纯快或纯慢。
 - **Amdahl 式的线性假设**：提速 k 倍只作用于 inference 部分，tool call 与排队时间不变。这在「提速来自模型内部优化」时成立；若提速同时改善了调度与批处理，端到端收益会更大。
 - **心理阈值（100ms / 1s / 10s）是讲者引用的经验值**，不是受控实验结果；不同人群、文化、任务类型的阈值会移动。我用它做区间划分，不做精确概率。
 - **第三篇假设能耗预算固定、且快慢两条路的单位能耗是常数**。真实情况里批量大小、精度、量化、缓存命中率都会改变单位成本——**缓存命中的那部分 token 根本不需要「快」**。
-- **没有算「每 token 成本」**。这是厂商演讲，我的笔记也记了这条保留：**10,000 token/s 的每 token 成本、模型质量折损、以及应用侧其他瓶颈（DB、浏览器、人工审核）都不在 demo 里**。
+- **没有算「每 token 成本」**。这是厂商演讲，保留意见值得记下：**10,000 token/s 的每 token 成本、模型质量折损、以及应用侧其他瓶颈（DB、浏览器、人工审核）都不在 demo 里**。
 - **异构推理的网络开销**只被讲者一句「即使算上网络开销，token 速度也大幅提升」带过，我没有建模——跨芯片切分会把一部分延迟换成网络往返，这与第一篇的「地板」是同一个问题的另一面。
 - **没有处理「用户预期水涨船高」**：讲者说预期会像网速曲线一样上升，这意味着**阈值不是常数**；我的模型用了固定阈值做区间划分，实际会随时间失效。
 
@@ -387,9 +386,9 @@ print("      所以它的最优解必然是**混合**而不是纯快或纯慢。
 
 ## 出处
 
-- 源（我的精读笔记，已按官方稿逐条校对）：`02-课程体系/AIE-Code-Summit-2026/02-System-One-模型/Natalie Serrino - What Will You Build When AI Is 10x Faster.md`。
-- 演讲：AIE Code Summit 2026 Day 1 · Mainstage 开场 keynote《What Will You Build When AI Is 10x Faster?》，讲者 Natalie Serrino（Gimlet Labs 联合创始人），直播回放 10 分起（[YouTube](https://www.youtube.com/watch?v=ZZ19zhYnDKY&t=600s)；时间戳按议程推算，可能有 ±2 分钟误差）；官方议程见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。官方 Day 1 中英对照演讲稿已发布；本文按导读式处理，不引用官方译稿原文、不搬附件图。
+- 源材料：Natalie Serrino 在 AIE Code Summit 2026 的演讲《What Will You Build When AI Is 10x Faster?》。
+- 演讲：AIE Code Summit 2026 Day 1 · Mainstage 开场 keynote《What Will You Build When AI Is 10x Faster?》，讲者 Natalie Serrino（Gimlet Labs 联合创始人），直播回放 10 分起（[YouTube](https://www.youtube.com/watch?v=ZZ19zhYnDKY&t=600s)；时间戳按议程推算，可能有 ±2 分钟误差）；官方议程见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。官方 Day 1 中英对照演讲稿已发布。
 - **时间戳口径**：本场特殊——官方稿时间戳为该场重录文件内的**相对时间**（并区分「补录」与「原录屏」两段素材），其余主舞台场次为 Day 1 全程录屏的全局时间；本笔记正文的直播全局时间与官方相对时间**基准不同、不可混用**。
 - 官方稿的 11 条修正（SquirrelMail、The Dog Club、node-tar 表述、63 秒数据未标年份、四处金句措辞、80% vs 82%、结尾已补全、讲者正名）已在正文说明；官方补充（KForge、2× 播放录制、"think tab complete for everything"、"transformers driving robots"）亦已注明。
 - **讲者引用的 63 秒中位数、80%/18% 分解、100ms/1s/10s 心理阈值、10,000 token/s 的设想均为讲者陈述**，非我的实测、非基准测试；官方稿未给 63 秒数据的年份与统计口径。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本是自己写的，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

@@ -1,8 +1,8 @@
 ---
 title: "有界决策的三笔账：召回、可复现与信息量"
 date: "2026-11-27"
-description: "从我读完的 AIE 2026《Beyond Generation》精读笔记出发，补三个可跑的模型：护栏召回 31.5%→90.2% 的漏放账、judge 不一致率 q 决定评测要跑几次、以及「输出可枚举」这条选型规则的信息量账。"
-tldr: "从我的 AIE 2026 精读笔记《Beyond Generation》出发，补三个可跑的模型：安全护栏第一阶段召回 **31.5% → 90.2%**（漏放降 **7.0 倍**，但乘上 100 QPS 就是每天少漏 507 万次）、两阶段串联的漏放下降倍数**恒为 6.99 倍**（第二阶段再强也替不了第一阶段）、judge 的不一致率 q 决定**评测要跑几次**（通用 LLM q=15% 估时跑 10 次重测差异率已到 80.3%）。再加信息量账：K 个选项的信息量只比生成式输出小 2~3 个数量级，而实际成本差只有约 8 倍——**成本的主导项是输入与推理开销，不是输出长度**。"
+description: "Glean 在 AIE 2026 的《Beyond Generation》演讲给出「输出能否被提前列举」这条选型规则；本文补三个可跑的模型：护栏召回 31.5%→90.2% 的漏放账、judge 不一致率 q 决定评测要跑几次、以及有界决策的信息量账。"
+tldr: "AIE 2026 演讲《Beyond Generation》（Glean · Jev）给出「输出能否被提前列举」这条选型规则，本文补三个可跑的模型：安全护栏第一阶段召回 **31.5% → 90.2%**（漏放降 **7.0 倍**，但乘上 100 QPS 就是每天少漏 507 万次）、两阶段串联的漏放下降倍数**恒为 6.99 倍**（第二阶段再强也替不了第一阶段）、judge 的不一致率 q 决定**评测要跑几次**（通用 LLM q=15% 估时跑 10 次重测差异率已到 80.3%）。再加信息量账：K 个选项的信息量只比生成式输出小 2~3 个数量级，而实际成本差只有约 8 倍——**成本的主导项是输入与推理开销，不是输出长度**。"
 keywords: ["有界决策", "决策模型", "LLM judge", "安全护栏", "信息量"]
 taxonomies:
   tags: ["AI工程", "技术深度", "大会笔记"]
@@ -10,10 +10,9 @@ taxonomies:
 
 有界决策的三笔账？哪些步骤其实不需要一个生成式模型、护栏的召回提升到底省了多少、以及「可复现」为什么比「更准」更值钱。我读完 AIE Code Summit 2026 那场《Beyond Generation》之后，想验证它最可执行的那条规则——**输出能否被提前列举出来**——是不是真的能算成账。这篇把它算出来。
 
-## 口径说明
+## 数据口径与边界
 
-- 源是我自己的精读笔记 `02-课程体系/AIE-Code-Summit-2026/02-System-One-模型/Chinmay Goyal - Beyond Generation - Fast, Structured AI Decisions with Jev at Glean.md`（约 9,590 字，已按官方 Day 1 中英对照演讲稿校对）。官方稿是**中英对照全文**，本文按**导读式**处理：**不引用译文原文、不搬附件图**，只复述机制与公开数据。
-- **官方稿的转写偏差按上下文校正（我的笔记已逐条记录，这里一并写明）**：
+- **官方稿的转写偏差按上下文校正**：
   - 官方英文是 "It nearly the output quality of a base Laia model, and is able to perform at **90%** quality in comparison to a fine-tuned Laia model"，官方中译作「接近基座 Llama 的**两倍**」——**「两倍」是错的**，正确是**与基座 Llama 几乎同等质量、达到微调 Llama 的 90%**。
   - 官方把模型名转写成 **"Laia"**，据上下文（开源基座 + 微调版本）应为 **Llama**。
   - "virtue classifiers" / "a virtual classifier using **T4 GPUs**" 应为 **virtual classifier**——它本来就是安全护栏第一阶段那层分类器，词本身不是 "virtue"。
@@ -51,7 +50,7 @@ taxonomies:
 ```python
 """护栏召回 31.5% -> 90.2%：把召回率乘上流量，才是真正的成本。
 
-数字取自我的精读笔记（安全护栏两阶段：第一阶段 recall heavy、第二阶段 final heavy loaded LLM；
+数字取自演讲内容（安全护栏两阶段：第一阶段 recall heavy、第二阶段 final heavy loaded LLM；
 第一阶段召回从 31.5% 提升到 90.2%；约 1000 个客户各托管一套 T4 GPU 的 virtual classifier，
 另有 2-3 名工程师全职维护；总节省「超过 50%」）。
 只依赖标准库；输出确定性。
@@ -165,7 +164,7 @@ print("      1000 套分类器带来的维护工作量随客户数线性增长�
 ```python
 """一致性值多少钱：它决定「评测要跑几次」。
 
-数字取自我的精读笔记（引用校验的 judge：在 28 或 30 个用例里，多次运行只有一次结果不同；
+数字取自演讲内容（引用校验的 judge：在 28 或 30 个用例里，多次运行只有一次结果不同；
 单个工程师跑评测快 5-6 倍；LLM-as-judge 通常要重复跑多次来抵消方差）。
 只依赖标准库；输出确定性。
 """
@@ -263,7 +262,7 @@ print("      乘以数百名工程师，**产品改进的杠杆就从线性变�
 ```python
 """选型规则「输出能否被提前列举」的信息量账。
 
-数字取自我的精读笔记（jev 的定位：通用 LLM 太贵太慢，jev 不做文本生成只输出决策及概率；
+数字取自演讲内容（jev 的定位：通用 LLM 太贵太慢，jev 不做文本生成只输出决策及概率；
 分类体系变化时改 prompt 即可、不必反复微调；与基座 Llama 几乎同等质量、达到微调 Llama 的 90%；
 expert routing 延迟降约 8 倍；选型规则：输出能列举就用 jev/标签分类，能但标签稳定可微调，需要动态文本
 就 jev 决策 + LLM 表达）。
@@ -418,8 +417,8 @@ print("      但这种情况已经很少」—— **判据：taxonomy 变更越�
 
 ## 出处
 
-- 源（我的精读笔记，已按官方稿校对）：`02-课程体系/AIE-Code-Summit-2026/02-System-One-模型/Chinmay Goyal - Beyond Generation - Fast, Structured AI Decisions with Jev at Glean.md`。
-- 演讲：AIE Code Summit 2026 Day 1 · Online Track《Beyond Generation - Fast, Structured AI Decisions with Jev at Glean》，讲者 Chinmay Goyal（Glean · Product Engineering），直播回放 5:34:56–5:48:41，官方录屏 05:09:27–05:25:04（两套时间戳相差约 26 分钟，不可混用）。官方 Day 1 中英对照演讲稿随大会发放；本文按导读式处理，不引用官方译稿原文、不搬附件图。
+- 源材料：Chinmay Goyal 在 AIE Code Summit 2026 的演讲《Beyond Generation - Fast, Structured AI Decisions with Jev at Glean》。
+- 演讲：AIE Code Summit 2026 Day 1 · Online Track《Beyond Generation - Fast, Structured AI Decisions with Jev at Glean》，讲者 Chinmay Goyal（Glean · Product Engineering），直播回放 5:34:56–5:48:41，官方录屏 05:09:27–05:25:04（两套时间戳相差约 26 分钟，不可混用）。官方 Day 1 中英对照演讲稿随大会发放。
 - 大会官方页与演讲列表：[AIE Code Summit 2026](https://ai.engineer/code/2026)。
 - 官方稿的转写偏差（"两倍"应为 90%、"Laia" 应为 Llama、"virtue classifier" 应为 virtual classifier、"远超 50%" 应为 "超过 50%"、工程师人数 "500 or 300"、一致性对比对象未点明的 "something like say Luna"）已按上下文校正并在正文说明；其中的官方中译错误以官方英文为准。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本是自己写的，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

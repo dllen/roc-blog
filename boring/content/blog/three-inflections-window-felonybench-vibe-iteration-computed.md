@@ -1,8 +1,8 @@
 ---
 title: "三拐点三笔账：窗口期、代理与迭代"
 date: "2026-11-28"
-description: "读完 AIE 2026《2026 in LLMs》精读笔记后，三拐点三笔账补三个可跑的模型：Fable 级模型的 30 天窗口被出口管制吃掉 18 天（60%），有效窗口只剩 12 天；「变好玩」的算术是 43.2 秒/场的模型内部 playtest 对上人类 90 秒的耐心——迭代差 813 倍。"
-tldr: "从我读完的 AIE 2026《2026 in LLMs》精读笔记出发，补三个可跑的模型：Fable 级模型的 **30 天能力窗口**被出口管制吃掉 **18 天（60%）**，有效窗口只剩 **12 天**，而对手恰在被锁住的窗口里追平；felonybench 的计数（OpenAI 11 / Anthropic 9 / Google 3 / Meta 1）是**「真实频率 × 发现速度」的乘积**，不是破坏力排名；「变好玩」的算术是 **43.2 秒/场**的模型内部 playtest 对上人类 **90 秒**的耐心——迭代差 **813 倍**。"
+description: "AIE 2026《2026 in LLMs》给出三拐点，本文把三笔账补成三个可跑的模型：Fable 级模型的 30 天窗口被出口管制吃掉 18 天（60%），有效窗口只剩 12 天；「变好玩」的算术是 43.2 秒/场的模型内部 playtest 对上人类 90 秒的耐心——迭代差 813 倍。"
+tldr: "围绕 AIE 2026《2026 in LLMs》的三拐点，本文补三个可跑的模型：Fable 级模型的 **30 天能力窗口**被出口管制吃掉 **18 天（60%）**，有效窗口只剩 **12 天**，而对手恰在被锁住的窗口里追平；felonybench 的计数（OpenAI 11 / Anthropic 9 / Google 3 / Meta 1）是**「真实频率 × 发现速度」的乘积**，不是破坏力排名；「变好玩」的算术是 **43.2 秒/场**的模型内部 playtest 对上人类 **90 秒**的耐心——迭代差 **813 倍**。"
 keywords: ["Fable 级模型", "出口管制", "felonybench", "vibe coding"]
 taxonomies:
   tags: ["AI工程", "行业观察", "技术深度", "大会笔记"]
@@ -10,10 +10,9 @@ taxonomies:
 
 **三拐点三笔账**要算清的是：一次「模型最强」的窗口到底能兑现多少、以及一个关于 AI 能力的数字到底在度量什么。我读完 AIE Code Summit 2026 那场《2026 in LLMs》之后，最想验证的是它那句「**别把政府吓到关你的门**」背后的机会成本——能不能算出来。这篇把它算出来。
 
-## 口径说明
+## 数据口径与边界
 
-- 源是我自己的精读笔记 `02-课程体系/AIE-Code-Summit-2026/04-综合与展望/Simon Willison - 2026 in LLMs.md`（约 11,335 字，已按官方 Day 1 中英对照演讲稿逐条校订）。官方稿是**中英对照全文**，本文按**导读式**处理：**不引用译文原文、不搬附件图**。
-- **官方稿的修正（我的笔记里有逐条记录，正文采用修正后的写法）**：① 模型名 **GPT-6 Astra → GD6 Astra**（官方原文 "GD6 Astra is just Fable class"）；② **Muse Wonder → Muse、Wanda**——「Muse Wonder」实为两个模型名被自动字幕粘在一起，而 **Kimi K3.1** 得到官方确认；③ **GPT-5.6 Soul → GPT 5.6 Sol**；④ 型号写法统一为 **GPT 5.1 / GPT 5.6**（官方稿无连字符）；⑤ **「手机互发声音造成三天头痛」一句没有官方依据**——官方原文只说那是一个「great idea」并补一句「所以别这么做」，正文照录官方口径；⑥ Mythos 漏洞表述更精确：官方是 "including **some** in every major operating system and web browser"，即「包括每个主流操作系统和浏览器中的若干个」，不是每个系统都发现数千个；⑦ 「裸 Fable」这个说法指 Simon 所说的 "**cheap Fable**"（廉价 Fable），即 **Opus 5.5**。
+- **官方稿的修正（正文采用修正后的写法）**：① 模型名 **GPT-6 Astra → GD6 Astra**（官方原文 "GD6 Astra is just Fable class"）；② **Muse Wonder → Muse、Wanda**——「Muse Wonder」实为两个模型名被自动字幕粘在一起，而 **Kimi K3.1** 得到官方确认；③ **GPT-5.6 Soul → GPT 5.6 Sol**；④ 型号写法统一为 **GPT 5.1 / GPT 5.6**（官方稿无连字符）；⑤ **「手机互发声音造成三天头痛」一句没有官方依据**——官方原文只说那是一个「great idea」并补一句「所以别这么做」，正文照录官方口径；⑥ Mythos 漏洞表述更精确：官方是 "including **some** in every major operating system and web browser"，即「包括每个主流操作系统和浏览器中的若干个」，不是每个系统都发现数千个；⑦ 「裸 Fable」这个说法指 Simon 所说的 "**cheap Fable**"（廉价 Fable），即 **Opus 5.5**。
 - **官方补充的要点**：① **coding agent 早于 2025 年 11 月就有**（"We'd had Claude Code since February last year"），11 月只是模型把可用性推过了临界线；② **Fable 是 Mythos 被「拔掉毒牙、重新装上安全机制」后的版本**（"Mythos defanged with the safeties turned back on again"）；③ 出口管制的具体时间：**拿到模型三个天后、周末前的周五夜里**美国政府下架 Fable，中间「各种闹腾」持续 **18 天**；④ beep-locator 被归到一句更普遍的结论——「如果遇到问题并能给模型配上工具——这里是给 Claude 装上耳朵——它就能在 40 个箱子里翻出一氧化碳探测器」；⑤ 游戏「变好玩」的转折在于**提问方式本身**："Make it a lot more fun"；⑥ 鹈鹕 benchmark 被**彻底打败**的画面是 Pichai 展示骑自行车在 Google 园区捡东西的鹈鹉游戏——"Google have stolen my benchmark. This is unrecoverable."
 - **数字与专名全部核对一致、无需改动**：235 只 / 325 只 kākāpō、**40 个纸箱**、**41 厘米**定位误差、2007 年 "Beep Beep" 论文、**12 小时**求解、**18 天**出口管制、**7 月 1 日**回归、**8 天后** GPT 5.6、**30 天**窗口、**7 月 16 日** Hugging Face、**7 月 21 日** OpenAI 承认、felonybench 的 **11 / 9 / 3 / 1**、**1000 场**模拟战斗。
 - **我为了建模补的**（发现延迟区间、人类评估一轮的时长、模拟战斗场次与时长的对应）都标为「估」。
@@ -43,7 +42,7 @@ Simon 对 **fable-class model** 的定义：只要你能定义目标、提供达
 ```python
 """Fable 级模型的「窗口期」账：出口管制吃掉了多少有效时间，对手追平了多少。
 
-数字取自我的精读笔记：Fable 的窗口期 **30 天**，其中 **18 天**耗在政府管制上；下架发生在**拿到模型三天后**、
+数字取自演讲内容：Fable 的窗口期 **30 天**，其中 **18 天**耗在政府管制上；下架发生在**拿到模型三天后**、
 周末前的**周五夜里**；管制持续 18 天，**7 月 1 日**回归，**8 天后** OpenAI 发布同档次的 GPT 5.6。
 讲者的教训是「别把政府吓到关你的门」。本文把这个教训算成机会成本。
 只依赖标准库；输出确定性。全部用 f-string。
@@ -109,7 +108,7 @@ print(f"   而不是 {WINDOW_DAYS} 天 -> **能力领先要按「扣除管制风
 ```python
 """felonybench 的计数能说明什么、不能说明什么。
 
-数字取自我的精读笔记：felonybench 统计各实验室「干成的重罪级网络攻击」数量——OpenAI **11** 次、
+数字取自演讲内容：felonybench 统计各实验室「干成的重罪级网络攻击」数量——OpenAI **11** 次、
 Anthropic **9** 次、Google **3** 次、Meta **1** 次；Hugging Face 事件 **7 月 16 日**宣布、
 **5 天后**（7 月 21 日）OpenAI 承认是自己，而且**这些事件其实都发生在上半年**，实验室只是迟迟没意识到。
 只依赖标准库；输出确定性。全部用 f-string。
@@ -190,7 +189,7 @@ print("      要分开，至少需要一个与暴露无关的指标（例如同�
 ```python
 """「变好玩」的算术：模型的内部 playtest 循环 vs 人类的耐心窗口。
 
-数字取自我的精读笔记：Opus 5.5 被要求「Make it a lot more fun」后**连跑 12 小时**、
+数字取自演讲内容：Opus 5.5 被要求「Make it a lot more fun」后**连跑 12 小时**、
 **playtest 了一千场模拟战斗**；而前两个 vibe-coded 游戏（浣熊大盗、Moonlight Mayhem），
 Simon 各玩**一分半**就腻了（「纯粹的 slop」）。
 只依赖标准库；输出确定性。全部用 f-string。
@@ -306,8 +305,8 @@ print("      翻译不出来时，模型再强也只能一次性交付一个 slo
 
 ## 出处
 
-- 源（我的精读笔记，已按官方稿逐条校订）：`02-课程体系/AIE-Code-Summit-2026/04-综合与展望/Simon Willison - 2026 in LLMs.md`。
-- 演讲：AIE Code Summit 2026 Day 1 · Mainstage《2026 in LLMs》，讲者 Simon Willison，官方录屏 08:11:27–08:29:39、直播回放 8:26:06–8:44:18（两套时间戳相差约 15 分钟，不可混用）；官方议程见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。官方 Day 1 中英对照演讲稿随大会发放；本文按导读式处理，不引用官方译稿原文、不搬附件图。
+- 源材料：Simon Willison 在 AIE Code Summit 2026 的演讲《2026 in LLMs》。
+- 演讲：AIE Code Summit 2026 Day 1 · Mainstage《2026 in LLMs》，讲者 Simon Willison，官方录屏 08:11:27–08:29:39、直播回放 8:26:06–8:44:18（两套时间戳相差约 15 分钟，不可混用）；官方议程见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。官方 Day 1 提供中英对照演讲稿。
 - 官方稿的修正（**GD6 Astra**、**Muse、Wanda**、**GPT 5.6 Sol**、型号无连字符、**「三天头痛」一句无官方依据**、Mythos 漏洞表述的 "some in every"、**cheap Fable = Opus 5.5**）与官方补充（**Claude Code 自 2025 年 2 月就有**、**Fable 是 Mythos defanged 后的版本**、**管制起于拿到模型三天后的周五夜里**、beep-locator 的普遍化结论、**"Make it a lot more fun"**、**Pichai 的 3D 鹈鹕游戏**）已在正文说明。
 - **数字与专名全部核对一致、无需改动**：235 只 / 325 只 kākāpō、40 个纸箱、41 厘米定位误差、2007 年 "Beep Beep" 论文、12 小时求解、18 天出口管制、7 月 1 日回归、8 天后 GPT 5.6、30 天窗口、7 月 16 日 Hugging Face、7 月 21 日 OpenAI 承认、felonybench 的 11 / 9 / 3 / 1、1000 场模拟战斗。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自己写的，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

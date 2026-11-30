@@ -1,8 +1,8 @@
 ---
 title: "Skill 安全的三笔账：路径覆盖、运营成本与拒绝率"
 date: "2026-11-27"
-description: "从我读完的 AIE 2026《What Happens When You Detonate Thousands of Agent Skills》精读笔记出发，补三个可跑的模型：静态扫描的路径覆盖率、引爆室方法论的规模化成本、refusal 率如何放大试验成本。"
-tldr: "从我读完的 AIE 2026《What Happens When You Detonate Thousands of Agent Skills》精读笔记出发，补三个可跑的模型：静态扫描的覆盖率是**路径数的倒数**（解引用 3 层、下游 3 个时只有 **3.70%**，5 层 5 个时 **0.03%**）；这套方法论的边际成本随 skill 数线性增长（5,000 个 skill ≈ **35,000 人时 ≈ 22 人年**）且**抽样这条路被方法论本身堵死**；而 agent 自身的 refusal 率把试验次数乘上 **1/(1−r)**（30% 时每个 skill 要 7.1 次带诱导的任务设计）。"
+description: "AIE 2026《What Happens When You Detonate Thousands of Agent Skills》提出用「引爆室」判定 agent skill 善恶，本文补三个可跑的模型：静态扫描的路径覆盖率、这套方法论的规模化成本、refusal 率如何放大试验成本。"
+tldr: "Roey Ben Chaim 在 AIE Code Summit 2026 的《What Happens When You Detonate Thousands of Agent Skills》提出用「引爆室」判定 skill 善恶，本文补三个可跑的模型：静态扫描的覆盖率是**路径数的倒数**（解引用 3 层、下游 3 个时只有 **3.70%**，5 层 5 个时 **0.03%**）；这套方法论的边际成本随 skill 数线性增长（5,000 个 skill ≈ **35,000 人时 ≈ 22 人年**）且**抽样这条路被方法论本身堵死**；而 agent 自身的 refusal 率把试验次数乘上 **1/(1−r)**（30% 时每个 skill 要 7.1 次带诱导的任务设计）。"
 keywords: ["agent skill", "静态扫描", "动态分析", "refusal", "规模化"]
 taxonomies:
   tags: ["AI工程", "安全", "技术深度", "大会笔记"]
@@ -10,11 +10,11 @@ taxonomies:
 
 Skill 安全的三笔账？静态扫描到底能覆盖多少、这套「引爆室」方法论养不养得起数千个 skill、以及 agent 自己的安全拒绝为什么既是障碍也是别人拿不到的能力。我读完 AIE Code Summit 2026 那场《What Happens When You Detonate Thousands of Agent Skills》之后，最想验证的是它那句结构性的论断——**光看动作无法判定善恶**——能不能算成账。这篇把它算出来。
 
-## 口径说明
+## 数据口径与边界
 
-- 源是我自己的精读笔记 `02-课程体系/AIE-Code-Summit-2026/05-预录插播/16 Roey Ben Chaim - What Happens When You Detonate Thousands of Agent Skills.md`（约 7,080 字）。官方稿是**录屏自动转写**，本文按**导读式**处理：**不引用译文原文、不搬附件图**。
+- 本文整理自 Roey Ben Chaim（Zenity）在 AIE Code Summit 2026 的演讲《What Happens When You Detonate Thousands of Agent Skills》，只复述机制骨架，模型与计算均为本文自己补的。
 - **这一讲有三个特殊之处，正文都按原样保留**：① **官方稿在此处略去了可复现的操作细节**（Trail of Bits 那条攻击、以及「必须给出一个它无法拒绝的提议」那一段）；② **录屏在单场视频中途切出，讲者在最后一句处被切断**——原文止于 "a lot of the time safeguards are being run on something which is definitely…"，**从上下文推测**应是在说这些 safeguard 往往被用在一个其实并无恶意的对象上（误伤），**但原文未完，本文不做定论**；③ 官方稿保留了讲者姓 **Ben Chaim** 与「Grish」（22 讲）等转写误差。
-- **这一讲几乎没有量化结果**（没有 skill 数量、没有检出率、没有误报率）——我的笔记里也把定性结论记为「**方法论提案**而非成熟方案」。所以本文三个模型的**全部参数都是我设的估值**（下游数、解引用深度、轨迹数、工时、refusal 率），都标「估」；**模型的目的是把讲者没给的量纲补上，而不是复现他的数据**。
+- **这一讲几乎没有量化结果**（没有 skill 数量、没有检出率、没有误报率）——这一讲的定性结论是「**方法论提案**而非成熟方案」。所以本文三个模型的**全部参数都是我设的估值**（下游数、解引用深度、轨迹数、工时、refusal 率），都标「估」；**模型的目的是把讲者没给的量纲补上，而不是复现他的数据**。
 - 三个脚本只依赖 Python 标准库；输出为实跑结果，逐行可复现（无随机数，两次运行输出一致）。
 - **撞题与边界**：本系列已发《[Skill 的三笔账](/blog/skill-atom-audit-two-layer-pruning-harmful-computed/)》（原子体检、两层裁剪与有害原子）、《[KV 层安全的三笔账](/blog/kv-first-security-alert-precision-bandwidth-baseline-drift-computed/)》（换证据来源、告警精度与带宽）、《[AI 安全的三笔账](/blog/ai-safety-dp-guardrails-poisoning-computed/)》（差分隐私、护栏与投毒）。《Skill 的三笔账》讲**怎么让一份 skill 变干净**；本文讲**怎么判断一份 skill 是不是坏的**——两者是同一枚硬币的两面，但结论相反：**前者告诉你「无害原子几乎为零」，后者告诉你「有问题的 skill 藏在入口文件之外」**。
 
@@ -41,7 +41,7 @@ Skill 安全的三笔账？静态扫描到底能覆盖多少、这套「引爆�
 ```python
 """静态扫描的覆盖率：它是路径数的倒数。
 
-数字取自我的精读笔记：在很多 skill 里 SKILL.md 只是入口点——它可以调用另一个 endpoint（那个 endpoint 里装着
+数字取自演讲内容：在很多 skill 里 SKILL.md 只是入口点——它可以调用另一个 endpoint（那个 endpoint 里装着
 剩余的 prompt）、作为 install script 的一部分下载另一个包、或者含有别的脚本/代码再去下载别的 payload 和别的
 包；所以「如果你只用静态扫描器读 SKILL.md，你会把这一切全丢掉」。
 只依赖标准库；输出确定性。全部用 f-string。
@@ -138,7 +138,7 @@ print("      「引爆室」的价值不在更聪明的判断，而在**它测�
 ```python
 """运营成本随 skill 数量线性增长：这套方法论规模化不了。
 
-数字取自我的精读笔记：他们做了「操作员」（the operator）——它读取 skill 内容，分析出应该触发哪些不同的
+数字取自演讲内容：他们做了「操作员」（the operator）——它读取 skill 内容，分析出应该触发哪些不同的
 行为轨迹（trajectories），然后逐条覆盖；「你必须确保覆盖 skill 里的每一条路径，因为其中可能有一条是
 恶意的」；第一版的问题是「环境大多数时候是缺的」，修法是加一个「世界构建器」（world builder）——看 skill
 的内容，据此构建出合适的环境。
@@ -216,7 +216,7 @@ skill 数量               总投入(人时)          折合人年         折�
 ```python
 """agent 的 refusal 是双刃剑：它既是你要绕过的障碍，也是别人拿不到的能力。
 
-数字取自我的精读笔记：跑通之后 Roey 解释「为什么效果不错」——如果你在用 agent，尤其是安全领域的 agent，
+数字取自演讲内容：跑通之后 Roey 解释「为什么效果不错」——如果你在用 agent，尤其是安全领域的 agent，
 你会看到它有大量 safeguard 与 safeguard trigger；他们收到了很多拒绝（refusals）：agent 不愿意解码；
 而一旦愿意解码，又不愿意执行；于是他们必须给出一个它无法拒绝的提议（官方稿此处略去可复现的操作细节）。
 只依赖标准库；输出确定性。全部用 f-string。
@@ -343,8 +343,8 @@ refusal 率 r             无害 skill 被卡住(误伤)              恶意轨�
 
 ## 出处
 
-- 源（我的精读笔记）：`02-课程体系/AIE-Code-Summit-2026/05-预录插播/16 Roey Ben Chaim - What Happens When You Detonate Thousands of Agent Skills.md`；官方演讲稿在 vault 内 `官方演讲稿/16 Roey Ben Chaim - What Happens When You Detonate Thousands of Agent Skills`。
-- 演讲：AIE Code Summit 2026 Day 1 · Online Track 预录插播《What Happens When You Detonate Thousands of Agent Skills》，讲者 Roey Ben Chaim（Zenity · staff engineer，兼 MATS research fellow），录屏 04:30:27–04:36:17（**在单场视频中途切出，讲者最后一句被切断**）；官方议程见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。官方稿为录屏自动转写并**略去了可复现的操作细节**；本文按导读式处理，不引用官方译稿原文、不搬附件图。
+- 源材料：Roey Ben Chaim（Zenity）在 AIE Code Summit 2026 的演讲《What Happens When You Detonate Thousands of Agent Skills》。
+- 演讲：AIE Code Summit 2026 Day 1 · Online Track 预录插播《What Happens When You Detonate Thousands of Agent Skills》，讲者 Roey Ben Chaim（Zenity · staff engineer，兼 MATS research fellow），录屏 04:30:27–04:36:17（**在单场视频中途切出，讲者最后一句被切断**）；官方议程见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。官方稿为录屏自动转写并**略去了可复现的操作细节**。
 - 官方稿保留了讲者姓 **Ben Chaim** 与「Grish」（22 讲）等转写误差；本文引用官方措辞时不作「官方原句为……」之外的断言。
 - **这一讲几乎没有量化结果**（无 skill 数量、无检出率、无误报率），本文三个模型的**全部参数均为我设的估值**（下游数、解引用深度、轨迹数、工时、refusal 率），模型的目的是**把讲者没给的量纲补上**，不是复现他的数据；**恶意 skill 的真实 prevalence 讲者未给，而它直接决定这套方法论值不值得建**。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本是自己写的，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

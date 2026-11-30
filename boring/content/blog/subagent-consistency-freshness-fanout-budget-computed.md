@@ -1,7 +1,7 @@
 ---
 title: "子 Agent 的三笔账：quorum 失效与扇出预算"
 date: "2026-11-27"
-description: "从我读完的 AIE 2026《Sub-Agents Are a Distributed System》精读笔记出发，补三个可跑的模型：多 agent 交叉验证在共享上下文里为何失效、新鲜度窗口的延迟正反馈、扇出预算的 Little's law 账。"
+description: "AIE 2026《Sub-Agents Are a Distributed System》把多 agent 编排点破成「没有一致性模型的分布式系统」，本文补三个可跑的模型：多 agent 交叉验证在共享上下文里为何失效、新鲜度窗口的延迟正反馈、扇出预算的 Little's law 账。"
 tldr: "「三个 agent 一致」在共享上下文里是幻觉：单点准确率 70%、三票多数——各自取证时准确率 **0.784**（+8.4 个百分点），读同一份共享上下文时是 **0.700（零收益）**，因为它们只是**同一个来源被数了三遍**。新鲜度窗口 5 分钟时读延迟中位 20 秒几乎不触发拒绝，但窗口收紧到 1 分钟后同样做法把被拒比例从 **25.1% 推到 68.3%**——每一次新鲜度检查都是另一次读。扇出预算可用 Little's law 直接算：到达率 20/秒 x 允许等 10 秒 = **在途上限 200**；而拒绝若计入健康度会自我强化。"
 keywords: ["子 agent", "一致性模型", "quorum", "新鲜度窗口", "扇出预算"]
 taxonomies:
@@ -10,10 +10,10 @@ taxonomies:
 
 子 Agent 的三笔账？「多 agent 交叉验证」到底算不算数、一致性要付多少延迟、以及扇出预算怎么定。我读完 AIE Code Summit 2026 那场《Sub-Agents Are a Distributed System》之后，最想验证的是它那句结论——**你以为你在写 prompt，其实你在设计一个没有一致性模型的分布式系统**——是不是真的可算。这篇把它算出来。
 
-## 口径说明
+## 数据口径与边界
 
-- 源是我自己的精读笔记 `02-课程体系/AIE-Code-Summit-2026/05-预录插播/22 Girish Konda - Sub-Agents Are a Distributed System (And Nobody Gave You a Consistency Model).md`（约 15,440 字，已按官方 Day 1 中英对照演讲稿校对）。官方稿是**中英对照全文**，本文按**导读式**处理：只复述机制与公开数据，**不引用译文原文、不搬附件图**。
-- **官方转写的几处错误按上下文校正（我的笔记已逐条记录）**：「30 reads」应为 **three reads**（三个 agent 读同一份上下文）；「Lampard's 1978 paper」应为 **Lamport 1978**（happens-before）；「IDO potency key」应为 **idempotency key**，「MCP 里的 IDO potency hint」应为 **idempotency hint**；「Chandra and 2x in 1996」应为 **Chandra & Toueg, 1996**；「student guarantee」应为 **session guarantee**。官方只给了年份的「1985 年结果」，按上下文补注为 **Fischer、Lynch、Paterson 1985**（异步系统中只要有一个 faulty process，agreement 就可能无法完成）。
+- 本文只复述机制与公开数据。
+- **官方转写的几处错误按上下文校正**：「30 reads」应为 **three reads**（三个 agent 读同一份上下文）；「Lampard's 1978 paper」应为 **Lamport 1978**（happens-before）；「IDO potency key」应为 **idempotency key**，「MCP 里的 IDO potency hint」应为 **idempotency hint**；「Chandra and 2x in 1996」应为 **Chandra & Toueg, 1996**；「student guarantee」应为 **session guarantee**。官方只给了年份的「1985 年结果」，按上下文补注为 **Fischer、Lynch、Paterson 1985**（异步系统中只要有一个 faulty process，agreement 就可能无法完成）。
 - **我为了建模补的**（单 agent 准确率、错误相关比例、读延迟分布、决策延迟、并发到达率、每对写者的冲突概率）都标为「估」。
 - 三个脚本只依赖 Python 标准库；输出为实跑结果，逐行可复现（无随机数，两次运行输出逐字一致）。
 - **撞题与边界**：本系列已发《[一致性的三笔账](/blog/consistency-time-weight-read-amplification-computed/)》（**CAP/PACELC 理论层**：时间权重、读放大、陈旧读概率）、《[键值存储的三笔账](/blog/kvstore-quorum-lsm-rebalance-computed/)》（**quorum 的机制**与 W+R>N）、《[全局顺序的三笔账](/blog/global-order-commitwait-geography-drift-computed/)》（时间戳与 commit wait）。**那三篇讲「数据库里的一致性」；本文讲「agent 编排里的一致性」**，具体差在三点：证据的相关性、新鲜度窗口的延迟账、以及扇出预算。文中提到 quorum 时说的是**它为什么在 agent 里失效**，不是重复讲它的机制。
@@ -439,9 +439,9 @@ print("      否则它会在健康度里把自己的成因放大成结果。")
 
 ## 出处
 
-- 源（我的精读笔记，已按官方稿校对）：`02-课程体系/AIE-Code-Summit-2026/05-预录插播/22 Girish Konda - Sub-Agents Are a Distributed System (And Nobody Gave You a Consistency Model).md`。
-- 演讲：AIE Code Summit 2026 Day 1 · Online Track 预录插播《Sub-Agents Are a Distributed System》，讲者 Girish Konda，录屏 06:17:59–06:40:56。官方 Day 1 中英对照演讲稿随大会发放；本文按导读式处理，不引用官方译稿原文、不搬附件图。
+- 源材料：Girish Konda 在 AIE Code Summit 2026 的演讲《Sub-Agents Are a Distributed System》。
+- 演讲：AIE Code Summit 2026 Day 1 · Online Track 预录插播《Sub-Agents Are a Distributed System》，讲者 Girish Konda，录屏 06:17:59–06:40:56。官方 Day 1 提供中英对照演讲稿。
 - 大会官方页与演讲列表：[AIE Code Summit 2026](https://ai.engineer/code/2026)。
 - 一手理论出处（讲者引用、本文按其语境补注）：[Fischer, Lynch & Paterson 1985（FLP）](https://doi.org/10.1145/3149.3419)、[Chandra & Toueg 1996（可出错的故障检测器）](https://doi.org/10.1145/198429.198432)、[Lamport 1978（happens-before）](https://lamport.azurewebsites.net/pubs/time.clocks.pdf)、[Birman & Steglitz 1984（RPC 语义）](https://doi.org/10.1145/357188.357223)。
 - 官方稿的几处转写偏差（three reads、Lamport、idempotency key、Chandra & Toueg、session guarantee）已按上下文校正并在正文说明；Fischer–Lynch–Paterson 1985 为讲者只给年份的补注。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自己写的，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

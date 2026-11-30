@@ -1,8 +1,8 @@
 ---
 title: "工程文化的三笔账：setup、review 与公开追问"
 date: "2026-11-27"
-description: "从我读完的 AIE 2026《How to build an agent that builds the culture》精读笔记出发，补三个可跑的模型：统一 baseline 的组织级账、agent 接管产出后 review 负载怎么变、公开追问的机制账。"
-tldr: "从我读完的 AIE 2026《How to build an agent that builds the culture》精读笔记出发，补三个可跑的模型：全公司共用一个 baseline 把 setup 成本从**个人资产变成组织资产**（一次改进的受益面差 800 倍）；**75% 的代码由 agent 写，却吃掉 78.3% 的 review 时间**（living artifact 能把它压回 64.3%、省下 9 人/月）；以及公开追问把根因找对的概率从 **70% 提到 94%**，同时把报告人留在回路里。"
+description: "Zach Bruggeman 在 AIE 2026 提出：问题已从「怎么造 agent」变成「怎么围绕 agent 重建工程文化」。本文补三个可跑的模型：统一 baseline 的组织级账、agent 接管产出后 review 负载怎么变、公开追问的机制账。"
+tldr: "AIE 2026 演讲《How to build an agent that builds the culture》论证：问题已从「怎么造 agent」变成「怎么围绕 agent 重建工程文化」。本文补三个可跑的模型：全公司共用一个 baseline 把 setup 成本从**个人资产变成组织资产**（一次改进的受益面差 800 倍）；**75% 的代码由 agent 写，却吃掉 78.3% 的 review 时间**（living artifact 能把它压回 64.3%、省下 9 人/月）；以及公开追问把根因找对的概率从 **70% 提到 94%**，同时把报告人留在回路里。"
 keywords: ["工程文化", "living artifact", "setup 成本", "review 负载", "公开协作"]
 taxonomies:
   tags: ["AI工程", "工程管理", "技术深度", "大会笔记"]
@@ -10,10 +10,9 @@ taxonomies:
 
 工程文化的三笔账？全公司共用一个工具到底省了什么、75% 的代码由 agent 写之后瓶颈搬到了哪、以及「公开」为什么不是喊口号。我读完 AIE Code Summit 2026 那场《How to build an agent that builds the culture》之后，最想验证的是它那个转折——**问题从「怎么造 agent」变成「怎么围绕 agent 重建工程文化」**——能不能算成账。这篇把它算出来。
 
-## 口径说明
+## 数据口径与边界
 
-- 源是我自己的精读笔记 `02-课程体系/AIE-Code-Summit-2026/01-软件工厂与反Slop/Zach Bruggeman - How to build an agent that builds the culture.md`（约 10,700 字，已按大会官方 Day 1 中英对照演讲稿校订）。官方稿是**中英对照全文**，本文按**导读式**处理：**不引用译文原文、不搬附件图**。
-- **官方稿的修正（我的笔记里有逐条记录）**：① 人名 **Franel → Frangel**（官方英文与中文均作 "Daniel and Frangel"）；② 产品名 **Review Buddy → ReviewBuddy**（官方正文连写；需要说明的是**官方稿自身的「官方概要」与「官方段落大纲」写作分开的 "Review Buddy"，同一份官方材料内部两种写法并存**，正文统一采用官方英文正文的连写形式）；③ **「对 lone wolf operator（独狼操作者）的过度崇拜」是自行补全**——官方英文此处转写残缺（"how much reverence operator"），官方中文作「人们对操作者的敬畏之情如此浓厚」，**没有 lone wolf / 独狼的说法**，已按官方口径改写；④ **「verification agent 在浏览器里点按应用」不准确**——官方原文只写 "or even a video recording of the clicking through the app in the browser to prove its work holds up"，并未说录屏出自 verification agent；⑤ telemetry library 的括注应为 **telemetry library（OTEL）**（官方英文作 "The OTEL library calls fetch, but it never reads or cancels the response body"）；⑥ patch 的具体做法官方是「**更新 exporter 以显式取消响应体**」；⑦ 组织规模是「**数百到上千人的组织**」（官方 "multi-hundred or multi-thousand person organization"），不是「上千人」；⑧ 金句 "Not all iterations have been perfect" 在官方稿里转写残缺为 "Not L iterations have been perfect…"。
+- **官方稿的修正**：① 人名 **Franel → Frangel**（官方英文与中文均作 "Daniel and Frangel"）；② 产品名 **Review Buddy → ReviewBuddy**（官方正文连写；需要说明的是**官方稿自身的「官方概要」与「官方段落大纲」写作分开的 "Review Buddy"，同一份官方材料内部两种写法并存**，正文统一采用官方英文正文的连写形式）；③ **「对 lone wolf operator（独狼操作者）的过度崇拜」是自行补全**——官方英文此处转写残缺（"how much reverence operator"），官方中文作「人们对操作者的敬畏之情如此浓厚」，**没有 lone wolf / 独狼的说法**，已按官方口径改写；④ **「verification agent 在浏览器里点按应用」不准确**——官方原文只写 "or even a video recording of the clicking through the app in the browser to prove its work holds up"，并未说录屏出自 verification agent；⑤ telemetry library 的括注应为 **telemetry library（OTEL）**（官方英文作 "The OTEL library calls fetch, but it never reads or cancels the response body"）；⑥ patch 的具体做法官方是「**更新 exporter 以显式取消响应体**」；⑦ 组织规模是「**数百到上千人的组织**」（官方 "multi-hundred or multi-thousand person organization"），不是「上千人」；⑧ 金句 "Not all iterations have been perfect" 在官方稿里转写残缺为 "Not L iterations have been perfect…"。
 - **官方补充出的要点**：Inspect 早已能访问 Datadog，但**自身刚开始 instrumentation，且主要由前端产品工程师构建，tracing 对他们而言是陌生概念**——这次正好拿它试了刀；官方把当时的信任状态说得更彻底：**Zach、Dylan、Andrew、Inspect 四方互不信任**，"nobody here is really trusting anybody"；ReviewBuddy 的起点与 Inspect 自身同源——**Daniel 和 Frangel 像 Inspect 当年作为 side project 诞生那样自建，无需请示**；Inspect 的自增强循环——**用户以设计者没预料到的方式使用它，反过来决定该补哪些 native primitives、哪些工具和数据缺失**；对外申请走 **inspect.com/AIE 的 waitlist**；「一起想得更大」的落点是**问团队而不是问个人**。
 - **数字与专名全部核对一致，无需改动**：约 **75%** 的 Ramp 代码由 Inspect 撰写并发布、5 秒内拉起 sandbox、每人 **15 分钟** setup、**400 行 diff**、**2 月**的 Andrew bug 事件、Pragmatic Engineer 深度报道、Dylan Garcia、Slack / Linear / Datadog / OTEL / Cloudflare Workers。
 - **我为了建模补的**（组织人数、时薪、每人每周节省、每月 PR 数、review 时间倍数、review 产能、自查误判率、追问转化率、事件频次）都标为「估」。
@@ -55,7 +54,7 @@ Inspect 自己就是反例：它成了文化的一部分——全公司都认识
 ```python
 """setup 成本的组织级账：15 分钟 x 人数，以及 baseline 为什么是组织资产。
 
-数字取自我的精读笔记：Ramp 一切从省时间省钱出发——一个数百到上千人的组织里，每人 15 分钟的 setup
+数字取自演讲内容：Ramp 一切从省时间省钱出发——一个数百到上千人的组织里，每人 15 分钟的 setup
 成本乘起来就是按天计的浪费；agent 最佳实践不断翻新，setup 成本不是一次性的，新进展不会均匀扩散，
 最终导致组织内结果参差；对策是全公司只有一个 Inspect，「我们从不需要强制使用 Inspect」——
 baseline 的存在本身就降低了大家各自造轮子的需求。
@@ -145,7 +144,7 @@ print("      而组织级竞争力由下限决定，不由最强者决定。")
 ```python
 """75% 的代码由 agent 写之后：代码份额不等于 review 负载份额。
 
-数字取自我的精读笔记：Ramp 约 75% 的代码由 Inspect 撰写并发布；reviewer 看到的不是「翻墙扔过来的
+数字取自演讲内容：Ramp 约 75% 的代码由 Inspect 撰写并发布；reviewer 看到的不是「翻墙扔过来的
 400 行 diff」，而是完整的对话、Inspect 用过的所有工具、前后截图，甚至还有在浏览器里点按操作的
 应用录屏，用来证明它的产出确实站得住。
 只依赖标准库；输出确定性。全部用 f-string。
@@ -236,7 +235,7 @@ print("      否则产出会被瓶颈吃掉。")
 ```python
 """公开追问的账：它是把 agent 的错误归因转成正确根因的通道。
 
-数字取自我的精读笔记：Andrew 的 bug 案例——Inspect 自查回答「是 instrumentation 导致了这个错误」，
+数字取自演讲内容：Andrew 的 bug 案例——Inspect 自查回答「是 instrumentation 导致了这个错误」，
 用来 debug 错误的埋点本身在制造错误；Zach 和 Dylan 不信机器人的解释，Andrew 也不信，甩下一句
 「随便吧，我用 Claude Code」；但因为整个排查发生在公开 thread 里，大家持续追问，最终 Dylan 让
 Inspect 去读 OTEL 源码，得出具体结论（该库调用 fetch 却从不读取或 cancel response body，撞上当时
@@ -377,8 +376,8 @@ print("      少任何一环，「公开」就退化成公开的噪声。")
 
 ## 出处
 
-- 源（我的精读笔记，已按官方稿校订）：`02-课程体系/AIE-Code-Summit-2026/01-软件工厂与反Slop/Zach Bruggeman - How to build an agent that builds the culture.md`。
-- 演讲：AIE Code Summit 2026 Day 1 · Mainstage《How to build an agent that builds the culture》，讲者 Zach Bruggeman（Ramp · Principal Engineer），官方录屏 07:30:04–07:44:08、直播回放 7:50:14–8:03:38（两套时间戳相差约 20 分钟，不可混用）；官方议程见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。官方 Day 1 中英对照演讲稿随大会发放；本文按导读式处理，不引用官方译稿原文、不搬附件图。
+- 源材料：Zach Bruggeman 在 AIE Code Summit 2026 的演讲《How to build an agent that builds the culture》。
+- 演讲：AIE Code Summit 2026 Day 1 · Mainstage《How to build an agent that builds the culture》，讲者 Zach Bruggeman（Ramp · Principal Engineer），官方录屏 07:30:04–07:44:08、直播回放 7:50:14–8:03:38（两套时间戳相差约 20 分钟，不可混用）；官方议程见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。官方 Day 1 中英对照演讲稿随大会发放。
 - 官方稿的修正（Frangel、ReviewBuddy 连写与官方内部两种写法并存、**「独狼操作者」属自行补全**、录屏并非出自 verification agent、telemetry library（OTEL）、更新 exporter 显式取消响应体、「数百到上千人的组织」、金句的官方残缺转写）与官方补充（Inspect 自身刚开始 instrumentation、**四方互不信任 "nobody here is really trusting anybody"**、ReviewBuddy 与 Inspect 同源、self-sustaining loop、inspect.com/AIE waitlist、落点是问团队）已在正文说明。
 - **讲者给的数字（约 75% 的代码由 Inspect 撰写并发布、5 秒 sandbox、每人 15 分钟 setup、400 行 diff、2 月的 Andrew bug 事件）均与官方稿核对一致**，属**讲者陈述**，非我的实测、非基准测试。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本是自己写的，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

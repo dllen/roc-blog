@@ -1,7 +1,7 @@
 ---
 title: "数据管线的三笔账：token、padding 与 mask"
 date: "2026-11-27"
-description: "从《大语言模型基础》第 9 讲「LLM 解析 VI」的讲义笔记里取 tokenizer、批处理与 attention_mask 的机制，补三个可跑的模型：中英文的 token 账单、padding 的浪费与排序的收益、不加 mask 时真实输出被缩小的幅度。"
+description: "从《大语言模型基础》第 9 讲「LLM 解析 VI」的讲义取 tokenizer、批处理与 attention_mask 的机制，补三个可跑的模型：中英文的 token 账单、padding 的浪费与排序的收益、不加 mask 时真实输出被缩小的幅度。"
 tldr: "上下文预算是按 token 算的：中文 token/字符 = 1.000、英文 0.186，同样 32,768 窗口中文能装 32,768 字符、英文 176,443（5.4 倍），token 账单也是 5.4 倍。padding 浪费：静态补到 max_length 浪费 83.2%，动态补到批内最长 74.5%，全局按长度排序后组 batch 只剩 2.1%——但排序收益与 batch 大小反向（batch=512 时回升到 18.1%）。attention_mask 不是让 pad 输出 0，而是保护真实位置：pad 抢走 32.3% 的注意力权重，真实 token 的输出被整体缩小 32.3%。"
 keywords: ["tokenizer", "padding", "attention_mask", "批处理", "数据管线"]
 taxonomies:
@@ -10,9 +10,9 @@ taxonomies:
 
 LLM 数据管线的三笔账？token 账单、padding 浪费、mask 污染。课程讲义把「怎么让 LLM 动起来」讲到了数据与代码这一层：人类视角的数据集是文本、LLM 视角是 token 序列，中间靠 tokenizer；批处理必然遇到变长，于是有 padding、truncation 和 attention_mask。这三笔账讲义是定性的，这篇把它们算出来。
 
-## 口径说明
+## 数据口径与边界
 
-- 源是本地课程材料《大语言模型基础》第 9 讲「LLM 解析 VI：数据模型、运行与代码」的讲义笔记（32,067 字）。课程材料按**导读式**处理：**只复述章节骨架与机制，不引用讲义原文、不搬代码**，正文主体是**自写可复现模型**。
+- 源是《大语言模型基础》第 9 讲「LLM 解析 VI：数据模型、运行与代码」的课程讲义。本文只复述章节骨架与机制、不搬讲义代码，正文主体是**自写可复现模型**。
 - 三个脚本只依赖 Python 标准库（不含 numpy、不含 torch）；输出为实跑结果，逐行可复现（无随机数，两次运行输出逐字一致）。
 - 讲义里给出的机制（tokenizer 三种 API 的分工、`decode` 反向出文本、padding 与 `attention_mask` 的配套关系、HF datasets 的 `map(batched=True)`、`Parameter()` 自动注册、`nn.Linear` 权重形状 `(out, in)`、state_dict 的存取、safetensors 之于 pickle、PEFT 注入 `lora_A`/`lora_B`）直接标注来源；**我为了建模补的**（窗口大小、输入单价、长度分布参数、pad 的 key/value 构造）都标为「估」。
 - **撞题与边界**：已发《[微调与适配](/blog/finetune-lora-rlhf-dpo-costs-computed/)》讲 LoRA 的秩与合并数学，《[从 FLOPS 到美元](/blog/llm-inference-cost-deep-dive/)》讲推理侧的算力与账单，《[上下文工程](/blog/context-engineering-instruction-and-material/)》讲上下文里放什么。**那三篇讲「模型侧」，本文讲「进模型之前的数据管线」**：token 怎么计费、padding 浪费多少算力、mask 不加会错到什么程度。LoRA 与推理算力不重复。
@@ -534,6 +534,6 @@ pad 占比              pad 权重和           输出被缩小的比例        
 
 ## 出处
 
-- 源（本地课程材料，讲义笔记）：《大语言模型基础》第 9 讲「LLM 解析 VI：数据模型、运行与代码」——人类视角 vs LLM 视角的数据集、tokenizer 的三种编码 API 与 decode、批处理与 padding/truncation/attention_mask、HF datasets 的批量预处理、Parameter 与 nn.Linear、state_dict 与 safetensors、PEFT 注入 LoRA 的结构。本文按导读式处理：只复述骨架，代码与数字全部自写。
+- 源（课程讲义）：《大语言模型基础》第 9 讲「LLM 解析 VI：数据模型、运行与代码」——人类视角 vs LLM 视角的数据集、tokenizer 的三种编码 API 与 decode、批处理与 padding/truncation/attention_mask、HF datasets 的批量预处理、Parameter 与 nn.Linear、state_dict 与 safetensors、PEFT 注入 LoRA 的结构。本文只复述骨架，代码与数字全部自写。
 - 相关一手资料：[HuggingFace · Tokenizers 文档](https://huggingface.co/docs/tokenizers/index)、[HuggingFace · Attention Mask](https://huggingface.co/docs/transformers/attention_mask)、[safetensors 仓库](https://github.com/huggingface/safetensors)。
 - 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

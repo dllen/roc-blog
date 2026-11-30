@@ -1,8 +1,8 @@
 ---
 title: "Skill 的三笔账：原子体检、两层裁剪与有害原子"
 date: "2026-11-27"
-description: "从我读完的 AIE 2026《Your SKILL.md is 70% of Things the Model Already Knows》精读笔记出发，补三个可跑的模型：原子体检的单位成本、「已知 70%」只在概念层的裁剪账、有害原子的检出与代际风险。"
-tldr: "从我读完的 AIE 2026《Your SKILL.md is 70% of Things the Model Already Knows》精读笔记出发，补三个可跑的模型：原子体检的单位成本是 **$14/29 = $0.48/skill**（讲者那三个数不是同一批、不能相除）；「模型已知 70%」只在概念层——**一刀切裁剪会连带砍掉 41.2% 的有效信息且密度不变**，分两层裁剪是零损耗（58.8% → 65.0%）；有害原子在热门 skill 里只有 **1/400**，抽 5 个原子只有 **1.2%** 概率碰到，所以必须全检，且裁剪决策**绑定模型代际**（同一刀在小模型上损失 1.50 倍）。"
+description: "AIE 2026《Your SKILL.md is 70% of Things the Model Already Knows》提出「删掉已知部分再评测」，本文补三个可跑的模型：原子体检的单位成本、「已知 70%」只在概念层的裁剪账、有害原子的检出与代际风险。"
+tldr: "围绕 AIE 2026《Your SKILL.md is 70% of Things the Model Already Knows》，本文补三个可跑的模型：原子体检的单位成本是 **$14/29 = $0.48/skill**（讲者那三个数不是同一批、不能相除）；「模型已知 70%」只在概念层——**一刀切裁剪会连带砍掉 41.2% 的有效信息且密度不变**，分两层裁剪是零损耗（58.8% → 65.0%）；有害原子在热门 skill 里只有 **1/400**，抽 5 个原子只有 **1.2%** 概率碰到，所以必须全检，且裁剪决策**绑定模型代际**（同一刀在小模型上损失 1.50 倍）。"
 keywords: ["SKILL.md", "skill 原子", "上下文经济学", "无害原子", "裁剪"]
 taxonomies:
   tags: ["AI工程", "技术深度", "大会笔记"]
@@ -10,10 +10,10 @@ taxonomies:
 
 Skill 的三笔账？一次原子体检要花多少钱、「模型已经知道 70%」能不能照着删、以及「加规则等于加能力」这个直觉错在哪。我读完 AIE Code Summit 2026 那场《Your SKILL.md is 70% of Things the Model Already Knows》之后，最想验证的是它那条落地动作——**删掉已知部分再评测**——到底能省多少、又会误删什么。这篇把它算出来。
 
-## 口径说明
+## 数据口径与边界
 
-- 源是我自己的精读笔记 `02-课程体系/AIE-Code-Summit-2026/05-预录插播/23 Nikolay Petrov - Your SKILL.md is 70% of Things the Model Already Knows.md`（约 9,060 字）。官方稿是**录屏自动转写**，本文按**导读式**处理：**不引用译文原文、不搬附件图**。
-- **官方稿的转写勘误按上下文校正**（我的笔记已逐条记录）："lanyard and strict ways" → **loose 与 strict** 两种检查方式（与后文 "general idea" / "exact details" 的对照一致）；"sonnet and haiku" → **Sonnet / Haiku**；"14 bucks" → **14 美元**，judge 用 Sonnet；"docemy ... skill agents md mcp tools" 里的 "agents md" → **AGENTS.md**；"our third arm" 相关表述官方稿实为 "check two arms"，统一表述为**双臂对照（with skill / without skill）**。
+- 官方稿是**录屏自动转写**。
+- **官方稿的转写勘误按上下文校正**："lanyard and strict ways" → **loose 与 strict** 两种检查方式（与后文 "general idea" / "exact details" 的对照一致）；"sonnet and haiku" → **Sonnet / Haiku**；"14 bucks" → **14 美元**，judge 用 Sonnet；"docemy ... skill agents md mcp tools" 里的 "agents md" → **AGENTS.md**；"our third arm" 相关表述官方稿实为 "check two arms"，统一表述为**双臂对照（with skill / without skill）**。
 - **官方转写词原样保留**（不做命名推测）：**"OPPOS"**（指代「具体细节掌握比例」这一指标）、**"docemy"**（框架名）。
 - **我为了建模补的**（skill 正文 token 规模、每天调用次数、token 单价、概念层占比 c、小 skill 的有害率、小模型的概念/细节已知比例）都标为「估」。
 - 三个脚本只依赖 Python 标准库；输出为实跑结果，逐行可复现（无随机数，两次运行输出一致）。
@@ -51,7 +51,7 @@ Skill 的三笔账？一次原子体检要花多少钱、「模型已经知道 7
 ```python
 """原子级体检的成本账：钱不是瓶颈，纪律才是。
 
-数字取自我的精读笔记：跑完所有这些提问并向模型求答案，对 29 个 skill、Sonnet 与 Haiku 的调用总共
+数字取自演讲内容：跑完所有这些提问并向模型求答案，对 29 个 skill、Sonnet 与 Haiku 的调用总共
 14 美元，其中 Sonnet 被用作 judge；Anthropic skills 里约 400 个原子中只有 1 个属于有害原子。
 只依赖标准库；输出确定性。全部用 f-string。
 """
@@ -129,7 +129,7 @@ print("      设计不泄露答案的题目、评委尽量跨模型家族。这�
 ```python
 """「模型已经知道 70%」只在概念层：分两层裁剪是零损耗瘦身，一刀切砍掉四成有效信息。
 
-数字取自我的精读笔记：宽松检查检验一般性概念、严格检查检验确切细节；某模型「对 skill 的一般理解
+数字取自演讲内容：宽松检查检验一般性概念、严格检查检验确切细节；某模型「对 skill 的一般理解
 70%」但「具体细节只有 22%」；讲者的解读是「模型已经知道」并不等于「细节也可以省」。
 只依赖标准库；输出确定性。全部用 f-string。
 """
@@ -233,7 +233,7 @@ c                一刀切损失          分层后新信息密度      体积
 ```python
 """有害原子必须全检（抽样检不出），而且裁剪决策绑定模型代际。
 
-数字取自我的精读笔记：Anthropic skills 里约 400 个原子中只有 1 个属于有害原子，其他 skill 没有这类原子；
+数字取自演讲内容：Anthropic skills 里约 400 个原子中只有 1 个属于有害原子，其他 skill 没有这类原子；
 「对那些不够热门、更小的 skill，你可能还没摆脱这种情况」；较小的模型对 skill 的理解整体更弱。
 只依赖标准库；输出确定性。全部用 f-string。
 """
@@ -387,8 +387,8 @@ skill 原子数              热门期望有害数       小 skill 期望有害�
 
 ## 出处
 
-- 源（我的精读笔记）：`02-课程体系/AIE-Code-Summit-2026/05-预录插播/23 Nikolay Petrov - Your SKILL.md is 70% of Things the Model Already Knows.md`。
-- 演讲：AIE Code Summit 2026 Day 1 · Online Track 预录插播《Your SKILL.md is 70% of Things the Model Already Knows》，讲者 Nikolay Petrov（Intel · AI Engineering Manager），录屏 06:40:56–06:54:57；官方议程与 Day 1 回放见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。官方稿为录屏自动转写，本文按导读式处理，不引用官方译稿原文、不搬附件图。
+- 源材料：Nikolay Petrov 在 AIE Code Summit 2026 的演讲《Your SKILL.md is 70% of Things the Model Already Knows》。
+- 演讲：AIE Code Summit 2026 Day 1 · Online Track 预录插播《Your SKILL.md is 70% of Things the Model Already Knows》，讲者 Nikolay Petrov（Intel · AI Engineering Manager），录屏 06:40:56–06:54:57；官方议程与 Day 1 回放见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。官方稿为录屏自动转写。
 - 官方稿的转写勘误（lanyard/strict → loose/strict、Sonnet/Haiku、"14 bucks" → 14 美元、"agents md" → AGENTS.md、"check two arms"）已按上下文校正并在正文说明；**"OPPOS" 与 "docemy" 为官方转写词，原样保留、未另作命名推测**。讲者名与机构按官方场次表使用。
 - 讲者明确承认两点：技能方法在热门 skill 上「rarely」出现退化问题；**对形式化方法/工具在 agent 场景的证据仍薄**，且**novelty 只是优化的初始向量**。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自己写的，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

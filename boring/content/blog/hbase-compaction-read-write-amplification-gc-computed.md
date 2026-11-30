@@ -1,7 +1,7 @@
 ---
 title: "HBase 的三笔账：读放大、GC 与 compaction"
 date: "2026-11-27"
-description: "从《HBase 原理与实践》第 4 讲「Compaction 机制与性能调优」的讲义笔记里取机制骨架，补三个可跑的模型：读放大随不 compaction 天数的增长、写放大与删除比例的关系、以及 GC 频率与 throttle 的取舍。"
+description: "《HBase 原理与实践》第 4 讲把 compaction 从机制讲到调参，但三笔账是定性的。本文补三个可跑的模型：读放大随不 compaction 天数的增长、写放大与删除比例的关系、以及 GC 频率与 throttle 的取舍。"
 tldr: "HBase 的读放大随「不 compaction 的天数」线性增长：单 region 每天 flush 出 160 个 HFile（flush.size=128MB、每日写 20GB），7 天不 compact 就有 1,120 个文件/读。写放大 = 2.00 倍（读一遍写一遍），但有删除时更高：删除比例 50%、周期 7 天 -> 3.00x，90%、30 天 -> **11.00x**——因为 minor 不回收空间。GC 频率 = 分配率 / Eden 容量，STW 随 QPS 线性增长，而加内存与降分配效果相同（都是线性项）。throttle 2.5GB 是阈值不是上限：compaction 追不上写入就堆 HFile。"
 keywords: ["HBase", "compaction", "读放大", "写放大", "IHOP"]
 taxonomies:
@@ -10,9 +10,9 @@ taxonomies:
 
 HBase 的三笔账？读放大涨多快、写放大翻几倍、compaction 追不追得上写入。课程讲义把 Compaction 从机制讲到调参（为什么需要它、minor 与 major 的区别、触发条件、策略、线程池、对读写的影响，加上 GC 的 IHOP 与读写调优、HDFS 调优、关键参数表），但三笔账它是定性的。这篇把它们算出来。
 
-## 口径说明
+## 数据口径与边界
 
-- 源是本地课程材料《HBase 原理与实践》第 4 讲「Compaction 机制与性能调优」的讲义笔记（13,239 字）。课程材料按**导读式**处理：**只复述章节骨架与机制，不引用讲义原文、不搬代码**，正文主体是**自写可复现模型**。
+- 骨架来自课程讲义《HBase 原理与实践》第 4 讲「Compaction 机制与性能调优」：本文不搬运讲义原文与代码——只用自己的话复述章节骨架与机制，主体是自己写的可复现模型。
 - 三个脚本只依赖 Python 标准库；输出为实跑结果，逐行可复现（无随机数，两次运行输出逐字一致）。
 - 讲义里给出的量（`hbase.hregion.memstore.flush.size` = 128 MB、`hbase.regionserver.thread.compaction.throttle` = 2.5 GB、`hbase.client.write.buffer` = 2 MB、IHOP = 65% = MemStore 45% + L1-cache 10% + Buffer 10%、合理 MemStore 128~256 MB、请求处理的短寿对象约占 30%、Major Compaction 后数据本地化率可达 100%）直接标注来源；**我为了建模补的**（单 region 每日写入量、堆大小、QPS、每请求分配量、存活版本数、删除比例、region 数）都标为「估」。
 - **撞题与边界**：已发《[键值存储的三笔账](/blog/kvstore-quorum-lsm-rebalance-computed/)》里有一个通用 LSM 玩具模型（Leveled 压实 444 次、落盘 14.16 TB、写放大 14.5 倍）。**那篇是通用 LSM 的抽象模型，本文是 HBase 特有的三个维度**：region 划分带来的「文件数 = 天数」关系、minor/major 的空间回收分工、以及 IHOP/throttle 这两个 HBase 专有参数。不重复那篇的模型。
@@ -392,6 +392,6 @@ print("    调小的直接后果是 HFile 堆积 -> 读放大上升。")
 
 ## 出处
 
-- 源（本地课程材料，讲义笔记）：《HBase 原理与实践》第 4 讲「Compaction 机制与性能调优」——为什么需要 compaction、minor 与 major 的区别与清理范围、触发条件与策略、压缩线程池、对读写的影响、GC 与 IHOP 调优、读写性能优化、HDFS 调优、设计权衡表、关键配置参数。本文按导读式处理：只复述骨架，代码与数字全部自写。
+- 课程讲义：《HBase 原理与实践》第 4 讲「Compaction 机制与性能调优」——为什么需要 compaction、minor 与 major 的区别与清理范围、触发条件与策略、压缩线程池、对读写的影响、GC 与 IHOP 调优、读写性能优化、HDFS 调优、设计权衡表、关键配置参数。本文只复述骨架，代码与数字全部自己写。
 - 相关一手资料：[Apache HBase · Compaction 官方文档](https://hbase.apache.org/book.html#compaction)、[Apache HBase · 内存配置与 IHOP](https://hbase.apache.org/book.html#memory)、[HBase 官方 · 性能调优章节](https://hbase.apache.org/book.html#perf_tuning)。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自己写的，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

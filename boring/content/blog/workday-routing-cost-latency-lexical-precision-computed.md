@@ -1,8 +1,8 @@
 ---
 title: "快决策的三笔账：路由代价、每次判断与排序键"
 date: "2026-11-27"
-description: "从我读完的 AIE 2026《Autocomplete for Actions》精读笔记出发，补三个可跑的模型：路由准确率怎么定价、每次判断的成本与延迟、以及对抗样本为什么能打穿词法检索。"
-tldr: "从我读完的 AIE 2026《Autocomplete for Actions》精读笔记出发，补三个可跑的模型：96% 的路由准确率够不够只取决于「错一次代价 x 频率」（错一次 30 秒 -> 每千次交互损失 20 分钟）、**每百万次判断 20 美元**意味着一次 type-ahead 查询只花 $0.0004 而 117 条批量过滤 $0.0023、纯词法检索的精确率只有 **2/40 = 5.0%**——词法没输 recall，输在「人要看多少条」。"
+description: "AIE 2026《Autocomplete for Actions》说大多数步骤根本不该是 LLM，本文补三个可跑的模型：路由准确率怎么定价、每次判断的成本与延迟、以及对抗样本为什么能打穿词法检索。"
+tldr: "AIE 2026《Autocomplete for Actions》说大多数步骤根本不该是 LLM，本文补三个可跑的模型：96% 的路由准确率够不够只取决于「错一次代价 x 频率」（错一次 30 秒 -> 每千次交互损失 20 分钟）、**每百万次判断 20 美元**意味着一次 type-ahead 查询只花 $0.0004 而 117 条批量过滤 $0.0023、纯词法检索的精确率只有 **2/40 = 5.0%**——词法没输 recall，输在「人要看多少条」。"
 keywords: ["决策路由", "type-ahead", "每次判断成本", "精确率", "对抗样本"]
 taxonomies:
   tags: ["AI工程", "技术深度", "大会笔记"]
@@ -10,10 +10,9 @@ taxonomies:
 
 快决策的三笔账？96% 的路由准确率到底够不够、一次判断到底多贵、以及对抗样本为什么能把检索打穿。我读完 AIE Code Summit 2026 那场《Autocomplete for Actions - System One from the UI to the DB》之后，最想验证的是它那个反直觉的结论——**大多数步骤根本不该是 LLM**——能不能算成账。这篇把它算出来。
 
-## 口径说明
+## 数据口径与边界
 
-- 源是我自己的精读笔记 `02-课程体系/AIE-Code-Summit-2026/02-System-One-模型/Scott Roberts - Autocomplete for Actions - System One from the UI to the DB.md`（约 15,300 字，已按大会官方 Day 1 中英对照演讲稿逐条校对）。官方稿是**中英对照全文**，本文按**导读式**处理：**不引用译文原文、不搬附件图**。
-- **官方稿的修正（我的笔记里有对照表）**：① 订会议 demo 里 boss 的名字是 **Logan McNeil**（字幕转写作 McNeel）；② 官方原文是 "the **Quinn Reranker** looks surprisingly similar to the Jev process"（字幕转写作 "Quynn"）；③ 「水管工」这个译法**丢掉了 pipeline / plumbing 的谐音梗**，官方原句是 "is this person qualified to do **plumbing**?"，正文按官方口径写成「具备做管道工作的资格（plumbing，与 pipeline 谐音）」；④ **模型名以官方稿为准：全篇使用 "Jev"，并未出现 "Sana"**——既有笔记「官方摘要」段落引用的 "Workday's Sana" 与官方稿正文用词不一致，正文统一按官方稿写 "Jev"；⑤ 官方中译的一处误译：英文 "this is against DuckDB" 被译成「这违反了 DuckDB 的规则」，实际是「**这是一个针对 DuckDB 的查询**」。
+- **与官方稿不一致的地方**：① 订会议 demo 里 boss 的名字是 **Logan McNeil**（字幕转写作 McNeel）；② 官方原文是 "the **Quinn Reranker** looks surprisingly similar to the Jev process"（字幕转写作 "Quynn"）；③ 「水管工」这个译法**丢掉了 pipeline / plumbing 的谐音梗**，官方原句是 "is this person qualified to do **plumbing**?"，正文按官方口径写成「具备做管道工作的资格（plumbing，与 pipeline 谐音）」；④ **模型名以官方稿为准：全篇使用 "Jev"，并未出现 "Sana"**——官方摘要里的 "Workday's Sana" 与官方稿正文用词不一致，正文统一按官方稿写 "Jev"；⑤ 官方中译的一处误译：英文 "this is against DuckDB" 被译成「这违反了 DuckDB 的规则」，实际是「**这是一个针对 DuckDB 的查询**」。
 - **官方稿的数字全部核对一致，无需改动**：11,000+ 家组织、96% 卡片路由准确率、约 **20 美元 / 百万次判断**、7 张卡 + just chat 兜底、DuckDB 查询 `LIMIT 20`、**117 条记录 2.3 秒墙钟时间**。
 - **官方补充出的要点**：① 开场是 "I promise I'm the last person on the hype train for Jev"——他自称是大会上最后一个还在替 Jev 吹哨的人，等于给本场定了「**Jev 已被过度炒作**」的基调；② 简历 demo 用的是「**以 ML 为中心的合成数据**」，官方明确说对 fraud / trust and safety 背景的人「命中率非常高」并不意外——**这是一个自我限定条件，必须一起引用**；③ 对抗性测试那一版把 SQL 的 limit 从 20 降到 **5**，专门看排在最前的 5 份；④ 官方点名旧的招聘检索流水线用的是 Quinn Reranker；⑤ 官方收尾把整场归纳成两问。
 - **我为了建模补的**（错路由时用户重来的代价、真符合条数、词法命中条数、词法排序下 top-5 的真条数、人打字速度）都标为「估」。
@@ -43,7 +42,7 @@ taxonomies:
 ```python
 """96% 路由准确率够不够：够不够取决于「错一次的代价 x 频率」。
 
-数字取自我的精读笔记：初期实验里 7 张卡 + 一个 "just chat" 兜底，拿到 96% 准确率；任何卡片合并前
+数字取自演讲内容：初期实验里 7 张卡 + 一个 "just chat" 兜底，拿到 96% 准确率；任何卡片合并前
 都要过 eval；这个数字衡量的是「路由」这个窄任务；Workday 服务 11,000 多家组织。
 只依赖标准库；输出确定性。全部用 f-string。
 """
@@ -119,7 +118,7 @@ print("      而概率分类只需改 prompt —— 这与「taxonomy 变更越�
 ```python
 """每百万次判断 20 美元：type-ahead 节奏与规模墙。
 
-数字取自我的精读笔记：因为 Jev 又快又便宜，可以按 type-ahead 的节奏渲染 UI；成本约每百万次判断
+数字取自演讲内容：因为 Jev 又快又便宜，可以按 type-ahead 的节奏渲染 UI；成本约每百万次判断
 20 美元；一次查询扫过 117 条记录、2.3 秒墙钟时间；SQL 形态是 SELECT ... ORDER BY jev_score(...) LIMIT 20。
 只依赖标准库；输出确定性。全部用 f-string。
 """
@@ -214,7 +213,7 @@ print("      所以「把模型当 SQL 函数」的适用前提是**语料小**�
 ```python
 """对抗性测试的账：纯词法检索的精确率，与概率打分换了什么排序键。
 
-数字取自我的精读笔记：简历里普遍出现 "pipeline"，问「这个人是否具备做管道工作的资格
+数字取自演讲内容：简历里普遍出现 "pipeline"，问「这个人是否具备做管道工作的资格
 （plumbing，与 pipeline 谐音）？」，纯词法搜索会误命中一批，丢给 Jev 后概率极低、可以直接扔掉；
 官方明确说对 fraud / trust and safety 背景的人「命中率非常高」并不意外。
 只依赖标准库；输出确定性。全部用 f-string。
@@ -340,8 +339,7 @@ print("      所以本讲给的 96% 是**路由**任务的数字，与**简历�
 
 ## 出处
 
-- 源（我的精读笔记，已按官方稿逐条校对）：`02-课程体系/AIE-Code-Summit-2026/02-System-One-模型/Scott Roberts - Autocomplete for Actions - System One from the UI to the DB.md`。
-- 演讲：AIE Code Summit 2026 Day 1 · Mainstage《Autocomplete for Actions - System One from the UI to the DB》，讲者 Scott Roberts（Workday），官方录屏 06:04:52–06:16:53、直播回放 2h45m 附近（两套时间戳相差约 20 分钟，不可混用）；官方议程见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。官方 Day 1 中英对照演讲稿随大会发放；本文按导读式处理，不引用官方译稿原文、不搬附件图。
+- 演讲：AIE Code Summit 2026 Day 1 · Mainstage《Autocomplete for Actions - System One from the UI to the DB》，讲者 Scott Roberts（Workday），官方录屏 06:04:52–06:16:53、直播回放 2h45m 附近（两套时间戳相差约 20 分钟，不可混用）；官方议程见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。
 - 官方稿的修正（Logan McNeil、Quinn Reranker、plumbing 谐音、模型名统一为 "Jev"、官方中译 "this is against DuckDB" 的误译）与官方补充（"last person on the hype train for Jev"、以 ML 为中心的合成数据、limit 降到 5、官方点名 Quinn Reranker、收尾两问）已在正文说明。
 - **讲者给的数字（11,000+ 家组织、96% 路由准确率、约 20 美元/百万次判断、7 张卡 + just chat、DuckDB LIMIT 20、117 条 2.3 秒、单次调用 20 毫秒）均为讲者陈述**，官方稿数字全部核对一致；但 96% 的分母口径未说明，简历 demo 为合成数据。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自己写的，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

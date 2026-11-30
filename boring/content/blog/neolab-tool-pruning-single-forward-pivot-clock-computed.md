@@ -1,8 +1,8 @@
 ---
 title: "Neolab 三笔账：剪枝、一次前向与 pivot"
 date: "2026-11-28"
-description: "读完 AIE 2026《cloudflare is a neolab》精读笔记后，Neolab 三笔账补三个可跑的模型：一次 forward pass 在 N=500 时省 500 倍调用、250 倍注意力，代价是只适合答案空间小的任务；pivot 的账是信号到启动 3 天、启动到上线 16 天。"
-tldr: "从我读完的 AIE 2026《cloudflare is a neolab》精读笔记出发，补三个可跑的模型：CI triage 里把工具 **40 -> 10**、轮次 **6 -> 1** 后 token 从 40k 降到 1.8k（22 倍），但按输入长度平方算计算量差 **137 倍**——端到端却只快 **1.87 倍**，反推出 **LLM 只占总时延 47%**；「一次 forward pass」相对自回归在 N=500 时省 **500 倍**调用、**250 倍**注意力，代价是它只适合**答案空间小**的任务；pivot 的账是 **信号到启动 3 天 + 启动到上线 16 天**，deliberation 占掉 **44%**。"
+description: "AIE 2026《cloudflare is a neolab》给出 Neolab 三笔账，本文补三个可跑的模型：一次 forward pass 在 N=500 时省 500 倍调用、250 倍注意力，代价是只适合答案空间小的任务；pivot 的账是信号到启动 3 天、启动到上线 16 天。"
+tldr: "围绕 AIE 2026《cloudflare is a neolab》的三笔账，本文补三个可跑的模型：CI triage 里把工具 **40 -> 10**、轮次 **6 -> 1** 后 token 从 40k 降到 1.8k（22 倍），但按输入长度平方算计算量差 **137 倍**——端到端却只快 **1.87 倍**，反推出 **LLM 只占总时延 47%**；「一次 forward pass」相对自回归在 N=500 时省 **500 倍**调用、**250 倍**注意力，代价是它只适合**答案空间小**的任务；pivot 的账是 **信号到启动 3 天 + 启动到上线 16 天**，deliberation 占掉 **44%**。"
 keywords: ["neolab", "System One", "工具剪枝", "clef", "clairic"]
 taxonomies:
   tags: ["AI工程", "平台工程", "技术深度", "大会笔记"]
@@ -10,10 +10,9 @@ taxonomies:
 
 **Neolab 三笔账**要算清的是：把 LLM 调用从 6 次砍到 1 次之后，端到端到底快了多少、剩下的时间花在哪，以及一个「不被限于此」的实验室该怎么排自己的时钟。我读完 AIE Code Summit 2026 那场《cloudflare is a neolab》之后，最想验证的是它那句「**Cloudflare was not wrong here, we're just early**」背后的工程账——能不能算出来。这篇把它算出来。
 
-## 口径说明
+## 数据口径与边界
 
-- 源是我自己的精读笔记 `02-课程体系/AIE-Code-Summit-2026/02-System-One-模型/Michelle Chen - cloudflare is a neolab.md`（约 9,602 字，已按官方 Day 1 中英对照演讲稿逐条校订）。官方稿是**中英对照全文**，本文按**导读式**处理：**不引用译文原文、不搬附件图**。
-- **官方稿的修正（我的笔记里有逐条表格，正文采用修正后的写法）**：① 团队决定入场的时点是「**生日周前三周**」（three weeks before birthday week），**不是**「ChatGPT 爆发后三周」——两者不是同一件事；② 厂商名官方作 **TypeSafe**（不是 Typesafe）；③ 官方原话 "It **scales quadratically**" 指的是**计算量随序列长度二次方增长**（自回归解码的代价），**不是**「扩展能力」；④ 金句的重点在后半句——**网络延迟重新变得重要**；⑤ 「万事俱备，只欠东风」是据官方中文稿「东风来了 / 东风来临了」还原的**意译**，官方英文只写 "which means **everything is ready here, all that's missing**"；⑥ **「成本低 72%」在官方稿里没有对应**——官方只说 "**Less expensive**"（以及 "about 94% less tokens"），这个数字属待核项，本文不引用；⑦ 日志规模官方原话是 "all **300, 600** lines of logs"，是**两三百到六百行**的区间，不是「600 行」。
+- **官方稿的修正（正文采用修正后的写法）**：① 团队决定入场的时点是「**生日周前三周**」（three weeks before birthday week），**不是**「ChatGPT 爆发后三周」——两者不是同一件事；② 厂商名官方作 **TypeSafe**（不是 Typesafe）；③ 官方原话 "It **scales quadratically**" 指的是**计算量随序列长度二次方增长**（自回归解码的代价），**不是**「扩展能力」；④ 金句的重点在后半句——**网络延迟重新变得重要**；⑤ 「万事俱备，只欠东风」是据官方中文稿「东风来了 / 东风来临了」还原的**意译**，官方英文只写 "which means **everything is ready here, all that's missing**"；⑥ **「成本低 72%」在官方稿里没有对应**——官方只说 "**Less expensive**"（以及 "about 94% less tokens"），这个数字属待核项，本文不引用；⑦ 日志规模官方原话是 "all **300, 600** lines of logs"，是**两三百到六百行**的区间，不是「600 行」。
 - **官方补充的要点**：① 讲者交代了为什么用 Kierkegaard 那句「生活只能从后往前理解，但必须向前去生活」——**上周末 Anthropic 恰好发了一篇博客用了同一句**，她仍决定照用；② 第二个哲学引言的完整英文落点是**不可预测性 + 必须极度 reactive**："you can't really predict where the wind is going to come from or how it's going to come"；③ 官方明确 **Jev 是闭源的**（"But Jev was close source"），Cloudflare 无法把它托管到自家基础设施上——**这才是自研版本的直接动因**；④ neolab 的定义性能力是「**我们不受限于此**——如果因为闭源或监管风险缺某个模型，我们可以自己创造」；⑤ demo 有实时性因素：Workers AI 的使用有明显昼夜节律，"we're in the middle of the **workday**"——现场跑的正是工作日高峰；⑥ **官方稿对 LLM 调用次数有两处不同说法**：一处说 "**Six** LLM calls versus one"，另一处说 "We shrunk our LLM calls from **five** down to one"，而更早一处说 "this is like **five** back and forths with GLM 5.3"——**五对应工具调用往返轮次、六对应 LLM 调用次数**，两者不必然矛盾，但引用时应注明是官方稿的**两处不同口径**。
 - **我为了建模补的**（每轮新增输出 token、单个工具定义的 token 数、答案空间的取值、每轮评估耗时）都标为「估」。
 - 三个脚本只依赖 Python 标准库；输出为实跑结果，逐行可复现（无随机数，两次运行输出一致）。
@@ -38,7 +37,7 @@ taxonomies:
 ```python
 """工具剪枝与轮数削减的账：token、计算量、以及「端到端只快 1.87 倍」的含义。
 
-数字取自我的精读笔记：CI triage agent 有 **40 个工具**；传统做法是 LLM 与 tool call 循环（demo 用 GLM 5.3），
+数字取自演讲内容：CI triage agent 有 **40 个工具**；传统做法是 LLM 与 tool call 循环（demo 用 GLM 5.3），
 **5-6 个来回**，**每次都携带全部 40 个工具定义**；System One 增强版先用 clef flash 把工具列表剪枝
 **40 -> 10**，最后**只做一次** LLM call；离线数字 **9.2s vs 17.2s**、LLM calls **6 -> 1**、
 tokens **40k -> 1.8k**（省 **94%**）。
@@ -152,7 +151,7 @@ print(f"      计算量优化 {ratio:.0f} 倍，端到端只快 {speedup:.2f} �
 ```python
 """「一次 forward pass」的账：调用次数与注意力总量，以及它为什么只适合「答案空间小」的任务。
 
-数字取自我的精读笔记：Jev 的 **System One** 模型概念——对比 autoregressive LLM（逐 token 生成、
+数字取自演讲内容：Jev 的 **System One** 模型概念——对比 autoregressive LLM（逐 token 生成、
 **计算量随序列长度二次方增长**、慢且贵），System One 只做**一次 forward pass** 就产出**可用于决策的结果**；
 clef 是 decision model、clairic 是 extraction model（都返回结构化结果：选哪个工具、true/false、PR number、
 typed JSON）。官方稿的校正：「scales quadratically」指**计算量随序列长度二次方增长**（自回归解码的代价），
@@ -242,7 +241,7 @@ print("      两者的总账才划算——替代是错的分工，tandem 才是
 ```python
 """neolab 的 pivot 节奏：信号到启动 3 天，启动到上线 3 周。
 
-数字取自我的精读笔记：**9 月 15 日** TypeSafe 发布 Jev 并提出 System One；**9 月 18 日**（3 天后）
+数字取自演讲内容：**9 月 15 日** TypeSafe 发布 Jev 并提出 System One；**9 月 18 日**（3 天后）
 Cloudflare 开始实验；内部用**一周** deliberation 决定是否进入 neolab；某个**周五晚上**拍板
 「let's just go for it」；**用一个周末 48 小时训出模型**，下一周发布 —— 这就是 clef；
 **3 周后**发布 clairic；**三周内共发 4 个模型**。官方补充的哲学落点：「你无法预测风从哪里来、
@@ -346,7 +345,7 @@ print("      **瓶颈在「要不要做」的 7 天和「从决定到动手」�
 - **B 的 500 token 输出长度是我设的**，N 越大「一次 forward pass」的相对优势越大（N=100 时注意力只差 50 倍）；而**答案空间的取值（8/2/1/20/10,000）全是我估的**，讲者只说这些任务的答案是结构化、可直接消费的。
 - **C 的「发布 7 天」是我按「下一周发布」折算的**；官方只说「用一个周末 48 小时训出模型，下一周发布」。**19 天这个总账对「发布 7 天」这个假设敏感**：若发布只要 3 天，总账是 15 天、deliberation 占比升到 47%。
 - **第二篇没有算模型质量**：一次 forward pass 的结果与自回归 500 token 的结果**是否等价**，讲者只说 demo 里「最终答案质量不变」——那是一次具体任务的对比，不是分布上的等价性证明。**System One 的适用边界因此比我的模型显示的更窄**：答案空间小是必要条件，充分性没被证明。
-- **第一篇没有算成本**：官方只说 "Less expensive"、**未给百分比**（笔记里那个 72% 在官方稿中无对应，我不用它）。**token 少 94% 不等于成本少 94%**——单价的差异与固定成本都没在数据里。
+- **第一篇没有算成本**：官方只说 "Less expensive"、**未给百分比**（「成本低 72%」一说在官方稿中无对应，本文不引用）。**token 少 94% 不等于成本少 94%**——单价的差异与固定成本都没在数据里。
 - **整篇没有算「edge 假设」这条线的账**：模型从 7B 到 3T、Workers AI 首发小模型、2026 年 3 月转向托管万亿参数模型——这些是**位置**的调整，本文算的是**调用形态**的账，两者没有量化关系。
 
 ## FAQ（八、常见问题）
@@ -367,12 +366,12 @@ print("      **瓶颈在「要不要做」的 7 天和「从决定到动手」�
 
 **为什么说「万事俱备，只欠东风」？** 官方英文只写 "which means **everything is ready here, all that's missing**"；「只欠东风」是据官方中文稿「东风来了」还原的**意译**。它的落点在后半句：**「你无法预测风从哪里来、又会如何变化」**——所以只能保持 reactive（讲者收尾用的词是 **onwards**）。**判据：不可预测性 + 快速反应，这正是 3 天启动、3 周上线的节奏来源。**
 
-**成本降了多少？** 官方稿**只说 "Less expensive"**，并给出 "about **94% less tokens**"；笔记里那个「成本低 72%」在官方稿中**没有对应**，属待核项，本文不引用。**判据：token 少 94% 不等于成本少 94%。**
+**成本降了多少？** 官方稿**只说 "Less expensive"**，并给出 "about **94% less tokens**"；「成本低 72%」一说在官方稿中**没有对应**，属待核项，本文不引用。**判据：token 少 94% 不等于成本少 94%。**
 
 ## 出处
 
-- 源（我的精读笔记，已按官方稿逐条校订）：`02-课程体系/AIE-Code-Summit-2026/02-System-One-模型/Michelle Chen - cloudflare is a neolab.md`。
-- 演讲：AIE Code Summit 2026 Day 1 · Mainstage《cloudflare is a neolab》，讲者 Michelle Chen（Cloudflare）。官方录屏本场区间 00:15:03–00:34:53；笔记正文的 `[0:40:56]` 一类标记是**直播回放全局时间**，两者相差约 **+26 分钟**，不可混用。官方议程见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。官方 Day 1 中英对照演讲稿随大会发放；本文按导读式处理，不引用官方译稿原文、不搬附件图。
+- 源材料：Michelle Chen 在 AIE Code Summit 2026 的演讲《cloudflare is a neolab》。
+- 演讲：AIE Code Summit 2026 Day 1 · Mainstage《cloudflare is a neolab》，讲者 Michelle Chen（Cloudflare）。官方录屏本场区间 00:15:03–00:34:53。官方议程见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。官方 Day 1 提供中英对照演讲稿。
 - 官方稿的修正（**「生日周前三周」而非「ChatGPT 后三周」**、**TypeSafe**、**「scales quadratically」指计算量随长度二次方增长**、金句重点在**网络延迟重新变重要**、**「只欠东风」是意译**、**「成本低 72%」无官方依据**、日志为 **300–600 行**区间）与官方补充（**Anthropic 上周也用了同一句 Kierkegaard**、第二个引言落在**不可预测性 + reactive**、**Jev 闭源**、neolab 的定义性能力、demo 的**工作日高峰**因素、**LLM 调用次数的两处官方口径**）已在正文说明。
 - 官方另给出 Cloudflare 发布 Clairic 的官方博客（extraction model）：<https://blog.cloudflare.com/clairic-extraction-model/>。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自己写的，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

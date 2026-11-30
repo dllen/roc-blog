@@ -1,8 +1,8 @@
 ---
 title: "可分支的三笔账：隔离、并行与尾部时间"
 date: "2026-11-27"
-description: "从我读完的 AIE 2026《The Rise of the Agent Workforce》精读笔记出发，补三个可跑的模型：copy-on-write 的分支成本、并行探索的临界条件、并行追线索的尾部延迟。"
-tldr: "从我读完的 AIE 2026《The Rise of the Agent Workforce》精读笔记出发，补三个可跑的模型：copy-on-write 让分支的新增存储从 O(数据量×分支数) 降到 O(改动量×分支数)（1 TB 平台上差 **100 倍**）、并行验证买到的是**时间**不是成本效率（临界条件 **1/p > n**；p=5% 时一轮命中 95% 需要 **59 个分支**）、以及并行追线索的尾部按 **exp(−n·λ·T)** 衰减（n=1 时 30 分钟还没找到的概率 **36.79%**，n=10 降到 **0.00454%**）——但**线索完全相关时并行度收益为 0**。"
+description: "AIE 2026《The Rise of the Agent Workforce》的落点是「基础设施必须可分支」，本文补三个可跑的模型：copy-on-write 的分支成本、并行探索的临界条件、并行追线索的尾部延迟。"
+tldr: "AIE 2026《The Rise of the Agent Workforce》的落点是「基础设施必须可分支」，本文补三个可跑的模型：copy-on-write 让分支的新增存储从 O(数据量×分支数) 降到 O(改动量×分支数)（1 TB 平台上差 **100 倍**）、并行验证买到的是**时间**不是成本效率（临界条件 **1/p > n**；p=5% 时一轮命中 95% 需要 **59 个分支**）、以及并行追线索的尾部按 **exp(−n·λ·T)** 衰减（n=1 时 30 分钟还没找到的概率 **36.79%**，n=10 降到 **0.00454%**）——但**线索完全相关时并行度收益为 0**。"
 keywords: ["可分支基础设施", "copy-on-write", "并行探索", "agent workforce", "尾部延迟"]
 taxonomies:
   tags: ["AI工程", "分布式系统", "技术深度", "大会笔记"]
@@ -10,10 +10,9 @@ taxonomies:
 
 可分支的三笔账？「把整个状态分支出去」到底省了多少钱、并行验证 10 个假设是不是真的划算、以及安全响应里「同时追 10 到 20 条线索」能快多少。我读完 AIE Code Summit 2026 那场《The Rise of the Agent Workforce》之后，最想验证的是它那个落点——**基础设施必须可分支**——是不是能算成账。这篇把它算出来。
 
-## 口径说明
+## 数据口径与边界
 
-- 源是我自己的精读笔记 `02-课程体系/AIE-Code-Summit-2026/04-综合与展望/Ankit Mathur - The Rise of the Agent Workforce - Rethinking Agent Infrastructure.md`（约 14,500 字，已按官方 Day 1 中英对照演讲稿校订）。官方稿是**中英对照全文**，本文按**导读式**处理：**不引用译文原文、不搬附件图**。
-- **官方稿的修正记录（我的笔记已逐条记录）**：① 讲者身份按官方表述是 **Databricks · Member of Technical Staff**（官方简介是「负责 Databricks 的 AI 基础设施工程」）——**「负责人」与 Member of Technical Staff 不是一回事**，笔记原写法已改。② 官方原句 "They're far more tenacious than any human probably And so they're able to just, but like we keep getting in the way by inserting ourselves as an approval layer." **没有 "in the history of software"**，既有金句已删该短语。③ 金句 5 的官方原句是 "Just like take away the consequences of making a mistake a little bit. **Branch the entire state so that you're not actually worrying about that same risk.**"，既有笔记缺后半句，已补。④ 官方转写 Neon 的做法为 "copy **and** write for branching"，既有笔记用标准术语 **copy-on-write**，属官方转写差异，保留。⑤ **Andrej Karpathy** 补全为全名。⑥ "we can investigate **10 ideas in parallel**"、"teams are going to be the next generation of **agents**" 按官方原词。
+- **与官方稿不一致的地方**：① 讲者身份按官方表述是 **Databricks · Member of Technical Staff**（官方简介是「负责 Databricks 的 AI 基础设施工程」）——**「负责人」与 Member of Technical Staff 不是一回事**，本文按官方表述写。② 官方原句 "They're far more tenacious than any human probably And so they're able to just, but like we keep getting in the way by inserting ourselves as an approval layer." **没有 "in the history of software"**，本文引用时删掉该短语。③ 金句 5 的官方原句是 "Just like take away the consequences of making a mistake a little bit. **Branch the entire state so that you're not actually worrying about that same risk.**"，本文引用补全后半句。④ 官方转写 Neon 的做法为 "copy **and** write for branching"，本文用标准术语 **copy-on-write**，属官方转写差异，保留。⑤ **Andrej Karpathy** 补全为全名。⑥ "we can investigate **10 ideas in parallel**"、"teams are going to be the next generation of **agents**" 按官方原词。
 - **官方补充出的细节**：数据库层可以**继承历史**，甚至把「团队中特定成员」的访问权限授予其他团队成员正在进行的操作；安全事件里两个具体调查方向（最近的部署是否引入了新的集成、有没有已被攻陷的账号在访问这些数据）；「夜间做梦」的实现（离线算力处理对话，由另一个 agent 标出冲突项、合并 ad hoc notes）；**branchable sandbox 的工程约束**（sandbox 计算要与存储系统相连，agent 会非常主动地参与其中，因此难以把所有存储完全远程化，核心是本地缓存与远程缓存之间的同步）。
 - **我为了建模补的**（数据平台大小、每分支写入速率、单假设成立概率、线索耗时分布）都标为「估」。
 - 三个脚本只依赖 Python 标准库；输出为实跑结果，逐行可复现（无随机数，两次运行输出一致）。
@@ -42,7 +41,7 @@ taxonomies:
 ```python
 """可分支的成本账：copy-on-write 让分支成本取决于「写」而不是「总量」。
 
-数字取自我的精读笔记：Neon 把 Postgres 的计算与存储分离，从而支持 copy-on-write 做分支，
+数字取自演讲内容：Neon 把 Postgres 的计算与存储分离，从而支持 copy-on-write 做分支，
 两个分支的写入互不影响；分支 agent 通常要继承历史；分支时必须给 agent 相同的文件上下文。
 只依赖标准库；输出确定性。全部用 f-string。
 """
@@ -136,7 +135,7 @@ print("      那时「可丢弃」这个前提就只值那点增量了，合并�
 ```python
 """并行探索的账：并行买到的是时间，不是成本效率。
 
-数字取自我的精读笔记：让 agent 在沙盒里并行验证 10 个假设（例如改上游管道代码重跑），
+数字取自演讲内容：让 agent 在沙盒里并行验证 10 个假设（例如改上游管道代码重跑），
 结论再回传主 agent 或人；核心追问是「如何给 agent 一个真实、可供探索的世界」。
 只依赖标准库；输出确定性。全部用 f-string。
 """
@@ -235,7 +234,7 @@ print("      没有 CoW，第 59 个分支的代价是第 60 份完整数据。"
 ```python
 """安全场景的尾部时间：并行度直接压尾部，但前提是线索真的独立。
 
-数字取自我的精读笔记：怀疑有异常时，agent 先拼出事件时间线，然后同时追 10 到 20 条线索，
+数字取自演讲内容：怀疑有异常时，agent 先拼出事件时间线，然后同时追 10 到 20 条线索，
 早一小时定位就多一小时安全；用可分支 agent，把原始调查 agent 整个分支出去，在完全隔离的
 对话、记忆、存储副本里工作，必要时连被调查的服务本身也能分支。
 只依赖标准库；输出确定性。全部用 f-string。
@@ -399,8 +398,7 @@ print("      「我们总把自己塞进流程当审批层」被基础设施替�
 
 ## 出处
 
-- 源（我的精读笔记，已按官方稿校订）：`02-课程体系/AIE-Code-Summit-2026/04-综合与展望/Ankit Mathur - The Rise of the Agent Workforce - Rethinking Agent Infrastructure.md`。
-- 演讲：AIE Code Summit 2026 Day 1 · Mainstage《The Rise of the Agent Workforce: Rethinking Agent Infrastructure》，讲者 Ankit Mathur（**Databricks · Member of Technical Staff**，负责 AI 基础设施工程），官方录屏 02:21:29–02:38:06、直播回放 2h45m 起（[YouTube](https://www.youtube.com/watch?v=ZZ19zhYnDKY&t=9900s)；两套时间戳相差约 25 分钟，不可混用）；官方议程见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。官方 Day 1 中英对照演讲稿随大会发放；本文按导读式处理，不引用官方译稿原文、不搬附件图。
+- 演讲：AIE Code Summit 2026 Day 1 · Mainstage《The Rise of the Agent Workforce: Rethinking Agent Infrastructure》，讲者 Ankit Mathur（**Databricks · Member of Technical Staff**，负责 AI 基础设施工程），官方录屏 02:21:29–02:38:06、直播回放 2h45m 起（[YouTube](https://www.youtube.com/watch?v=ZZ19zhYnDKY&t=9900s)；两套时间戳相差约 25 分钟，不可混用）；官方议程见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。
 - 官方稿的修正记录（讲者身份按官方表述为 Member of Technical Staff、金句 4 删除 "in the history of software"、金句 5 补全后半句、"copy and write for branching" → copy-on-write、Andrej Karpathy 全名、"we can investigate 10 ideas in parallel"、"teams are going to be the next generation of agents"）已在正文说明。
 - 讲者引用的 Andrej Karpathy 的说法按官方稿转写保留；Databricks「数万条数据管道」「并行验证 10 个假设」「同时追 10 到 20 条线索」为**讲者陈述**，非我的实测、非基准测试。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自己写的，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

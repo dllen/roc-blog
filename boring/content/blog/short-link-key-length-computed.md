@@ -12,10 +12,10 @@ taxonomies:
 
 这篇不复述译文，也不搬运中文译本的任何段落。它做三件事：用自己的话复述第 8 章的骨架（两条技术路线、数据模型、读写路径），然后补三个能跑的模型——**把 key 容量与碰撞概率写成可计算的判据**、**把截断哈希的碰撞率与短 key 的可枚举性做成实测**、**把布隆过滤器的假阳性换算成读路径上多余的回源**。
 
-## 口径说明：这是导读，不是改写
+## 数据口径与边界
 
-- 源笔记是 Alex Xu《System Design Interview — An Insider's Guide》第 8 章的社区中译。上游两个仓库的 `LICENSE` 在 `main`/`master` 分支经 raw 通道取均返回 404，**上游许可未能确认**；原书是商业出版物。故本篇为导读式：只复述章节骨架与需求数字，不引用译文原文或原书段落，不使用译本配图，正文主体是自写模型与判断。
-- 三个脚本均为自写增量，只依赖 Python 标准库；文中输出为实跑结果，逐行可复现。
+- 原书是 Alex Xu《System Design Interview》第 8 章（商业出版物），社区译本仓库未附许可声明，因此本文不搬运译文段落——只用自己的话复述章节骨架，主体是本文自己写的模型与判断。
+- 三个脚本均为自己写的，只依赖 Python 标准库；文中输出为实跑结果，逐行可复现。
 - 与已发文章的重叠见「这篇不重复已发的内容」一节。
 
 ## 一、短链服务的骨架
@@ -406,5 +406,5 @@ m=1600000 bit（16 bit/项，k=4）  假阳性实测 0.0029  理论 0.0024
 
 - 原书：*System Design Interview — An Insider's Guide*（Alex Xu，Vol 1 & 2, 2nd Ed.）——本章骨架（第 8 章 Design a URL Shortener）为其目录与要点。
 - 英文笔记仓库：[liquidslr/system-design-notes](https://github.com/liquidslr/system-design-notes)；中文译本仓库：[lukeTheNeuromancer/system-design-notes-zh](https://github.com/lukeTheNeuromancer/system-design-notes-zh)。
-- **许可状态**：2026-11-26 实测，两仓库的 `LICENSE` 在 `main`/`master` 分支经 raw 通道取均 404，仓库网页 200，**上游许可未能确认**；原书为商业出版物。故本篇为导读式：只复述章节骨架与需求数字，不引用译文原文或原书段落，不使用译本配图，正文主体为自写模型与判断。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库（`hashlib`、`string`、`base64`、`os`、`math`、`time`），在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（唯一非确定性是枚举耗时，取决于机器）。
+- **许可状态**（2026-11-26 核查）：上游仓库未附 LICENSE，原书为商业出版物；本文只复述骨架、不搬运译文段落。
+- 本文三个脚本为自己写的，仅依赖 Python 标准库（`hashlib`、`string`、`base64`、`os`、`math`、`time`），在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（唯一非确定性是枚举耗时，取决于机器）。

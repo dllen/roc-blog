@@ -1,8 +1,8 @@
 ---
 title: "运行时三笔账：部署、fork 与历史"
 date: "2026-11-28"
-description: "读完 AIE 2026 那场 Lovable 演讲的精读笔记后，补三个可跑模型：每天 700 次部署意味着 10 小时任务被打断 292 次；CoW 加 Rust 重写让 100 个并行环境省 130 倍内存；「存 log 不存 prompt」渲染只要 12 毫秒，compaction 压掉 93.6% 历史。"
-tldr: "从我读完的 AIE 2026《What it takes to set intelligence free》精读笔记出发，补三个可跑的模型：每天 **700 次部署**（约每 2 分钟一次）意味着 10 小时的任务要被打断 **292 次**，而 checkpoint 的时间成本只有 **0.38%**；CoW + Rust 重写让 100 个并行环境的内存从 **50 GB 降到 0.38 GB（130 倍）**、preview 14 秒→3 秒乘上每任务轮数后是**每任务省 18 分钟**；以及「存 log 不存 prompt」——渲染只要 **12 毫秒**（比首 token 快 42 倍），但 compaction 会把历史**压掉 93.6%**。"
+description: "Lovable 在 AIE 2026 讲了 agent runtime 的三条硬约束，本文算成账：每天 700 次部署让 10 小时任务被打断 292 次；CoW 加 Rust 重写让 100 个并行环境省 130 倍内存；「存 log 不存 prompt」渲染只要 12 毫秒。"
+tldr: "Fabian Hedin 在 AIE Code Summit 2026 的《What it takes to set intelligence free》给了机制骨架，本文补三个可跑的模型：每天 **700 次部署**（约每 2 分钟一次）意味着 10 小时的任务要被打断 **292 次**，而 checkpoint 的时间成本只有 **0.38%**；CoW + Rust 重写让 100 个并行环境的内存从 **50 GB 降到 0.38 GB（130 倍）**、preview 14 秒→3 秒乘上每任务轮数后是**每任务省 18 分钟**；以及「存 log 不存 prompt」——渲染只要 **12 毫秒**（比首 token 快 42 倍），但 compaction 会把历史**压掉 93.6%**。"
 keywords: ["agent runtime", "checkpoint", "copy-on-write", "trajectory", "compaction"]
 taxonomies:
   tags: ["AI工程", "平台工程", "技术深度", "大会笔记"]
@@ -10,10 +10,10 @@ taxonomies:
 
 **运行时三笔账**要算清的是：agent runtime 要跑得住长任务，得同时满足三件事——进程能随时被部署打断、机器能便宜地 fork 出上百个副本、历史能换模型重放。我读完 AIE Code Summit 2026 那场《What it takes to set intelligence free》之后，最想验证的是它那句「**架构复杂度必须匹配当下的模型能力**」背后的工程账——能不能算出来。这篇把它算出来。
 
-## 口径说明
+## 数据口径与边界
 
-- 源是我自己的精读笔记 `02-课程体系/AIE-Code-Summit-2026/04-综合与展望/Fabian Hedin - What it takes to set intelligence free.md`（约 9,630 字，已按官方 Day 1 中英对照演讲稿校订）。官方稿是**中英对照全文**，本文按**导读式**处理：**不引用译文原文、不搬附件图**。
-- **官方稿的修正（我的笔记里有逐条记录）**：① **「每秒处理十亿级 token」是单位误记**——官方原文为 "running them in production over **a billion tokens per minute**"，即**每分钟**十亿级 token；② 金句 4 的官方原文是 "we can spawn them **outright**"（完整句为 "unlike it, we cannot merge agent trajectories, but we can spawn them outright"）；③ 官方稿里 `Vite` 被自动字幕转写成 "V / vit"，已在校勘处确认；④ **收尾并未被截断**——官方稿结尾完整，包含 "these computers, we can spawn up with each agent and we can have multiple agents use one computer" 与试用邀请，既有笔记「字幕在『these computers,』处截断」的评注与官方稿冲突，已删除；⑤ **官方摘要与官方稿的「概要」是两段不同文本**（前者来自 talk 页、后者是中文概述），引用时需注明出处。
+- 本文整理自 Fabian Hedin（Lovable）在 AIE Code Summit 2026 的演讲《What it takes to set intelligence free》，只复述机制骨架，模型与计算均为本文自己补的。
+- **官方稿的修正**：① **「每秒处理十亿级 token」是单位误记**——官方原文为 "running them in production over **a billion tokens per minute**"，即**每分钟**十亿级 token；② 金句 4 的官方原文是 "we can spawn them **outright**"（完整句为 "unlike it, we cannot merge agent trajectories, but we can spawn them outright"）；③ 官方稿里 `Vite` 被自动字幕转写成 "V / vit"，已在校勘处确认；④ **收尾并未被截断**——官方稿结尾完整，包含 "these computers, we can spawn up with each agent and we can have multiple agents use one computer" 与试用邀请，既有笔记「字幕在『these computers,』处截断」的评注与官方稿冲突，已删除；⑤ **官方摘要与官方稿的「概要」是两段不同文本**（前者来自 talk 页、后者是中文概述），引用时需注明出处。
 - **数字全部核对一致，无需改动**：**700 次/天**的部署频率（约每两分钟一次）、**156 个 event** 的滑块回放、golden checkpoint 拷贝约 **230 毫秒**、Vite 改写后 preview 从 **14 秒降到 3 秒**、内存占用减少 **6.5 倍**、单 sandbox 数百 MB 内存、agent 单次上限从 **30 分钟**放宽到 **10 小时以上**。
 - **官方补充的要点**：① agent 可以「**多台 agent 共用同一台 computer**」，不只是「一台 agent 一台 computer」；② 官方点明 fork trajectory 的原因是「**分叉语义清楚、合并语义不清**」，因此只 spawn 不 merge；③ 外环验证的一个具体机制是**自动 A/B 测试**——改一段文案再观察转化率是否提升；④ 进程与历史解耦的另一个动机是**安全漏洞**："it might also be like a **security vulnerability in the Linux kernel**"，需要紧急更新部署；⑤ 内存流式加载还顺带省掉了「冷对象存储 → 磁盘 → VM 内存」的**整段**启动延迟。
 - **我为了建模补的**（每轮时长、任务空闲占比、单 sandbox 内存、分支写入比例、event 平均 token、上下文窗口、摘要长度、渲染吞吐、首 token 延迟）都标为「估」。
@@ -39,7 +39,7 @@ taxonomies:
 ```python
 """部署频率与 agent 寿命的相容性：为什么进程与历史必须分离。
 
-数字取自我的精读笔记：Lovable 每天部署 700 次（约每 2 分钟一次）；一个跑 10 小时的 agent 不能被部署打断，
+数字取自演讲内容：Lovable 每天部署 700 次（约每 2 分钟一次）；一个跑 10 小时的 agent 不能被部署打断，
 但又必须跑在最新代码上；进程几乎无状态，每轮结束就把状态落进 task history；golden checkpoint 整份拷贝
 约 230 毫秒；空闲约 10 分钟就 scale down，回来时无感恢复。
 只依赖标准库；输出确定性。全部用 f-string。
@@ -122,7 +122,7 @@ print("      讲者选的 10 分钟意味着「一次空转超过 10 分钟就�
 ```python
 """CoW 与 Rust 重写：让「上百个并行环境」变可行的两项账。
 
-数字取自我的精读笔记：RAM copy-on-write——fork 本身几乎不占额外内存，只有真正写入某页时才复制该页；
+数字取自演讲内容：RAM copy-on-write——fork 本身几乎不占额外内存，只有真正写入某页时才复制该页；
 sandbox 需数百 MB 内存，从冷对象存储读出要几秒，改为流式加载后 OS 所需内存先到就先启动；
 fork Vite 并用 Rust 重写，去掉 Node.js 依赖、只留 Rust 二进制，代码启动快 2 倍，preview 从 14 秒降到 3 秒，
 内存占用降到 1/6.5；计算机也能 fork，同时开多个环境试不同方案，甚至上百个。
@@ -217,7 +217,7 @@ print("      所以它优化的是启动延迟；内存本身仍然要占（只�
 ```python
 """存 log 不存 prompt：渲染成本 vs 模型延迟，以及 compaction 的有损代价。
 
-数字取自我的精读笔记：trajectory 记录全部事件（含每次 tool call 的成败），prompt 不是存下来的，
+数字取自演讲内容：trajectory 记录全部事件（含每次 tool call 的成败），prompt 不是存下来的，
 而是每次请求时从 log 渲染出来的；好处是 compaction（对早期历史做摘要）可以按模型上下文长度、
 任务类型分别决定策略——换模型不必重写历史；现场 debug 工具用 156 个 event 的滑块演示了 UI 可渲染任意历史时点。
 只依赖标准库；输出确定性。全部用 f-string。
@@ -351,8 +351,8 @@ print("      而不是让日志结构去承担它承担不了的语义。")
 
 ## 出处
 
-- 源（我的精读笔记，已按官方稿校订）：`02-课程体系/AIE-Code-Summit-2026/04-综合与展望/Fabian Hedin - What it takes to set intelligence free.md`。
-- 演讲：AIE Code Summit 2026 Day 1 · Mainstage《What it takes to set intelligence free》，讲者 Fabian Hedin（Lovable），官方录屏 07:06:10–07:28:08、直播回放 7:26:06–7:47:23（两套时间戳相差约 20 分钟，不可混用）；官方议程见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。官方 Day 1 中英对照演讲稿随大会发放；本文按导读式处理，不引用官方译稿原文、不搬附件图。
+- 源材料：Fabian Hedin（Lovable）在 AIE Code Summit 2026 的演讲《What it takes to set intelligence free》。
+- 演讲：AIE Code Summit 2026 Day 1 · Mainstage《What it takes to set intelligence free》，讲者 Fabian Hedin（Lovable），官方录屏 07:06:10–07:28:08、直播回放 7:26:06–7:47:23（两套时间戳相差约 20 分钟，不可混用）；官方议程见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。官方 Day 1 中英对照演讲稿随大会发放。
 - 官方稿的修正（**「每分钟十亿级 token」而非每秒**、"spawn them outright"、Vite 的转写校正、**收尾并未被截断**、官方摘要与官方稿「概要」是两段不同文本需注明出处）与官方补充（多台 agent 共用同一台 computer、分叉语义清楚合并语义不清、自动 A/B 测试、Linux 内核安全漏洞这条部署动机、流式加载省掉「冷对象存储→磁盘→VM 内存」整段延迟）已在正文说明。
 - **数字全部核对一致、无需改动**：700 次/天（约每两分钟一次）、156 个 event 的滑块、golden checkpoint 拷贝约 230 毫秒、Vite 改写后 preview 14 秒→3 秒、内存占用减少 6.5 倍、单 sandbox 数百 MB 内存、agent 单次上限 30 分钟→10 小时以上。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本是自己写的，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

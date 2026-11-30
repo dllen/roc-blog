@@ -10,12 +10,12 @@ taxonomies:
 
 Agent 的三笔账？工具能放多少个、任务要多少步、反思划不划算。我的面试答案笔记《04 AI Agent》里有 20 道题（什么是 Agent、Harness Engineering、ReAct、Plan-and-Execute、function calling、结构化输出、工具设计、单/多 agent、MCP、SubAgents、记忆、agent loop、反思、上下文工程与压缩、评测、agent 安全），答案都写得很完整，但三笔「各是多少」是定性的。这篇把它们算出来。
 
-## 口径说明
+## 数据口径与边界
 
-- 源是我自己的面试答案笔记 `06-面试/答案/04-AI-Agent-答案.md`（24 KB，20 题）。可以自由引用；本文正文主体是**自写可复现模型**。
+- 本文底稿是我自己整理的 Agent 方向面试题库（20 题），题库给的是定性答案；正文主体是本文自己写的可复现模型。
 - 三个脚本只依赖 Python 标准库；输出为实跑结果，逐行可复现（无随机数，两次运行输出逐字一致）。
-- 笔记里给出的量（工具设计的 5 条原则、ReAct 的 Thought-Action-Observation、Plan-and-Execute 的 Planner + Executor 及其对比表、反思的三种范式与 Generate→Critique→Refine 循环）直接标注来源；**我为了建模补的**（每工具 token 数、单个工具选择错误率、召回率、每轮 token、反思调用数与成功率、调用单价）都标为「估」。
-- **撞题与边界**：自动判 TITLE_HIT（命中标题相近的已发文章）。已发语料里已有《Loop Engineering：Agent 循环工程化》《删掉 90% 的 harness 之后》《彻底搞懂 Agent Skills》《上下文工程：指令、材料与完成的定义》《按成功任务算 Token 成本》——**它们讲工程化框架、harness 精简、Skills/MCP、上下文工程与 token 口径**；本文只做三件它们没算的事：工具数量与**选择错误率**的双重量化、两种范式的 **token 曲线形状**、反思的**盈亏平衡点**。
+- 题库给出的量（工具设计的 5 条原则、ReAct 的 Thought-Action-Observation、Plan-and-Execute 的 Planner + Executor 及其对比表、反思的三种范式与 Generate→Critique→Refine 循环）保留原归属；**建模补的参数**（每工具 token 数、单个工具选择错误率、召回率、每轮 token、反思调用数与成功率、调用单价）都标「估」。
+- **撞题与边界**：已发语料里已有《Loop Engineering：Agent 循环工程化》《删掉 90% 的 harness 之后》《彻底搞懂 Agent Skills》《上下文工程：指令、材料与完成的定义》《按成功任务算 Token 成本》——**它们讲工程化框架、harness 精简、Skills/MCP、上下文工程与 token 口径**；本文只做三件它们没算的事：工具数量与**选择错误率**的双重量化、两种范式的 **token 曲线形状**、反思的**盈亏平衡点**。
 
 ## 一、笔记的骨架：三个机制
 
@@ -421,6 +421,6 @@ print("    它的收益要单独证明，否则就是纯粹的 token 放大器�
 
 ## 出处
 
-- 源笔记（我的）：`06-面试/答案/04-AI-Agent-答案.md`（20 道题的完整答案，本文取 Q4 / Q5 / Q8 / Q16 四题）。
+- 源材料：我自己整理的 Agent 方向面试题库，本文取其中 Q4 / Q5 / Q8 / Q16 四题。
 - 相关一手资料：[ReAct 论文（arXiv:2210.03629）](https://arxiv.org/abs/2210.03629)（Thought-Action-Observation 循环）、[Reflexion 论文（arXiv:2303.11366）](https://arxiv.org/abs/2303.11366)（自我反思的实证收益）、[ReAct 官方仓库](https://github.com/ysymyth/ReAct)（工具与提示模板）。
 - 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

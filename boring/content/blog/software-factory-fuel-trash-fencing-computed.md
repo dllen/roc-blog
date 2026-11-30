@@ -1,7 +1,7 @@
 ---
 title: "软件工厂的三笔账：燃料、垃圾山与围栏"
 date: "2026-11-27"
-description: "从我读完的 AIE 2026《Software Factories: Escape from Trash Mountain》精读笔记出发，补三个可跑的模型：燃料账的两个口径与账号上限、垃圾山循环下的有效产能与限速点、过度围栏的临界规则数。"
+description: "AIE 2026《Software Factories: Escape from Trash Mountain》说「每个问题本质都是燃料问题」，本文补三个可跑的模型：燃料账的两个口径与账号上限、垃圾山循环下的有效产能与限速点、过度围栏的临界规则数。"
 tldr: "燃料账有两个口径：22 个 $200/月订阅 = **$4,400/月**（确定），而「每天 50 亿 token + 150 万美元/年」反推的隐含单价是 **$0.822/百万**——只对得上便宜模型档，换成 Claude 类年账单要乘 3.6~18 倍。垃圾山循环让「日产 50-100」里 **17% 注定被下一代烧掉**（有效日产 41.7~83.3），而产能是消化能力的 **50~100 倍**——玩家主动求慢是对的，正确动作是限速到 **2.4%** 而不是加产能。过度围栏的临界规则数是 **120 条**：超过它每个任务的前置成本就超过价值，「没什么能做的」是算术结论；而围栏的 token 成本只是零头，真正损失在产出侧。"
 keywords: ["软件工厂", "fuel 成本", "垃圾山循环", "过度围栏", "model welfare"]
 taxonomies:
@@ -10,12 +10,11 @@ taxonomies:
 
 软件工厂的三笔账？燃料怎么算、产能里有多少注定被扔、以及围栏加到多少就变成零产出。我读完 AIE Code Summit 2026 那场《Software Factories: Escape from Trash Mountain》之后，最想验证的是：讲者说「每个问题本质都是燃料问题」，那就把这笔账算清楚——顺便把另两个反直觉的现象也算了。
 
-## 口径说明
+## 数据口径与边界
 
-- 源是我自己的精读笔记 `02-课程体系/AIE-Code-Summit-2026/01-软件工厂与反Slop/Steve Yegge - Software Factories - Escape from Trash Mountain.md`（约 11,950 字，已按官方 Day 1 中英对照演讲稿校订）。
-- **演讲本身按导读式处理**：只复述机制与公开数据，**不引用官方译稿原文、不搬附件图**。代码与数字均为自写模型。
+- 本文只复述机制与公开数据；代码与数字均为自己建的模型。
 - **数据归属**：50 个 agent、22 个 Claude Max 账号（背后 20 个要逐个登录的 Chrome profile）、稳态被要的 55 个账号、每月 5,000 美元 inference + 5,000 美元云计算、每天约 50 亿 token、折合 API 价约 150 万美元/年（全速 300 万）、日产 50-100 个 feature、四个月吃掉约 60 年 backlog——都是**讲者公开陈述的团队数据**，不是我的实测、也不是基准测试。
-- **两处官方译稿疑点必须说清**（我的笔记已记录）：官方英文是「I'm spending about $5 billion a day of **tokens**」，官方中文译成「每天花费约 50 亿美元」；以及「2,000 open **deeds**」被译成「未处理的文件」（按上下文应是 Beads 任务追踪器里的 open beads）。**本文按英文原意与后文数字反推，不采用中文译法。**
+- **两处官方译稿疑点必须说清**：官方英文是「I'm spending about $5 billion a day of **tokens**」，官方中文译成「每天花费约 50 亿美元」；以及「2,000 open **deeds**」被译成「未处理的文件」（按上下文应是 Beads 任务追踪器里的 open beads）。**本文按英文原意与后文数字反推，不采用中文译法。**
 - **我为了建模补的**（订阅价、每 token 单价区间、重写耗时、消化能力、围栏评估成本、任务价值、每轮 token）都标为「估」。
 - 三个脚本只依赖 Python 标准库；输出为实跑结果，逐行可复现（无随机数，两次运行输出逐字一致）。
 - **撞题与边界**：同主题目录已发两篇——《[反 Slop 的三笔账](/blog/anti-slop-constraint-layering-coverage-revert-computed/)》讲**约束下沉与覆盖率门槛**，《[自治等级的三笔账](/blog/autonomy-levels-payback-samplescope-computed/)》讲**升级回本与样本量**。**那两篇是「地基与验收」，本文是「工厂真跑起来之后的运营账」**：燃料、产能的真实值、以及围栏的临界点。
@@ -41,7 +40,7 @@ taxonomies:
 ```python
 """燃料账有两个口径，而且讲者给的两个数字对不上——这本身就是一条判据。
 
-数字取自我的精读笔记（讲者公开数据：50 个 agent、22 个 Claude Max 账号、稳态需 55 个、
+数字取自演讲内容（讲者公开数据：50 个 agent、22 个 Claude Max 账号、稳态需 55 个、
 每天约 50 亿 token、每月 5000 美元 inference + 5000 美元云计算、折合 API 价约 150 万美元/年、
 全速 300 万/年），价格为区间假设（估）。只依赖标准库；输出确定性。
 """
@@ -139,7 +138,7 @@ print("      而且补账号是线性成本（$%d/月一个），比换模型便
 ```python
 """垃圾山循环吃掉多少产能，以及「加速」的边际收益为什么会是负的。
 
-数字取自我的精读笔记（日产 50-100 个 feature、约两个月一轮的垃圾山循环、四个月吃掉约 60 年
+数字取自演讲内容（日产 50-100 个 feature、约两个月一轮的垃圾山循环、四个月吃掉约 60 年
 backlog、玩家主动要求 roadmap 减速），重写耗时与消化能力为估。
 只依赖标准库；输出确定性。
 """
@@ -243,7 +242,7 @@ print("      玩家读不完玩不过来，说明约束在需求侧，不在供�
 ```python
 """过度围栏（over-fencing）的成本模型：前置成本超过价值，产出就是 0。
 
-数字取自我的精读笔记（over-fencing 事故：2000 个 open beads、六桶燃料、20 个 agent、
+数字取自演讲内容（over-fencing 事故：2000 个 open beads、六桶燃料、20 个 agent、
 整晚零产出、「它们说没什么能做的」），参数为估。只依赖标准库；输出确定性。
 """
 TASK_VALUE_MIN = 60.0        # 一个任务的价值（分钟，估）
@@ -399,8 +398,8 @@ print("    判据：**过度围栏同时损失产出与 token**，所以它连�
 
 ## 出处
 
-- 源（我的精读笔记，已按官方稿校订）：`02-课程体系/AIE-Code-Summit-2026/01-软件工厂与反Slop/Steve Yegge - Software Factories - Escape from Trash Mountain.md`。
-- 演讲：AIE Code Summit 2026 主舞台《Software Factories: Escape from Trash Mountain》，讲者 Steve Yegge（Gas Town / Beads 作者），2026-11-11 录屏。官方 Day 1 中英对照演讲稿随大会发放；本文按导读式处理，不引用官方译稿原文、不搬附件图。
+- 源材料：Steve Yegge 在 AIE Code Summit 2026 的演讲《Software Factories: Escape from Trash Mountain》。
+- 演讲：AIE Code Summit 2026 主舞台《Software Factories: Escape from Trash Mountain》，讲者 Steve Yegge（Gas Town / Beads 作者），2026-11-11 录屏。官方 Day 1 提供中英对照演讲稿。
 - 大会官方页与演讲列表：[AIE Code Summit 2026](https://ai.engineer/code/2026)。
 - 文中引用的团队数据（50 个 agent、22 个账号、稳态 55 个、每月 5,000 美元 inference + 5,000 美元云计算、每天约 50 亿 token、150 万/300 万美元年 API 价、日产 50-100 个 feature、四个月约 60 年 backlog、2000 个 open beads）均为**讲者公开陈述**，标注日期引用，非基准测试；官方译稿的两处疑点（50 亿 token 的单位、2,000 open deeds）已在正文说明并按英文原意处理。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自己写的，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。

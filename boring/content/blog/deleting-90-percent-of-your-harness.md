@@ -168,11 +168,11 @@ curl -s https://ai.engineer/api/code/reading-download/transcripts/philipp-schmid
 
 本文整理自 Philipp Schmid 在 AI Engineer CODE 2026 的 talk《I deleted 90% of my harness (And It Got Better)》（2026-11-11，Continental 4–6 Mainstage）。核了官方 talk 页、官方 transcript（376 段带时间戳）与官方 sessions.json。
 
-引用的英文原句逐条比对官方 transcript 与官方演讲稿。核验过程中**改掉了源笔记里的三处问题**，都值得记一笔：
+引用的英文原句逐条比对官方 transcript 与官方演讲稿。核验过程中**改掉了三处早期记录里的错误**，都值得记一笔：
 
-**成本基线不是纯 bash，是 bash + media。** 源笔记把成本对比写成"bash 基线的单任务成本约为复杂 harness 的一半"，方向对，但基线认错了——官方原句是 "the bash media as the baseline"，且带媒体工具的那个变体 token 更低、cache hit rate 更高。官方 talk 页还专门加了一句限定：bash-only 并不在每个指标上都赢。
+**成本基线不是纯 bash，是 bash + media。** 早期记录把成本对比写成"bash 基线的单任务成本约为复杂 harness 的一半"，方向对，但基线认错了——官方原句是 "the bash media as the baseline"，且带媒体工具的那个变体 token 更低、cache hit rate 更高。官方 talk 页还专门加了一句限定：bash-only 并不在每个指标上都赢。
 
-**PDF 输入确实支持。** 源笔记的「校对与修正」一节依据官方 Day 1 中英对照稿，把"PDF 原生输入"删掉了。但官方 transcript 2:22:22 明确说 "text, audio, images, video, and also PDFs"，官方 talk 页与 Decisions API 规格也一致。所以那次"更正"反而引入了错误——以 transcript 为准。
+**PDF 输入确实支持。** 早前的一轮校对依据官方 Day 1 中英对照稿，把"PDF 原生输入"删掉了。但官方 transcript 2:22:22 明确说 "text, audio, images, video, and also PDFs"，官方 talk 页与 Decisions API 规格也一致。所以那次"更正"反而引入了错误——以 transcript 为准。
 
 **职务口径有出入。** 官方 talk 页与 speakers.json 的 role 字段写的是 "Member of the Technical Staff"，但同一份 speakers.json 的 bio 又写 "Senior AI Developer Relations Engineer"。两个字段不一致，本文只用 talk 页上的说法。
 

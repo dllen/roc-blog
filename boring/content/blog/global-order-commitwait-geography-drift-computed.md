@@ -10,11 +10,11 @@ taxonomies:
 
 全局顺序的三笔账？每次提交多等多久、跨区要等多久、时钟不准怎么办。分布式数据库要给出全局顺序，主流是四条路：物理时钟（TrueTime）、逻辑时钟（Lamport、向量时钟）、混合时钟（HLC）、中心化时间戳（TSO）。这条笔记把它们各自的原理与权衡写清楚了，但**三笔「各是多少」它也留成了定性判断**。这篇把它们算出来。
 
-## 口径说明
+## 数据口径与边界
 
-- 源笔记是我自己的专题《分布式数据库全局顺序实现方案》（110 KB，2025-05-25 写于 `03-技术深度/数据密集型应用设计与实现/`），可以自由引用；正文主体是**自写可复现模型**，不是复述。
+- 底稿是我自己 2025-05-25 写的专题分析《分布式数据库全局顺序实现方案》；正文主体是**自写可复现模型**，不是复述。
 - 三个脚本只依赖 Python 标准库；输出为实跑结果，逐行可复现（三段计算都不含随机数）。
-- 文中出现的 ε、ppm、RTT 等参数：**笔记里给出的**（ε < 10ms、跨大西洋 RTT 80–100ms、TSO 同 AZ ~0.1ms / 跨 Region ~1–3ms、就近读 ~5–20ms）直接标注来源；**我为了建模补的**（ε 取 5ms、漂移率 500/20 ppm、RTT 取值）都明确标为「估」。
+- 文中出现的 ε、ppm、RTT 等参数：**原分析给出的**（ε < 10ms、跨大西洋 RTT 80–100ms、TSO 同 AZ ~0.1ms / 跨 Region ~1–3ms、就近读 ~5–20ms）保留原归属；**建模补的**（ε 取 5ms、漂移率 500/20 ppm、RTT 取值）都明确标为「估」。
 
 ## 一、笔记的骨架：四条路线与它们各自买到了什么
 
@@ -316,7 +316,7 @@ TSO（中心化发号）                                    无漂移问题     
 
 ## 出处
 
-- 源笔记（我的）：`03-技术深度/数据密集型应用设计与实现/分布式数据库全局顺序实现方案.md`（2025-05-25），覆盖 TrueTime / Lamport / 向量时钟 / HLC / TSO / Spanner / PACELC 定位。
+- 源材料（我的）：自己写的专题分析《分布式数据库全局顺序实现方案》（2025-05-25），覆盖 TrueTime / Lamport / 向量时钟 / HLC / TSO / Spanner / PACELC 定位。
 - 涉及的公开机制与一手来源：
   - Google Spanner 论文（TrueTime、外部一致性、commit wait）：[research.google/pubs/pub39966](https://research.google/pubs/pub39966/)
   - CockroachDB 的混合逻辑时钟实现：[cockroachlabs.com/docs — Transaction Layer](https://www.cockroachlabs.com/docs/stable/architecture/transaction-layer#hybrid-logical-clocks)

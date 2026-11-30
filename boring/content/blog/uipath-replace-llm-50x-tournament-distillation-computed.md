@@ -1,8 +1,8 @@
 ---
 title: "换掉 LLM 的三笔账：50 倍、锦标赛与蒸馏"
 date: "2026-11-27"
-description: "从我读完的 AIE 2026《Your Automation Is Overthinking It》精读笔记出发，补三个可跑的模型：换掉 LLM 调用的单位经济、锦标赛排序的增益与代价、以及邮件蒸馏的探索成本与漂移责任。"
-tldr: "从我读完的 AIE 2026《Your Automation Is Overthinking It》精读笔记出发，补三个可跑的模型：50 倍速度与 7.1 倍便宜**不是同一件事**（前者让 N<=25 个判断节点装得进 1 秒，后者只决定划不划算）；锦标赛把绝对打分换成相对排序带来 **+0.023**（相对 **+2.66%**）而调用次数与 cohort 大小成正比（n=1000、c=10 时约 **5,550 次**）；邮件蒸馏的探索成本约等于**三个月运行成本**，但类目漂移的维护责任演讲没有回答。"
+description: "AIE 2026《Your Automation Is Overthinking It》说「你们的自动化在过度思考」，本文补三个可跑的模型：换掉 LLM 调用的单位经济、锦标赛排序的增益与代价、以及邮件蒸馏的探索成本与漂移责任。"
+tldr: "AIE 2026《Your Automation Is Overthinking It》说「你们的自动化在过度思考」，本文补三个可跑的模型：50 倍速度与 7.1 倍便宜**不是同一件事**（前者让 N<=25 个判断节点装得进 1 秒，后者只决定划不划算）；锦标赛把绝对打分换成相对排序带来 **+0.023**（相对 **+2.66%**）而调用次数与 cohort 大小成正比（n=1000、c=10 时约 **5,550 次**）；邮件蒸馏的探索成本约等于**三个月运行成本**，但类目漂移的维护责任演讲没有回答。"
 keywords: ["System One", "分级升级", "锦标赛排序", "蒸馏", "流程编排"]
 taxonomies:
   tags: ["AI工程", "技术深度", "大会笔记"]
@@ -10,10 +10,9 @@ taxonomies:
 
 换掉 LLM 的三笔账？50 倍速度到底买到了什么、「锦标赛」那 2.66% 的增益从哪来、以及把智能蒸馏进类目之后谁来维护。我读完 AIE Code Summit 2026 那场《Your Automation Is Overthinking It》之后，最想验证的是它那句「**你们的自动化在过度思考**」——能不能算成账。这篇把它算出来。
 
-## 口径说明
+## 数据口径与边界
 
-- 源是我自己的精读笔记 `02-课程体系/AIE-Code-Summit-2026/02-System-One-模型/Chibi Vikram - Your Automation Is Overthinking It.md`（约 20,300 字，已按大会官方 Day 1 中英对照演讲稿逐条校对）。官方稿是**中英对照全文**，本文按**导读式**处理：**不引用译文原文、不搬附件图**。
-- **官方稿的修正（我的笔记里有逐条记录）**：① **「866 分 → 889」应为「0.866 → 0.889」**——官方英文是 "we were getting only 0.866, which was very, very low… it slowly got to the number of 0.889"，是**归一化分数**而不是「分数」。② **「整轮仍在 1 秒以内完成、相对基线约 15x 加速、已在线上索引上验证」这三处在官方稿中不存在**——官方原文是 "even with thousands of Jav calls and many millions of contexts being used, **we were still unsure how it performed** and people were extremely surprised by this one."（这句被自动字幕转成了 "under a second"），既有笔记据此推演出的三处结论**已删除并按官方改写**。③ 「It might look less intelligent on its own…」**不是官方原话**，官方对应原句是 "the intelligence **squeaked out** of Jav just by applying Jav in a different architecture and different call method"——语义重心是「换架构能榨出智能」。④ 「jev 判定 100% 可疑」**转写含混**：官方原文 "Jev agrees, and it finds 100% of its activity" 并不是一个明确的「100% 可疑」结论。⑤ **「约 15 个类目」官方给的是确定值 15**。⑥ **50x / 7.1x 的口径**：官方英文是 "we're saving about 50 times, we're increasing the speed about 50 times while also being 7.1 times cheaper than calling a traditional LLM"。
+- **与官方稿不一致的地方**：① **「866 分 → 889」应为「0.866 → 0.889」**——官方英文是 "we were getting only 0.866, which was very, very low… it slowly got to the number of 0.889"，是**归一化分数**而不是「分数」。② **「整轮仍在 1 秒以内完成、相对基线约 15x 加速、已在线上索引上验证」这三处在官方稿中不存在**——官方原文是 "even with thousands of Jav calls and many millions of contexts being used, **we were still unsure how it performed** and people were extremely surprised by this one."（这句被自动字幕转成了 "under a second"），据此推演出的三处结论**不成立，本文按官方改写**。③ 「It might look less intelligent on its own…」**不是官方原话**，官方对应原句是 "the intelligence **squeaked out** of Jav just by applying Jav in a different architecture and different call method"——语义重心是「换架构能榨出智能」。④ 「jev 判定 100% 可疑」**转写含混**：官方原文 "Jev agrees, and it finds 100% of its activity" 并不是一个明确的「100% 可疑」结论。⑤ **「约 15 个类目」官方给的是确定值 15**。⑥ **50x / 7.1x 的口径**：官方英文是 "we're saving about 50 times, we're increasing the speed about 50 times while also being 7.1 times cheaper than calling a traditional LLM"。
 - **官方补充出的要点**：官方开场补充了 UiPath 自己的背景（**做了 20 年自动化、服务全球 10,000+ 组织、先做 RPA**）；官方明确 **jev 的 benchmark 结论是「作为完整 LLM 不行，但就智能程度而言相当不错」**；官方说明邮件挖掘为什么可行——**因为 jev 足够便宜，这个「重排类目 → 全量重跑」的循环可以多跑几轮**；官方明确挖完之后 **LLM 完全退场**，最终只剩一条 Maestro Flow，邮件处理速度「几乎是实时的」。
 - **讲者分工**（官方逐段署名可确认）：Chibi 开场（UiPath 背景、jev 的位置定位、benchmark 对比）→ Kevin 接手（Maestro Flow 画布、System One/System Two handoff、账户欺诈演示、50x/7.1x、re-ranking 问题引出）→ Chibi 回来（hill climbing、tournament、邮件挖掘）→ Chibi 收尾「只是摸到表面」→ Kevin 补充 UiPath Flow 免费。
 - **我为了建模补的**（单次 LLM 延迟、等待预算、判断节点数、chunk 数、邮件量、每天新邮件、漂移率、成本比）都标为「估」。
@@ -50,7 +49,7 @@ taxonomies:
 ```python
 """50 倍速度与 7.1 倍便宜不是同一个数：端到端可行性由延迟决定。
 
-数字取自我的精读笔记：客户侧数据——用 jev 替换背后那些传统 LLM 调用，速度约提升 50 倍，成本约为
+数字取自演讲内容：客户侧数据——用 jev 替换背后那些传统 LLM 调用，速度约提升 50 倍，成本约为
 原来的 1/7.1（官方原文 "we're saving about 50 times, we're increasing the speed about 50 times while
 also being 7.1 times cheaper than calling a traditional LLM"）。
 只依赖标准库；输出确定性。全部用 f-string。
@@ -155,7 +154,7 @@ print("      演示里兜住它的正是「System One 答不上来就升级 Syst
 ```python
 """锦标赛的账：0.866 -> 0.889 的增益从哪来，代价是多少。
 
-数字取自我的精读笔记：朴素调用 jev 只有 0.866，非常低；爬到最后到 0.889，胜出的策略叫 tournament；
+数字取自演讲内容：朴素调用 jev 只有 0.866，非常低；爬到最后到 0.889，胜出的策略叫 tournament；
 tournament 把 chunk 分成若干 cohort 让它们互相竞争，每个 cohort 内发出成千上万次 jev 调用选出领先者，
 胜者晋级下一轮，层层收敛；整晚跑了 14 小时。
 只依赖标准库；输出确定性。全部用 f-string。
@@ -262,7 +261,7 @@ cohort 大小 c     总调用次数(n=1000)                    相对朴素 1000
 ```python
 """邮件蒸馏的账：一次性探索固化运行时，但类目漂移的代价没人算过。
 
-数字取自我的精读笔记：客户有上百万封邮件；旧方案 fine-tuning 训一个分类器要几小时到一天，换一个
+数字取自演讲内容：客户有上百万封邮件；旧方案 fine-tuning 训一个分类器要几小时到一天，换一个
 邮箱就得重来；新方案是交替优化——LLM 先给初始候选类目（官方举例 15 个），用 jev 把上百万封邮件全部
 过一遍看各桶填充，识别过拟合的桶、永远填不满的桶、边界模糊的桶，让 LLM 重排类目再全量重跑一次；
 因为 jev 足够便宜，这个循环可以多跑几轮；类目定稿后 LLM 完全退场。
@@ -413,8 +412,7 @@ print("      判据：**固化不是免费的：省下的运行成本要用「�
 
 ## 出处
 
-- 源（我的精读笔记，已按官方稿逐条校对）：`02-课程体系/AIE-Code-Summit-2026/02-System-One-模型/Chibi Vikram - Your Automation Is Overthinking It.md`。
-- 演讲：AIE Code Summit 2026 Day 1 · Mainstage《Your Automation Is Overthinking It》（官方议程中的标题带机构前缀 UiPath），讲者 Chibi Vikram（UiPath · Engineer）与 Kevin Bernstein（UiPath · Principal），官方录屏 05:27:09–05:41:50、直播回放 2h45m 附近（两套时间戳相差约 27 分钟，不可混用）；官方议程见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。官方 Day 1 中英对照演讲稿随大会发放；本文按导读式处理，不引用官方译稿原文、不搬附件图。
+- 演讲：AIE Code Summit 2026 Day 1 · Mainstage《Your Automation Is Overthinking It》（官方议程中的标题带机构前缀 UiPath），讲者 Chibi Vikram（UiPath · Engineer）与 Kevin Bernstein（UiPath · Principal），官方录屏 05:27:09–05:41:50、直播回放 2h45m 附近（两套时间戳相差约 27 分钟，不可混用）；官方议程见 [ai.engineer/code/2026](https://ai.engineer/code/2026/schedule)。
 - 官方稿的修正（0.866 → 0.889 是归一化分数；**「1 秒内完成 / 15x 加速 / 线上索引验证」三处在官方稿中不存在，已按官方改写为「we were still unsure how it performed」**；「It might look less intelligent…」非官方原话；「jev 判定 100% 可疑」转写含混；15 个类目是确定值；50x/7.1x 的口径；讲者分工）与官方补充（UiPath 20 年 / 10,000+ 组织 / RPA；**jev 的 benchmark 结论「作为完整 LLM 不行，但就智能程度而言相当不错」**；邮件挖掘为什么可行；挖完之后 LLM 完全退场、邮件处理「几乎是实时的」）已在正文说明。
 - **讲者给的数字（50 倍速度、7.1 倍便宜、0.866 → 0.889、14 小时、15 个类目、60 笔信用卡、约 4 笔可疑、4.97 分、$48,000、20 年、10,000+ 组织）均为讲者陈述**，其中 50x/7.1x 是客户侧聚合数据且**官方未给准确率对比**；0.866/0.889 是内部 eval set 上的归一化分数，**官方明确说「不确定它表现如何」**。
-- 本文三个脚本为自写增量，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
+- 本文三个脚本为自己写的，仅依赖 Python 标准库，在 Python 3.14.9 上实跑通过，输出与正文结果块逐行一致（三段计算均不含随机数，两次运行输出一致）。
