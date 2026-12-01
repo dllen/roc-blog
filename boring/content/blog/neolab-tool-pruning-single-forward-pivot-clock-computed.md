@@ -20,15 +20,15 @@ taxonomies:
 
 ## 一、讲者的骨架：16 年四层积木，等一阵风
 
-**开场是倒叙。** 她引用 Kierkegaard：「生活只能向后理解，但必须向前度过」——整场演讲就是「向后看」解释 Cloudflare 如何一步步凑齐成为 neolab 的拼图。**四层积木按时间线叠加**：① **基础设施（2010）**——Cloudflare 以 CDN 起家，为了「尽可能快地服务用户」，数据中心遍布全球、贴近用户，这与计算集中在 US-East/US-West 的传统 hyperscaler 是完全不同的范式；② **Compute 原语（2017 起）**——Workers（serverless，毫秒级冷启动，对比当时租用整台 VM 的模式）、Durable Objects（有状态）、Containers（2025，补齐需要 VM 的工作负载）；③ **Storage 原语**——KV、R2 对象存储、D1 数据库，目标是让用户在 Cloudflare 上构建完整的有状态全栈应用；④ **模型（2023 起）**——ChatGPT 爆火后，团队在**生日周前三周**聚在一起开会决定入场，推出 Workers AI，把 GPU 加进全球网络，同样分布式贴近用户。
+**开场是倒叙。** 她引用 Kierkegaard：「生活只能向后理解，但必须向前度过」——整场演讲就是「向后看」解释 Cloudflare 如何一步步凑齐成为 neolab 的拼图。**四层积木按时间线叠加**：① **基础设施（2010）**——Cloudflare 以 CDN 起家，为了「尽可能快地服务用户」，数据中心遍布全球、贴近用户，这与计算集中在 US-East/US-West 的传统 hyperscaler 是完全不同的范式。② **Compute 原语（2017 起）**——Workers（serverless，毫秒级冷启动，对比当时租用整台 VM 的模式）、Durable Objects（有状态）、Containers（2025，补齐需要 VM 的工作负载）。③ **Storage 原语**——KV、R2 对象存储、D1 数据库，目标是让用户在 Cloudflare 上构建完整的有状态全栈应用。④ **模型（2023 起）**——ChatGPT 爆火后，团队在**生日周前三周**聚在一起开会决定入场，推出 Workers AI，把 GPU 加进全球网络，同样分布式贴近用户。
 
-**edge 的假设：不是错了，是早了。** Workers AI 的原始假设是：**模型会越来越小，网络延迟会越来越重要**，因此首发都是能塞进分布式小硬件的小模型。现实恰好相反——模型从 **7B**（当时的 frontier 规模）涨到 **3T 参数**，延迟的重要性被稀释。Cloudflare 的选择是 pivot：**2026 年 3 月**起以 serverless API 形式托管 Kimi、GLM、DeepSeek 等万亿参数大模型；Michelle 承认这在托管大模型的赛道上「入局很晚」，是权衡后的自觉决策——**大模型托管不符合分布式基础设施的故事，但符合开发者平台的叙事**。至此 agent cloud 的故事齐了：agent 跑在 Workers/Durable Objects 上（执行任务时唤醒、空闲时休眠），用 storage 原语读写数据，由大模型驱动。但「总感觉缺了一块」——**托管的大模型与 Workers AI 的设计初衷并不契合**。
+**edge 的假设：不是错了，是早了。** Workers AI 的原始假设是：**模型会越来越小，网络延迟会越来越重要**，因此首发都是能塞进分布式小硬件的小模型。现实恰好相反——模型从 **7B**（当时的 frontier 规模）涨到 **3T 参数**，延迟的重要性被稀释。Cloudflare 的选择是 pivot：**2026 年 3 月**起以 serverless API 形式托管 Kimi、GLM、DeepSeek 等万亿参数大模型。Michelle 承认这在托管大模型的赛道上「入局很晚」，是权衡后的自觉决策——**大模型托管不符合分布式基础设施的故事，但符合开发者平台的叙事**。至此 agent cloud 的故事齐了：agent 跑在 Workers/Durable Objects 上（执行任务时唤醒、空闲时休眠），用 storage 原语读写数据，由大模型驱动。但「总感觉缺了一块」——**托管的大模型与 Workers AI 的设计初衷并不契合**。
 
-**东风：Jev 与 System One 范式。** 她抛出中文典故「**万事俱备，只欠东风**」（官方英译 "everything is ready here, all that's missing"），并强调**你无法预测风从哪里来、又会如何变化**——风来时必须极快地反应。**2026 年 9 月 15 日**，**TypeSafe** 发布 **Jev**，提出 **System One** 模型概念：对比 autoregressive LLM（逐 token 生成、**计算量随长度二次方增长**、慢且贵），System One 只做**一次 forward pass** 就产出**可用于决策的结果**。时机恰到好处：大家已经开始受够 LLM 的成本、延迟，以及读 reasoning trace 时的血压升高。**System One 不是取代 LLM，而是把机械性工作从大模型手里接走**，两者 tandem 互补——而这正是 Workers AI 当年的 small & fast 假设：**「Cloudflare was not wrong here, we're just early. With these small and fast models, the network latency became important again.」**
+**东风：Jev 与 System One 范式。** 她抛出中文典故「**万事俱备，只欠东风**」（官方英译 "everything is ready here, all that's missing"），并强调**你无法预测风从哪里来、又会如何变化**——风来时必须极快地反应。**2026 年 9 月 15 日**，**TypeSafe** 发布 **Jev**，提出 **System One** 模型概念。对比 autoregressive LLM（逐 token 生成、**计算量随长度二次方增长**、慢且贵），System One 只做**一次 forward pass** 就产出**可用于决策的结果**。时机恰到好处：大家已经开始受够 LLM 的成本、延迟，以及读 reasoning trace 时的血压升高。**System One 不取代 LLM，它把机械性工作从大模型手里接走**，两者 tandem 互补——而这正是 Workers AI 当年的 small & fast 假设：**「Cloudflare was not wrong here, we're just early. With these small and fast models, the network latency became important again.」**
 
-**但 Jev 是闭源的**，Cloudflare 无法把它托管到自家基础设施上。于是决定自己造：**9 月 18 日**（Jev 发布仅 **3 天**后）开始实验，内部用**一周** deliberation 决定是否进入 neolab 这片全新领域（要不要设立这个预期？能不能兑现？），某个**周五晚上**拍板「let's just go for it」，**用一个周末 48 小时训出模型，下一周发布**——这就是 **clef**（decision model）。**clef 把决策权还给 agent**：不必让 LLM 推理几分钟才做一个决定，也不必 human-in-the-loop 被人的作息打断 24/7 运行的 agent——**在代码里程序化地做出决策**；更快更便宜，LLM 留给「meaningful work」，clef 负责 fast intuitive thinking。**3 周后**发布 **clairic**（extraction model）：同样是 System One 范式，专攻「真实世界不是完美 typed JSON」的问题——邮件、推文、Slack 消息、图片等非结构化输入进来，它 extract / compute / estimate / forecast 出值，返回**完美 typed 的 JSON** 供 agent 直接消费。典型 pipeline：**clairic 读非结构化文本 → clef 决定怎么处理 → 必要时才交给 LLM**。neolab 论点的收束：**「Being a neolab means that we can create what we are missing」**——当缺的那块拼图面临闭源或监管风险时，平台可以自己发明它，而不必受制于人。
+**但 Jev 是闭源的**，Cloudflare 无法把它托管到自家基础设施上。于是决定自己造：**9 月 18 日**（Jev 发布仅 **3 天**后）开始实验，内部用**一周** deliberation 决定是否进入 neolab 这片全新领域（要不要设立这个预期？能不能兑现？），某个**周五晚上**拍板「let's just go for it」，**用一个周末 48 小时训出模型，下一周发布**——这就是 **clef**（decision model）。**clef 把决策权还给 agent**：不必让 LLM 推理几分钟才做一个决定，也不必 human-in-the-loop 被人的作息打断 24/7 运行的 agent——**在代码里程序化地做出决策**。更快更便宜，LLM 留给「meaningful work」，clef 负责 fast intuitive thinking。**3 周后**发布 **clairic**（extraction model）：同样是 System One 范式，专攻「真实世界不是完美 typed JSON」的问题。邮件、推文、Slack 消息、图片等非结构化输入进来，它 extract / compute / estimate / forecast 出值，返回**完美 typed 的 JSON** 供 agent 直接消费。典型 pipeline：**clairic 读非结构化文本 → clef 决定怎么处理 → 必要时才交给 LLM**。neolab 论点的收束：**「Being a neolab means that we can create what we are missing」**——当缺的那块拼图面临闭源或监管风险时，平台可以自己发明它，而不必受制于人。
 
-**Live demo：CI triage agent 的 System One 改造。** 场景是 agent 排查挂掉的 CI build，**40 个工具**可用，跑在 Durable Objects 上。**传统做法**是 LLM ↔ tool call 循环（demo 里用 GLM 5.3），**5–6 个来回**，**每次都携带全部 40 个工具定义**，同样的输入反复送进 LLM，context 爆炸。**System One 增强版**：**clef flash 先剪枝工具列表（40 → 10）**；**clairic 不做长推理直接抽出 PR number**；用普通代码编排执行 API calls；**clairic 再从 300–600 行日志里精确定位错误消息和受影响的代码行**（而不是把日志全部粘给 LLM）；最后**只用一次** LLM call 做真正的决策与行动。离线跑的数字：**9.2s vs 17.2s（近 2 倍快）、LLM calls 从 6 降到 1、tokens 从 40k 降到 1.8k（省 94%）**，最终答案质量不变；成本方面官方只说 "Less expensive"、**未给出具体百分比**。Michelle 强调这是 augment——省下的时间和算力留给更重要的任务，还能支撑更高并发。其他用例：router（决策路由）、fraud/spam/phishing 判定、抽取网页与 support ticket 数据。
+**Live demo：CI triage agent 的 System One 改造。** 场景是 agent 排查挂掉的 CI build，**40 个工具**可用，跑在 Durable Objects 上。**传统做法**是 LLM ↔ tool call 循环（demo 里用 GLM 5.3），**5–6 个来回**，**每次都携带全部 40 个工具定义**，同样的输入反复送进 LLM，context 爆炸。**System One 增强版**：**clef flash 先剪枝工具列表（40 → 10）**；**clairic 不做长推理直接抽出 PR number**。用普通代码编排执行 API calls；**clairic 再从 300–600 行日志里精确定位错误消息和受影响的代码行**（而不是把日志全部粘给 LLM）；最后**只用一次** LLM call 做真正的决策与行动。离线跑的数字：**9.2s vs 17.2s（近 2 倍快）、LLM calls 从 6 降到 1、tokens 从 40k 降到 1.8k（省 94%）**，最终答案质量不变；成本方面官方只说 "Less expensive"、**未给出具体百分比**。Michelle 强调这是 augment——省下的时间和算力留给更重要的任务，还能支撑更高并发。其他用例：router（决策路由）、fraud/spam/phishing 判定、抽取网页与 support ticket 数据。
 
 **收尾：onwards。** 结尾把「backwards / forwards」收束为「**onwards**」：这个行业 things change on a whim，假设错了就 pivot 去托管大模型，东风来了就 pivot 成 neolab——**比向后复盘更重要的是保持 reactive**。
 
@@ -230,9 +230,9 @@ print("      两者的总账才划算——替代是错的分工，tandem 才是
 
 **第一，调用次数差 500 倍。** 自回归逐 token 生成 500 个 token = **500 次** forward pass（每步只前进 1 个 token）；System One = **1 次**。
 
-**第二，注意力总量差 250 倍。** 自回归第 i 步都要对前 i 个 token 做 attention，总计 1+2+…+500 = **125,250**（token-平方单位）；System One 一次算完 = **500**。**判据：「一次 forward pass」的收益 = O(N) 的调用次数减少 + O(N²) 的注意力减少**——N 越大两项都越值钱，**这不是「小优化」，是量级差**。
+**第二，注意力总量差 250 倍。** 自回归第 i 步都要对前 i 个 token 做 attention，总计 1+2+…+500 = **125,250**（token-平方单位）；System One 一次算完 = **500**。**判据：一次 forward pass 把 O(N) 次调用和 O(N²) 的注意力一次算完**——N 越大两项都越值钱，**这不是「小优化」，是量级差**。
 
-**第三，但它只适合「答案空间小」的任务。** 决策（选哪个工具，可选约 8 个）、判定（欺诈/垃圾/钓鱼，2 个）、抽取（PR 号，1 个；typed JSON 字段，约 20 个）——**一次 forward pass 够**；而生成一段 500 token 的散文（约 10,000 种可能）**不够**，因为需要保留逐 token 的过程。**判据：判据不是「任务简不简单」，是「答案空间小不小」**——这正是 clef（决策）与 clairic（抽取）都是 System One 的原因。
+**第三，但它只适合「答案空间小」的任务。** 决策（选哪个工具，可选约 8 个）、判定（欺诈/垃圾/钓鱼，2 个）、抽取（PR 号，1 个；typed JSON 字段，约 20 个）——**一次 forward pass 够**。而生成一段 500 token 的散文（约 10,000 种可能）**不够**，因为需要保留逐 token 的过程。**判据：不是「任务简不简单」，是「答案空间小不小」**——这正是 clef（决策）与 clairic（抽取）都是 System One 的原因。
 
 **第四，这也解释了它们为什么与 LLM tandem 而不是替代 LLM。** 官方 pipeline 是「clairic 读非结构化文本 → clef 决定怎么处理 → 必要时才交给 LLM」。**判据：把「答案空间大」的那部分留给 LLM、把「答案空间小」的那部分前置，总账才划算**——替代是错的分工，tandem 才是。
 
@@ -358,11 +358,11 @@ print("      **瓶颈在「要不要做」的 7 天和「从决定到动手」�
 
 **「一次 forward pass」到底快在哪？** 两处：**调用次数**从 500 次（逐 token）降到 1 次；**注意力总量**从 1+2+…+500 = 125,250 降到 500——**差 250 倍**。**判据：O(N) 的调用减少 + O(N²) 的注意力减少，N 越大越值钱。**
 
-**什么任务适合 System One？** **判据不是「任务简不简单」，是「答案空间小不小」**：选工具（可选约 8 个）、判欺诈（2 个）、抽 PR 号（1 个）、抽 typed JSON 字段（约 20 个）——一次 forward pass 就够；而写一段 500 token 的散文（约 10,000 种可能）需要保留逐 token 的过程，**一次 forward pass 出不来**。**判据：这也是它与 LLM 是 tandem 而不是替代的原因。**
+**什么任务适合 System One？** **判据不是「任务简不简单」，是「答案空间小不小」**：选工具（可选约 8 个）、判欺诈（2 个）、抽 PR 号（1 个）、抽 typed JSON 字段（约 20 个）——一次 forward pass 就够。而写一段 500 token 的散文（约 10,000 种可能）需要保留逐 token 的过程，**一次 forward pass 出不来**。**判据：这也是它与 LLM 是 tandem 而不是替代的原因。**
 
 **Cloudflare 为什么要自己训模型？** 直接动因是 **Jev 闭源**（官方原话 "But Jev was close source"），无法托管到自家基础设施上；更根本的理由是 neolab 的定义性能力——「**我们不受限于此**：如果因为闭源或监管风险缺某个模型，我们可以自己创造」。**判据：平台自主权的价值，体现在「缺的那块拼图能不能自己补」。**
 
-**从「决定入场」到「自有模型上线」花了多久？** 按官方时间点拆：**信号到启动 3 天**（9/15 TypeSafe 发布 Jev，9/18 开始实验）+ **启动到上线 16 天**（deliberation 7 天 + 周末训练 2 天 + 下一周发布 7 天）= **19 天（约 2.7 周）**；之后 clef → clairic 再 **21 天**，**三周内共 4 个模型**。**判据：deliberation 占 44%、训练只占 12%——不可逆的决定也要有硬上限。**
+**从「决定入场」到「自有模型上线」花了多久？** 按官方时间点拆：**信号到启动 3 天**（9/15 TypeSafe 发布 Jev，9/18 开始实验）+ **启动到上线 16 天**（deliberation 7 天 + 周末训练 2 天 + 下一周发布 7 天）= **19 天（约 2.7 周）**。之后 clef → clairic 再 **21 天**，**三周内共 4 个模型**。**判据：deliberation 占 44%、训练只占 12%——不可逆的决定也要有硬上限。**
 
 **为什么说「万事俱备，只欠东风」？** 官方英文只写 "which means **everything is ready here, all that's missing**"；「只欠东风」是据官方中文稿「东风来了」还原的**意译**。它的落点在后半句：**「你无法预测风从哪里来、又会如何变化」**——所以只能保持 reactive（讲者收尾用的词是 **onwards**）。**判据：不可预测性 + 快速反应，这正是 3 天启动、3 周上线的节奏来源。**
 

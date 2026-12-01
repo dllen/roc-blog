@@ -178,7 +178,7 @@ mask 是一个沿对角线滑动的带状区域。非零位置密度随 `s` 增�
 
 **为什么这有效**：滑窗把历史 token 全部丢掉，softmax 只能在小窗口内重新分配概率，注意力分布被迫剧变；而加上 sink 之后，模型保住了「开头那几个 token 承接注意力」这个已经学到的模式，精度损失大幅减小。
 
-论文还提到一个额外发现：在预训练时就加入一个专门的 placeholder token 作为 sink，能进一步改善流式部署的效果。
+论文还提到一个额外发现：在预训练时就加入一个专门的 placeholder token 作为 sink，模型在流式部署时不必临时重学一套注意力分配。
 
 **静态模式的共同局限**：固定的模式无法适应文本生成中变化的关键 token。真实注意力热力图上亮起的少数行往往不遵循任何固定窗口规则，静态规则注定会漏掉它们。
 
@@ -188,9 +188,9 @@ mask 是一个沿对角线滑动的带状区域。非零位置密度随 `s` 增�
 
 ### MInference：识别注意力矩阵的三种形状
 
-[MInference](https://arxiv.org/abs/2407.02490)（NeurIPS 2024 Spotlight）通过观察长上下文注意力矩阵，总结出三种常见模式——**A-Like（因果三角形）、Vertical-Structured（垂直条状）、Block-Sparse（局部块状）**——然后用一个轻量分类器按输入为每个 head 选定最合适的模式，推理时动态构建稀疏索引。
+[MInference](https://arxiv.org/abs/2407.02490)（NeurIPS 2024 Spotlight）通过观察长上下文注意力矩阵，总结出三种常见模式——**A-Like（因果三角形）、Vertical-Structured（垂直条状）、Block-Sparse（局部块状）**。然后用一个轻量分类器按输入为每个 head 选定最合适的模式，推理时动态构建稀疏索引。
 
-论文报告的数据：8B 模型处理 100 万 token 的 prompt，在单张 A100 上 prefill 需要 **30 分钟**；MInference 把 prefill 延迟降低最多 **10 倍**，且**无需修改预训练设置或额外微调**，可直接套用到已有模型（包括 LLaMA-3-1M、GLM4-1M、Yi-200K、Phi-3-128K、Qwen2-128K）。
+论文报告的数据：8B 模型处理 100 万 token 的 prompt，在单张 A100 上 prefill 需要 **30 分钟**。MInference 把 prefill 延迟降低最多 **10 倍**，且**无需修改预训练设置或额外微调**，可直接套用到已有模型（包括 LLaMA-3-1M、GLM4-1M、Yi-200K、Phi-3-128K、Qwen2-128K）。
 
 注意它明确针对的是 **prefill** 阶段——这也符合上一节的结论：prefill 才是平方项占主导的地方。
 

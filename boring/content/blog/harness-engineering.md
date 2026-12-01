@@ -3,7 +3,7 @@ title: "Harness Engineering：让 AI 编码智能体“能用、可控、可维�
 date: "2026-03-11"
 update_date: "2026-03-11"
 description: "从 OpenAI Codex 与 LangChain 的实践出发，系统化理解 Harness Engineering 的核心要素：上下文、约束、反馈与熵管理。"
-tldr: "Harness engineering 不是“更会写提示词”，而是用文档、工具、约束、测试与反馈回路，把智能体的能力稳定地“落到工程系统里”。"
+tldr: "Harness engineering 用文档、工具、约束、测试与反馈回路，把智能体的能力稳定地“落到工程系统里”，而不只是“更会写提示词”。"
 taxonomies:
   tags: ["AI", "LLM", "Agent", "Harness Engineering", "Codex", "LangChain"]
 keywords: ["Harness", "Engineering", "AI", "LLM", "Agent", "Harness Engineering", "Codex", "LangChain"]

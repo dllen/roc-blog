@@ -8,7 +8,7 @@ taxonomies:
   tags: ["AI 工程", "Agent", "技术深度", "面试笔记"]
 ---
 
-Agent 的三笔账？工具能放多少个、任务要多少步、反思划不划算。我的面试答案笔记《04 AI Agent》里有 20 道题（什么是 Agent、Harness Engineering、ReAct、Plan-and-Execute、function calling、结构化输出、工具设计、单/多 agent、MCP、SubAgents、记忆、agent loop、反思、上下文工程与压缩、评测、agent 安全），答案都写得很完整，但三笔「各是多少」是定性的。这篇把它们算出来。
+Agent 的三笔账？工具能放多少个、任务要多少步、反思划不划算。我的面试答案笔记《04 AI Agent》里有 20 道题：什么是 Agent、Harness Engineering、ReAct、Plan-and-Execute、function calling、结构化输出、工具设计、单/多 agent、MCP、SubAgents、记忆、agent loop。还有上下文工程与压缩、评测、agent 安全。答案都写得很完整，但三笔「各是多少」是定性的。这篇把它们算出来。
 
 ## 数据口径与边界
 
@@ -19,11 +19,11 @@ Agent 的三笔账？工具能放多少个、任务要多少步、反思划不�
 
 ## 一、笔记的骨架：三个机制
 
-**Q8 工具设计**：原则是「少而精、原子化、描述清晰、可恢复、有错误反馈」；五条具体规则——**描述即 Prompt**（模型靠 description 判断何时调用，所以要写明何时该用、何时不该用、参数含义、副作用）、原子化（别做 `do_everything(query, action, ...)`）、参数 schema 严格（JSON Schema 必填项、最小长度、枚举值写全）、错误返回结构化（`{"error": ..., "suggestion": ...}` 而不是抛异常）、幂等优先。
+**Q8 工具设计**：原则是「少而精、原子化、描述清晰、可恢复、有错误反馈」；五条具体规则。**描述即 Prompt**（模型靠 description 判断何时调用，所以要写明何时该用、何时不该用、参数含义、副作用）。原子化（别做 `do_everything(query, action, ...)`）、参数 schema 严格（JSON Schema 必填项、最小长度、枚举值写全）。错误返回结构化（`{"error": ..., "suggestion": ...}` 而不是抛异常）、幂等优先。
 
-**Q4/Q5 两种范式**：**ReAct** 把思考与行动交错——Thought（自然语言推理）→ Action（工具调用）→ Observation（工具返回拼回 prompt 继续）；**Plan-and-Execute** 拆成 Planner（一次性产出完整计划）与 Executor（逐步执行子任务）。笔记的对比表里有一行「Token 消耗：ReAct 高（逐步推理）vs Plan-and-Execute 较低（计划可缓存复用）」，还有「失败处理：局部重试 vs 重新激活 Planner」。
+**Q4/Q5 两种范式**：**ReAct** 把思考与行动交错——Thought（自然语言推理）→ Action（工具调用）→ Observation（工具返回拼回 prompt 继续）。**Plan-and-Execute** 拆成 Planner（一次性产出完整计划）与 Executor（逐步执行子任务）。笔记的对比表里有一行「Token 消耗：ReAct 高（逐步推理）vs Plan-and-Execute 较低（计划可缓存复用）」，还有「失败处理：局部重试 vs 重新激活 Planner」。
 
-**Q16 反思**：把「做」与「评」拆成两个阶段，三种范式——**Self-Reflection**（同一个 LLM 被要求「请检查你的答案有没有错」）、**External Critic / Reward Model**、**Multi-Agent Debate**（两个 Agent 各给方案、互相挑刺、最后合并或仲裁）；典型循环是 Generate → Critique → Refine → 重新评估（是则再循环）。
+**Q16 反思**：把「做」与「评」拆成两个阶段，三种范式：**Self-Reflection**（同一个 LLM 被要求「请检查你的答案有没有错」）、**External Critic / Reward Model**、**Multi-Agent Debate**。三个 Agent 各给方案、互相挑刺、最后合并或仲裁。典型循环是 Generate → Critique → Refine → 重新评估（是则再循环）。
 
 ## 二、增量一：工具数量是一笔双重税
 

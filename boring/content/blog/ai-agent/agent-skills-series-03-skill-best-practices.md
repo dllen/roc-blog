@@ -66,7 +66,7 @@ description: Test-driven development. Use when the user wants to build features 
 
 **Productivity（人面向）**：人面向的工作流，非代码。这一层是给人自己用的——那些帮个人省事、但不直接产出代码的工作流。
 
-**Reference（可复用底层）**：其他 skill 调用/引用的可复用底层。它不是一条独立的流程，而是被别的 skill 引用的一块「公共积木」——比如「怎么读 CONTEXT.md」「怎么写一条好测试」这类底层知识。
+**Reference（可复用底层）**：其他 skill 调用/引用的可复用底层。它是被别的 skill 引用的一块「公共积木」，不是一条独立的流程——比如「怎么读 CONTEXT.md」「怎么写一条好测试」这类底层知识。
 
 这六层不是并列的六堆文件，它们之间有明确的主从关系。一句话概括：**主线是脊椎，Shaping/Upkeep 喂养它，Reference 是共享层。**
 
@@ -86,7 +86,7 @@ description: Test-driven development. Use when the user wants to build features 
 
 **verb-first（动词开头）**：`/grill-me`、`/wait-what`。名字以动词开头，表示「这是一个动作 / 一条命令」——你调用它，是让它去干一件事。动词开头读起来像一句祈使句，Agent 和人都能立刻明白「这是在发起一个动作」。
 
-**noun-phrase（名词短语）**：`/domain-model`。名字是个名词短语，表示「这是一块知识 / 一个参考」——它不是让你「做」什么，而是提供一个可以查阅、可以引用的东西。名词开头读起来像一本书的标题，暗示「这是资料，不是动作」。
+**noun-phrase（名词短语）**：`/domain-model`。名字是个名词短语，表示「这是一块知识 / 一个参考」——它提供的是可以查阅、可以引用的东西。名词开头读起来像一本书的标题，暗示「这是资料，不是动作」。
 
 这两种命名不是随意的，它们和分层架构是对应的：verb-first 的 skill 往往属于 Main Flow、Shaping、Upkeep 这些「做事」的层；noun-phrase 的 skill 往往属于 Reference 这一「共享底层」。名字本身就在告诉你它属于哪一类。
 
@@ -120,7 +120,7 @@ description: Test-driven development. Use when the user wants to build features 
 
 这条克制还有一个硬理由：**token 优化是内建考量，不是偶然。** 每个 skill 在被触发时都会被读进上下文，而上下文是要花钱、要占窗口的。作者在迭代这套 skill 时，光 v1.0 一个版本就砍掉了 63% 的 token——是从一开始就把 token 当作设计约束：每一个字都要占上下文窗口，所以多写一句，就多一分不该付的成本。**篇幅不是美德，精确才是。**
 
-所以「skill 不必长」不是一句安慰话，而是一条硬规则：写 skill 时，每多写一句，就问自己一句「这一句，Agent 在真正干活时用得着吗？」用得着就留，用不着就删。skill 的终极形态，是「把话说得最少、把路指得最准」。
+所以「skill 不必长」是一条硬规则：写 skill 时，每多写一句，就问自己一句「这一句，Agent 在真正干活时用得着吗？」用得着就留，用不着就删。skill 的终极形态，是「把话说得最少、把路指得最准」。
 
 ---
 
