@@ -1,7 +1,7 @@
 ---
 title: "Redis 源码阅读：21. Sentinel (哨兵模式)"
 date: 2026-01-11T19:00:00+08:00
-description: "Sentinel 如何实现自动故障转移？主观下线与客观下线的区别，Raft 算法在 Leader 选举中的应用。"
+description: "Sentinel 如何实现自动故障转移？主观下线与客观下线的判定区别，Leader 选举为什么能借用 Raft，以及从选新主、升级、通知到重配置的完整恢复顺序，附源码入口与关键配置项说明。"
 taxonomies:
   tags: [Redis, Source Code, Distributed, Sentinel, HA]
 weight: 21
@@ -36,3 +36,5 @@ Leader Sentinel 负责执行 Failover：
 3.  **通知**：通过 Pub/Sub 通知客户端新 Master 的地址。
 4.  **重配置**：向其他 Slave 发送 `SLAVEOF new_master_ip`，让它们复制新 Master。
 5.  **老主归队**：当旧 Master 恢复上线时，让它成为新 Master 的 Slave。
+
+本章只讲状态机与切换流程；其余模块的入口见 [Redis 源码地图](../01-redis-source-code-map/)，全系列的章节顺序见 [源码阅读总览](../00-redis-source-code-outline/)。配置项与运维细节以 [Redis 官方 Sentinel 文档](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/) 为准。

@@ -928,3 +928,6 @@ ALTER TABLE cache SET (autovacuum_vacuum_scale_factor = 0.1);
 - 单次操作确实慢了一点点（0.1–1ms），但整体延迟往往更低
 
 如果你的系统已经在用 PostgreSQL，而 Redis 只承担缓存、Pub/Sub 或轻量队列这类职责，那么非常值得认真评估：**是否真的需要再多养一套 Redis 基础设施？** 在很多场景下，PostgreSQL 这套「一站式方案」已经足够好，并且会让你的系统在一致性、可观测性和可维护性上都更容易掌控。
+
+**延伸对照**：文中用的三样东西官方文档都写得很细——[UNLOGGED 表](https://www.postgresql.org/docs/current/sql-createtable.html)、[LISTEN/NOTIFY](https://www.postgresql.org/docs/current/sql-notify.html)、[FOR UPDATE SKIP LOCKED](https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE)。反方向的取舍可以看[Valkey 与 Redis 的技术对比](/blog/valkey-vs-redis-technical-comparison/)，以及[Redis Cluster 的分片设计](/blog/redis/22-cluster/)。
+

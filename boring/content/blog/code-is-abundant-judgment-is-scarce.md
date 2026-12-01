@@ -2,15 +2,15 @@
 title = "当代码不再值钱：从 Linus 到 LLM，一个行业信条的两次反转"
 date = 2026-08-11
 description = "沿着 Linus Torvalds 的 \"Talk is cheap. Show me the code\" 到 Andres Parra 的回响，再到 Kailash Nadh 的 \"Code is cheap. Show me the talk\"。文章论证在 LLM 时代，判断力比写代码本身更稀缺。"
+tldr = "代码变廉价，不等于写代码的人变廉价：LLM 拉平了「写出任何代码」的底线，却把「写出对的代码」的门槛抬高了。"
 [taxonomies]
 tags = ["LLM", "软件工程", "技术思考", "AI"]
 [extra]
 update_date = 2026-08-11
-tldr = "沿着 Linus Torvalds 的 \"Talk is cheap. Show me the code\" 到 Andres Parra 的回响，再到 Kailash Nadh 的 \"Code is cheap. Show me the talk\"。文章论证在 LLM 时代，判断力比写代码本身更稀缺。"
 keywords = ["当代码不再值钱", "Linus", "LLM", "一个行业信条的两次反转", "软件工程", "技术思考", "AI"]
 +++
 
-2026 年，一个中国后端工程师的日常大概是这样的：上午用 Cursor 搭完一个部门内部工具的完整后台——CRUD 接口、权限校验、Dockerfile 打包、甚至 Github Actions 一键生成。下午参加需求评审，发现产品经理想做的功能去年其实做过一次，相关代码散落在三个微服务里，没人记得为什么这么设计，负责那段代码的同事半年前转岗了。
+2026 年，一个中国后端工程师的日常大概是这样的：上午用 Cursor 搭完一个部门内部工具的完整后台——CRUD 接口、权限校验、Dockerfile 打包、甚至 Github Actions 一键生成。下午参加需求评审，发现产品经理想做的功能去年其实做过一次，相关代码散落在三个微服务里，没人记得为什么这么设计，负责那段代码的同事半年前转岗了。这就是「当代码不再值钱」在一个普通工作日里的具体形状：写新代码的门槛塌了，读懂旧代码的门槛还在。
 
 代码从来没有这么好写过，也从来没有这么不值钱过。
 
@@ -196,3 +196,5 @@ LLM 做的事情，是在这个翻译链条的最末端——从设计到代码�
 ---
 
 *本文受到 Kailash Nadh《[Code is cheap. Show me the talk.](https://nadh.in/blog/code-is-cheap/)》(2026) 的启发。核心论点递进自它和 Andres Parra《[Talk is cheap. Show me the code.](https://www.byandrev.dev/posts/talk-is-cheap-show-me-the-code)》(2025) 两篇文章之上。推荐阅读原文。*
+
+*同一主题的延伸：[AI 时代的软件工程](/blog/ai-era-software-engineering/) 讲工具变了之后流程怎么变，[软件工程史与它的教训](/blog/software-engineering-history-and-its-lessons/) 讲这类「行业信条反转」在历史上出现过几次。*

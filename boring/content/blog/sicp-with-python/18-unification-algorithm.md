@@ -5,7 +5,7 @@ draft: false
 taxonomies:
   tags: ["Logic Programming", "Unification", "Pattern Matching", "Algorithm", "SICP"]
 categories: ["SICP-Python"]
-description: "SICP 4.5 核心内容：深入逻辑编程的底层机制——Unification 算法。了解解释器如何通过模式匹配和递归搜索来证明查询。"
+description: "SICP 4.5 核心内容：深入逻辑编程的底层机制——Unification 算法，看解释器如何用模式匹配、环境绑定与递归深度优先搜索证明一条查询，并区分 Unification 与 Search 的分工。"
 tldr: "SICP 4.5 核心内容：深入逻辑编程的底层机制——Unification 算法。了解解释器如何通过模式匹配和递归搜索来证明查询。"
 keywords: ["18.", "Unification", "算法", "逻辑编程的引擎", "Logic Programming", "Pattern Matching", "Algorithm", "SICP"]
 ---
@@ -113,3 +113,5 @@ def unify(e, f, env):
 ---
 *参考链接：*
 *   [Composing Programs 4.5 Unification](https://www.composingprograms.com/pages/45-unification.html)
+*   [函数式编程工具箱的边界](/blog/functional-programming-toolbox-boundaries/)
+*   [纯函数与副作用探针](/blog/pure-functions-and-side-effects-probe/)

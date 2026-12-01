@@ -2,7 +2,7 @@
 title: "OpenClaw：开启 AI Agent 时代的超级个体与变现思考"
 date: 2026-02-27T10:00:00+08:00
 update_date: 2026-02-27T10:00:00+08:00
-description: "深入解析 OpenClaw 的核心技术特性，探讨其在 AI Agent 时代的变现模式与超级个体的崛起。"
+description: "OpenClaw 是开源、支持 MCP 的本地 AI Agent 框架：解析它的 Agentic Workflow 与本地优先设计，以及技能包、代运营、定制 Agent 几条变现路径。"
 taxonomies:
   tags: [OpenClaw, AI Agent, MCP, Monetization, Super Individual]
 tldr: "深入解析 OpenClaw 的核心技术特性，探讨其在 AI Agent 时代的变现模式与超级个体的崛起。"
@@ -29,7 +29,7 @@ OpenClaw 的强大之处在于其将自然语言指令转化为可执行步骤�
 这种从“意图”到“行动”的转化，是 AI Agent 的核心竞争力。
 
 ### 2. MCP (Model Context Protocol) 支持
-MCP 是近期 AI 领域的一个重要协议，旨在标准化模型与上下文（Context）之间的交互。OpenClaw 通过支持 MCP，能够更灵活地接入各种数据源和工具。这意味着开发者可以轻松编写插件，让 OpenClaw 读取 Notion 笔记、操作 GitHub 仓库，甚至控制智能家居设备。
+MCP 是近期 AI 领域的一个重要协议，旨在标准化模型与上下文（Context）之间的交互。协议本身的定义和 SDK 见 [Model Context Protocol 官网](https://modelcontextprotocol.io/)。OpenClaw 通过支持 MCP，能够更灵活地接入各种数据源和工具。这意味着开发者可以轻松编写插件，让 OpenClaw 读取 Notion 笔记、操作 GitHub 仓库，甚至控制智能家居设备。
 
 ### 3. 本地优先与隐私安全
 在数据隐私日益受到关注的今天，OpenClaw 的本地化特性显得尤为重要。所有敏感数据（如个人文档、密钥、通讯录）都无需上传云端，完全在本地处理。这不仅保障了隐私，也避免了网络延迟带来的性能瓶颈。
@@ -56,6 +56,6 @@ OpenClaw 的兴起，预示着软件交互范式的变革。未来，我们可�
 
 这也对传统的 SaaS 模式提出了挑战：当 AI Agent 可以直接与数据库或 API 交互时，繁琐的前端界面是否还有存在的必要？
 
-对于个人而言，掌握 OpenClaw 及其背后的 Agent 逻辑，不仅是学习一个新工具，更是为即将到来的“AI 原生经济”储备核心竞争力。
+对于个人而言，掌握 OpenClaw 及其背后的 Agent 逻辑，不仅是学习一个新工具，更是为即将到来的“AI 原生经济”储备核心竞争力。真要把它用起来，记忆与上下文的取舍可以看 [Agent 记忆系统的取舍](/blog/agent-memory-systems-decision-guide/)；多 Agent 分工的配置见 [多 Agent 团队的 System Prompt 设计](/blog/multi-agent-team-system-prompts/)。
 
 > **注**：OpenClaw 作为一个强大的工具，其使用需遵守相关法律法规。技术本身中立，但使用者的意图决定了其价值。建议在合法合规的前提下探索其潜力。

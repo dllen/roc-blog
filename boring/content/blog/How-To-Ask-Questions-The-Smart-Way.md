@@ -2,7 +2,7 @@
 title: "How To Ask Questions The Smart Way"
 date: 2023-11-11T09:01:58+05:30
 update_date: 2023-11-11T09:01:58+05:30
-description: "How To Ask Questions The Smart Way 《提问的智慧》中文版"
+description: "《提问的智慧》中文全译：为什么先自己查文档和搜索、提问前该做哪些功课、怎样把问题写到让人愿意回答，以及「没被回答」多半是问题本身的错，附提问前的自查清单，以及发起提问时的用词建议。"
 taxonomies:
   tags: [认知升级]
 tldr: "How To Ask Questions The Smart Way 《提问的智慧》中文版"
@@ -684,3 +684,6 @@ Thyrsus Enterprises
 ### 鸣谢 {#鸣谢}
 
 伊夫林.米切尔（Evelyn Mitchell）贡献了一些愚蠢问题例子并启发了编写`如何更好地回答问题`这一节，米哈伊尔.罗门迪克（Mikhail Ramendik）贡献了一些特别有价值的建议和改进。
+
+---
+**相关阅读**：[提问教练：用结构化提问打造强韧决策力](/blog/prompt/iwen-jiaolian/) · [向经典致敬：用大师的提问艺术驯服大模型](/blog/efficient-llm-dialogue-with-classic-books/)

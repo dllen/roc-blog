@@ -1,7 +1,7 @@
 ---
 title: "HBase 源码阅读：07. Meta 表管理"
 date: 2026-01-12T10:00:00+08:00
-description: "HBase Meta 表源码解析：hbase:meta 表结构、Region 位置信息的存储与读取、客户端 Meta Cache 与服务器端协同。"
+description: "HBase Meta 表源码解析：hbase:meta 的 RowKey 组成与 info 列族结构、客户端三层定位 Region 的流程、MetaCache 失效后的重查，以及 Master 侧怎么维护这张表。"
 taxonomies:
   tags: [HBase, Source Code, Meta Table, Catalog]
 weight: 7
@@ -9,7 +9,7 @@ tldr: "表是 HBase 中最重要的一张系统表，它存储了集群中所有
 keywords: ["HBase", "源码阅读", "07.", "Meta", "表管理", "Source Code", "Meta Table", "Catalog"]
 ---
 
-`hbase:meta` 表是 HBase 中最重要的一张系统表，它存储了集群中所有用户表的 Region 路由信息。
+在 HBase 源码里，`hbase:meta` 表是最重要的一张系统表，它存储了集群中所有用户表的 Region 路由信息。
 
 ## 1. Meta 表结构
 
@@ -44,5 +44,9 @@ Meta 表的数据由 Master 的 `AssignmentManager` 维护。
 *   当 Region Open 成功后，更新 Meta 表中的 server 字段。
 *   当 Region Split 时，插入新的子 Region 信息，并标记父 Region 为 Offline。
 
+这张内置表的完整定义与运维说明见 [HBase 官方参考手册](https://hbase.apache.org/book.html)。
+
 ---
 **Next**: [HBase 源码阅读：08. 读流程详解 (Read Path)](../08-read-path/)
+
+相关章节：[HBase 的三笔账：读放大、GC 与 compaction](/blog/hbase-compaction-read-write-amplification-gc-computed/) · [日志系统里的 HBase：Filebeat + Kafka + Flink 那条链路](/blog/log-system-filebeat-kafka-flink-es-clickhouse-hbase/)

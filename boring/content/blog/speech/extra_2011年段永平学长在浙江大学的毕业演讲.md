@@ -1,7 +1,8 @@
 +++
 title = "2011年段永平学长在浙江大学的毕业演讲"
 date = 2011-01-01
-description = "2011 年段永平浙大毕业演讲：谈做对的事、把事做对、stop doing list 与人生阶段的优先级排序。"
+description = "2011 年段永平在浙江大学给毕业生的演讲：做对的事、把事做对与 stop doing list 的取舍，以及为什么最基本的还是做一个正直、坦然的人，全文按三个问题分节。"
+tldr = "段永平给毕业生的三点：胸无「大」志地做喜欢的事、有所不为（知道是错的事就别做，做错了马上改）、以及最基本的做个正直的人。"
 [extra]
 original_url = "https://github.com/roc-blog/buffett-chinese/blob/main/extra_2011年段永平学长在浙江大学的毕业演讲.md"
 tldr = "2011 年段永平学长在浙江大学的毕业演讲 Q: 演讲全文：？"
@@ -34,3 +35,7 @@ keywords = ["2011年段永平学长在浙江大学的毕业演讲"]
 （完）
 
 [Source](https://xueqiu.com/2740739644/172834396)
+
+---
+
+**相关阅读**：[段永平论快乐人生](/blog/speech/extra-duan-yong-ping-lun-kuai-le-ren-sheng/) ・ [演讲与访谈合集](/blog/speech/)

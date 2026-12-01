@@ -1,17 +1,17 @@
 ---
 title: "Wireshark 深度解析：macOS 网络抓包与分析实战指南（含案例与过滤器）"
 date: "2025-11-13"
-description: "从核心功能到实战案例，全面掌握在 macOS 上使用 Wireshark 的抓包、过滤与分析工作流；附高级过滤器示例与参考链接。"
+description: "从核心功能到实战案例，全面掌握在 macOS 上用 Wireshark 抓包、过滤与分析的工作流：安装与权限、常用捕获与显示过滤器、会话与 I/O 图表，附真实案例与参考链接。"
 taxonomies:
   tags: [网络, Wireshark, macOS, 抓包, 分析]
 extra:
   reading_time: 16
 update_date: "2025-11-13"
-tldr: "从核心功能到实战案例，全面掌握在 macOS 上使用 Wireshark 的抓包、过滤与分析工作流；附高级过滤器示例与参考链接。"
+tldr: "抓包只是第一步：先用 BPF 捕获过滤器把量降下来，再用显示过滤器与会话统计定位问题流，最后用 I/O 图表确认带宽与重传。"
 keywords: ["Wireshark", "深度解析", "macOS", "网络抓包与分析实战指南", "含案例与过滤器", "网络", "抓包", "分析"]
 ---
 
-### 概览
+### Wireshark 概览
 
 Wireshark 是一款跨平台的网络协议分析器，用于捕获和解析网络数据包。在 macOS 环境中，它通过底层的 `dumpcap` 组件负责数据抓取，Wireshark GUI/TShark 负责展示与分析。本指南提炼自项目内部教程并结合官方文档，围绕“抓包设置—过滤配置—分析工作流—实战案例”构建一套可落地的方法论，面向初学者与资深工程师均可读。
 
@@ -193,6 +193,7 @@ tshark -r trace.pcapng -q -z conv,tcp
 - 无法抓包：检查 `dumpcap` 权限与接口可见性；尝试管理员运行以验证路径问题。
 - 接口不可见：在 Wi-Fi/VPN 下确认接口名（`en0/en1` 等），使用 `networksetup -listallhardwareports`。
 - 文件损坏：用 `capinfos` 检查并用 `tshark -r bad.pcapng -w fixed.pcapng` 重新导出。
+- 抓到的结论要在主机侧落地：流量整形与丢包策略见 [Linux iptables、ipset 与 tc 的综合实践](/blog/linux-iptables-ipset-tc-integrated-practice/)。
 
 ### 引用与参考
 
@@ -201,6 +202,8 @@ tshark -r trace.pcapng -q -z conv,tcp
 - [二进制打包与权限原则（官方文档）](https://www.wireshark.org/docs/wsdg_html_chunked/ChSrcBinary.html)
 - [显示过滤器参考（手册）](https://www.wireshark.org/docs/man-pages/wireshark-filter.html)
 - [捕获过滤器说明（Wiki）](https://wiki.wireshark.org/CaptureFilters)
+
+站内延伸：[Docker 不同网络模式下的 iptables 配置](/blog/docker-networking-iptables/) 讲清容器流量在宿主机上的转发路径，抓包时能对上号。
 
 > 注：本文技术内容提炼自内部教程文件 `.trae/documents/Wireshark_Mac_Tutorial.md` 并补充官方参考。涉及权限设置请严格遵守最小权限与安全最佳实践。
 

@@ -2,13 +2,12 @@
 title: "Elasticsearch 磁盘使用优化实践"
 date: 2024-09-19T12:00:00+08:00
 update_date: 2024-09-19T12:00:00+08:00
-description: "从索引、映射、生命周期与归档等方面系统化降低磁盘占用，兼顾性能与可靠性。"
+description: "Elasticsearch 磁盘使用优化实践：从索引压缩、映射字段减负、分片与副本结构，到 ILM 生命周期、段合并与快照归档，逐项给出配置示例与风险权衡，可照单执行再按需裁剪。"
 taxonomies:
   tags: [Elasticsearch, 性能优化, 存储]
-tldr: "从索引、映射、生命周期与归档等方面系统化降低磁盘占用，兼顾性能与可靠性。"
+tldr: "磁盘占用的主因是重复存储与结构性开销：先用 best_compression、字段级减负与小分片治理压掉冗余，再用 ILM 与快照把冷数据挪走。"
 keywords: ["Elasticsearch", "磁盘使用优化实践", "性能优化", "存储"]
 ---
-
 ## 背景与目标
 
 - 背景：随着数据规模增长与保留期延长，Elasticsearch 的段文件、复制、存储字段与快照会快速膨胀。
@@ -17,6 +16,8 @@ keywords: ["Elasticsearch", "磁盘使用优化实践", "性能优化", "存储"
 参考：
 - [Tune for disk usage（Elasticsearch 6.8 指南）](https://www.elastic.co/guide/en/elasticsearch/reference/6.8/tune-for-disk-usage.html)
 - [Optimize disk usage（Elastic Docs）](https://www.elastic.co/docs/deploy-manage/production-guidance/optimize-performance/disk-usage)
+
+站内延伸：[Elasticsearch 索引性能优化实践](/blog/es-index-speed/) 讲写入侧的取舍；日志类集群的分层存储可以配合 [Filebeat + Kafka + Flink + ES 那条链路](/blog/log-system-filebeat-kafka-flink-es-clickhouse-hbase/) 一起看。
 
 ## 一页清单（Quick Wins）
 

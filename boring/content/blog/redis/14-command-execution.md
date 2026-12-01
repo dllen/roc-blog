@@ -1,11 +1,11 @@
 ---
 title: "Redis 源码阅读：14. 命令执行模型 (processCommand)"
 date: 2026-01-11T12:00:00+08:00
-description: "Redis 接收到命令后是如何执行的？查找命令表、权限校验、参数校验、调用执行函数、记录慢查询日志。"
+description: "Redis 接收到命令后是如何执行的？从命令表查找、ACL 与参数校验，到调用执行函数、记录慢查询日志与 AOF 传播，逐段拆解 processCommand 的执行路径。"
 taxonomies:
   tags: [Redis, Source Code, Command, Execution]
 weight: 14
-tldr: "Redis 接收到命令后是如何执行的？查找命令表、权限校验、参数校验、调用执行函数、记录慢查询日志。"
+tldr: "命令执行分四段：查表、校验（ACL / 内存 / 持久化 / 集群）、调 call 真正执行、后处理（慢日志、统计与 AOF 传播）。"
 keywords: ["Redis", "源码阅读", "14.", "命令执行模型", "processCommand", "Source Code", "Command", "Execution"]
 ---
 ## 0. 本章定位
@@ -14,11 +14,11 @@ Redis 源码阅读：14. 命令执行模型 (processCommand)：本文为源码�
 
 ## 实战建议
 
-读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
+读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。命令与配置的权威定义以 [Redis 官方文档](https://redis.io/docs/latest/) 为准。
 
 在协议解析完成后，Redis 得到了一个参数数组 `c->argv`，接下来调用 `processCommand` 执行命令。
 
-命令执行路径涉及 lookupCommand / call / addReply 三大阶段，慢命令定位要追 setProcTitle 与 slowlog。
+命令执行路径涉及 lookupCommand / call / addReply 三大阶段，慢命令定位要追 setProcTitle 与 slowlog。这条路径也是理解 Redis 单线程模型的关键，与替换方案的性能取舍可以对照 [用 PostgreSQL 替换 Redis（竟然更快）](/blog/translate/i-replaced-redis-with-postgresql-and-its-faster-cn/) 和 [Redis vs Valkey 技术对比](/blog/valkey-vs-redis-technical-comparison/) 来看。
 
 ## 1. 查找命令
 Redis 启动时会将所有命令注册到一个全局字典 `server.commands` 中。

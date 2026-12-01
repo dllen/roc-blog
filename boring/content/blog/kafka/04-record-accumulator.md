@@ -14,7 +14,7 @@ Kafka 源码阅读：04. RecordAccumulator：本文为源码阅读系列的一�
 
 ## 实战建议
 
-读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
+读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。`batch.size`、`linger.ms` 这类参数的权威定义以 [Apache Kafka 文档](https://kafka.apache.org/documentation/) 为准。
 
 `RecordAccumulator` 是 Producer 高吞吐的关键。它将多条消息合并成一个 `ProducerBatch`，从而减少网络请求次数。
 
@@ -47,3 +47,5 @@ BufferPool 与 CopyOnWriteMap 是 Kafka 高吞吐的关键，理解它们能解�
 
 ---
 **Next**: [Kafka 源码阅读：05. Sender 线程](../05-sender-thread/)
+
+**相关**: [Kafka 源码的十年：不变的核心与读源码的方法](/blog/kafka/kafka-source-decade-invariants/) 解释了这套攒批结构为什么十年没被推翻。

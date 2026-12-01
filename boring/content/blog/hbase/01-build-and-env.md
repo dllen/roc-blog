@@ -1,7 +1,7 @@
 ---
 title: "HBase 源码阅读：01. 源码编译与环境搭建"
 date: 2026-01-12T10:00:00+08:00
-description: "HBase 源码阅读环境搭建：JDK 11+ / Maven 3.6+ / Hadoop 3.x，从源码获取到 IDEA 单机调试的完整流程与常见坑。"
+description: "HBase 源码阅读环境搭建：JDK 11+ / Maven 3.6+ / Hadoop 3.x 前置，从 git clone 到 mvn 编译、IDEA 导入和 Standalone 模式直启 HMaster 的完整流程与常见坑。"
 taxonomies:
   tags: [HBase, Source Code, Build, Environment]
 weight: 1
@@ -9,7 +9,7 @@ tldr: "阅读源码的第一步是能够自己编译并运行代码。本文介�
 keywords: ["HBase", "源码阅读", "01.", "源码编译与环境搭建", "Source Code", "Build", "Environment"]
 ---
 
-阅读源码的第一步是能够自己编译并运行代码。本文介绍如何编译 HBase 2.x 源码并在 IntelliJ IDEA 中搭建调试环境。
+阅读 HBase 源码的第一步是能够自己编译并运行代码。本文介绍如何编译 HBase 2.x 源码并在 IntelliJ IDEA 中搭建调试环境。
 
 ## 1. 准备工作
 
@@ -19,7 +19,7 @@ keywords: ["HBase", "源码阅读", "01.", "源码编译与环境搭建", "Sourc
 *   **Git**: 最新版本
 
 ### 1.2 获取源码
-推荐从 GitHub 克隆官方仓库，也可以下载 Release 包。
+推荐从 GitHub 克隆官方仓库，也可以下载 Release 包。版本要求与可选参数以 [HBase 官方参考手册](https://hbase.apache.org/book.html) 为准。
 
 ```bash
 git clone https://github.com/apache/hbase.git
@@ -78,7 +78,7 @@ mvn clean package -DskipTests -Dcheckstyle.skip=true -Drat.skip=true
 ```
 
 ### 4.2 验证
-启动成功后，访问 Master UI: `http://localhost:16010`。
+启动成功后，访问 Master UI: `http://localhost:16010`。环境跑通之后，建议先看 [HBase 读写放大与 Compaction](/blog/hbase-compaction-read-write-amplification-gc-computed/) 建立全局观，再回源码逐章节 Debug。
 
 ---
 **Next**: [HBase 源码阅读：02. 项目结构概览](../02-project-structure/)

@@ -1,7 +1,7 @@
 ---
 title: "Flink 源码阅读：02. 项目结构与核心模块"
 date: 2026-01-12T12:00:00+08:00
-description: "Flink 源码目录结构详解。flink-runtime, flink-streaming-java, flink-core 等模块的功能定位。"
+description: "Flink 源码目录结构详解：flink-runtime 与 flink-streaming-java 的分工、flink-core 里的类型系统与内存管理，以及按 API 层、调度层、执行层逐个击破的阅读顺序。"
 taxonomies:
   tags: [Flink, Source Code, Architecture]
 weight: 2
@@ -47,3 +47,6 @@ Flink 源码工程庞大，模块众多。初读源码容易迷失在目录中�
 1.  **API 层**: 从 `flink-streaming-java` 入手，看 `StreamExecutionEnvironment.execute()` 如何生成 `StreamGraph`。
 2.  **调度层**: 看 `flink-runtime` 中的 `JobMaster` 如何将 `JobGraph` 变成 `ExecutionGraph` 并部署。
 3.  **执行层**: 看 `Task` 如何启动，数据如何在 `InputGate` 和 `ResultPartition` 间流动。
+
+---
+**延伸**：模块划分可对照 [Flink 官方文档](https://nightlies.apache.org/flink/flink-docs-stable/) 的源码说明；相关：[Apache Flink 任务性能调优实践手册](/blog/apache-flink-performance-tuning-practice/) · [日志系统里的 Flink：Filebeat + Kafka + ES 那条链路](/blog/log-system-filebeat-kafka-flink-es-clickhouse-hbase/)

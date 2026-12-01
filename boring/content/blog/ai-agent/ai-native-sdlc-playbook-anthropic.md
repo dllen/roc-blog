@@ -9,11 +9,13 @@ taxonomies:
 keywords: ["intent.md", "到闭环", "AI", "LLM", "Agent", "Claude Code", "SDLC", "软件工程"]
 ---
 
+Anthropic 这份手册回答的是同一个问题：从 intent 到闭环，一条制品链怎么把六个阶段串起来，人和 agent 各自站在哪道门口。下面按原文顺序梳理它的做法与隐含假设。
+
 > 原文：<https://claude.com/blog/the-ai-native-sdlc-playbook>
 > 作者：Louis Claxton（Anthropic Applied AI 团队）
 > 发布：2026 年 8 月 21 日
 
-2026 年 8 月 21 日，Anthropic 在 claude.com 博客上发布了一篇题为 The AI-Native SDLC playbook 的长文。文章标注阅读时间 5 分钟，实际正文接近一万个英文单词，附带十几段配置和 prompt 示例。它更接近一份操作手册，把 Anthropic 在企业客户那里落地 Claude Code 时积累的做法，按软件开发生命周期的六个阶段整理成了一组可以逐个采用的 play。
+2026 年 8 月 21 日，Anthropic 在 claude.com 博客上发布了一篇题为 [The AI-Native SDLC playbook](https://claude.com/blog/the-ai-native-sdlc-playbook) 的长文。文章标注阅读时间 5 分钟，实际正文接近一万个英文单词，附带十几段配置和 prompt 示例。它更接近一份操作手册，把 Anthropic 在企业客户那里落地 Claude Code 时积累的做法，按软件开发生命周期的六个阶段整理成了一组可以逐个采用的 play。
 
 这篇文章值得认真读，原因在于它讨论的问题已经在很多团队里出现：AI 写代码的速度上去了，但代码周围的流程没有跟上。下面按原文的顺序把它的论证、做法和隐含的假设梳理一遍，最后给出我的判断。
 

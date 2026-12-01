@@ -1,7 +1,7 @@
 ---
 title: "HBase 源码阅读：11. Flush 机制"
 date: 2026-01-12T10:00:00+08:00
-description: "HBase MemStore Flush 机制源码解析：Flush 触发条件、FlushQuorum 决策、快照生成与 HFile 写入流程。"
+description: "HBase MemStore Flush 机制源码解析：多级触发条件、全局内存高低水位与阻塞阈值、快照生成到 HFile 落盘的三阶段流程，以及小文件过多与写入卡顿的调优方向。"
 taxonomies:
   tags: [HBase, Source Code, Flush, MemStore]
 weight: 11
@@ -9,7 +9,7 @@ tldr: "在 HBase 的 LSM Tree 架构中，数据首先写入内存中的 MemStor
 keywords: ["HBase", "源码阅读", "11.", "Flush", "机制", "Source Code", "MemStore"]
 ---
 
-在 HBase 的 LSM-Tree 架构中，数据首先写入内存中的 MemStore。当 MemStore 达到一定大小时，需要将数据刷写（Flush）到磁盘生成 HFile。Flush 机制是连接内存与磁盘的关键桥梁，它直接影响写入性能、内存使用率以及后续的 Compaction 压力。
+读 HBase 源码，绕不开 LSM-Tree：数据首先写入内存中的 MemStore。当 MemStore 达到一定大小时，需要将数据刷写（Flush）到磁盘生成 HFile。Flush 机制是连接内存与磁盘的关键桥梁，它直接影响写入性能、内存使用率以及后续的 Compaction 压力。
 
 基于 HBase 2.x 源码，深入分析 Flush 的触发时机、核心流程以及相关策略。
 
@@ -38,7 +38,7 @@ HBase 中触发 Flush 的条件非常多样，不仅限于 MemStore 大小，还
 ### 1.4 WAL 数量限制
 为了限制故障恢复（Replay WAL）的时间，HBase 不允许保留过多的 WAL 文件。
 *   **参数**: `hbase.regionserver.maxlogs` (默认 32)
-*   **行为**: 当 WAL 文件数量超过阈值，会找到最老的 WAL 对应的 Region 进行 Flush，以便可以归档旧的 WAL 文件。
+*   **行为**: 当 WAL 文件数量超过阈值，会找到最老的 WAL 对应的 Region 进行 Flush，以便可以归档旧的 WAL 文件。WAL 的写入与回收细节见 [WAL 机制](../10-wal-mechanism/)。
 
 ### 1.5 定期 Flush
 即使没有写请求，为了数据安全，HBase 也会定期 Flush。
@@ -138,7 +138,7 @@ HRegion.internalFlushcache() {
 3.  **关注日志**: 监控日志中出现的 `Too many store files` 或 `Blocking updates` 警告。
 
 ## 6. 总结
-HBase 的 Flush 机制是 LSM-Tree 实现的核心环节。它巧妙地通过“快照+异步IO”实现了高吞吐的写入，同时通过多级触发策略保证了内存的安全。排查写入性能抖动（Write Stalls）要先理解 Flush 流程。
+HBase 的 Flush 机制是 LSM-Tree 实现的核心环节。它巧妙地通过“快照+异步IO”实现了高吞吐的写入，同时通过多级触发策略保证了内存的安全。排查写入性能抖动（Write Stalls）要先理解 Flush 流程。参数语义与源码结构的完整说明见 [HBase 参考手册](https://hbase.apache.org/book.html)。
 
 ---
 **Next**: [HBase 源码阅读：12. Compaction 原理](../12-compaction/)

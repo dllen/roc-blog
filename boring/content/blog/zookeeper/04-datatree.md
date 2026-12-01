@@ -1,7 +1,7 @@
 ---
 title: "ZooKeeper 源码阅读：04. 数据模型 (DataTree)"
 date: 2026-01-13T10:00:00+08:00
-description: "ZooKeeper DataTree 源码解析：内存树形结构、DataNode 节点、ACL 与 Stat 属性、path 解析与 ZNode 操作。"
+description: "ZooKeeper DataTree 源码解析：内存树形结构与 DataNode 字段、ACL 与 Stat 属性、ephemerals 索引如何支撑会话过期清理，以及 DataTree 与 ZKDatabase 的分工。"
 taxonomies:
   tags: [ZooKeeper, Source Code, DataTree, ZKDatabase]
 weight: 4
@@ -18,9 +18,9 @@ ZooKeeper 源码阅读：04. 数据模型 (DataTree)：本文为源码阅读系�
 
 ZK 的核心是一个内存数据库，其结构类似于 Linux 文件系统。
 
-DataTree 是 ZK 内存数据结构，DataNode 包含 stat 与 children 字段，是 ZNode 操作的根入口。
+DataTree 是 ZK 内存数据结构，DataNode 包含 stat 与 children 字段，是 ZNode 操作的根入口；节点语义与对外 API 见 [ZooKeeper 官方文档](https://zookeeper.apache.org/doc/current/index.html)。
 
-DataTree 还维护 watch 表，ZNode 操作触发 watch 事件是 Watcher 机制的基础（08 章）。
+DataTree 还维护 watch 表，ZNode 操作触发 watch 事件是 Watcher 机制的基础（[08 章](../08-watcher/)）。
 
 DataTree 的持久化由 DataNode 与 FileTxnSnapLog 协作完成（见 05 章持久化）。
 

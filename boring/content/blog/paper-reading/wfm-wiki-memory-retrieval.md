@@ -9,10 +9,9 @@ extra:
 tldr: "腾讯优图 + Monash WFM(Wiki Foundation Model):把 Wiki 当作一张统一图,文本+链接不拆分,消息传递+注意力聚合,专为互相链接的 Markdown 文件夹训练;分布式训练 NCCL GPU 直连快 10.5 倍。"
 keywords: ["WFM", "详解", "Wiki", "记忆的专用检索模型", "Wiki 记忆", "RAG", "LLM", "腾讯优图"]
 ---
-
 ## 一句话总结
 
-**WFM 是一个专门为"互相链接的 Markdown 文件夹"这种记忆格式训练的检索模型**，它把整个 Wiki 图谱当作一个整体来检索，而不是像传统 RAG 那样孤立地搜索每个文档。腾讯优图实验室与 Monash 大学联合提出，分布式训练速度比传统方案快 10.5 倍。
+**WFM 详解：一个专门为"互相链接的 Markdown 文件夹"这种记忆格式训练的检索模型**，它把整个 Wiki 图谱当作一个整体来检索，而不是像传统 RAG 那样孤立地搜索每个文档。腾讯优图实验室与 Monash 大学联合提出，分布式训练速度比传统方案快 10.5 倍。
 
 ---
 
@@ -166,3 +165,5 @@ WFM 的答案：
 
 - 论文：[WFM: Wiki Foundation Model for Complex Agentic Reasoning](https://arxiv.org/abs/2609.18182)
 - DAIR Academy：<https://academy.dair.ai/papers/wfm-wiki-foundation-model-for-complex-agentic-reasoning-2609.18182>
+
+相关工作：[Agent 记忆系统的选型](/blog/agent-memory-systems-decision-guide/) 讲记忆该放上下文还是放检索，[Jev-Mem：把记忆决策从大模型手里拿走](/blog/paper-reading/jev-mem-memory-controller/) 讲另一种让模型少做记忆判断的思路。

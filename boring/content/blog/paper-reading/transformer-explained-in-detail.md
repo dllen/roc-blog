@@ -10,6 +10,8 @@ tldr: "用图书馆管理员+电影导演的类比讲清 Google 2017 年 Transfo
 keywords: ["Transformer", "详解", "注意力就是一切", "注意力机制", "NLP", "深度学习", "经典论文"]
 ---
 
+Transformer 详解：这篇论文把序列转换完全建在注意力上，下面用图书馆管理员和电影导演两个类比拆开 Query/Key/Value、多头注意力与位置编码。
+
 > **核心信息**：Google 2017 年发布的论文，提出了完全基于注意力机制的序列转换模型，摒弃了传统的 RNN 结构。它是 GPT、BERT、ChatGPT 等所有现代大语言模型的祖先，堪称 AI 领域的"工业革命"。
 
 ---
@@ -367,5 +369,7 @@ GPT-4 (2023), 多模态，逻辑推理大幅提升
 **延伸阅读**：
 
 - 原始论文：[Attention Is All You Need](https://arxiv.org/pdf/1706.03762)
+- 后续演进：[注意力机制与 GQA](/blog/attention-mechanism-and-gqa/) 讲从多头注意力到分组查询注意力
+- 工程优化：[FlashAttention 的 IO 感知分块](/blog/flashattention-io-aware-tiling/) 讲怎么把注意力算得更快
 - GPT 系列演化：GPT-1 → GPT-2 → GPT-3 → ChatGPT → GPT-4
 - BERT：Google 将 Transformer 用于理解任务的开创性工作

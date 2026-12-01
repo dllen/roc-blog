@@ -1,7 +1,7 @@
 ---
 title: "Redis 源码阅读：13. 网络层 (连接、IO 与 RESP)"
 date: 2026-01-11T11:00:00+08:00
-description: "Redis 如何处理新连接？如何读取请求并解析 RESP 协议？输出缓冲区是如何工作的？"
+description: "Redis 如何处理新连接、如何读取请求并解析 RESP 协议、输出缓冲区又是怎么工作的？围绕 networking.c 的一次源码走读，附带多线程 IO 的调优重点。"
 taxonomies:
   tags: [Redis, Source Code, Networking, RESP, IO]
 weight: 13
@@ -36,7 +36,7 @@ Redis 6.0 的多线程 IO 是大性能拐点，调优要理解 epoll / io_uring 
 3.  调用 `processInputBuffer` 解析 RESP 协议。
 
 ## 3. 协议解析 (RESP)
-Redis 使用 **RESP (Redis Serialization Protocol)** 协议。
+Redis 使用 **RESP (Redis Serialization Protocol)** 协议，规范见 [RESP 协议文档](https://redis.io/docs/latest/develop/reference/protocol-spec/)。
 `processMultibulkBuffer` 函数负责解析协议：
 *   读取 `*` 后的数字，确定参数个数 (argc)。
 *   循环读取 `$` 后的数字，确定每个参数的长度。
@@ -49,3 +49,5 @@ Redis 使用 **RESP (Redis Serialization Protocol)** 协议。
 3.  如果 `c->buf` 满了，写入 `c->reply` (链表缓冲区)。
 4.  注册 `sendReplyToClient` 写处理器。
 5.  在下一次事件循环中，将缓冲区数据 write 给客户端。
+
+相关系列：[IO 多路复用：select / poll / epoll / io_uring](/blog/io-multiplexing-select-poll-epoll-io-uring/) 讲事件循环的底层，[Valkey 与 Redis 的技术对比](/blog/valkey-vs-redis-technical-comparison/) 讲分叉之后的取舍。

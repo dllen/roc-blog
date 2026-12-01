@@ -1,7 +1,7 @@
 ---
 title: "New framework for critical thinking prompts:"
 date: "2025-11-12"
-description: "批判性思维 Prompt 框架：让 LLM 对自己的输出进行多角度质疑与反驳的系统化提示词模板。"
+description: "批判性思维 Prompt 框架：让 LLM 先给答案，再以怀疑者身份反驳，最后把两者综合成结论，适用于事实核对、决策分析与高风险场景，附可直接套用的提示词模板与三步流程。"
 taxonomies:
   tags: [Prompt, X]
 categories: [Prompt]
@@ -40,3 +40,6 @@ Use this 5-step process for better decision-making prompts.
 - 点赞：28
 - 转发：9
 - 评论：5
+
+---
+**相关**：[prompt linter：哪些失败模式能机械判出来](/blog/prompt-lint-failure-modes/) · [提问教练：用结构化提问打造强韧决策力](/blog/prompt/iwen-jiaolian/)

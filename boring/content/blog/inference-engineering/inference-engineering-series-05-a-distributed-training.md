@@ -1,7 +1,7 @@
 ---
 title: "Distributed Training 上篇：单卡账本 16Ψ bytes 与省钱三件套"
 date: 2026-09-09
-description: "为什么 GPT-3 在单卡 A100 上要跑 355 年？70B 模型 Adam + FP32 master = 16Ψ bytes 静态显存,A100 80GB 装不下。本文翻译 Suman Debnath 长文,推导单卡账本 + 三件省钱武器(gradient checkpointing / accumulation / mixed precision)。"
+description: "为什么 GPT-3 在单卡 A100 上要跑 355 年？70B 模型 Adam + FP32 master = 16Ψ bytes 静态显存,A100 80GB 装不下。推导单卡账本与三件省钱武器:gradient checkpointing / accumulation / mixed precision。"
 tldr: "16Ψ bytes 单卡账本 · Llama-3.1 8B seq=4096: 97GB → 1GB · gradient checkpointing 是关键"
 taxonomies:
   tags: ["LLM", "DistributedTraining", "ZeRO", "FSDP", "RayTrain", "系列教程"]
@@ -147,7 +147,7 @@ $$
 
 **原理**：不存所有中间 activations，forward 时只存特定检查点，backward 时在检查点之间**重新算一遍**。
 
-以时间换显存。
+以时间换显存。PyTorch 侧的接口与参数见 [官方 checkpoint 文档](https://pytorch.org/docs/stable/checkpoint.html)。
 
 两种策略对比：
 
@@ -271,3 +271,5 @@ scaler.update()
 
 *风格沿用：系列-02 KV Cache 长文风格（机制 → 公式 → 国内案例 → 工程师视角）*
 *系列 1/3 · Distributed Training 上篇 · 来源：Suman Debnath / debnsuma.github.io*
+
+站内延伸：[Scaling 瓶颈转移](/blog/scaling-bottleneck-transfer/) 讲了从单卡扩到集群后瓶颈怎么换位置；[LLM 推理成本拆解](/blog/llm-inference-cost-deep-dive/) 从成本角度算过同一笔账。

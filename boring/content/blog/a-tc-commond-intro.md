@@ -2,14 +2,14 @@
 title: "Linux TC 进阶：一行命令实现特定流量延迟"
 date: 2025-12-04T12:13:32+05:30
 update_date: 2025-12-04T12:13:32+05:30
-description: "深入解析如何使用 tc 和 iptables 对特定网络流量施加延迟，以及其背后的原理和副作用。"
+description: "一行 tc 命令配合 iptables 的 fwmark，就能只给特定流量加延迟。本文拆解 prio 调度器、netem 延迟队列与 filter 三段的配合，并说明替换默认 qdisc 后对非标记流量的副作用与清理方法。"
 taxonomies:
   tags: [Linux, Network, Chaos Engineering]
-tldr: "深入解析如何使用 tc 和 iptables 对特定网络流量施加延迟，以及其背后的原理和副作用。"
+tldr: "用 fwmark 把标记过的包导入 netem 延迟队列，非标记流量照常转发；代价是默认 qdisc 被替换成 prio，公平性保障随之消失。"
 keywords: ["Linux", "TC", "进阶", "一行命令实现特定流量延迟", "Network", "Chaos Engineering"]
 ---
 
-一行复杂的 `tc` (Traffic Control) 命令。这行命令通常用于混沌工程（Chaos Engineering）或网络模拟测试中，目的是**在不影响其他流量的情况下，精准地对特定数据包施加延迟**。
+这是 Linux TC (Traffic Control) 中一行复杂的 `tc` 命令。这行命令通常用于混沌工程（Chaos Engineering）或网络模拟测试中，目的是**在不影响其他流量的情况下，精准地对特定数据包施加延迟**。
 
 ## 命令全貌
 
@@ -69,7 +69,7 @@ tc qdisc add dev %s parent 1:4 netem delay %sms
 ```
 
 *   **`parent 1:4`**: 关键点！将新规则挂载到刚才 `prio` 调度器的第 4 个频道（Band 3，ID 为 `1:4`）上。
-*   **`netem delay %sms`**: 使用 `netem`（网络模拟器）规则，增加 `%s` 毫秒的延迟。
+*   **`netem delay %sms`**: 使用 `netem`（网络模拟器，见 [tc-netem(8)](https://man7.org/linux/man-pages/man8/tc-netem.8.html)）规则，增加 `%s` 毫秒的延迟。
 
 **作用**：将第 4 条车道改造成“拥堵路段”。任何进入这条车道的数据包，都必须等待指定时间才能通过。
 
@@ -90,7 +90,7 @@ tc filter add dev %s parent 1:0 prio 4 protocol ip handle %s fw flowid 1:4
 
 ## 完整工作流
 
-要让这套机制生效，还需要 `iptables` 的配合。
+要让这套机制生效，还需要 [`iptables`](/blog/iptables-tour/) 的配合。
 
 1.  **打标 (`iptables`)**:
     在数据包离开机器前，用 `iptables` 给特定流量打上标记。例如，给发往 80 端口的 TCP 包打上标记 `123`：
@@ -152,7 +152,7 @@ Linux 内核内置的 `priomap` 映射表非常简单，它只有效地使用了
 
 1.  **资源浪费**：创建大量未使用的队列。
 2.  **配置复杂**：要想利用这些队列，你需要维护海量的 `tc filter` 规则。
-3.  **替代方案**：在需要复杂 QoS 的场景下（如 ISP 或数据中心），通常会使用更高级的 **`HTB` (Hierarchical Token Bucket)** 调度器，而不是简单的 `prio`。
+3.  **替代方案**：在需要复杂 QoS 的场景下（如 ISP 或数据中心），通常会使用更高级的 **`HTB` (Hierarchical Token Bucket)** 调度器，而不是简单的 `prio`；qdisc、class、filter 的完整用法可参考[这份 TC 命令整理](/blog/linux-tc-tour/)。
 
 对于本文的目标——**隔离特定流量**——使用默认的 `bands 3` 或 `bands 4` 已经绰绰有余：
 *   **Band 0-2**: 处理系统默认流量。

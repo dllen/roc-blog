@@ -5,12 +5,12 @@ draft: false
 taxonomies:
   tags: ["Interpreter", "Scheme", "Python", "Environment Model", "SICP"]
 categories: ["SICP-Python"]
-description: "SICP 3.5 核心内容：引入环境模型，支持变量定义和用户自定义函数，将计算器升级为图灵完备的 Scheme 解释器。"
-tldr: "SICP 3.5 核心内容：引入环境模型，支持变量定义和用户自定义函数，将计算器升级为图灵完备的 Scheme 解释器。"
-keywords: ["14.", "环境模型与解释器", "构建完整的编程语言", "Interpreter", "Scheme", "Python", "Environment Model", "SICP"]
+description: "SICP 3.5 核心：给计算器引入变量定义与用户自定义函数，讲清 Environment 与 Special Forms 如何把它升级为图灵完备的 Scheme 解释器。"
+tldr: "SICP 3.5 核心落在三件事上：Eval/Apply 互递归、Frame 链构成的作用域、LambdaProcedure 封装逻辑与环境；补上这三块，计算器就成了图灵完备的语言。"
+keywords: ["环境模型与解释器", "构建完整的编程语言", "Interpreter", "Scheme", "Python", "Environment Model", "SICP"]
 ---
 
-# 第十四章：环境模型与解释器——从计算器到编程语言
+# 14. 环境模型与解释器——从计算器到编程语言
 
 > "The interpreter is a universal machine." — SICP
 
@@ -151,3 +151,5 @@ Scheme 的一个深刻特性是**同像性 (Homoiconicity)**：代码和数据�
 *参考链接：*
 *   [Composing Programs 3.5 Interpreters for Languages with Abstraction](https://www.composingprograms.com/pages/35-interpreters-for-languages-with-abstraction.html)
 *   [SICP 4.1 The Metacircular Evaluator](https://mitpress.mit.edu/sites/default/files/sicp/full-text/book/book-Z-H-26.html#%_sec_4.1)
+
+**延伸阅读**：[纯函数与副作用：把「纯」变成能跑的判定](/blog/pure-functions-and-side-effects-probe/) 讨论环境引入可变状态之后该怎么判定；[函数式编程的三个边界](/blog/functional-programming-toolbox-boundaries/) 是同一批概念在工程里的实现对照。

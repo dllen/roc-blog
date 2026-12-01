@@ -18,7 +18,7 @@ Kafka 源码阅读：08. 延时操作 (Purgatory)：本文为源码阅读系列�
 
 Kafka 中有很多请求是不能立即返回的，比如 `acks=all` 的 Produce 请求（需要等待 ISR 同步），或者 `min.bytes` 的 Fetch 请求（需要等待足够的数据）。
 
-Kafka 实现了一个高效的延时任务管理组件：**DelayedOperationPurgatory**。
+Kafka 实现了一个高效的延时任务管理组件：**DelayedOperationPurgatory**。相关配置（如 `request.timeout.ms`）以 [Kafka 官方文档](https://kafka.apache.org/documentation/) 为准。
 
 ## 1. 概念
 
@@ -32,6 +32,8 @@ Kafka 实现了一个高效的延时任务管理组件：**DelayedOperationPurga
 *   **结构**: 类似于时钟，每一格代表一个时间跨度。
 *   **分层**: 当任务的延迟时间超过当前时间轮的范围时，升级到上一层时间轮（类似于 秒针 -> 分针 -> 时针）。
 *   **推进**: 使用 JDK 的 `DelayQueue` 仅存储**有任务的 Bucket**，而不是每个任务。这样大大减少了 DelayQueue 的元素数量。
+
+分层时间轮在不同系统里的变体与实现对比，见 [分层时间轮解析](/blog/hierarchical-timing-wheels-analysis/)。
 
 ## 3. 工作流程
 

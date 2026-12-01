@@ -1,7 +1,7 @@
 ---
 title: "9 步走完 LLM 推理工程（下）：MoE vs Dense、LLM 路由、端到端全景 + 4 周实操路径"
 date: 2026-09-09
-description: "9节点路线图下篇，涵盖MoE vs Dense选型、LLM路由三大策略、端到端推理7层链路，附4周实操路径与速览对照表。"
+description: "9节点路线图下篇，涵盖MoE vs Dense选型、LLM路由三大策略、端到端推理7层链路，附4周实操路径、速览对照表与阿里 PAI-Blade 的完整落地案例。"
 tldr: "80%的生产请求不需要最强模型，LLM路由可省50~70%成本；路由+缓存+fallback=AI Gateway三件套，跟传统微服务网关同构。"
 taxonomies:
   tags: ["LLM", "Inference", "MoE", "Routing", "路线图", "系列教程"]
@@ -154,3 +154,5 @@ keywords: ["步走完", "LLM", "推理工程", "MoE", "vs", "Dense、LLM", "路�
 *本系列来源：@itsmenikhitha / Twitter (路线图) + 原创工程视角 + 国内大厂案例*
 *风格：长文 + 翻译原文 + 中文工程视角 + 结构化对照表*
 *系列 3/3 · 9 节点前沿段位 + 实操路径*
+
+站内同主题：[MoE 与 LoRA 的数值精度](/blog/moe-lora-numeric-precision-explained/)、[FlashAttention 的 IO 感知分块](/blog/flashattention-io-aware-tiling/)——分别接本篇的 MoE 选型与端到端链路两节。

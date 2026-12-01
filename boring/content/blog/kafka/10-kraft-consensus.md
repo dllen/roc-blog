@@ -18,7 +18,7 @@ Kafka 源码阅读：10. KRaft 共识协议：本文为源码阅读系列的一�
 
 为了解决 ZK 依赖带来的问题，Kafka 3.x 引入了 KRaft (Kafka Raft) 模式，彻底移除了 ZooKeeper。
 
-KRaft 是 Kafka 3.x 的默认共识协议，去除 ZooKeeper 依赖简化了部署；建议配合 Kafka 官方文档阅读 MetaLog 的设计。
+KRaft 是 Kafka 3.x 的默认共识协议，去除 ZooKeeper 依赖简化了部署；建议配合 [Kafka 官方文档](https://kafka.apache.org/documentation/#kraft) 阅读 MetaLog 的设计。
 
 ## 1. 架构变革
 
@@ -39,3 +39,5 @@ KRaft 是 Kafka 3.x 的默认共识协议，去除 ZooKeeper 依赖简化了部�
 
 ---
 **Next**: [Kafka 源码阅读：11. GroupCoordinator](../11-coordinator/)
+
+相关：[Kafka 源码的十年：不变的核心与读源码的方法](/blog/kafka/kafka-source-decade-invariants/) · [线性一致性：共识给不了，得自己配](/blog/linearizability-and-raft-read-paths/)

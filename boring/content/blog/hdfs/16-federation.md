@@ -1,7 +1,7 @@
 ---
 title: "HDFS 源码阅读：16. Federation (联邦)"
 date: 2026-01-27T10:00:00+08:00
-description: "当单 NameNode 内存成为瓶颈时，Federation 允许水平扩展 Namespace。"
+description: "当单 NameNode 内存成为瓶颈时，Federation 允许水平扩展 Namespace：本文讲 Nameservice 与 Block Pool 的划分、客户端 ViewFileSystem 的路由方式，以及引入 Router 之后的联邦方案。"
 taxonomies:
   tags: [Hadoop, HDFS, Federation, Scalability]
 weight: 16
@@ -50,3 +50,5 @@ Client 连接 Router，Router 根据 Mount Table 将请求转发给后端的具�
 ## 4. 总结
 
 Federation 解决了元数据扩展性问题，但并未改变 Block 存储层的逻辑。DataNode 依然是共享的。
+
+相关系列：[跨机协调层](/blog/cross-machine-coordination-layer/) 讲 Router 的 Mount Table 为什么落在 ZooKeeper 上，[分布式锁](/blog/distributed-locks/) 讲同一套协调原语怎么用。官方文档见 [HDFS Federation](https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-hdfs/Federation.html)。

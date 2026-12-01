@@ -8,7 +8,7 @@ tldr: "通过分析 Kafka Purgatory 的重构历程，深入探讨分层时间�
 keywords: ["深入解析时间轮", "Timing", "Wheel", "Kafka", "Purgatory", "看高效定时任务调度", "System Design", "Algorithm"]
 ---
 
-在构建高性能分布式系统时，定时任务调度是一个极其常见但又充满挑战的需求。Apache Kafka 作为一个高吞吐量的消息系统，在其内部有一个被称为 "Purgatory"（炼狱）的组件，专门用于管理那些无法立即完成、需要等待特定条件满足或超时的异步请求。
+深入解析时间轮（Timing Wheel）之前，先看一个具体的痛点。在构建高性能分布式系统时，定时任务调度是一个极其常见但又充满挑战的需求。Apache Kafka 作为一个高吞吐量的消息系统，在其内部有一个被称为 "Purgatory"（炼狱）的组件，专门用于管理那些无法立即完成、需要等待特定条件满足或超时的异步请求。
 
 早期的 Kafka 使用 Java 的 `DelayQueue` 来管理这些请求，但随着集群规模和负载的增加，这种设计逐渐成为了性能瓶颈。基于 Kafka Purgatory 的重构历程，深入剖析 **分层时间轮（Hierarchical Timing Wheel）** 的设计思想，并探讨它是如何解决 O(log n) 复杂度问题并实现 O(1) 高效调度的。
 
@@ -104,3 +104,5 @@ Kafka Purgatory 的重构是数据结构优化的经典案例。它告诉我们�
 **参考资料**
 - [Apache Kafka Purgatory Redesign Proposal](https://cwiki.apache.org/confluence/display/KAFKA/Purgatory+Redesign+Proposal)
 - [Hierarchical Timing Wheels Paper](http://www.cs.columbia.edu/~nahum/w6998/papers/ton97-timing-wheels.pdf)
+
+**站内延伸**：[Apache Kafka、Purgatory 与分层时间轮（译文）](/blog/translate/apache-kafka-purgatory-hierarchical-timing-wheels-cn/) 是原文的逐段翻译，[英文原文存档](/blog/kafka-purgatory-hierarchicaltimingwheels/) 便于对读。

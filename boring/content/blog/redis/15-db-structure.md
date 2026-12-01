@@ -1,7 +1,7 @@
 ---
 title: "Redis 源码阅读：15. DB 结构 (键空间与过期字典)"
 date: 2026-01-11T13:00:00+08:00
-description: "Redis 数据库的内部结构是怎样的？redisDb 结构体详解，键空间 dict 和过期字典 expires。"
+description: "Redis 数据库的内部结构是怎样的？redisDb 结构体里的键空间 dict 与过期字典 expires 是两张独立的 hashtable，共同支撑常数时间查找与 TTL 计算，也是惰性删除加定期删除的基础。"
 taxonomies:
   tags: [Redis, Source Code, Database, Key Space]
 weight: 15
@@ -16,7 +16,7 @@ Redis 源码阅读：15. DB 结构 (键空间与过期字典)：本文为源码�
 
 读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
 
-Redis 是一个 Key-Value 数据库，每个数据库实例都由 `redisDb` 结构体表示。
+Redis 是一个 Key-Value 数据库，每个数据库实例都由 `redisDb` 结构体表示。使用侧的键空间与过期语义见 [官方文档](https://redis.io/docs/latest/develop/use/keyspace/)，这里看源码实现。
 
 Redis 数据库结构 dict + expires 双 hashtable 实现是 O(1) 性能基础，理解它能解释为何 Redis 适合计数 / 缓存场景。
 
@@ -55,3 +55,5 @@ typedef struct redisDb {
 
 当我们执行 `TTL key` 时，Redis 会去 `expires` 字典中查找并计算剩余时间。
 如果一个 Key 没有设置过期时间，它就不会出现在 `expires` 字典中。
+
+**延伸阅读**：[关于 Valkey 高性能优化的博客文章总结](/blog/valkey-performance-optimization/) · [拆解 Cloudflare DNS 缓存的内存优化](/blog/cloudflare-dns-cache-memory-optimization/)

@@ -9,7 +9,6 @@ extra:
 tldr: "AutoCompact 训练编码智能体通过裁判审查 + SFT + RL 两阶段自主决定何时压缩上下文、保留什么工作状态、如何无缝衔接继续执行;SWE-bench Verified 提升 +9.2%,SWE-PolyBench +5.0%。"
 keywords: ["AutoCompact", "详解", "让编码智能体自己决定何时压缩上下文", "上下文管理", "AI Agent", "LLM", "RL"]
 ---
-
 ## 一句话总结
 
 AutoCompact 训练编码智能体自主学习**何时压缩上下文、保留哪些工作状态、以及如何从压缩点继续执行**，通过裁判审查 + SFT + RL 的两阶段训练，长程软件工程任务上的成绩有明显提升。
@@ -164,6 +163,8 @@ RL 阶段把压缩决策作为"服务于最终任务成功"的一部分，而不
 
 - 论文原文：[AutoCompact: Learning When to Compact Context in Long-Horizon Coding Agents](https://academy.dair.ai/papers/autocompact-learning-when-to-compact-context-in-long-horizon-coding-agents-2610.02163)
 - 作者：Xuan Zhang, Longtao Zheng, Cunxiao Du, Bo An, Xin Dong（新加坡管理大学、南洋理工大学、哈佛大学）
+
+**站内延伸**：[CLM 详解：让模型自己编辑上下文](/blog/paper-reading/clm-context-language-models/) 是同一问题的另一条路线；智能体照不照建议走，见 [XYEval 详解](/blog/paper-reading/xyeval-agent-bad-advice/)。
 
 ## 附：核心概念速查
 

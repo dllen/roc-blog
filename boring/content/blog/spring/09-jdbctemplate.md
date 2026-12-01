@@ -20,7 +20,7 @@ Spring 源码阅读：09. JdbcTemplate 设计模式：本文为源码阅读系�
 
 JdbcTemplate 通过 JdbcOperations 接口封装 StatementCreator / ResultSetExtractor 等步骤，理解其模板方法模式对扩展很重要。
 
-JdbcTemplate 通过 DataSourceUtils 统一管理连接与事务同步，与 TransactionManager 协作实现事务边界。
+JdbcTemplate 通过 DataSourceUtils 统一管理连接与事务同步，与 TransactionManager 协作实现事务边界。连接池这一层怎么选，可以对照译作 [为什么用 HikariCP](/blog/translate/why-hikaricp/) 和 [Brett Wooldridge 谈最快的连接池](/blog/translate/jooq-tuesdays-brett-wooldridge-shows-what-it-takes-to-write-the-fastest-java-connection-pool/)。
 
 ## 1. 痛点：样板代码
 
@@ -36,7 +36,7 @@ JdbcTemplate 通过 DataSourceUtils 统一管理连接与事务同步，与 Tran
 
 ## 2. 解决方案：Template-Callback
 
-`JdbcTemplate` 将样板代码封装在 `execute` 方法中，而将变化的部分（SQL 执行、结果集处理）通过回调接口暴露出来。
+`JdbcTemplate` 将样板代码封装在 `execute` 方法中，而将变化的部分（SQL 执行、结果集处理）通过回调接口暴露出来。它对应 Spring Framework 官方参考文档里的 [JDBC 数据访问](https://docs.spring.io/spring-framework/reference/data-access/jdbc.html) 一章。
 
 ### 2.1 核心方法 `execute(StatementCallback)`
 

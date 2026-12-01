@@ -1,7 +1,7 @@
 ---
 title: "为什么 ChatGPT 第一个字永远慢（上）：从生成机制到 O(n²) 冗余"
 date: 2026-09-09
-description: "KV Cache三步曲上篇，Part 1-3：LLM生成token机制、Q新K/V复用本质、O(n²)冗余的量化分析，含Mermaid数据流图。"
+description: "KV Cache 三步曲上篇，Part 1-3：LLM 生成 token 的机制、为什么 Q 是新的而 K/V 可以复用、每步重算历史 K/V 带来的 O(n²) 冗余量化分析，附 Mermaid 数据流图与 DeepSeek MLA 压缩案例。"
 tldr: "每生成一个token都要重算所有历史的K/V，O(n²)复杂度——这不是慢一点，是指数级不可用。KV Cache把K/V投影从O(n²)降到O(n)。"
 taxonomies:
   tags: ["LLM", "KV-Cache", "第一性原理", "系列教程"]
@@ -167,3 +167,5 @@ flowchart LR
 *本系列来源：@akshay_pachaar / Twitter (KV Cache 图解) + 原创工程视角 + 国内大厂案例*
 *风格：长文 + 翻译原文 + 中文工程视角 + 结构化对照表*
 *系列 1/3 · KV Cache 机制篇*
+*本博客相关：[Attention 机制：为什么 K/V 比 Q 窄](/blog/attention-mechanism-and-gqa/) · [FlashAttention：把注意力从显存搬回片上](/blog/flashattention-io-aware-tiling/)*
+*实现参考：[DeepSeek 官方仓库（含 MLA 实现）](https://github.com/deepseek-ai)*

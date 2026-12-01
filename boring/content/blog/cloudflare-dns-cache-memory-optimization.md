@@ -10,9 +10,7 @@ tldr: "Cloudflare 把 1.1.1.1 DNS 缓存的单条内存占用降低 56%，全集
 keywords: ["省下", "100TB", "内存", "拆解", "Cloudflare", "1.1.1.1", "DNS", "缓存的"]
 ---
 
-1.1.1.1 是全球最大的公共 DNS 解析器之一。它背后的缓存里存着超过 **2500 亿条**记录——在这个量级下，「每条记录浪费 1 个字节」就意味着全集群白白多烧 **250GB 内存**。
-
-2026 年 8 月 27 日，Cloudflare 官方博客发文详细复盘了他们如何通过 5 个 Rust 层面的内存优化，把每条缓存记录的净占用从 **953 字节压到 420 字节（-56%）**，全集群省下约 **100TB 内存**。插入吞吐和查询延迟没变差，反而分别提升了 43% 和 19%。
+1.1.1.1 是全球最大的公共 DNS 解析器之一。它背后的缓存里存着超过 **2500 亿条**记录——在这个量级下，「每条记录浪费 1 个字节」就意味着全集群白白多烧 **250GB 内存**。2026 年 8 月 27 日，Cloudflare 官方博客发文详细复盘了他们如何通过 5 个 Rust 层面的内存优化，把每条缓存记录的净占用从 **953 字节压到 420 字节（-56%）**，全集群省下 100TB 内存。插入吞吐和查询延迟没变差，反而分别提升了 43% 和 19%。
 
 > 本文基于 Cloudflare 官方博客文章 [*How we saved 100 terabytes of memory by optimizing 1.1.1.1's DNS cache*](https://blog.cloudflare.com/dns-cache-memory-optimization-1111/) 整理，数据与代码引自原文，部分示意图为本文重绘，评论与引申为笔者补充。
 
@@ -244,3 +242,5 @@ DNS 协议本身就定义了记录的二进制线上格式（wire format）。�
 - [How we saved 100 terabytes of memory by optimizing 1.1.1.1's DNS cache](https://blog.cloudflare.com/dns-cache-memory-optimization-1111/) — Cloudflare Blog, 2026-08-27
 - [RFC 1035 §4.1.4 — DNS 消息压缩（Message compression）](https://datatracker.ietf.org/doc/html/rfc1035#section-4.1.4)
 - [The Rustonomicon — Vec 布局与容量](https://doc.rust-lang.org/nomicon/vec/vec-layout.html)
+
+**站内延伸**：[Linux 内存与 PageCache 深度技术手册](/blog/linux-memory-and-pagecache/) 讲清这些字节最后落在内核的哪一层；[现代 malloc 库的核心内存管理策略](/blog/modern-malloc-core-strategies/) 则是「分配器开销」这条副作用线的延伸阅读。

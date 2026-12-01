@@ -1,19 +1,19 @@
 ---
 title: "Redis 源码阅读：04. ZipList & ListPack (内存紧凑之道)"
 date: 2026-01-10T13:00:00+08:00
-description: "解析 Redis 为了省内存而设计的压缩列表。ZipList 的连锁更新灾难是什么？新一代 ListPack 又是如何完美解决这个问题的？"
+description: "解析 Redis 为了省内存而设计的压缩列表：ZipList 的连锁更新为什么会退化成平方级灾难，新一代 ListPack 又是靠只存自身长度把这个坑彻底填掉的。"
 taxonomies:
   tags: [Redis, Source Code, Data Structure, ZipList, ListPack]
 weight: 4
-tldr: "解析 Redis 为了省内存而设计的压缩列表。ZipList 的连锁更新灾难是什么？新一代 ListPack 又是如何完美解决这个问题的？"
+tldr: "ZipList 的 prevlen 是变长的：一次扩容会顺着链表把后继节点全部推倒重来；ListPack 改存自身长度，连锁更新从设计上被根除。"
 keywords: ["Redis", "源码阅读", "04.", "ZipList", "ListPack", "内存紧凑之道", "Source Code", "Data Structure"]
 ---
 
-Redis 是一个**内存**数据库，内存就是成本。为了在存储小量数据时节省内存，Redis 设计了 ZipList（压缩列表）。但 ZipList 存在设计缺陷，因此 Redis 5.0 引入了 ListPack（紧凑列表）作为替代品，并将在 Redis 7.0+ 中逐步全面接管 ZipList 的职责。
+Redis 源码阅读里最能体现「省内存」取舍的一章，就是 ZipList 与 ListPack。Redis 是一个**内存**数据库，内存就是成本。为了在存储小量数据时节省内存，Redis 设计了 ZipList（压缩列表）。但 ZipList 存在设计缺陷，因此 Redis 5.0 引入了 ListPack（紧凑列表）作为替代品，并将在 Redis 7.0+ 中逐步全面接管 ZipList 的职责。
 
 ## 1. ZipList：极致的压缩，致命的缺陷
 
-ZipList 是一块**连续的内存块**。
+ZipList 是一块**连续的内存块**，实现在源码 [src/ziplist.c](https://github.com/redis/redis/blob/unstable/src/ziplist.c)。
 
 ### 1.1 结构设计
 
@@ -56,7 +56,7 @@ ZipList 是一块**连续的内存块**。
 
 ## 2. ListPack：完美的继任者
 
-ListPack (紧凑列表) 的设计目标就是：保持 ZipList 紧凑内存布局的同时，彻底解决连锁更新问题。
+ListPack (紧凑列表) 的设计目标就是：保持 ZipList 紧凑内存布局的同时，彻底解决连锁更新问题，实现见 [src/listpack.c](https://github.com/redis/redis/blob/unstable/src/listpack.c)。
 
 ### 2.1 结构设计
 
@@ -90,4 +90,4 @@ ListPack 的节点**不再保存前一个节点的长度**，只保存**当前�
 *   **ZipList**: 为了省内存而生，但 `prevlen` 的变长设计导致了潜在的性能风险。
 *   **ListPack**: 站在巨人的肩膀上，保留了紧凑布局的优点，通过改变长度记录方式（存自身长度而非前驱长度），完美解决了连锁更新问题。
 
-在 Redis 7.0 中，ListPack 已经替代 ZipList 用于实现 Hash (当元素少时) 和 ZSet (当元素少时)。ZipList 正在逐渐退出历史舞台。
+在 Redis 7.0 中，ListPack 已经替代 ZipList 用于实现 Hash (当元素少时) 和 ZSet (当元素少时)。ZipList 正在逐渐退出历史舞台。同属「小对象专列」的思路，还可以对照看整数集合 [IntSet](/blog/redis/05-intset/) 与 [QuickList](/blog/redis/07-quicklist/)：一个用有序数组省指针，一个用分片压缩列表省连续内存。

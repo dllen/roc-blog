@@ -16,7 +16,7 @@ Spring 源码阅读：13. 异步 Web 处理：本文为源码阅读系列的一�
 
 读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
 
-Servlet 3.0 引入了异步处理能力，Spring MVC 对其进行了完美的封装。
+Servlet 3.0 引入了异步处理能力，Spring MVC 对其进行了完美的封装（[Spring 文档 · 异步请求](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-async.html)）。
 
 Spring 异步 Web 基于 Servlet 3.0 Async 支持，通过 TaskExecutor 释放 servlet 容器线程，提升吞吐量。
 
@@ -42,3 +42,5 @@ Spring 异步 Web 基于 Servlet 3.0 Async 支持，通过 TaskExecutor 释放 s
 
 ---
 **End**: [回到目录](../)
+
+**延伸**：[给 Java 插上翅膀：Alibaba Dragonwell Wisp 协程深度解析与实战避坑指南](/blog/alibaba-dragonwell-wisp-coroutine-practice/) · [JVM 问题定位与性能调优实战经验](/blog/jvm-troubleshooting-and-performance-tuning-practices/)

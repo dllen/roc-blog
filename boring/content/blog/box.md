@@ -9,7 +9,7 @@ tldr: "用 CSS 盒模型四要素（content / padding / border / margin）类比
 keywords: ["从CSS盒模型理解能力圈", "随笔"]
 ---
 
-CSS 盒模型看似前端常识，其四层结构（content / padding / border / margin）恰好对应个人能力圈的四个关键维度：内核能力、缓冲空间、边界认知、对外影响。把这个映射固定下来，日常决策就有了可复用的视觉锚点。
+从CSS盒模型理解能力圈，起点是一个看似前端常识的四层结构（content / padding / border / margin）——它恰好对应个人能力圈的四个关键维度：内核能力、缓冲空间、边界认知、对外影响。把这个映射固定下来，日常决策就有了可复用的视觉锚点。
 
 ### CSS 盒子模型速览
 
@@ -40,7 +40,7 @@ CSS 盒模型看似前端常识，其四层结构（content / padding / border /
 >
 > 不要用 Margin！不要用 Margin！不要用 Margin！
 
-盒模型思维与段永平"做对的事、把事做对"互为表里：把"对的事"想清楚，是定义 border；把"事做对"打磨到位，是充实 content。两件事不在同一时间尺度上——前者要节制，后者要持续。这也是为什么"少用 margin、多充实 content"看起来简单，真做起来十年起步。复利在 content 里，不在 margin 里。
+盒模型思维与[段永平](/blog/speech/extra-duan-yong-ping-lun-kuai-le-ren-sheng/)"做对的事、把事做对"互为表里：把"对的事"想清楚，是定义 border；把"事做对"打磨到位，是充实 content。两件事不在同一时间尺度上——前者要节制，后者要持续。这也是为什么"少用 margin、多充实 content"看起来简单，真做起来十年起步。复利在 content 里，不在 margin 里。
 
 ### 行动建议
 
@@ -58,3 +58,5 @@ CSS 盒模型看似前端常识，其四层结构（content / padding / border /
 ### 结语
 
 以盒模型思维构建能力圈：边界清晰、缓冲充足、核心厚实、外界简化。少用 margin，不迎合噪音；多充实 content，积累真正的复利。
+
+相关：[代码是廉价的，判断力才稀缺](/blog/code-is-abundant-judgment-is-scarce/)——边界怎么划，本质上是一道判断题。

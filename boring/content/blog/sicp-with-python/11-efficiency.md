@@ -9,7 +9,6 @@ description: "SICP 2.8 核心内容：如何衡量程序的效率？从斐波那
 tldr: "SICP 2.8 核心内容：如何衡量程序的效率？从斐波那契数列的递归噩梦说起，探讨记忆化 (Memoization) 技术，并深入理解算法的增长阶数 (Orders of Growth) 与大 O 表示法。"
 keywords: ["11.", "算法效率", "增长阶数与大O表示法", "Python", "SICP", "算法", "复杂度", "大O表示法"]
 ---
-
 # 第十一章：算法效率——增长阶数与大O表示法
 
 > "Premature optimization is the root of all evil." — Donald Knuth
@@ -17,7 +16,7 @@ keywords: ["11.", "算法效率", "增长阶数与大O表示法", "Python", "SIC
 在前几章中，我们关注的是**正确性**和**抽象**。我们学习了如何写出优雅、可维护的代码。
 但在现实世界中，**效率 (Efficiency)** 同样决定成败。一个计算需要几秒钟还是几百年，决定了它是否可用。
 
-本章（Composing Programs 2.8）将带我们进入算法分析的世界。
+本章（Composing Programs 2.8）是系列里的「11. 算法效率」，要带我们进入算法分析的世界。
 
 ## 2.8.1 衡量效率 (Measuring Efficiency)
 
@@ -140,7 +139,7 @@ def fast_exp(b, n):
 *   理解**增长阶数**，能让你在设计系统时做出正确的算法选择。
 
 至此，SICP Python 版的第二部分（抽象与数据）全部结束。
-下一章，我们将进入更为神秘的领域：**解释计算机程序**。我们将学习一门新语言 Scheme，并最终用 Python 写一个解释器来运行它。
+下一章，我们将进入更为神秘的领域：**解释计算机程序**。我们将学习一门新语言 Scheme，并最终用 Python 写一个解释器来运行它。这一章用到的树递归在 [04. 递归](/blog/sicp-with-python/04-recursion/) 里已经铺过底，下一站是 [12. Scheme 入门](/blog/sicp-with-python/12-scheme-intro/)。
 
 ---
 *参考链接：*

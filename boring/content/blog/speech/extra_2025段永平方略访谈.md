@@ -1,7 +1,8 @@
 +++
 title = "2025段永平方略访谈"
 date = 2025-01-01
-description = "2025 年段永平方略访谈：晚年集大成思考，谈企业经营、人生哲学、价值投资，以及对年轻一代的嘱托。"
+description = "2025 年段永平方略访谈：晚年集大成式的思考，谈企业经营、人生哲学、价值投资，以及对年轻一代的嘱托，从平常一天的作息与打球，一路聊到做判断时到底该看什么，语气平淡但信息密度很高。"
+tldr = "访谈从「一天怎么过」开始：打球、运动；再谈企业经营、人生哲学与价值投资，以及他对年轻一代的嘱托。"
 [extra]
 original_url = "https://github.com/roc-blog/buffett-chinese/blob/main/extra_2025段永平方略访谈.md"
 tldr = "段永平方略访谈 01 Q: 聊个人经历？ A: A: 方三文：这个用户问了个特别无厘头的问题，你是如何度过平常的一天，比如说今天？"
@@ -580,3 +581,7 @@ keywords = ["2025段永平方略访谈"]
 [图片](https://mmbiz.qpic.cn/mmbiz_jpg/EibGwKwlgDVSAtxfEsHU78smA5HWgJYkXKbe8XAgzKeCUkjY8V3oFibDzups49VL83116NUfA3iblkn248UkBIgVA/640?wx_fmt=jpeg&from=appmsg&wxfrom=5&wx_lazy=1&tp=webp)
 
 [原文链接](https://mp.weixin.qq.com/s/YDxnuKVKmEOlPCu2DWg6Aw)
+
+---
+
+**相关阅读**：[我们一直把“聪明”想窄了：深度理解才是真正的护城河](/blog/reading/rethinking-intelligence/) · [从CSS盒模型理解能力圈](/blog/box/)

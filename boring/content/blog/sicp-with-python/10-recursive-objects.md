@@ -9,15 +9,14 @@ description: "SICP 2.9 深入解析：如何用类 (Class) 实现递归数据结
 tldr: "SICP 2.9 深入解析：如何用类 (Class) 实现递归数据结构？从 `Link` 类到 `Tree` 类，探索对象系统的递归本质，并将其应用于集合 (Sets) 的实现。"
 keywords: ["10.", "递归对象", "链表与树的类实现", "Python", "SICP", "递归", "数据结构", "OOP"]
 ---
-
 # 第十章：递归对象——链表与树的类实现
 
 > "To understand recursion, you must first understand recursion."
 
 在前面的章节中，我们使用函数和元组实现了链表和树。那时候，数据（元组）和行为（处理函数）是分离的。
-现在，我们已经掌握了面向对象编程 (OOP)，是时候将这两者结合起来，构建**递归对象 (Recursive Objects)**。
+现在，我们已经掌握了[面向对象编程 (OOP)](/blog/sicp-with-python/08-object-oriented-programming/)，是时候将这两者结合起来，构建**递归对象 (Recursive Objects)**。
 
-当一个对象的属性值是该对象所属类的实例时，我们称其为递归对象。
+在 10. 递归对象 这一节里，定义很朴素：当一个对象的属性值是该对象所属类的实例时，我们称其为递归对象。
 
 ## 2.9.1 链表类 (Linked List Class)
 
@@ -206,7 +205,7 @@ def adjoin_set(s, v):
 
 至此，SICP Python 版的第二部分“数据抽象”的主要内容已经完成。我们从简单的数字，到函数，再到序列、树，最后到通用的对象系统。
 
-下一章，我们将稍作停顿，专门探讨**效率 (Efficiency)**，用大 O 表示法来量化我们的代码性能。
+下一章，我们将稍作停顿，专门探讨[**效率 (Efficiency)**](/blog/sicp-with-python/11-efficiency/)，用大 O 表示法来量化我们的代码性能。
 
 ---
 *参考链接：*

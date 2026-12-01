@@ -1,7 +1,7 @@
 ---
 title: "Agent 的安全，90% 是 1998 年的 SELinux"
 date: 2026-09-06
-description: "Agent 安全是当下的热门话题：prompt injection、数据隔离、工具滥用。但如果你仔细看，这些问题的本质——强制访问控制、白名单、审计追溯——Linux 早在 1998 年就给出了完整答案。SELinux 的 MLS/MCS、seccomp、namespace，比大多数 Agent 安全方案早了 20 年。"
+description: "Agent 安全是当下的热门话题：prompt injection、数据隔离、工具滥用。但如果你仔细看，这些问题的本质——强制访问控制、白名单、审计追溯——Linux 早在 1998 年就给出了完整答案。SELinux 的 MLS/MCS、seccomp、namespace，比 Agent 安全方案早了 20 年。"
 taxonomies:
   tags: ["AI", "LLM", "Agent", "Linux", "安全", "SELinux", "seccomp", "AppArmor"]
 extra:
@@ -10,7 +10,7 @@ tldr: "Agent 安全是当下的热门话题：prompt injection、数据隔离、
 keywords: ["Agent", "的安全", "90%", "1998", "年的", "SELinux", "AI", "LLM"]
 ---
 
-写完 Agent 编排，有读者问：Agent 安全呢？
+写完 Agent 的编排，有读者问：Agent 的安全呢？
 
 prompt injection、数据泄露、工具滥用、未授权操作——这些都是 Agent 落地的核心安全挑战。各家框架都在造轮子：沙箱隔离、权限作用域、审计日志……
 
@@ -42,7 +42,7 @@ SELinux 解决的正是这些问题。
 
 ## 2. SELinux：MAC 的教科书实现
 
-SELinux（Security-Enhanced Linux）是 NSA 贡献给 Linux 内核的强制访问控制系统。它的核心思想是：**所有访问都要通过安全策略检查，而非依赖进程自己的判断。**
+SELinux（Security-Enhanced Linux）是 NSA 贡献给 Linux 内核的强制访问控制系统（[内核文档](https://docs.kernel.org/admin-guide/LSM/SELinux.html)）。它的核心思想是：**所有访问都要通过安全策略检查，而非依赖进程自己的判断。**
 
 传统 Linux 的权限模型是 **DAC（Discretionary Access Control，自主访问控制）**：
 
@@ -404,3 +404,5 @@ Agent 安全不需要重新发明这些轮子——只需要理解 SELinux 为�
 安全没有银弹。但经过 20 年实战检验的 SELinux，比任何一个 Agent 安全框架都更值得信任。
 
 理解这一点，你就既懂了 SELinux 的设计哲学，也懂了 Agent 安全的本质：**让 Agent 做不了坏事**，而不是"让 Agent 不做坏事"。
+
+**延伸阅读**：[提示注入不是谎言，而是角色混淆](/blog/prompt-injection-role-confusion/) · [NVIDIA OpenShell：Agent 的安全运行时](/blog/nvidia-openshell-agent-sandbox/)

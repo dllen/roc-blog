@@ -11,7 +11,6 @@ keywords: ["HySparse2", "详解", "让长上下文", "Agent", "Prefill", "便宜
 ---
 
 ## 一句话总结
-
 小米 MiMo 团队搞出了一个新注意力架构 **HySparse2**，通过「两层 KV 共享」让 Agent 处理长上下文时的 Prefill 计算量暴降 **5 倍**，KV Cache 显存从 12GB 压缩到 **2.69GB**，同时长上下文检索精度还更高了。
 
 ---
@@ -46,7 +45,7 @@ Agent 每轮交互的典型特征：
 | 滑动窗口注意力（SWA） | 只看附近 token，长距离依赖丢光光 |
 | 块级稀疏（HySparse） | 块太大，检索精度不够；SWA 分支和稀疏分支分离，资源浪费 |
 
-**核心矛盾**：长距离的全局信息要保留，但算力又撑不住。
+**核心矛盾**：长距离的全局信息要保留，但算力又撑不住。这条取舍线在 [Sparse Attention 方法谱系：三条路线](/blog/sparse-attention-methods-landscape/) 里铺得更开；想先弄明白 KV 为什么可以被压缩，看 [Attention 机制：为什么 K/V 比 Q 窄](/blog/attention-mechanism-and-gqa/)。
 
 ---
 
@@ -198,7 +197,7 @@ HySparse2 的核心创新是**两层 KV 共享**：
 
 配合「长观察、短动作」的 Agent 典型特征，HySparse2 在几乎不损失精度的情况下，把 Prefill 算力砍到原来的 **1/5**，KV Cache 显存压缩到原来的 **1/4.5**。
 
-这是小米 MiMo 团队（LLM-Core）的工作，论文来自 arXiv 2609.26368。
+这是小米 MiMo 团队（LLM-Core）的工作，论文来自 arXiv 2609.26368；该团队的开源模型见 [XiaomiMiMo/MiMo](https://github.com/XiaomiMiMo/MiMo)。
 
 ---
 

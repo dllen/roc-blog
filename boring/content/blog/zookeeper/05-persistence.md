@@ -1,7 +1,7 @@
 ---
 title: "ZooKeeper 源码阅读：05. 持久化机制"
 date: 2026-01-13T10:00:00+08:00
-description: "ZooKeeper 持久化层源码解析：TxnLog 事务日志、Snapshot 快照、FileTxnSnapLog 协调、定时 fsync 策略。"
+description: "ZooKeeper 持久化层源码解析：TxnLog 事务日志怎么写、模糊快照为什么不阻塞写请求、FileTxnSnapLog 怎么协调两者，以及 Group Commit 与定时 fsync 的取舍。"
 taxonomies:
   tags: [ZooKeeper, Source Code, Persistence, TxnLog, Snapshot]
 weight: 5
@@ -14,9 +14,9 @@ ZooKeeper 源码阅读：05. 持久化机制：本文为源码阅读系列的一
 
 ## 实战建议
 
-读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
+读源码时建议配合[源码](https://github.com/apache/zookeeper/blob/master/zookeeper-server/src/main/java/org/apache/zookeeper/server/persistence/FileTxnSnapLog.java) + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
 
-为了保证数据不丢失，内存中的 DataTree 需要持久化到磁盘。
+为了保证数据不丢失，内存中的 [DataTree](/blog/zookeeper/04-datatree/) 需要持久化到磁盘。
 
 ## 1. Transaction Log (TxnLog)
 所有写请求（Create, SetData, Delete）都会被转换为 Transaction，并追加写入 TxnLog。

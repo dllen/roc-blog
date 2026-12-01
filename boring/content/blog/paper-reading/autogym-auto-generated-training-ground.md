@@ -9,7 +9,6 @@ extra:
 tldr: "DAIR AI 蓝图先行 gym 自动生成框架:从领域种子出发,先定义有效解空间/环境要求/验证标准再生成环境,确保可解性内建;主动课程机制随模型能力自动调整难度;摆脱手工设计 + LLM 裁判不可靠的两大痛点。"
 keywords: ["AutoGym", "详解", "从零生成完整的", "RL", "训练场", "训练环境", "AI Agent", "LLM"]
 ---
-
 ## 一句话总结
 
 AutoGym 是一种"蓝图先行"的 gym 自动生成框架，能从一个小小的领域种子或模型的既往轨迹出发，自动构建出包含任务定义、可执行环境和验证器的完整训练场，且**在构建阶段就确保任务是可解的**，无需事后用 LLM 裁判来判断对错。
@@ -138,3 +137,4 @@ AutoGym 的价值远不止"省人工"：
 
 - 论文原文：[AutoGym: Blueprint-First Generation of Verifiable Agent Gyms](https://academy.dair.ai/papers/autogym-blueprint-first-generation-of-verifiable-agent-gyms-2609.22592)
 - DAIR AI Academy：<https://academy.dair.ai>
+- 相关阅读：[SkillGym 详解：把人类技能变成可验证的训练环境](/blog/paper-reading/skillgym-skill-training-ground/) · [AutoCompact 详解：让编码智能体自己决定何时压缩上下文](/blog/paper-reading/autocompact-context-compression/)

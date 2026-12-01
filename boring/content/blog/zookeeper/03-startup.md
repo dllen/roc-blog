@@ -1,7 +1,7 @@
 ---
 title: "ZooKeeper 源码阅读：03. 启动流程详解"
 date: 2026-01-13T10:00:00+08:00
-description: "ZooKeeper Server 启动流程源码解析：配置文件解析、内存数据库初始化、选举启动、Leader/Follower 状态切换。"
+description: "ZooKeeper Server 启动流程源码解析：从 QuorumPeerMain 入口，到 zoo.cfg 解析、FileTxnSnapLog 恢复 DataTree、QuorumPeer 线程启动，以及 LOOKING/FOLLOWING/LEADING 主循环如何运转。"
 taxonomies:
   tags: [ZooKeeper, Source Code, Startup]
 weight: 3
@@ -45,6 +45,8 @@ ZK 的启动类是 `org.apache.zookeeper.server.quorum.QuorumPeerMain`。
     *   启动 `CnxnFactory` (监听 Client 端口)。
     *   开始选举循环 (`run()` 方法)。
 
+配置项与集群角色的完整说明见 [ZooKeeper 官方文档](https://zookeeper.apache.org/doc/current/)。
+
 ## 3. `QuorumPeer.run()` 循环
 
 这是 ZK 节点的主循环：
@@ -70,3 +72,5 @@ while (running) {
 
 ---
 **Next**: [ZooKeeper 源码阅读：04. 数据模型 (DataTree)](../04-datatree/)
+
+相关：[分布式锁实践与对比：Redis、ZooKeeper、etcd、数据库](/blog/distributed-locks/) · [Raft 共识算法详解与 JavaScript 实现](/blog/paper-reading/raft-iml-js/)

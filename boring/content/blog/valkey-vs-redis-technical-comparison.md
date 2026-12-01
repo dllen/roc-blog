@@ -1,14 +1,14 @@
 ---
 title: "Redis vs. Valkey：2025年技术选型深度指南"
 date: 2025-12-07T08:30:00+08:00
-description: "深入对比 Redis 和 Valkey：从开源协议的分歧到多线程架构的演进，全面解析两大内存数据库的技术差异、性能基准及未来路线。"
+description: "围绕许可证、线程模型、内存布局与复制机制四条线对比 Redis 与 Valkey 的分歧：谁的垂直扩展能力更强、谁更适合纯缓存，以及选型时该看哪几项、为什么 fork 风暴成了分水岭。"
 taxonomies:
   tags: [Redis, Valkey, Database, OpenSource, Architecture]
 tldr: "深入对比 Redis 和 Valkey：从开源协议的分歧到多线程架构的演进，全面解析两大内存数据库的技术差异、性能基准及未来路线。"
 keywords: ["Redis", "vs.", "Valkey", "2025年技术选型深度指南", "Database", "OpenSource", "Architecture"]
 ---
 
-2024年初，Redis 宣布修改其开源协议，这一举动在开源社区引发了巨大的震动，也直接促成了 Valkey 的诞生。如今一年过去，随着 Redis 8.0 和 Valkey 8.0/8.1 的相继发布，这场"分叉"已经不仅仅是关于许可证的争论，更演变成了两种不同技术理念和架构路线的较量。
+这场 Redis vs. Valkey 的分歧始于 2024 年初：Redis 宣布修改其开源协议，这一举动在开源社区引发了巨大的震动，也直接促成了 Valkey 的诞生。如今一年过去，随着 Redis 8.0 和 Valkey 8.0/8.1 的相继发布，这场"分叉"已经不仅仅是关于许可证的争论，更演变成了两种不同技术理念和架构路线的较量。
 
 基于最新的技术资料，深入对比这两个项目的现状，帮助开发者在 2025 年做出明智的技术选型。
 
@@ -83,3 +83,5 @@ Redis 的持久化（RDB/AOF）和全量复制一直依赖 `fork()` 系统调用
     -   你希望紧跟 Linux 基金会及 AWS/Google 等大厂主导的开放技术栈。
 
 Valkey 已经证明了它不仅仅是一个"抗议的 Fork"，而是一个在性能和架构上敢于革新的强大竞争者。对于大多数纯缓存和基础 KV 存储场景，Valkey 如今无疑是更具吸引力的选择。
+
+想继续往下挖，有两条线：Redis 内部的实现细节在 [Redis 源码阅读系列](/blog/redis/) 里逐章拆；反过来，如果只是需要一个缓存层，也有人试过 [把 Redis 换成 PostgreSQL](/blog/translate/i-replaced-redis-with-postgresql-and-its-faster-cn/) 并做了跑分对比。许可证条款与命令兼容性以官方文档为准：[Valkey](https://valkey.io/)、[Redis](https://redis.io/docs/latest/)。

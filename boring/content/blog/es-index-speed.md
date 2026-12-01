@@ -2,7 +2,7 @@
 title: "Elasticsearch 索引性能优化实践"
 date: 2025-10-19T12:20:00+08:00
 update_date: 2025-10-19T12:20:00+08:00
-description: "系统梳理索引速度优化的策略与权衡，覆盖批量写入、刷新、并发、存储与缓存设置。"
+description: "从 Elastic 官方建议出发整理一份可执行的索引提速清单：bulk 批次与并发、refresh_interval 与副本开关、自动 _id、index buffer、FS cache 与 SSD 选型，附风险与回滚。"
 taxonomies:
   tags: [Elasticsearch, 性能优化, 索引]
 tldr: "系统梳理索引速度优化的策略与权衡，覆盖批量写入、刷新、并发、存储与缓存设置。"
@@ -10,8 +10,7 @@ keywords: ["Elasticsearch", "索引性能优化实践", "性能优化", "索引"
 ---
 
 ## 背景与目标
-
-- 背景：在日志/指标/业务数据持续摄入场景下，索引性能直接影响数据可用性与费用成本（CPU、IO 与磁盘）。
+- 背景：Elasticsearch 在日志/指标/业务数据持续摄入场景下，索引性能直接影响数据可用性与费用成本（CPU、IO 与磁盘）。
 - 目标：结合官方建议形成可落地的“索引优化清单”，同时明确风险与回滚策略。
 
 参考：
@@ -111,3 +110,4 @@ PUT _cluster/settings
   - [参考链接](https://www.elastic.co/guide/en/elasticsearch/reference/6.8/tune-for-indexing-speed.html#_disable_refresh_and_replicas_for_initial_loads)
 - Elastic Docs：Optimize indexing speed（批量、并发与退避等）
   - [参考链接](https://www.elastic.co/docs/deploy-manage/production-guidance/optimize-performance/indexing-speed)
+- 站内延伸：[日志链路全景（Filebeat → Kafka → Flink → ES → ClickHouse → HBase）](/blog/log-system-filebeat-kafka-flink-es-clickhouse-hbase/)、[HBase 的 Compaction 与读写放大](/blog/hbase-compaction-read-write-amplification-gc-computed/)——写入侧拿吞吐换成本的思路是相通的。

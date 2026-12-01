@@ -10,7 +10,7 @@ keywords: ["Paged", "Attention", "中篇", "vLLM", "架构", "2-3x", "吞吐", "
 
 # Paged Attention 中篇：vLLM 架构 + 2-3x 吞吐 + 4% 浪费复现
 
-> **系列导航**：[上篇·为什么需要 Paged Attention（训练/推理差异 + 碎片化难题）](@/blog/inference-engineering/inference-engineering-series-03-a-paged-attention.md) | [下篇·配套技术全景（MQA/GQA/MLA/GTA + continuous batching + spec decoding）](@/blog/inference-engineering/inference-engineering-series-03-c-paged-attention.md)
+> **系列导航**：[上篇·为什么需要 Paged Attention（训练/推理差异 + 碎片化难题）](/blog/inference-engineering/inference-engineering-series-03-a-paged-attention/) | [下篇·配套技术全景（MQA/GQA/MLA/GTA + continuous batching + spec decoding）](/blog/inference-engineering/inference-engineering-series-03-c-paged-attention/)
 > **完整长文**：[公众号文-03-Paged-Attention-详解](#)
 
 ---
@@ -109,7 +109,7 @@ Decode step：
 | **大（如 64 tokens）** | block table 更小，lookup 更少 | 内部碎片最多 B-1 tokens/waste |
 | **小（如 4 tokens）** | 内部碎片少（最多 3 tokens/request），灵活性高 | block table 更大，lookup 更多 |
 
-vLLM 默认 B=16，是效率和碎片之间的经验最优解。
+vLLM 默认 B=16，是效率和碎片之间的经验最优解；block size 这类参数的当前默认值，可以在 [vLLM 文档](https://docs.vllm.ai/) 里核对。
 
 ### 件套三：PagedAttention Kernel（按 block table 跳着读 K/V）
 
@@ -305,6 +305,6 @@ vllm_num_decode_tokens         # decode batch size → 过小 = TPOT 变差
 
 ---
 
-*风格沿用：[系列-02-B-KVCache-中篇](@/blog/inference-engineering/inference-engineering-series-02-b-kvcache.md)*
+*风格沿用：[系列-02-B-KVCache-中篇](/blog/inference-engineering/inference-engineering-series-02-b-kvcache/)*
 *系列：Paged Attention & Attention 内存效率 2/3*
 *来源素材：Paged Attention from First Principles: A View Inside vLLM (Hamza El-Shafie, 2025-09-11)*

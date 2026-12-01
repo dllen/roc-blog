@@ -1,7 +1,8 @@
 +++
 title = "段永平论快乐人生"
 date = 2024-01-24
-description = "段永平论快乐人生：投资只是享受生活的一种方式，谈家庭、健康、友情与\"stop doing list\"。"
+description = "段永平论快乐人生：投资只是享受生活的一种方式，谈家庭、健康、友情与「stop doing list」，以及为什么「成功」该由自己定义而不是别人的评价，赚钱为什么只是责任与乐趣。"
+tldr = "快乐人生才是最大的财富：赚钱只是责任和乐趣，成功是自己对自己的认可，不是别人的评价。"
 [extra]
 original_url = "https://github.com/roc-blog/buffett-chinese/blob/main/extra_段永平论快乐人生.md"
 tldr = "段永平论快乐人生 我们学大道的经营、投资理念，但回到事物的本源，我们到底在追寻什么，如大道所说，快乐人生才是根本的目的。"
@@ -121,3 +122,7 @@ keywords = ["段永平论快乐人生"]
 
 
 [Source](https://xueqiu.com/7667646479/160391318)
+
+---
+
+**相关阅读**：[从段永平与巴菲特最新访谈：用第一性原理提炼普世智慧](/blog/duan-buffett-first-principles-wisdom-2025/)、[品行与选择：巴菲特的「买人」游戏](/blog/speech/01-character-and-choices/)

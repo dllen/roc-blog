@@ -11,6 +11,8 @@ series_order: 3
 keywords: ["Pi", "的能力外置", "为什么", "\"不内建", "\"比", "\"内建", "\"更强大", "AI"]
 ---
 
+**Pi 的能力外置**：一个只有三个回调的内核，怎么做到不内建任何东西、却什么都能做。
+
 > 本文是 **Pi Agent 系列教程**第 3 篇。基于张汉东《[pi 的设计艺术](https://zhanghandong.github.io/pi-book/)》第 15-18 章改编。上一篇拆解了 Pi 的工具设计哲学——约束即保护。今天看向 Pi 最反直觉的设计：**几乎所有行业认为"Agent 框架该有"的功能，Pi 都没有内建。** 但它用三个回调组合出了所有功能。
 
 ---
@@ -318,3 +320,5 @@ $ npx tsx extension-pattern-demo.ts
 ---
 
 *本文基于张汉东《[pi 的设计艺术](https://zhanghandong.github.io/pi-book/)》（CC BY-NC-SA 4.0）第 15-18 章内容改编。*
+
+**相关阅读**：把 skill 做成体系的做法见 [彻底搞懂 Agent Skills：从原理到实践](/blog/deep-dive-into-agent-skills/)，一条完整的实战流水线见 [用 opencode + agent-skills 开发俄罗斯方块](/blog/opencode-agent-skills-tetris-tutorial/)。

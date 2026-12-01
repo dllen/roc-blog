@@ -9,10 +9,9 @@ extra:
 tldr: "Salesforce AI Research 用嵌套采样在多轮工具调用中找到真正的「关键调用」,只对那一轮做强化学习更新,BFCL v4 提升约 14 个百分点;训练所有轮次反而帮倒忙,因为大部分奖励变化是延续噪声。"
 keywords: ["Critical-State", "RL", "详解", "多轮工具调用", "只训练那一次关键调用", "Critical-State RL", "强化学习", "AI Agent"]
 ---
-
 ## 一句话总结
 
-**多轮工具调用场景中，真正值得训练的时刻只有一个——"关键调用"，其他轮次的奖励变化大多是下游随机噪声，训练它们反而帮倒忙。**
+**Critical-State RL 的判断：多轮工具调用场景中，真正值得训练的时刻只有一个——"关键调用"，其他轮次的奖励变化大多是下游随机噪声，训练它们反而帮倒忙。**
 
 ---
 
@@ -106,3 +105,6 @@ keywords: ["Critical-State", "RL", "详解", "多轮工具调用", "只训练那
 
 - 论文原文：[Critical-State RL: Diagnosing Trainable States for Multi-Turn Tool Use](https://academy.dair.ai/papers/critical-state-rl-diagnosing-trainable-states-for-multi-turn-tool-use-2609.24985)
 - Salesforce AI Research
+
+---
+**相关**：[SIFT 详解：让 LLM 当裁判，跑树搜索做自我改进](/blog/paper-reading/sift-fast-tree-search-self-improvement/) · [JAZ 详解：一个原语撑起记忆和自我改进](/blog/paper-reading/jaz-minimalist-agent-framework/)

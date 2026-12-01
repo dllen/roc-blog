@@ -1,7 +1,7 @@
 ---
 title: "Kafka 源码阅读：00. 阅读大纲与学习路线"
 date: 2026-01-15T10:00:00+08:00
-description: "Apache Kafka 源码阅读系列大纲。从 Scala 到 Java，从 ZK 到 KRaft，深入剖析消息系统的王者。"
+description: "Apache Kafka 源码阅读系列的大纲与学习路线：从 Scala 到 Java、从 ZK 到 KRaft，按阶段给出阅读顺序，并点明 Scala 语法、日志存储与网络模型三处重点。"
 taxonomies:
   tags: [Kafka, Source Code, Outline, Roadmap]
 weight: 0
@@ -9,7 +9,7 @@ tldr: "Apache Kafka 源码阅读系列大纲。从 Scala 到 Java，从 ZK 到 K
 keywords: ["Kafka", "源码阅读", "00.", "阅读大纲与学习路线", "Source Code", "Outline", "Roadmap"]
 ---
 
-Apache Kafka 是分布式流处理平台的标杆。本系列将基于 Kafka 3.x 源码（Scala + Java），深入剖析其底层原理。
+Apache Kafka 是分布式流处理平台的标杆，也是少数值得逐行读 Kafka 源码的中间件。本系列将基于 Kafka 3.x 源码（Scala + Java），深入剖析其底层原理；文中提到的版本差异以 [Apache Kafka 官方文档](https://kafka.apache.org/documentation/) 为准。
 
 ## Phase 1: 基础与架构 (Architecture & Basics)
 *   **01. 环境搭建与源码编译**: 如何构建 Kafka 源码（Gradle），IntelliJ IDEA 调试环境配置。
@@ -43,3 +43,5 @@ Kafka 源码混合了 Scala (Broker 端核心) 和 Java (客户端及新版组�
 1.  **语言基础**: 需要具备一定的 Scala 语法基础。
 2.  **重点关注**: `Log` 存储结构和 `Network` 网络模型是 Kafka 高性能的基石。
 3.  **版本差异**: 关注 KRaft 模式（3.x+）与 ZK 模式（旧版）的区别。
+*   **读法建议**: Kafka 源码的不变量十年没变，可以先读 [Kafka 源码的十年：不变的核心与读源码的方法](/blog/kafka/kafka-source-decade-invariants/)，再按上面的阶段逐个推进。
+*   **配套阅读**: 延时操作一章里时间轮的实现，另有 [Purgatory 与分层时间轮](/blog/translate/apache-kafka-purgatory-hierarchical-timing-wheels/) 一篇细讲其数据结构与调度流程。

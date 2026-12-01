@@ -18,6 +18,8 @@ Kafka 源码阅读：06. 网络层设计：本文为源码阅读系列的一部�
 
 Broker 的网络层基于 Java NIO，采用了经典的 **Reactor 多线程模型**。
 
+Selector 这层往下就是 epoll/kqueue，演进脉络见 [从 select、poll、epoll 到 io_uring](/blog/io-multiplexing-select-poll-epoll-io-uring/)；Broker 侧的网络参数怎么调，见 [Kafka & Nic Buffer](/blog/kafka-nic-buff/)。协议格式与配置项以官方文档为准：[kafka.apache.org](https://kafka.apache.org/documentation/)。
+
 ## 1. 核心组件 (`SocketServer`)
 
 *   **Acceptor**: 单个线程，负责 `OP_ACCEPT`，建立连接。

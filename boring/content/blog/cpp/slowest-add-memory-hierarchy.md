@@ -8,10 +8,9 @@ taxonomies:
 tldr: "从 64 字节 cache line 到 4KB 页边界再到 DRAM bank 通道排列，重现一次让 CPU 性能崩塌 15 倍的内存层级对抗实验，并结合 Kafka / Redis / 数据库 buffer pool 等真实工程场景剖析。"
 keywords: ["CPU", "愤怒", "一次内存层级的对抗实验", "C/C++", "性能优化", "内存层级", "CPU 缓存", "微架构"]
 ---
-
 ## 引子：一个反直觉的发现
 
-说到"最慢的内存访问"，多数人第一反应是"随机访问"——没有局部性，cache 命不中，TLB 也失效。听起来很合理。
+这一篇讲一次让 CPU 愤怒的内存层级对抗实验。说到"最慢的内存访问"，多数人第一反应是"随机访问"——没有局部性，cache 命不中，TLB 也失效。听起来很合理。
 
 但如果我们告诉你，**随机访问反而不是最慢的**呢？
 
@@ -206,3 +205,5 @@ CPU 从来不会真的"愤怒"——它只是诚实地执行你告诉它做的�
 
 - [《131字节的 C 程序：一次 ELF 瘦身之旅》](/blog/cpp/smallest-c-elf-binary/)
 - [《C++ 14 条边角知识》](/blog/cpp/cpp-tidbits/)
+
+*参考：[Agner Fog 的优化手册](https://www.agner.org/optimize/)——cache、预取器与 TLB 行为的经典参考*

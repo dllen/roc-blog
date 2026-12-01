@@ -2,7 +2,7 @@
 title: FinOps 建设全指南：从理念到落地实践
 date: 2025-10-25
 update_date: 2025-10-25
-description: 覆盖概念、实施框架、技术方案、最佳实践与挑战，含架构图、流程图、指标公式与实施清单。
+description: 面向云成本治理的 FinOps 建设全指南：从可视化、预算与核算的概念框架，到工具链选型、指标体系设计、跨部门协作机制与常见落地挑战，附架构图、流程图与实施清单。
 taxonomies:
   tags: [FinOps, 云成本, 预算, 成本优化, 可视化, 合规]
 tldr: "覆盖概念、实施框架、技术方案、最佳实践与挑战，含架构图、流程图、指标公式与实施清单。"
@@ -10,7 +10,7 @@ keywords: ["FinOps", "建设全指南", "从理念到落地实践", "云成本",
 ---
 
 ## 概览
-- 目标：建立可扩展、可度量、可协作的云成本管理体系，实现成本透明、预算可控与持续优化。
+- FinOps 建设目标：建立可扩展、可度量、可协作的云成本管理体系，实现成本透明、预算可控与持续优化。
 - 图示：
   - 架构示意图：![FinOps 架构](/finops-architecture.svg)
   - 流程图：![FinOps 流程](/finops-process-flow.svg)
@@ -19,7 +19,7 @@ keywords: ["FinOps", "建设全指南", "从理念到落地实践", "云成本",
 - 定义与原则
   - FinOps 是融合财务、技术与业务的云成本运营方法论，核心原则：可视化透明、共享责任、数据驱动、快速反馈与持续优化。
   - 三个支柱：信息透明（Visibility）、效率优化（Efficiency）、治理合规（Governance）。
-- 重要性（行业调研参考：FinOps Foundation《State of FinOps 2024》）
+- 重要性（行业调研参考：FinOps Foundation《State of FinOps 2024》，方法论定义见 [FinOps Foundation 官方说明](https://www.finops.org/introduction/what-is-finops/)）
   - 多云与弹性按需导致成本波动大；企业通过 FinOps 实施后，常见 KPI 改善：成本节省 20–30%、预算偏差降低 30%+、异常响应时间缩短 40%+。
 - 与传统 IT 财务的区别
   - 传统模式以年度预算与固定资产为中心；FinOps 面向云的实时消耗与弹性资源，强调跨部门协作与数据驱动决策，迭代优化快、粒度细。

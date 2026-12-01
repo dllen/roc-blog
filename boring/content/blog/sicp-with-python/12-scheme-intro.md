@@ -5,17 +5,18 @@ draft: false
 taxonomies:
   tags: ["Scheme", "Lisp", "SICP", "函数式编程", "解释器"]
 categories: ["SICP-Python"]
-description: "SICP 3.1-3.2 核心内容：为什么要学习 Scheme？体验 Lisp 家族的优雅与简洁。从前缀表达式到 Lambda，探索一种纯粹的编程范式。"
+description: "SICP 3.1-3.2 核心内容：为什么要学习 Scheme？体验 Lisp 家族的优雅与简洁。从前缀表达式到 Lambda，探索一种纯粹的编程范式，为下一章写解释器打底。"
 tldr: "SICP 3.1-3.2 核心内容：为什么要学习 Scheme？体验 Lisp 家族的优雅与简洁。从前缀表达式到 Lambda，探索一种纯粹的编程范式。"
-keywords: ["12.", "初识", "Scheme", "Lisp", "程序员一样思考", "SICP", "函数式编程", "解释器"]
+keywords: ["初识", "Scheme", "Lisp", "程序员一样思考", "SICP", "函数式编程", "解释器"]
 ---
-
 # 第十二章：初识 Scheme——像 Lisp 程序员一样思考
 
 > "Lisp is not a language, it's a building material." — Alan Kay
 
 在前两部分中，我们主要使用 Python。Python 是一门多范式语言（面向对象、命令式、函数式）。
 而在第三部分，为了深入理解**解释器 (Interpreter)** 的工作原理，我们将切换到一门更“纯粹”的语言：**Scheme**（Lisp 的一种方言）。
+
+这一章（12. 初识 Scheme）只做三件事：讲清表达式、特殊形式和引用。
 
 为什么要学习 Scheme？
 1.  **极简主义**：它的核心语法规则一只手就能数过来。
@@ -113,7 +114,7 @@ Lisp 代表 "LISt Processing"。列表是其核心数据结构。
 
 ## 总结
 
-Scheme 看起来可能很奇怪（大量的括号），但它不仅是一门语言，更是一种**思想工具**。
+Scheme 看起来可能很奇怪（大量的括号），但它不仅是一门语言，更是一种**思想工具**。函数式这一路的边界在哪，可以对照 [函数式工具箱的边界](/blog/functional-programming-toolbox-boundaries/)；把副作用和纯函数分开看，可以接着读 [纯函数与副作用的探针](/blog/pure-functions-and-side-effects-probe/)。
 它强迫我们剥离语法的干扰，直面计算的本质：**求值 (Evaluation)** 和 **应用 (Application)**。
 
 下一章，我们将利用 Scheme 的这些特性，开始构建我们自己的解释器。

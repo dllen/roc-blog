@@ -28,7 +28,7 @@ Fetcher 是 Consumer 主动拉取消息的核心组件，调优消费性能要�
 
 1.  **sendFetches**: 遍历分配给自己的 Partition，构建 `FetchRequest`。
     *   是检查本地缓存 (`completedFetches`) 是否有数据，并不是每次 poll 都发请求。
-2.  **NetworkClient.poll**: 发送请求，接收响应。
+2.  **NetworkClient.poll**: 发送请求，接收响应。网络层的连接与请求队列细节见 [网络层设计](/blog/kafka/06-network-layer/)。
 3.  **handleFetchResponse**: 解析响应，将 RecordBatch 解析出来，放入 `completedFetches` 队列。
 4.  **return**: `poll()` 方法从队列取出记录返回给用户。
 
@@ -37,6 +37,8 @@ Fetcher 是 Consumer 主动拉取消息的核心组件，调优消费性能要�
 *   **Max Poll Records**: 限制一次返回的条数。
 *   **Fetch Min Bytes**: 攒够多少数据才返回（长轮询）。
 *   **Fetch Max Wait**: 最长等待时间。
+
+这三个参数的默认值和取值范围见官方 [Consumer 配置文档](https://kafka.apache.org/documentation/#consumerconfigs)；参数怎么和分区分配一起决定消费延迟，见 [Rebalance 机制](/blog/kafka/12-consumer-rebalance/)。
 
 ---
 **Next**: [Kafka 源码阅读：14. 副本同步机制](../14-replication/)

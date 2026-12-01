@@ -1,7 +1,7 @@
 ---
 title: "Redis 源码阅读：18. RDB (快照持久化)"
 date: 2026-01-11T16:00:00+08:00
-description: "RDB 文件是如何生成的？fork 子进程与 Copy-On-Write 技术详解。"
+description: "Redis RDB 快照持久化：SAVE 与 BGSAVE 如何取舍、fork 子进程加 Copy-On-Write 怎样保证快照时间点一致，以及 RDB 文件结构的紧凑设计。"
 taxonomies:
   tags: [Redis, Source Code, Persistence, RDB]
 weight: 18
@@ -16,7 +16,7 @@ Redis 源码阅读：18. RDB (快照持久化)：本文为源码阅读系列的�
 
 读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
 
-RDB (Redis Database) 是 Redis 的默认持久化方式，它将内存中的数据以二进制格式生成快照保存到磁盘 (`dump.rdb`)。
+RDB (Redis Database) 是 Redis 的默认持久化方式，它将内存中的数据以二进制格式生成快照保存到磁盘 (`dump.rdb`)。`save` 规则等配置项见 [Redis 官方持久化文档](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)。
 
 ## 1. 触发方式
 *   **SAVE**：阻塞主线程，直到 RDB 完成。生产环境慎用。
@@ -45,3 +45,5 @@ RDB 文件非常紧凑：
 "REDIS" <version> <db-selector> <key-value-pairs> <EOF> <checksum>
 ```
 它直接存储二进制数据，因此加载速度极快，适合备份和灾难恢复。
+
+RDB 只解决“某一时刻的全量”，它能做到时间点一致，靠的是 fork 子进程后由内核维护的 Copy-On-Write——这层机制在 [Linux 内存与 Page Cache](/blog/linux-memory-and-pagecache/) 里有更完整的内存视角；同类持久化能力的取舍可以对照 [Valkey 与 Redis 的技术对比](/blog/valkey-vs-redis-technical-comparison/)。

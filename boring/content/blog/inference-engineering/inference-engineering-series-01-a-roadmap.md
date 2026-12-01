@@ -1,7 +1,7 @@
 ---
 title: "9 步走完 LLM 推理工程（上）：为什么你该做 Inference Engineer"
 date: 2026-09-09
-description: "9节点路线图上篇，涵盖Compute&Memory/Quantization/KV Cache三大地基概念，配中文工程视角与国内大厂案例。"
+description: "9 节点路线图上篇：Compute & Memory、Quantization、KV Cache 三大地基概念，配中文工程视角与国内大厂案例，讲清为什么 Inference Engineer 稀缺。"
 tldr: "做AI应用的人很多，做让AI跑得起来/跑得便宜/跑得稳的人很少——2026年Inference Engineer是大厂百万年薪都招不到的稀缺工种。"
 taxonomies:
   tags: ["LLM", "Inference", "路线图", "系列教程"]
@@ -135,6 +135,8 @@ mindmap
 **下篇预告（中）**：节点 4-6 系统段位——**怎么让模型跑得快 / 怎么选引擎 / Prefill 与 Decode 怎么拆开优化**。包括 vLLM vs SGLang vs TensorRT-LLM 的选型矩阵。
 
 **互动**：你在生产上跑 LLM 推理时，遇到过最棘手的显存问题是什么？评论区聊聊。
+
+**延伸阅读**：想先补地基，看 [从 FLOPS 到美元：LLM 推理成本的数学推导](/blog/llm-inference-cost-deep-dive/) 与 [Attention 机制：为什么 K/V 比 Q 窄](/blog/attention-mechanism-and-gqa/)；单机跑不动的极端方案在 [AirLLM：单卡跑大模型的分层流式推理](/blog/airllm-single-layer-streaming-inference/)。
 
 ---
 

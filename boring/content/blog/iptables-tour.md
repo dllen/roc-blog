@@ -384,7 +384,7 @@ iptables -A LOGGING -j DROP
 
 ### 介绍
 
-    mangle 表是 iptables 中用于修改数据包的标记的表，它可以在数据包经过路由表之前，根据规则修改数据包的IP头部的一些字段，如 TTL 值、TOS 值等。这样可以影响数据包在网络中的转发方式和处理方式。mangle 表包含五个链：PREROUTING、POSTROUTING、INPUT、OUTPUT 和 FORWARD。mangle 表的优先级仅次于 raw 表，它会在 nat 表和 filter 表之前执行。
+    mangle 表是 iptables 中用于修改数据包的标记的表，它可以在数据包经过路由表之前，根据规则修改数据包的IP头部的一些字段，如 TTL 值、TOS 值等。这样可以影响数据包在网络中的转发方式和处理方式。mangle 表包含五个链：PREROUTING、POSTROUTING、INPUT、OUTPUT 和 FORWARD。mangle 表的优先级仅次于 raw 表，它会在 nat 表和 filter 表之前执行。打上的 mark 最常见的下游用途之一，是配合 tc 做流量分类，具体做法见[Linux TC 进阶](/blog/a-tc-commond-intro/)。
 
 ### 示例
 
@@ -471,3 +471,7 @@ iptables -A LOGGING -j DROP
 - [iptables规则设置用法](https://www.flftuu.com/2021/07/20/iptables%E8%A7%84%E5%88%99%E8%AE%BE%E7%BD%AE%E7%94%A8%E6%B3%95/)
 
 - [iptables mangle表和raw表应用场景介绍](https://www.cnblogs.com/wanghongwei-dev/p/17635179.html)
+
+- [Linux TC 命令材料收集和整理](/blog/linux-tc-tour/)
+
+- [Linux iptables、ipset 与 tc 的综合应用实践](/blog/linux-iptables-ipset-tc-integrated-practice/)

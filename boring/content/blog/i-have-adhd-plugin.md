@@ -106,3 +106,5 @@ claude plugin install i-have-adhd@i-have-adhd
 
 - GitHub：<https://github.com/ayghri/i-have-adhd>
 - 灵感来源：*The Adult ADHD Tool Kit* — J. Russell Ramsay & Anthony L. Rostain
+- [彻底搞懂 Agent Skills：从原理到实践](/blog/deep-dive-into-agent-skills/)：同样在讨论「能力该外置成什么形状」。
+- [prompt linter：哪些失败模式能机械判出来](/blog/prompt-lint-failure-modes/)：和这套规则一样，把输出风格变成可检查的约束。

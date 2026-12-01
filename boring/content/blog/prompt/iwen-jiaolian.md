@@ -1,7 +1,7 @@
 ---
 title: "提问教练：用结构化提问打造强韧决策力"
 date: "2025-11-13"
-description: "提示词教练：与 LLM 对话式协作优化 Prompt 的工作流，通过多轮反馈精炼意图表达与输出稳定性。"
+description: "把十二步批判性提问框架做成一套可复用的提问教练：澄清、分析、证据、完整性、决策五层结构，配四份可直接粘贴的 Prompt 模板，附上线、论文、政策与复盘四个实例。"
 taxonomies:
   tags: [Prompt, 批判性思维, 决策, 提问]
 categories: [思考方法]
@@ -14,7 +14,7 @@ keywords: ["提问教练", "用结构化提问打造强韧决策力", "Prompt", 
 - 方法论基底：来自 12 步批判性提问框架，涵盖问题澄清、论证分析、证据评估、
   数据与完整性、结论与决策五大层次。
 - 价值观约束：好奇心、开放性、证据导向、谦逊态度，避免立场先行、情绪主导与过度自信。
-- 结构化产出：以“问题 → 理由 → 假设 → 证据 → 替代 → 结论 → 行动”为主线，形成可复用模板与团队交付物标准。
+- 结构化产出：提问教练以“问题 → 理由 → 假设 → 证据 → 替代 → 结论 → 行动”为主线，形成可复用模板与团队交付物标准。
 
 ## 框架结构
 - 第一层（澄清）：识别论题类型、明确核心结论、梳理支持理由。
@@ -232,3 +232,6 @@ keywords: ["提问教练", "用结构化提问打造强韧决策力", "Prompt", 
 ## 资源与参考
 - `.trae/documents/critical_thinking_prompt.md`（12 步批判性提问框架与提问技巧）。
 - 本项目的 Prompt 文件：`prompt/提问教练_20251113.md`。
+- [《提问的智慧》How To Ask Questions The Smart Way](/blog/How-To-Ask-Questions-The-Smart-Way/)：提问前的沟通基本功，和这套框架互补。
+- [大模型提示词工程：从入门到精通](/blog/prompt-engineering-from-entry-to-master/)：把一次性模板做成可维护的提示词体系。
+- 批判性提问的源头参考：[Foundation for Critical Thinking](https://www.criticalthinking.org/)。

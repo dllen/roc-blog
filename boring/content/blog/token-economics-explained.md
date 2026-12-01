@@ -130,7 +130,7 @@ B200 每瓦产 5 个 token，A100 只有 1.25 个——效率差 4 倍。在电�
 
 **量化（Quantization）——30–40% 免费午餐。** FP16 → FP8 → INT4，模型体积 100% → 50% → 25%，吞吐提升 1.3–2x，质量损失极小。就像压缩图片：体积变小，肉眼几乎看不出区别。
 
-**框架效率——同一硬件翻倍。** PyTorch 原生 1x，vLLM 1.5–2x，TensorRT-LLM 2.5–3x。vLLM 的核心创新 PagedAttention 像操作系统管理内存一样管理 KV Cache，避免显存碎片。
+**框架效率——同一硬件翻倍。** PyTorch 原生 1x，vLLM 1.5–2x，TensorRT-LLM 2.5–3x。vLLM 的核心创新 [PagedAttention](https://docs.vllm.ai/en/latest/) 像操作系统管理内存一样管理 KV Cache，避免显存碎片。
 
 ## 九、端侧推理：边际成本趋近于零
 
@@ -170,3 +170,4 @@ flowchart TD
 **延伸阅读**
 
 - [从 FLOPS 到美元：LLM 推理成本的数学推导](/blog/llm-inference-cost-deep-dive/) —— 进阶篇，含 Self-Attention 单层 FLOP 推导、算术强度与 Roofline 分界线、CPM 与 Spot 报价、Prefill-Decode 分离
+- [AirLLM：把显存占用和模型规模解耦](/blog/airllm-single-layer-streaming-inference/) —— 显存不够时，用逐层加载把大模型塞进小卡

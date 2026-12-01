@@ -2,14 +2,14 @@
 title: "BTrace User's Guide"
 date: 2020-03-18T12:13:32+05:30
 update_date: 2020-03-18T12:13:32+05:30
-description: "Java BTrace 教程：动态追踪工具入门，涵盖脚本编写、常用注解、生产环境安全使用与典型案例。"
+description: "Java BTrace 教程：动态追踪工具的完整使用指南，涵盖探针与注解写法、脚本预编译、生产环境的安全限制（不能建对象、不能抛异常），以及 DTrace 集成与官方样例。"
 taxonomies:
   tags: [java, btrace]
 tldr: "原文地址 实验Demo 注意：btrace 版本和包名已经更新，编写 btrace 脚本时使用以下依赖，但是整体使用方式基本没有变化；"
 keywords: ["BTrace", "User's", "Guide", "java", "btrace"]
 ---
 
-- [原文地址](https://gist.github.com/yulewei/53339ccced8837686895e3c9f45557cc)
+- [BTrace User's Guide 原文](https://gist.github.com/yulewei/53339ccced8837686895e3c9f45557cc)
 
 - [实验Demo](https://gitee.com/dllen/dllen-demos/tree/master/btrace-demo)
 
@@ -375,3 +375,6 @@ keywords: ["BTrace", "User's", "Guide", "java", "btrace"]
 * [URLTracker.java](https://github.com/btraceio/btrace/tree/master/samples/URLTracker.java) - prints URL every time `URL.openConnection` returns successfully. This program uses [jurls.d](https://github.com/btraceio/btrace/tree/master/samples/jurls.d) D-script as well (to show histogram of URLs opened via DTrace).
 
 * [WebServiceTracker.java](https://github.com/btraceio/btrace/tree/master/samples/WebServiceTracker.java) - demonstates tracing classes and methods by specifying class and method level annotations rather than class and method names.
+
+---
+**相关**：[Javassist tutorial](/blog/Javassist-Tour/) · [How to Write a Javaagent](/blog/Java-Simple-Agent-Impl/)

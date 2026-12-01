@@ -9,7 +9,6 @@ extra:
 tldr: "中国人民大学 EvoOntology:Schema/Content/Tool 三层语义本体 + MCP 协议 + Builder Agent 自动构建 + 配对评估自我演化,让 Agent 运行时动态查询业务语义;给 Claude Code / Codex 一键接入。"
 keywords: ["EvoOntology", "详解", "给数据", "Agent", "配一个会进化的语义字典", "数据 Agent", "本体", "Text-to-SQL"]
 ---
-
 ## 一句话总结
 
 EvoOntology 相当于给数据 Agent 配备了一个**活的语义字典**——不再靠提示词里塞死板的字段说明，而是让 Agent 在运行时动态查询一个会自动学习、纠错、进化的语义层，把 Agent 和数据库之间的"语言鸿沟"彻底打通。
@@ -99,7 +98,7 @@ EvoOntology 把语义层设计成了一个**自管理的知识库**，通过 MCP
 
 ### 2.4 为什么用 MCP？
 
-MCP（Model Context Protocol）就像一个**标准插座**——不管你用的是 Claude、GPT-5 还是 Codex，只要插上 MCP 就能用。论文做了 Claude Code 和 Codex 两个插件。
+MCP（Model Context Protocol）就像一个**标准插座**——不管你用的是 Claude、GPT-5 还是 Codex，只要插上 MCP 就能用。论文做了 Claude Code 和 Codex 两个插件。 MCP 本身怎么设计，见[工具与 MCP 那一篇](/blog/ai-agent/ai-agent-series-02-tools-mcp/)。
 
 ---
 
@@ -193,3 +192,4 @@ EvoOntology 的核心贡献：
 - 论文：[EvoOntology: A Self-Evolving Ontology Layer for Data Agents](https://academy.dair.ai/papers/evoontology-a-self-evolving-ontology-layer-for-data-agents-2609.15779)
 - 代码：<https://github.com/ruc-datalab/EvoOntology>
 - 作者：Meiduo Chong, Shaolei Zhang, Ju Fan, Xiaoyong Du（中国人民大学）
+- 站内延伸：[Agent 的记忆：RAG、知识库](/blog/ai-agent/ai-agent-series-03-memory-rag/)——本体提供结构化语义，正好补上 RAG 缺的那一层。

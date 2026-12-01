@@ -9,10 +9,9 @@ extra:
 tldr: "2012 ILSVRC 冠军 AlexNet:ReLU + GPU 训练 + Dropout + 数据增强 + LRN + 重叠池化六招合一,Top-5 错误率从 26.2% 降到 15.3%,开启深度学习黄金十年;与 LeNet 的传承关系与历史评价。"
 keywords: ["AlexNet", "详解", "深度学习的复兴", "CNN", "深度学习", "经典论文", "ImageNet"]
 ---
-
 ## 一句话故事
 
-2012 年，一场 ImageNet 图像识别比赛（可以理解为图片识别领域的"世界锦标赛"）上，出现了一个"一超多强"的局面：一个叫 **AlexNet** 的系统以压倒性优势夺冠，将竞争对手远远甩在身后，而它的错误率只有第二名的一半不到。更惊人的是，这篇文章的核心算法——**卷积神经网络（CNN）**——从此一路开挂，带领整个 AI 领域进入了长达十余年的**深度学习黄金时代**。
+2012 年，一场 ImageNet 图像识别比赛（可以理解为图片识别领域的"世界锦标赛"）上，出现了一个"一超多强"的局面：一个叫 **AlexNet** 的系统以压倒性优势夺冠，将竞争对手远远甩在身后，而 AlexNet 的错误率只有第二名的一半不到。更惊人的是，这篇文章的核心算法——**卷积神经网络（CNN）**——从此一路开挂，带领整个 AI 领域进入了长达十余年的**深度学习黄金时代**。
 
 ---
 
@@ -223,3 +222,5 @@ AlexNet 的故事告诉我们一个道理：**一项技术能不能成功，不�
 - *原始论文：Krizhevsky et al., "ImageNet Classification with Deep Convolutional Neural Networks," NeurIPS 2012*
 - *NeurIPS 2012 PDF: [alexnet-paper](https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf)*
 - *后续：ZFNet / VGGNet / GoogLeNet / ResNet*
+
+同系列：[写给所有人的 AI 故事](/blog/paper-reading/ai-stories-for-everyone/) 把包括 AlexNet 在内的八篇论文讲成通俗故事，[DQN 详解](/blog/paper-reading/dqn-explained-in-detail/) 讲同一时期强化学习方向的突破。

@@ -1,7 +1,7 @@
 ---
 title: "Flink 源码阅读：20. Table Runtime (代码生成)"
 date: 2026-01-13T06:00:00+08:00
-description: "Code Generation 技术详解。为什么 Flink SQL 比手写 Java 代码还快？"
+description: "Flink 源码阅读的 Table Runtime 篇：Calcite 优化后的 RelNode 交给 Janino 生成 Java 字节码，讲清 Codegen 流程、算子融合与投影/谓词下推，也解释了 Flink SQL 为什么能比手写 Java 更快。"
 taxonomies:
   tags: [Flink, Source Code, SQL, Codegen, Janino]
 weight: 20
@@ -9,7 +9,7 @@ tldr: "Code Generation 技术详解。为什么 Flink SQL 比手写 Java 代码�
 keywords: ["Flink", "源码阅读", "20.", "Table", "Runtime", "代码生成", "Source Code", "SQL"]
 ---
 
-Flink Table/SQL 的 Runtime 极度依赖 **Code Generation (代码生成)**。
+Flink 源码阅读走到 Table Runtime，会看到 Flink Table/SQL 极度依赖 **Code Generation (代码生成)**。
 
 
 
@@ -22,7 +22,7 @@ Flink Table/SQL 的 Runtime 极度依赖 **Code Generation (代码生成)**。
 
 Codegen 生成得好不好，直接决定 SQL 作业跑得快不快：聚合/Join 的数据分布一倾斜，Codegen 就用不上，得重写 SQL。
 
-调试 Codegen 生成的代码时，可在 table.exec.resource.default-parallelism 调高并行度对比性能差异。
+调试 Codegen 生成的代码时，可在 table.exec.resource.default-parallelism 调高并行度对比性能差异。SQL 层的调优可以对照 [Apache Flink 性能调优实践](/blog/apache-flink-performance-tuning-practice/)；如果要看 Flink 在真实日志链路里的位置，[Filebeat → Kafka → Flink → ES 的链路拆解](/blog/log-system-filebeat-kafka-flink-es-clickhouse-hbase/) 更直观。
 
 ## 0. 本章定位
 
@@ -34,7 +34,7 @@ Flink Table/SQL Runtime 依赖 Code Generation 突破解释执行瓶颈：Calcit
 这涉及大量的虚函数调用、装箱拆箱，CPU 分支预测失效。
 
 ## 2. Janino 编译器
-Flink 使用 Janino 编译器，在运行时动态生成 Java 类。
+Flink 使用 Janino 编译器，在运行时动态生成 Java 类。Janino 本身的用法和限制见 [Janino 项目主页](https://janino-compiler.github.io/janino/)。
 例如 `SELECT a + b FROM t`。
 Flink 会生成一个 `GeneratedMapFunction` 类，里面直接写死 `result = row.getInt(0) + row.getInt(1)`。
 这等同于手写了最高效的 Java 代码。

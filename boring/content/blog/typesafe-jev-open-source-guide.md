@@ -29,7 +29,7 @@ flowchart TD
     A[Input] --> B[Decision Model] --> C[Typed Decision<br/>+ Probability<br/>+ Confidence] --> D[Policy] --> E[Action]
 ```
 
-区别不只是少了几步。传统路径里，「确定性信息」和「决策」混在一起由 LLM 生成；Jev 路径里，**确定性信息由程序生成，AI 只负责 Decision**。这是整个生态最重要的工程思想。
+区别不只是少了几步。传统路径里，「确定性信息」和「决策」混在一起由 LLM 生成；Jev 路径里，**确定性信息由程序生成，AI 只负责 Decision**。这是整个生态最重要的工程思想。这套「决策而不是生成」的思路在评测侧也有对应的实现，可以对照 [Jev-Mem 详解](/blog/paper-reading/jev-mem-memory-controller/)；阈值该怎么定，见 [评估阈值的校准](/blog/eval-threshold-calibration/)。
 
 ## 二、项目全景：四个层次
 

@@ -31,7 +31,7 @@ Kafka 源码阅读：05. Sender 线程：本文为源码阅读系列的一部分
 
 为了保证顺序性和流控，`NetworkClient` 维护了 `InFlightRequests`。
 *   记录了当前已发送但未收到响应的请求。
-*   `max.in.flight.requests.per.connection`: 限制每个连接的并发请求数。
+*   `max.in.flight.requests.per.connection`: 限制每个连接的并发请求数（[官方配置说明](https://kafka.apache.org/documentation/#producerconfigs)）。
     *   设置为 1 时，绝对保证顺序（但影响吞吐）。
     *   开启幂等性时，允许为 5。
 
@@ -44,3 +44,5 @@ Kafka 源码阅读：05. Sender 线程：本文为源码阅读系列的一部分
 
 ---
 **Next**: [Kafka 源码阅读：06. 网络层设计](../06-network-layer/)
+
+**延伸**：[Apache Kafka, Purgatory, and Hierarchical Timing Wheels](/blog/kafka-purgatory-hierarchicaltimingwheels/)

@@ -43,5 +43,9 @@ Producer 并不是每次发送都去 Broker 拉取元数据。
 *   **Periodic Refresh**: 默认每隔一段时间 (`metadata.max.age.ms`) 强制刷新。
 *   **Failure Trigger**: 当发生发送失败（如 NotLeaderForPartition）时，触发强制刷新。
 
+配置项的默认值与含义见 [Producer Configs](https://kafka.apache.org/documentation/#producerconfigs)。
+
 ---
 **Next**: [Kafka 源码阅读：04. RecordAccumulator](../04-record-accumulator/)
+
+相关系列：[Kafka 源码十年不变的约定](/blog/kafka/kafka-source-decade-invariants/) 讲那些跨版本都成立的取舍。

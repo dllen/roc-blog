@@ -1,15 +1,15 @@
 ---
 title: "HDFS 源码阅读：02. 核心架构设计"
 date: 2026-01-13T10:00:00+08:00
-description: "HDFS 架构深度解析。Master/Slave 模式的优劣、Block 设计哲学以及 RPC 通信协议概览。"
+description: "HDFS 架构深度解析：为什么 GFS 选单 Master、Block 为什么定得这么大、四类 RPC 协议各管什么，以及控制流与数据流为什么要分开走，读完应当能画出两条路径。"
 taxonomies:
   tags: [Hadoop, HDFS, Architecture, Design]
 weight: 2
-tldr: "HDFS 架构深度解析。Master/Slave 模式的优劣、Block 设计哲学以及 RPC 通信协议概览。"
+tldr: "单 Master 换来元数据一致性，代价是内存天花板；大 Block 让传输时间盖过寻址时间；控制流走 RPC，数据流走 TCP。"
 keywords: ["HDFS", "源码阅读", "02.", "核心架构设计", "Hadoop", "Architecture", "Design"]
 ---
 
-在深入每一行代码之前，我们需要站在高处俯瞰 HDFS 的设计哲学。HDFS 是 Google File System (GFS) 的开源实现，其核心设计目标是：**在廉价硬件上提供高吞吐量的数据访问，并具备高容错性。**
+HDFS 源码阅读从这里开始：在深入每一行代码之前，我们需要站在高处俯瞰 HDFS 的设计哲学。HDFS 是 Google File System (GFS) 的开源实现，其核心设计目标是：**在廉价硬件上提供高吞吐量的数据访问，并具备高容错性。**
 
 ## 1. Master/Slave 架构
 
@@ -27,7 +27,7 @@ HDFS 采用经典的 Master/Slave 架构：
 GFS 论文中提到：
 > "Having a single master vastly simplifies our design and enables the master to make sophisticated chunk placement and replication decisions using global knowledge."
 
-单 Master 极大简化了元数据一致性问题，避免了分布式锁和复杂的共识算法（在元数据层面）。当然，这也带来了扩展性瓶颈（内存限制），后来 HDFS Federation 解决了这个问题。
+单 Master 极大简化了元数据一致性问题，避免了分布式锁和复杂的共识算法（在元数据层面）。当然，这也带来了扩展性瓶颈（内存限制），后来 HDFS Federation 解决了这个问题。官方文档对这一套架构的描述见 [HDFS Architecture](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html)。
 
 ## 2. Block 的设计哲学
 
@@ -37,6 +37,8 @@ GFS 论文中提到：
 
 *   **减少元数据开销**: NameNode 内存有限，Block 越大，同样大小的文件产生的元数据越少。
 *   **最小化寻址开销**: 如果 Block 太小，读取大文件时需要频繁 seek 磁盘。128MB 使得传输时间远大于寻址时间，从而获得接近磁盘顺序读写的吞吐量。
+
+这些 Block 在两侧各自记账：客户端看到的是文件到 Block 的映射，DataNode 侧由 [BlockManager](/blog/hdfs/06-blockmanager/) 维护副本报告与状态。
 
 ## 3. 核心通信协议 (RPC)
 
@@ -63,4 +65,4 @@ HDFS 内部各组件通过 RPC (Remote Procedure Call) 交互。Hadoop 有一套
 
 ## 5. 下一步
 
-了解了架构图后，我们将从 NameNode 的启动流程开始，看看这个庞大的 Master 是如何被唤醒的。
+了解了架构图后，我们将从 NameNode 的[启动流程](/blog/hdfs/03-namenode-startup/)开始，看看这个庞大的 Master 是如何被唤醒的。

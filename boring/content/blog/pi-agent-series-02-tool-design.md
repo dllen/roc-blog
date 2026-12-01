@@ -11,6 +11,8 @@ series_order: 2
 keywords: ["Pi", "的工具设计", "为什么", "\"约束", "\"比", "\"自由", "\"更重要", "AI"]
 ---
 
+本文讲 **Pi 的工具设计**：六个结构化工具加一个 Bash 后备，每个工具各挡一类错误，核心命题是约束比自由更管用。
+
 > 本文是 **Pi Agent 系列教程**第 2 篇。基于张汉东《[pi 的设计艺术](https://zhanghandong.github.io/pi-book/)》第 19-23 章改编。上一篇讲清了 Pi 的架构——四层洋葱和 Agent Loop 引擎。今天聚焦一个具体问题：**该给 Agent 什么工具？怎么设计工具接口才能让 LLM 少犯错？**
 
 ---
@@ -305,3 +307,5 @@ $ npx tsx tool-design-demo.ts
 ---
 
 *本文基于张汉东《[pi 的设计艺术](https://zhanghandong.github.io/pi-book/)》（CC BY-NC-SA 4.0）第 19-23 章内容改编。*
+
+*系列与延伸：[彻底搞懂 Agent Skills：从原理到实践](/blog/deep-dive-into-agent-skills/) · [Harness Engineering：让 AI 编码智能体“能用、可控、可维护”的工程体系](/blog/harness-engineering/)*

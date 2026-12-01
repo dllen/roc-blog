@@ -14,7 +14,7 @@ Kafka 源码阅读：12. Rebalance 机制：本文为源码阅读系列的一部
 
 ## 实战建议
 
-读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
+读源码时建议配合[官方文档](https://kafka.apache.org/documentation/) + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
 
 Rebalance 是消费者组最重要也最容易出问题的机制。
 
@@ -28,7 +28,7 @@ Rebalance 是消费者组最重要也最容易出问题的机制。
 ## 2. 流程 (两阶段)
 
 ### Phase 1: JoinGroup
-*   所有成员发送 `JoinGroupRequest` 给 Coordinator。
+*   所有成员发送 `JoinGroupRequest` 给 [Coordinator](/blog/kafka/11-coordinator/)。
 *   Coordinator 选出一个 Leader（通常是第一个加入的）。
 *   Coordinator 将所有成员的 Metadata 发送给 Leader。
 

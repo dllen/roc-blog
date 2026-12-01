@@ -1,7 +1,7 @@
 ---
 title: "Flink 源码阅读：21. PyFlink 原理"
 date: 2026-01-13T07:00:00+08:00
-description: "Java 与 Python 进程间的通信模型。Apache Beam Portability Framework 的应用。"
+description: "PyFlink 用 Apache Beam Portability Framework 解决 JVM 与 Python 进程间的通信：gRPC 控制面、Arrow 数据面与序列化取舍，以及 Arrow 批量、Pipeline 模式等调优手段。"
 taxonomies:
   tags: [Flink, Source Code, PyFlink, Python, Beam]
 weight: 21
@@ -9,7 +9,7 @@ tldr: "Java 与 Python 进程间的通信模型。Apache Beam Portability Framew
 keywords: ["Flink", "源码阅读", "21.", "PyFlink", "原理", "Source Code", "Python", "Beam"]
 ---
 
-PyFlink 允许用户用 Python 编写 Flink 任务。
+PyFlink 是 Flink 源码阅读系列里的跨语言一章：它允许用户用 Python 编写 Flink 任务。
 
 
 
@@ -40,3 +40,5 @@ PyFlink 基于 **Apache Beam** 的 Portability Framework。
 利用 Apache Arrow 格式，在 Java 和 Python 之间批量传输数据。
 Python 端使用 Pandas/NumPy 进行高效的列式计算。
 这使得 PyFlink 在处理数值计算时，性能甚至能接近原生 Java。
+
+延伸阅读：[Apache Flink 性能调优实战](/blog/apache-flink-performance-tuning-practice/)，以及 [日志系统：Filebeat + Kafka + Flink + ES 的一条链路](/blog/log-system-filebeat-kafka-flink-es-clickhouse-hbase/)。Python 侧的执行细节见 [Apache Beam SDK Harness 配置](https://beam.apache.org/documentation/runtime/sdk-harness-config/)。

@@ -1,14 +1,14 @@
 ---
 title: "Redis 源码阅读：开篇与源码地图"
 date: 2026-01-10T10:00:00+08:00
-description: "开启 Redis 源码阅读之旅，梳理 Redis 源码目录结构，规划阅读路径。不积跬步，无以至千里。"
+description: "从 Redis 源码目录结构出发，按「由底向上、由点到面」排出阅读顺序：先 SDS 与 dict，再 redisObject 与事件循环 ae.c，最后追踪一条命令的完整处理链路。"
 taxonomies:
   tags: [Redis, Source Code, C, Database, Architecture]
 tldr: "开启 Redis 源码阅读之旅，梳理 Redis 源码目录结构，规划阅读路径。不积跬步，无以至千里。"
 keywords: ["Redis", "源码阅读", "开篇与源码地图", "Source Code", "C", "Database", "Architecture"]
 ---
 
-Redis 作为全球最流行的内存数据库，其代码质量一直被开发者称道。它用纯 C 语言编写，没有复杂的依赖，代码风格简洁明快，是学习 C 语言网络编程、数据结构设计以及系统架构的绝佳范本。
+Redis 源码阅读从这份源码地图开始。Redis 作为全球最流行的内存数据库，其代码质量一直被开发者称道。它用纯 C 语言编写，没有复杂的依赖，代码风格简洁明快，是学习 C 语言网络编程、数据结构设计以及系统架构的绝佳范本。
 
 本系列博客将带你深入 Redis 源码，从底层数据结构到核心事件模型，再到集群架构，一步步揭开 Redis 高性能背后的秘密。
 
@@ -24,7 +24,7 @@ Redis 作为全球最流行的内存数据库，其代码质量一直被开发�
 ## 2. 准备工作
 
 ### 获取源码
-建议直接从 GitHub Clone，方便切换分支和查看历史提交。
+建议直接从 GitHub Clone，方便切换分支和查看历史提交。官方文档 [redis.io/docs](https://redis.io/docs/latest/) 对每个命令和内部机制都有说明，读源码时对照着看。
 
 ```bash
 git clone https://github.com/redis/redis.git
@@ -124,3 +124,5 @@ Redis 造了很多轮子，为了追求极致的性能和内存效率。
 ## 结语
 
 Redis 源码是一座宝库。不要试图一次看完所有代码，抓住主线，理解核心思想才是关键。下一篇，我们将从 Redis 最基础的数据结构 —— **SDS (Simple Dynamic String)** 开始，揭开它比 C 字符串好用在哪里的秘密。
+
+相关阅读：[Redis vs. Valkey：技术选型深度指南](/blog/valkey-vs-redis-technical-comparison/) · [分布式锁实践与对比：Redis、ZooKeeper、etcd、数据库](/blog/distributed-locks/)

@@ -1,7 +1,7 @@
 ---
 title: "Apache Kafka, Purgatory 与分层时间轮 (Hierarchical Timing Wheels)"
 date: "2015-10-28"
-description: "深入解析 Apache Kafka 基于分层时间轮重构请求炼狱 (Request Purgatory) 的设计原理。"
+description: "深入解析 Apache Kafka 如何用分层时间轮重构请求炼狱 (Request Purgatory)：旧 DelayQueue 方案的 OOM 风险与全表扫描开销，以及新设计为什么能做到常数时间的插入与删除。"
 original_url: "https://www.confluent.io/blog/apache-kafka-purgatory-hierarchical-timing-wheels/"
 tldr: "深入解析 Apache Kafka 基于分层时间轮重构请求炼狱 (Request Purgatory) 的设计原理。"
 keywords: ["Apache", "Kafka", "Purgatory", "与分层时间轮", "Hierarchical", "Timing", "Wheels"]
@@ -92,3 +92,5 @@ JVM 堆大小设置为 200m 以重现内存紧张的情况。
 ## 总结
 
 在新设计中，我们使用分层时间轮作为超时计时器，并使用计时器桶的 DelayQueue 来按需推进时钟。已完成的请求立即以 O(1) 的成本从计时器队列中删除。桶保留在延迟队列中，但是桶的数量是有界的。并且，在一个健康的系统中，大多数请求在超时之前得到满足，许多桶在从延迟队列中取出之前就变空了。因此，计时器应该很少有较低间隔的桶。这种设计的优点是，计时器队列中的请求数在任何时候都是确切的待处理请求数。这允许我们估计需要清除的请求数。我们可以避免不必要的观察者列表清除操作。结果是我们在请求率方面实现了更高的可扩展性，并且 CPU 使用率要好得多。
+
+**相关阅读**：[英文原版：Apache Kafka, Purgatory, and Hierarchical Timing Wheels](/blog/Kafka-Purgatory-HierarchicalTimingWheels/) · [Kafka 源码的十年：不变的核心与读源码的方法](/blog/kafka/kafka-source-decade-invariants/)

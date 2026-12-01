@@ -1,7 +1,7 @@
 ---
 title: "HDFS 源码阅读：14. 文件读取流程 (Read Path)"
 date: 2026-01-25T10:00:00+08:00
-description: "解析 DFSInputStream 如何选择最优的 DataNode，以及 Checksum 校验机制。"
+description: "HDFS 源码阅读的文件读取流程：DFSInputStream 如何按距离排序挑选 DataNode、短路读与 TCP 读的分工，以及 Checksum 校验失败后如何换节点并上报坏块。"
 taxonomies:
   tags: [Hadoop, HDFS, Client, Read]
 weight: 14
@@ -38,7 +38,7 @@ Client 优先读取距离最近的节点。
 
 ## 3. DFSInputStream 实现
 
-`DFSInputStream` 管理着读取逻辑。
+`DFSInputStream` 管理着读取逻辑，对应 HDFS 设计文档里的 [数据读取流程](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html)。
 
 *   **`BlockReader`**: 抽象了读取 Block 的接口。
     *   `BlockReaderRemote`: 通过 TCP 读取。
@@ -66,4 +66,4 @@ private BlockReader getBlockReader(LocatedBlock targetBlock, ...) {
 
 ## 5. 总结
 
-读取流程相对简单，主要是**就近读取**和**故障自动切换**。
+读取流程相对简单，主要是**就近读取**和**故障自动切换**。短路读依赖的 page cache 机制见 [Linux 内存与 page cache](/blog/linux-memory-and-pagecache/)；这个系列的完整目录在 [HDFS 源码阅读](/blog/hdfs/)。

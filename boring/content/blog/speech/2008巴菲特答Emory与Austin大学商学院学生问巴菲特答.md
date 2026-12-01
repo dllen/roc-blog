@@ -1,10 +1,10 @@
 +++
 title = "2008巴菲特答Emory与Austin大学商学院学生问巴菲特答"
 date = 2008-01-01
-description = "2008 年 Emory 与 UT Austin 商学院学生问答：金融危机中巴菲特谈恐慌买入、市场波动本质、长期持有心态。"
+description = "2008 年 Emory 与 UT Austin 商学院学生问答实录：谈分散与集中、恐慌时买入、市场波动的本质与长期持有心态，也谈接班人与人生选择，问答顺序保持原样。"
+tldr = "Q: 巴菲特答 Emory 与 Austin 大学商学院学生问？"
 [extra]
 original_url = "https://github.com/roc-blog/buffett-chinese/blob/main/2008巴菲特答Emory与Austin大学商学院学生问巴菲特答.md"
-tldr = "Q: 巴菲特答 Emory 与 Austin 大学商学院学生问？"
 +++
 
 **Q:** 巴菲特答 Emory 与 Austin 大学商学院学生问？
@@ -105,3 +105,5 @@ tldr = "Q: 巴菲特答 Emory 与 Austin 大学商学院学生问？"
 
 作者：RanRan
 [链接](https://xueqiu.com/1173786903/96071052?page=2)
+
+**相关阅读：** [段永平论快乐人生](/blog/speech/extra_段永平论快乐人生/)、[给迷惘一代的哲学药方：当尼采、佛陀与老子在十字路口相遇](/blog/guidance-for-the-lost-soul-five-philosophies/)。

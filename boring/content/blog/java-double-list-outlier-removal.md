@@ -1,12 +1,12 @@
 +++
 title = "Java Double List 去除突刺点（异常值）的方法"
-description = "系统梳理 Z-Score、IQR、滑动窗口、相邻点距离与多方法融合的异常值检测与去除，含完整 Java 代码与测试"
+description = "系统梳理 Z-Score、IQR、滑动窗口、相邻点距离与多方法融合的异常值检测与去除，含完整 Java 代码与 JUnit 测试，并讨论阈值选择、误杀风险与业务判断的边界。"
 date = 2025-11-12
 tldr = "系统梳理 Z-Score、IQR、滑动窗口、相邻点距离与多方法融合的异常值检测与去除，含完整 Java 代码与测试"
 keywords = ["Java", "Double", "List", "去除突刺点", "异常值", "的方法"]
 +++
 
-本文面向需要在 Java 中对 `List<Double>` 数据做“去除突刺点（异常值）”的工程实践，给出 4 类常用方法（统计学、移动窗口、相邻点距离与多方法融合），并提供完整可运行的代码与 JUnit 测试示例，帮助你在不同业务场景下快速选择与落地。
+本文面向需要在 Java 中对 `List<Double>` 数据做“去除突刺点（异常值）”的工程实践——也就是常说的 Java Double List 去突刺——给出 4 类常用方法（统计学、移动窗口、相邻点距离与多方法融合），并提供完整可运行的代码与 JUnit 测试示例，帮助你在不同业务场景下快速选择与落地。
 
 注意：异常值并非总是“错误”。许多业务的“尖峰”有可能是合理的事件。本文更像一套工具箱，你需要结合业务知识合理使用与调参。
 
@@ -19,6 +19,7 @@ keywords = ["Java", "Double", "List", "去除突刺点", "异常值", "的方法
 ### IQR (四分位距) 方法
 - 思想：计算 Q1、Q3 与 IQR=`Q3-Q1`，当点落在 `[Q1 - α·IQR, Q3 + α·IQR]` 之外（常用 `α=1.5` 或 `3.0`）判为异常。
 - 适用：偏态分布或存在重尾时较稳健（受极端值影响较小）。
+- 实现：分位数可以直接用 Apache Commons Math 的 [Percentile](https://commons.apache.org/proper/commons-math/userguide/stat.html) 计算，不必手写插值细节。
 
 ## 2. 基于移动窗口的异常值检测
 
@@ -389,3 +390,5 @@ public class OutlierDetectorsTest {
 - 或直接 `javac OutlierDetectors.java` 后运行 `java OutlierDetectors` 查看演示输出。
 
 以上方法可根据你的具体需求进行选择和调整，以有效去除 Double 列表中的突刺点。
+
+相关：[BTrace User's Guide](/blog/java-btrace-tour/) 讲线上运行时诊断，[JVM 故障排查与调优实践](/blog/jvm-troubleshooting-and-performance-tuning-practices/) 讲参数与内存层面的排障思路。

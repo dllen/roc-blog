@@ -9,7 +9,6 @@ extra:
 tldr: "DeepMind AlphaFold 2 如何用 Evoformer + 距离预测 + 物理引擎破解 50 年蛋白质折叠难题;CASP14 突破 90 分;2024 年获诺贝尔化学奖;新药研发、合成生物学应用。"
 keywords: ["AlphaFold", "详解", "破解生命密码", "蛋白质折叠", "DeepMind", "诺贝尔奖", "计算生物学"]
 ---
-
 ## 一句话故事
 
 想象一下：你手里有一张拼图，说明书上写着"请把这 1000 块拼图折成一个能治病救人的三维形状"——但说明书只有一行字："形状决定一切"。这就是**蛋白质折叠问题**，一个困扰科学家整整五十年的难题。而 **AlphaFold**，就是 DeepMind 开发的那个 AI 模型，它在 2020 年几乎把这个难题解决了。
@@ -254,6 +253,8 @@ AlphaFold 是起点。
 *参考资料：*
 
 - AlphaFold 论文：Jumper et al., "Highly accurate protein structure prediction with AlphaFold," Nature, 2021
-- AlphaFold 2 开源项目：DeepMind, https://github.com/deepmind/alphafold
-- AlphaFold Protein Structure Database: https://alphafold.ebi.ac.uk
+- AlphaFold 2 开源项目：DeepMind, [github.com/deepmind/alphafold](https://github.com/deepmind/alphafold)
+- AlphaFold Protein Structure Database: [alphafold.ebi.ac.uk](https://alphafold.ebi.ac.uk)
 - 2024 诺贝尔化学奖官方公告
+
+**延伸阅读**：[Transformer 详解](/blog/paper-reading/transformer-explained-in-detail/) 讲清自注意力这一层基础；深度学习这一波是怎么重新起来的，见 [AlexNet 详解](/blog/paper-reading/alexnet-deep-learning-revival/)。

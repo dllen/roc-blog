@@ -10,6 +10,8 @@ tldr: "华盛顿大学+Meta+MIT 联合 2026 年 CLM(Context Language Models):把
 keywords: ["CLM", "详解", "让模型自己编辑上下文", "上下文管理", "AI Agent", "LLM", "2026"]
 ---
 
+CLM 详解：这篇拆的是 Context Language Models——让模型自己用代码编辑上下文，而不是靠人类在外部写一堆规则来塞东西。
+
 > 让 AI 学会像程序员一样管理自己的"记忆"，而不是靠外部规则来塞东西。
 
 ## 一句话总结
@@ -209,3 +211,5 @@ CLM 的思路其实很符合一个编程哲学：**代码即数据**。在传统
 这个转变带来的可能性是：模型可以像程序员一样思考如何组织信息，而不是被动接受外部的"灌输"。
 
 如果你做过复杂的 AI Agent 系统，你会发现最痛苦的往往是**上下文管理太蠢**。CLM 某种程度上是在解决这个问题。
+
+相邻的两个话题：[Agent 记忆系统的选型](/blog/agent-memory-systems-decision-guide/) 讲了记忆该放在哪一层，[上下文工程：指令与素材](/blog/context-engineering-instruction-and-material/) 讲了素材怎么组织才不浪费窗口。

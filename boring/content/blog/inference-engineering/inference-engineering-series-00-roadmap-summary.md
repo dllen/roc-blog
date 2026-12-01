@@ -1,7 +1,7 @@
 ---
 title: "Inference Engineering 学习路线总结"
 date: 2026-09-09
-description: "9节点Inference Engineering路线图，涵盖算力/显存/量化/KV Cache/优化/引擎/MoE/路由全链路，配中文工程视角。"
+description: "9 节点 Inference Engineering 路线图：算力与显存、量化、KV Cache、PagedAttention、MoE、路由全链路，每个节点配中文工程视角补注与可以算清的账本。"
 tldr: "做AI应用的人很多，做让AI跑得起来/跑得便宜/跑得稳的人很少——2026年Inference Engineer是大厂百万年薪都招不到的稀缺工种。"
 taxonomies:
   tags: ["LLM", "Inference", "Inference Engineering", "学习路线", "资源整理"]
@@ -492,3 +492,5 @@ concurrent = (80GB - 14GB) / 4GB ≈ 16 requests/card
 > **笔记位置**：[Inference Engineering 学习路线总结](@/blog/inference-engineering/inference-engineering-series-00-roadmap-summary.md)
 > **生成时间**：2026-09-09
 > **风格**：长文 + 翻译/导读原文 + 中文工程视角（后端 / Ops / 平台）+ 结构化对照表 + 工程师笔记
+
+**本博客相关**：[Attention 机制：为什么 K/V 比 Q 窄](/blog/attention-mechanism-and-gqa/) · [FlashAttention：把注意力从显存搬回片上](/blog/flashattention-io-aware-tiling/)

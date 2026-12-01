@@ -1,15 +1,15 @@
 ---
 title: "Flink 源码阅读：09. 反压机制 (Backpressure)"
 date: 2026-01-12T19:00:00+08:00
-description: "Credit-based Flow Control 详解。Flink 如何优雅地处理下游消费不过来的情况。"
+description: "Credit-based Flow Control 详解：Flink 如何用下游发放的 Credit 让上游精确减速，旧版 TCP 反压为什么会被多路复用拖垮，以及线上该看哪几个指标调参。"
 taxonomies:
   tags: [Flink, Source Code, Backpressure, Flow Control]
 weight: 9
-tldr: "Credit-based Flow Control 详解。Flink 如何优雅地处理下游消费不过来的情况。"
+tldr: "反压的本质是下游用 Credit 给上游发许可证：每发一个 Buffer 消耗一张，没信用就停——粒度从 TCP 连接细到 Task。"
 keywords: ["Flink", "源码阅读", "09.", "反压机制", "Backpressure", "Source Code", "Flow Control"]
 ---
 
-反压是流处理系统的生命线。如果下游处理慢，上游必须减速，否则会 OOM。
+反压是 Flink 源码里最能解释线上 OOM 的一段设计，也是流处理系统的生命线。如果下游处理慢，上游必须减速，否则会 OOM。
 
 
 
@@ -20,7 +20,7 @@ keywords: ["Flink", "源码阅读", "09.", "反压机制", "Backpressure", "Sour
 
 ## 实战建议
 
-建议配合 Flink Web UI 的 Backpressure 面板使用：在出现反压时先看 Subtask 级别定位瓶颈算子，再回到本章机制调参。
+建议配合 Flink Web UI 的 Backpressure 面板使用：在出现反压时先看 Subtask 级别定位瓶颈算子，再回到本章机制调参。这套面板背后的采样口径见官方文档的 [Back Pressure 监控](https://nightlies.apache.org/flink/flink-docs-stable/docs/ops/monitoring/back_pressure/) 一节；Buffer 怎么分配、内存怎么切分，见 [内存管理](/blog/flink/07-memory-management/)。
 
 ## 0. 本章定位
 
@@ -41,4 +41,4 @@ Flink 1.5 引入。参考了 ATM 网络的机制。
 2.  每发送一个 Buffer，消耗一个 Credit。
 3.  下游处理完 Buffer 后，归还 Credit 给上游。
 
-这样，反压在应用层（Netty 之上）就生效了，不再依赖 TCP 阻塞，实现了**更细粒度的流控**。
+这样，反压在应用层（Netty 之上）就生效了，不再依赖 TCP 阻塞，实现了**更细粒度的流控**。这条链路在 Netty 上具体怎么落地，见 [网络栈](/blog/flink/08-network-stack/)。

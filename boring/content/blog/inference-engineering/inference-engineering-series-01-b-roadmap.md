@@ -125,3 +125,6 @@ keywords: ["步走完", "LLM", "推理工程", "怎么让模型跑得快", "怎�
 *本系列来源：@itsmenikhitha / Twitter (路线图) + 原创工程视角 + 国内大厂案例*
 *风格：长文 + 翻译原文 + 中文工程视角 + 结构化对照表*
 *系列 2/3 · 9 节点系统段位*
+
+---
+**延伸**：[从 FLOPS 到美元：LLM 推理成本的数学推导](/blog/llm-inference-cost-deep-dive/) · [FlashAttention：把注意力从显存搬回片上](/blog/flashattention-io-aware-tiling/)

@@ -1,7 +1,7 @@
 ---
 title: "Redis 源码阅读：16. 过期策略 (Lazy & Active)"
 date: 2026-01-11T14:00:00+08:00
-description: "Redis 是如何删除过期 Key 的？惰性删除与定期删除的实现细节，以及它们是如何配合工作的。"
+description: "Redis 删除过期 Key 的两条路径：惰性删除等到下次访问才判断，定期删除按频率抽样清理，两者如何配合、为什么过期数据不会长期占着内存，以及主从与 AOF 下要注意的边界。"
 taxonomies:
   tags: [Redis, Source Code, Expiration, Strategy]
 weight: 16
@@ -45,3 +45,7 @@ Redis 采用 **惰性删除 (Lazy Expiration)** + **定期删除 (Active Expirat
 *   **惰性删除**保证了过期 Key 不会被错误访问。
 *   **定期删除**保证了冷 Key 最终会被清理，防止内存泄漏。
 两者配合，在 CPU 负载和内存占用之间取得了平衡。
+
+---
+
+**相关阅读**：锁的自动过期、限流窗口都建立在同一套过期语义上——见 [分布式锁实践与对比：Redis、ZooKeeper、etcd、数据库](/blog/distributed-locks/)、[限流器：五种算法用同一条流量跑一遍](/blog/rate-limiter-algorithms-measured/)。`EXPIRE` 家族的边界条件以官方文档为准：[redis.io](https://redis.io/docs/latest/)。

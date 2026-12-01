@@ -1,7 +1,7 @@
 ---
 title: "ZooKeeper 源码阅读：02. 核心架构与模块概览"
 date: 2026-01-13T10:00:00+08:00
-description: "ZooKeeper 架构概览：文件系统 + 通知机制的数据模型、Leader/Follower/Observer 角色、ZXID 与 Zab 协议基础。"
+description: "ZooKeeper 架构概览：文件系统加通知机制的数据模型、Leader/Follower/Observer 三种角色、ZXID 与 Zab 协议基础，以及模块与核心类的划分。"
 taxonomies:
   tags: [ZooKeeper, Source Code, Architecture]
 weight: 2
@@ -18,7 +18,7 @@ ZooKeeper 源码阅读：02. 核心架构与模块概览：本文为源码阅读
 
 ZooKeeper 架构核心是 Zab 协议 + 内存树 + Watcher 三件套，理解它们能解释 ZK 为何适合做分布式协调服务。
 
-推荐阅读 Chubby 与 Paxos Made Simple 两篇论文，对理解 ZK 设计取舍非常有帮助。
+推荐阅读 Chubby 与 Paxos Made Simple 两篇论文，其中 [Paxos Made Simple](https://lamport.azurewebsites.net/pubs/paxos-simple.pdf) 有公开 PDF；ZK 自身的仲裁与角色划分见 [ZooKeeper 官方文档](https://zookeeper.apache.org/doc/current/)。
 
 ## 1. 模块结构
 
@@ -42,6 +42,8 @@ ZooKeeper 架构核心是 Zab 协议 + 内存树 + Watcher 三件套，理解它
 
 ## 3. 总体架构
 Client -> NIOServerCnxn -> RequestProcessor Chain -> DataTree -> TxnLog
+
+链路上每一站都对应后续章节；ZK 最常用的场景是分布式协调，落地的锁实现见 [分布式锁的几种做法](/blog/distributed-locks/)，Zab 与共识读路径的关系见 [线性一致性与 Raft 读路径](/blog/linearizability-and-raft-read-paths/)。
 
 ---
 **Next**: [ZooKeeper 源码阅读：03. 启动流程详解](../03-startup/)

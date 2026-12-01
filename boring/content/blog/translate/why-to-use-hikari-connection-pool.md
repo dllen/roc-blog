@@ -1,7 +1,7 @@
 ---
 title: "Why to use Hikari Connection Pool ?"
 date: 2019-12-18T12:13:38+05:30
-description: "HikariCP 译文（Why use HikariCP）：对比 Druid / Tomcat JDBC Pool 的性能基准、连接池配置最佳实践与陷阱规避。"
+description: "HikariCP 译文（Why use HikariCP）：对比 Druid / Tomcat JDBC Pool 的性能基准、连接池配置最佳实践与陷阱规避，附源码级实现细节。"
 update_date: 2019-12-18T12:13:38+05:30
 tldr: "原文连接 Hikari Connection Pooling (or Hikari CP) is the new kid on the block, though a late entrant in pooling mechanisms, it is outperforming the ones o"
 keywords: ["Why", "to", "use", "Hikari", "Connection", "Pool"]
@@ -78,3 +78,7 @@ Further Reading Material:
 * [Performance Comparison 1](https://www.wix.engineering/blog/how-does-hikaricp-compare-to-other-connection-pools)
 * [Performance Comparison 2](https://nbsoftsolutions.com/blog/the-difficulty-of-performance-evaluation-of-hikaricp-in-dropwizard)
 * [参考链接](https://blog.jooq.org/2017/02/21/jooq-tuesdays-brett-wooldridge-shows-what-it-takes-to-write-the-fastest-java-connection-pool/)
+
+---
+
+**相关阅读**：同一主题的科普长文见 [为什么用 HikariCP](/blog/translate/why-hikaricp/)；Brett Wooldridge 亲自拆解连接池的设计取舍见 [造一个最快的 Java 连接池需要什么](/blog/translate/jooq-tuesdays-brett-wooldridge-shows-what-it-takes-to-write-the-fastest-java-connection-pool/)。

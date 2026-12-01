@@ -164,6 +164,8 @@ SECTIONS {
 2. **压 缩 地 址 空 间**：`. = 0x10000 + SIZEOF_HEADERS` 让 代 码 段 紧 跟 ELF header，没 有 间 隙。
 3. **/DISCARD/**：扔 掉 一 切 不 需 要 的 节（节 头 表、符 号 表、字 符 串 表 等），这 往 往 能 省 下 几 百 字 节。
 
+`PHDRS` 与 `SECTIONS` 的 完 整 语 义 在 [GNU ld 手 册](https://sourceware.org/binutils/docs/ld/) 里——想 自 己 改 脚 本 时，值 得 先 读 一 遍 再 动 手。
+
 ---
 
 ## 最 终 ELF 结 构（131 字 节）

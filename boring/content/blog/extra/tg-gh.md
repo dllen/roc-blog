@@ -392,3 +392,5 @@ bot.sendMessage(chatid,output,{parse_mode : "Markdown"})
 ------
 
 You can try out many different items using actions and this is just a sample action to get you started. Maybe sending Cat GIFs if the build succeded on the pull request or sending a welcome message to a first time contributor. You imagination is the limit😄 and **Never Stop being ⚡️**
+
+**Related reading:** once a bot message has to fan out to many people, [通知系统的投递率怎么算](/blog/notification-system-delivery-computed/) covers the idempotency window and dead-token problems, and [聊天系统的三个可计算处](/blog/chat-system-local-id-traps-computed/) looks at message IDs and delivery fan-out.

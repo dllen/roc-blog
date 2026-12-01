@@ -16,7 +16,7 @@ Kafka 源码阅读：02. 架构概览：本文为源码阅读系列的一部分�
 
 读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
 
-在深入代码之前，必须统一核心术语的定义。
+在深入代码之前，必须统一核心术语的定义。官方对 Topic / Partition / Offset 这些术语的权威定义见 [Kafka 官方文档](https://kafka.apache.org/documentation/)。
 
 ## 1. 逻辑架构
 
@@ -44,6 +44,8 @@ Kafka 的高可用依赖于多副本。
 
 *   **LEO (Log End Offset)**: 日志末端位移，下一条消息写入的位置。
 *   **HW (High Watermark)**: 高水位，ISR 中所有副本 LEO 的最小值。HW 之前的消息才被认为是 Committed 的，对消费者可见。
+
+副本同步与 HW 推进的源码细节可以对照 [Kafka 源码里的十年不变量](/blog/kafka/kafka-source-decade-invariants/)；网络层的经典问题见 [Kafka 的 NIC buffer 与收发缓冲](/blog/kafka-nic-buff/)。
 
 ---
 **Next**: [Kafka 源码阅读：03. Producer 初始化与 Metadata 更新](../03-producer-init/)

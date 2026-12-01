@@ -279,7 +279,7 @@ star 数不承载论点，列在这里只是为了说明它不是弃坑项目。
 
 ## 参考
 
-- DeepEval 官方文档：<https://deepeval.com/docs/introduction>
+- [DeepEval 官方文档](https://deepeval.com/docs/introduction)
 - 全站文档合集（151 页 Markdown，约 2.5MB）：<https://deepeval.com/llms-full.txt>
 - 源码仓库 commit `90e230cb`：<https://github.com/confident-ai/deepeval/tree/90e230cb>
 

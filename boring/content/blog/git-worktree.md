@@ -2,14 +2,14 @@
 title: "Git Worktree 实践指南"
 date: 2026-08-08T19:30:00+08:00
 update_date: 2026-08-08T19:30:00+08:00
-description: "用 Git Worktree 同时维护多个工作目录，告别 stash 与反复切换分支的低效循环。"
+description: "用 Git Worktree 同时维护多个工作目录：一个仓库并行检出多个分支、共享同一对象库，告别 stash 与反复切换分支的低效循环；含命令速查、实战流程与踩坑清单。"
 taxonomies:
   tags: [Git, 开发工具, 工作流]
-tldr: "用 Git Worktree 同时维护多个工作目录，告别 stash 与反复切换分支的低效循环。"
+tldr: "一个仓库并行开多个工作目录：分支切换从「中断当前工作」变成「开新标签页」，对象库仍然只有一份。"
 keywords: ["Git", "Worktree", "实践指南", "开发工具", "工作流"]
 ---
 
-在维护一个稍具规模的仓库时，我最常遇到的烦躁时刻是“分支切换”，不是代码冲突：
+在维护一个稍具规模的仓库时，我最常遇到的烦躁时刻是“分支切换”，不是代码冲突——在没上 Git Worktree 之前：
 
 - 功能分支写到一半，产品经理过来说“先帮我看一眼线上这个 bug”；
 - 刚切到 `main` 准备 review 同事的 PR，IDE 立刻因为依赖版本不同而重新索引；
@@ -27,7 +27,7 @@ Git Worktree 就是为这种场景设计的。它允许同一个仓库拥有多�
 - 每个 linked worktree 内部有一个 `.git` 文件，里面只保存 `gitdir` 指针，指向主仓库的 `.git/worktrees/<id>`；
 - 不同 worktree 不能同时检出同一个分支（Git 会拒绝，避免工作树状态互相覆盖），但可以用同一个分支的不同 commit（detached HEAD）。
 
-简单理解：Worktree 是“分支级别的多窗口”，而不是“重新 clone 一份代码”。
+简单理解：Worktree 是“分支级别的多窗口”，而不是“重新 clone 一份代码”。它之所以便宜，是因为对象库只有一份，这点可以对照[从「我想撤销」推导出 Git 的快照模型](/blog/git-snapshot-model-from-undo/)来理解。
 
 ## 2. 命令速查
 
@@ -189,7 +189,7 @@ Git 会阻止两个 worktree 同时关联同一个分支，因为那样会导致
 | 直接切换分支 | 最简单 | 中断当前上下文，依赖/索引需要重建 |
 | `git worktree` | 共享对象库、独立目录、并行工作 | 需要管理多个目录，不能同分支双检出 |
 
-对“需要并行处理两个以上分支”的场景，Worktree 通常是最平衡的解法。
+对“需要并行处理两个以上分支”的场景，Worktree 通常是最平衡的解法。多个 agent 并行改同一个仓库时它同样是底层设施，这条思路见[版本管理该把什么当作基本对象](/blog/version-control-redesign-for-parallel-agents/)。
 
 ## 7. checklist：何时该用 Worktree？
 
@@ -205,4 +205,4 @@ Git Worktree 不是银弹，但它把“分支切换”从一种中断变成了�
 
 ---
 
-参考命令：`git worktree --help`，`git help worktree`
+参考命令：`git worktree --help`，`git help worktree`；完整参数与 gitdir 布局见 [git-worktree 官方手册](https://git-scm.com/docs/git-worktree)。

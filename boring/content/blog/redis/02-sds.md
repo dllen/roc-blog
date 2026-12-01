@@ -1,7 +1,7 @@
 ---
 title: "Redis 源码阅读：02. SDS (Simple Dynamic String)"
 date: 2026-01-10T11:00:00+08:00
-description: "深入解析 Redis 的 SDS 字符串结构。为什么 Redis 不直接使用 C 语言字符串？SDS 如何实现二进制安全、内存预分配与惰性释放？"
+description: "深入解析 Redis 源码中的 SDS 字符串结构：为什么 Redis 不直接用 C 语言字符串，五种 sdshdr 头部如何按长度选型，以及空间预分配和惰性释放把内存重分配压到什么程度。"
 taxonomies:
   tags: [Redis, Source Code, C, Data Structure, SDS]
 weight: 2
@@ -9,7 +9,7 @@ tldr: "深入解析 Redis 的 SDS 字符串结构。为什么 Redis 不直接使
 keywords: ["Redis", "源码阅读", "02.", "SDS", "Simple", "Dynamic", "String", "Source Code"]
 ---
 
-在 Redis 中，字符串是最基础的数据类型。但 Redis 并没有直接使用 C 语言传统的字符串（以 `\0` 结尾的字符数组），而是自己构建了一种名为 **SDS (Simple Dynamic String，简单动态字符串)** 的抽象类型。
+在 Redis 源码中，字符串是最基础的数据类型。但 Redis 并没有直接使用 C 语言传统的字符串（以 `\0` 结尾的字符数组），而是自己构建了一种名为 **SDS (Simple Dynamic String，简单动态字符串)** 的抽象类型。
 
 为什么 Redis 要重新造轮子？SDS 到底长什么样？深入 `sds.h` 和 `sds.c` 一探究竟。
 
@@ -24,7 +24,7 @@ keywords: ["Redis", "源码阅读", "02.", "SDS", "Simple", "Dynamic", "String",
 
 ## 2. SDS 的结构设计
 
-Redis 在 `sds.h` 中定义了 SDS 的头部结构。为了节省内存，Redis 设计了 5 种不同类型的 Header (`sdshdr5`, `sdshdr8`, `sdshdr16`, `sdshdr32`, `sdshdr64`)，根据字符串长度选择最小的头部。
+Redis 在 [`sds.h`](https://github.com/redis/redis/blob/unstable/src/sds.h) 中定义了 SDS 的头部结构。为了节省内存，Redis 设计了 5 种不同类型的 Header (`sdshdr5`, `sdshdr8`, `sdshdr16`, `sdshdr32`, `sdshdr64`)，根据字符串长度选择最小的头部。
 
 以最常用的 `sdshdr8` 为例：
 
@@ -110,4 +110,4 @@ SDS 是 Redis 源码中最简单但也最精妙的设计之一。它通过简单
 *   **安全性**：杜绝缓冲区溢出，支持二进制数据。
 *   **兼容性**：保留 `\0` 结尾，兼容部分 C 字符串函数。
 
-理解了 SDS，你就迈出了阅读 Redis 源码的坚实第一步。下一篇，我们将挑战 Redis 中最为核心的数据结构 —— **Dict (字典)**，看看 Redis 是如何实现高效的 Hash 表及渐进式 Rehash 的。
+理解了 SDS，你就迈出了阅读 Redis 源码的坚实第一步；其余章节的入口见 [Redis 源码地图](../01-redis-source-code-map/)，全系列的顺序见 [源码阅读总览](../00-redis-source-code-outline/)。下一篇，我们将挑战 Redis 中最为核心的数据结构 —— **Dict (字典)**，看看 Redis 是如何实现高效的 Hash 表及渐进式 Rehash 的。

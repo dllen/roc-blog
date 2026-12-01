@@ -10,8 +10,7 @@ keywords: ["ZooKeeper", "源码阅读", "01.", "环境搭建与源码编译", "S
 ---
 
 ## 0. 前置知识与阅读路径
-
-阅读 ZooKeeper 源码前需要掌握：Java NIO 多线程编程、ZAB 协议基本概念（Leader 选举、原子广播）、以及 Maven 多模块项目的构建机制。本系列源码阅读从环境搭建开始，逐步覆盖架构、数据树、持久化、网络通信、Session 与 Watcher、ZAB 协议等核心模块；建议按章节顺序阅读，每章之间都有依赖关系。如果你只是想用 ZK 而不是读源码，可以跳过本系列，直接看官方文档与 `zookeeper-server` 的 `zoo.cfg` 示例即可。
+阅读 ZooKeeper 源码前需要掌握：Java NIO 多线程编程、ZAB 协议基本概念（Leader 选举、原子广播）、以及 Maven 多模块项目的构建机制。本系列源码阅读从环境搭建开始，逐步覆盖架构、数据树、持久化、网络通信、Session 与 Watcher、ZAB 协议等核心模块；建议按章节顺序阅读，每章之间都有依赖关系。如果你只是想用 ZK 而不是读源码，可以跳过本系列，直接看 [Apache ZooKeeper 官方文档](https://zookeeper.apache.org/doc/current/) 与 `zookeeper-server` 的 `zoo.cfg` 示例即可；应用侧怎么用 ZK 做协调，见 [分布式锁实践与对比：Redis、ZooKeeper、etcd、数据库](/blog/distributed-locks/) 与 [跨机器协作：网络会骗你](/blog/cross-machine-coordination-layer/)。
 
 ZooKeeper 3.5+ 全面转向 Maven 构建，3.4 及更早版本仍使用 Ant。本章给出从环境准备到 IDEA 单机调试的完整步骤，建议在主分支 `branch-3.7` 或最新稳定分支上操作；切换到带数字后缀的分支（如 `branch-3.9`）可对照不同版本差异。搭建过程中最容易卡住的点不在编译，而在 IDEA Run Configuration 的 Working Directory 与 zoo.cfg 路径配置——本文会逐项列出。
 

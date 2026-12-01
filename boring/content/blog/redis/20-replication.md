@@ -1,7 +1,7 @@
 ---
 title: "Redis 源码阅读：20. 主从复制 (Replication)"
 date: 2026-01-11T18:00:00+08:00
-description: "Redis 主从复制是如何实现的？PSYNC 命令详解，全量复制与增量复制的流程。"
+description: "Redis 主从复制是怎么实现的：从 PSYNC 握手说起，讲清全量复制的 RDB 传输与期间写命令的缓冲补发、增量复制依赖的 RunID 与 Replication Backlog，以及同步完成后的命令传播。"
 taxonomies:
   tags: [Redis, Source Code, Distributed, Replication]
 weight: 20
@@ -44,3 +44,6 @@ Slave 启动时，发送 `PSYNC` 命令给 Master。
 
 ## 4. 命令传播
 同步完成后，Master 每次执行写命令，都会异步发送给所有 Slave，保持数据一致。
+
+---
+官方文档对 PSYNC、Backlog 与故障切换的说明见 [Redis replication](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/)；相关：[Redis vs. Valkey：技术选型深度指南](/blog/valkey-vs-redis-technical-comparison/) · [键值存储的三笔账：法定人数、LSM 放大与再平衡](/blog/kvstore-quorum-lsm-rebalance-computed/)

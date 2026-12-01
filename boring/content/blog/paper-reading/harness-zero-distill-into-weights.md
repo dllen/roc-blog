@@ -9,10 +9,9 @@ extra:
 tldr: "Google Harness-Zero:用 Agent-as-Harness 生成纠错示范,微调学生模型把专用 harness 的能力内化到权重里;训练后去掉 harness(44.3%)反而比挂着 harness(41.7%)更好,行为恢复率 82.3%。"
 keywords: ["Harness-Zero", "详解", "harness", "的能力蒸馏进模型权重", "Agent", "模型蒸馏", "LLM", "Google"]
 ---
-
 ## 一句话总结
 
-**把专用 harness（外部辅助系统）的能力，"蒸馏"进模型的权重里。** 训练时让 Agent 当 harness 来修正学生回答，生成微调示范，从而让模型在去掉 harness 之后，依然能达到甚至超越原来挂着 harness 时的表现。
+**Harness-Zero 做的事：把专用 harness（外部辅助系统）的能力，"蒸馏"进模型的权重里。** 训练时让 Agent 当 harness 来修正学生回答，生成微调示范，从而让模型在去掉 harness 之后，依然能达到甚至超越原来挂着 harness 时的表现。
 
 ---
 
@@ -142,3 +141,7 @@ Harness-Zero 解决了一个很实际的问题：**专用 harness 带来的能�
 答案是能。核心方法是用 Agent-as-Harness 生成"纠错示范"，让学生模型通过微调学会正确行为。实验结果超过了原来挂着 harness 的基座水平，说明这种蒸馏是有效的。
 
 对于需要维护多领域 harness 的团队，这是一个降低系统复杂度、减少推理开销的有力候选方案。
+
+**相关阅读**：[Harness Engineering：让 AI 编码智能体“能用、可控、可维护”的工程体系](/blog/harness-engineering/) · [SkillGym 详解：把人类技能变成可验证的训练环境](/blog/paper-reading/skillgym-skill-training-ground/)
+
+*论文与代码：[Harness-Zero（GitHub）](https://github.com/metaevo-ai/harness-zero)*

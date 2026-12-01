@@ -9,7 +9,7 @@ tldr: "梳理 HBase 多模块 Maven 项目结构，逐个解读 hbase-common、h
 keywords: ["HBase", "源码阅读", "02.", "项目结构概览", "Source Code", "Architecture"]
 ---
 
-HBase 采用多模块 Maven 项目结构。熟悉各个模块的职责有助于快速定位代码。后续源码阅读章节都基于本文的模块划分展开，建议先建立全局认知再深入具体路径。理解模块边界比记住类名更重要：客户端走 hbase-client，服务端走 hbase-server，跨语言接口走 hbase-protocol-shaded，三者之间的依赖方向在编译期就已经定死。
+HBase 源码阅读的第二章先把项目结构摊开：HBase 采用多模块 Maven 项目结构。熟悉各个模块的职责有助于快速定位代码。后续源码阅读章节都基于本文的模块划分展开，建议先建立全局认知再深入具体路径。理解模块边界比记住类名更重要：客户端走 hbase-client，服务端走 hbase-server，跨语言接口走 hbase-protocol-shaded，三者之间的依赖方向在编译期就已经定死。
 
 ## 1. 核心模块
 
@@ -30,7 +30,7 @@ HBase 采用多模块 Maven 项目结构。熟悉各个模块的职责有助于�
 
 ### 1.4 `hbase-protocol` / `hbase-protocol-shaded`
 *   **职责**: 定义 RPC 接口（Protobuf 文件）。
-*   **说明**: `hbase-protocol` 是旧版，`hbase-protocol-shaded` 是为了解决依赖冲突引入的 shaded 版本。所有 `.proto` 文件定义了 Client 与 Server、Server 与 Server 之间的通信协议。
+*   **说明**: `hbase-protocol` 是旧版，`hbase-protocol-shaded` 是为了解决依赖冲突引入的 shaded 版本。所有 `.proto` 文件定义了 Client 与 Server、Server 与 Server 之间的通信协议。各模块的完整依赖与版本对应关系，见官方 [HBase Reference Guide](https://hbase.apache.org/book.html)。
 
 ## 2. 辅助模块
 
@@ -50,6 +50,8 @@ HBase 采用多模块 Maven 项目结构。熟悉各个模块的职责有助于�
 1.  **从 Client 入手**: 看 `Put` 操作是如何被 `Connection` 发送出去的。
 2.  **转战 Server**: 跟踪 RPC 请求如何在 `HRegionServer` 中被处理。
 3.  **深入 Store**: 看数据如何写入 `MemStore` 和 `HFile`。
+
+别的中间件也有相似的模块划分，可以对照着看同一套分层在各家怎么变形：[Flink 的项目结构与核心模块](/blog/flink/02-project-structure/)、[Kafka 的架构概览](/blog/kafka/02-architecture-overview/)。
 
 ---
 **Next**: [HBase 源码阅读：03. Master 启动流程](../03-master-startup/)

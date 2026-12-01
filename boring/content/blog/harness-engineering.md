@@ -2,14 +2,14 @@
 title: "Harness Engineering：让 AI 编码智能体“能用、可控、可维护”的工程体系"
 date: "2026-03-11"
 update_date: "2026-03-11"
-description: "从 OpenAI Codex 与 LangChain 的实践出发，系统化理解 Harness Engineering 的核心要素：上下文、约束、反馈与熵管理。"
+description: "从 OpenAI Codex 与 LangChain 的实践出发，拆解 Harness Engineering 的四根支柱：上下文、架构约束、熵管理与验证，并给出一份从零搭最小可用 harness 的清单。"
 tldr: "Harness engineering 用文档、工具、约束、测试与反馈回路，把智能体的能力稳定地“落到工程系统里”，而不只是“更会写提示词”。"
 taxonomies:
   tags: ["AI", "LLM", "Agent", "Harness Engineering", "Codex", "LangChain"]
 keywords: ["Harness", "Engineering", "AI", "LLM", "Agent", "Harness Engineering", "Codex", "LangChain"]
 ---
 
-近两年，大家对“AI 写代码”的讨论经常停留在两个层面：要么是模型能力的跃迁（更强的推理、更好的代码），要么是提示词技巧（Prompt Engineering）。但当你真的想把智能体放进一个持续演进的代码库里，让它能在几个月、几年尺度上持续贡献、持续修复、持续维护时，决定成败的往往是模型周围那套**可操作、可验证、可演进**的工程系统。
+近两年，大家对“AI 写代码”的讨论经常停留在两个层面：要么是模型能力的跃迁（更强的推理、更好的代码），要么是提示词技巧（Prompt Engineering）——都还没落到 Harness Engineering 这一层。但当你真的想把智能体放进一个持续演进的代码库里，让它能在几个月、几年尺度上持续贡献、持续修复、持续维护时，决定成败的往往是模型周围那套**可操作、可验证、可演进**的工程系统。
 
 这套系统，越来越多的人开始用同一个词来概括：**Harness Engineering**。
 
@@ -121,7 +121,7 @@ LangChain 的做法包括：
 - 静态上下文：repo 内的架构图、API 合同、风格指南、领域词表、变更流程
 - 动态上下文：日志/指标/追踪、真实运行环境、浏览器 DOM 快照、CI 结果
 
-OpenAI 的一句话很关键：**情境是一张地图，不是一本一千页说明书**。你需要的是更好的信息组织、可检索性与可验证性。
+OpenAI 的一句话很关键：**情境是一张地图，不是一本一千页说明书**。你需要的是更好的信息组织、可检索性与可验证性；这一层怎么组织指令与材料，另有一篇[上下文工程笔记](/blog/context-engineering-instruction-and-material/)专门讲。
 
 ### 4.2 Architectural Constraints（架构约束）
 
@@ -212,5 +212,5 @@ Fowler 在评论里明确指出：OpenAI 的分享更强调长期可维护性，
 
 OpenAI 用“零手写代码”的极端实验告诉我们：当智能体成为主要执行者后，工程纪律并不会消失，它只是迁移了位置——从“每一行代码的手工精雕细琢”，迁移到“环境、约束、验证、反馈回路、熵管理”的支撑结构上。
 
-如果你希望把 AI 从“辅助写函数”升级为“可托管的生产力系统”，Harness Engineering 是绕不过去的一课。最好的入门方式是从一个最小可用 harness 开始：让知识进仓库、让验证可执行、让约束可强制、让失败可观测，并把漂移当作长期必然要治理的对象。
+如果你希望把 AI 从“辅助写函数”升级为“可托管的生产力系统”，Harness Engineering 是绕不过去的一课。想看一个真实的厂商 harness 拆解，可以接着读《[拆解 DeepSeek Harness](/blog/deepseek-harness-agent-runtime/)》。最好的入门方式是从一个最小可用 harness 开始：让知识进仓库、让验证可执行、让约束可强制、让失败可观测，并把漂移当作长期必然要治理的对象。
 

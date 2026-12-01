@@ -8,10 +8,9 @@ taxonomies:
 tldr: "用一台闲置旧电脑或 NAS 跑 Immich，Docker Compose 启 4 个服务（server、ML、Postgres+pgvector、Valkey），把 Google Photos 的设备同步、相册识别、远程访问全搬到自托管——并算清硬件、电费、长期存储的真实成本。"
 keywords: ["Immich", "替代", "Google", "Photos", "家庭照片自托管实战", "自托管", "Docker", "NAS"]
 ---
-
 ## 引子：月费 20 美元，5 年就是一台中配 MacBook
 
-Google Photos（美国区）2018 年之前免费无限上传，之后 Google 把政策收紧到「高质量」15GB 免费，**Pixel 用户除外**。2026 年，Google One 2TB 套餐约合人民币 130 元/月，100GB 约 21 元/月——折算到 5 年分别是 **7800 元**和 **1260 元**，还不算汇率波动。
+在决定要不要用 Immich 自己搭一套之前，先把这笔账算清：Google Photos（美国区）2018 年之前免费无限上传，之后 Google 把政策收紧到「高质量」15GB 免费，**Pixel 用户除外**。2026 年，Google One 2TB 套餐约合人民币 130 元/月，100GB 约 21 元/月——折算到 5 年分别是 **7800 元**和 **1260 元**，还不算汇率波动。
 
 国际同行呢？iCloud+ 200GB 约 28 元/月，OneDrive 2TB 约 68 元/月，都是月复一月地交。
 

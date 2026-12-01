@@ -406,6 +406,8 @@ $$
 
 **系列完结**：Paged Attention 三件套（block table / KV cache manager / kernel）解决了分配问题。GQA / MLA 解决了压缩问题。Continuous Batching / Speculative Decoding / Quantisation 是锦上添花——**这套组合拳是 2026 年 LLM 推理工程的标配**。
 
+KV cache 为什么天生比 Q 大、压缩它到底在省什么，见 [Attention 机制：为什么 K/V 比 Q 窄](/blog/attention-mechanism-and-gqa/)；另一个方向的省显存做法是把注意力本身搬回片上，见 [FlashAttention：把注意力从显存搬回片上](/blog/flashattention-io-aware-tiling/)。本文讲到的调度与 block 管理，实现都在 [vLLM 仓库](https://github.com/vllm-project/vllm) 里，可以逐行对上。
+
 ---
 
 *风格沿用：[系列-02-C-KVCache-下篇](@/blog/inference-engineering/inference-engineering-series-02-c-kvcache.md)*

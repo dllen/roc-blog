@@ -14,7 +14,7 @@ Spring 源码阅读：12. 参数解析与返回值处理：本文为源码阅读
 
 ## 实战建议
 
-读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
+读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。参数解析器的完整签名与扩展点以 [Spring Framework 官方文档](https://spring.io/projects/spring-framework) 为准。
 
 Controller 的方法签名千变万化（`HttpServletRequest`, `@RequestParam`, `@RequestBody`, `User`...），Spring 是如何把 HTTP 请求参数绑定到这些方法参数上的？
 
@@ -45,3 +45,5 @@ HandlerMethodArgumentResolver 解析 @RequestParam / @PathVariable / @RequestBod
 
 ---
 **Next**: [Spring 源码阅读：13. 异步 Web 处理](../13-async-web/)
+
+**相关**：本系列其余章节见 [Spring 源码阅读](/blog/spring/)；读源码的方法论可以对照 [Kafka 源码的十年：不变的核心与读源码的方法](/blog/kafka/kafka-source-decade-invariants/)。

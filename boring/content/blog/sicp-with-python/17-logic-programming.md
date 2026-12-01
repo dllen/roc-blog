@@ -5,7 +5,7 @@ draft: false
 taxonomies:
   tags: ["Logic Programming", "Prolog", "Recursion", "Declarative Programming", "SICP"]
 categories: ["SICP-Python"]
-description: "SICP 4.4 核心内容：探索逻辑编程范式。通过定义事实（Facts）和规则（Rules），让计算机自动推导查询结果，实现祖先关系查找和列表拼接等复杂逻辑。"
+description: "SICP 4.4 核心内容：用事实（Facts）和规则（Rules）描述「什么为真」，让计算机自己推导答案。本文实现祖先关系查询与列表拼接，并对比声明式与函数式两种思路。"
 tldr: "SICP 4.4 核心内容：探索逻辑编程范式。通过定义事实（Facts）和规则（Rules），让计算机自动推导查询结果，实现祖先关系查找和列表拼接等复杂逻辑。"
 keywords: ["17.", "逻辑编程", "通过事实与规则进行推理", "Logic Programming", "Prolog", "Recursion", "Declarative Programming", "SICP"]
 ---
@@ -120,3 +120,7 @@ keywords: ["17.", "逻辑编程", "通过事实与规则进行推理", "Logic Pr
 ---
 *参考链接：*
 *   [Composing Programs 4.4 Logic Programming](https://www.composingprograms.com/pages/44-logic-programming.html)
+
+---
+
+**相关阅读**：[纯函数与副作用：把「纯」变成能跑的判定](/blog/pure-functions-and-side-effects-probe/)、[函数式编程的三个边界：组合、柯里化与记忆化的实际行为](/blog/functional-programming-toolbox-boundaries/)——声明式的边界在哪里，是同一类问题。

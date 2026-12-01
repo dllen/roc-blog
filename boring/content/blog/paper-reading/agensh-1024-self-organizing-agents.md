@@ -9,10 +9,9 @@ extra:
 tldr: "微软研究院无中央编排器的多智能体自组织框架:1024 个 worker 共享同一协作循环(收集上下文/认领子任务/行动/验证/合并),自发形成分工合作;ProgramBench 通过率从 19.31% 提升到 28.78%,pandoc 从 33.89% 提升到 55.06%。"
 keywords: ["Agensh", "详解", "1024", "个智能体", "没有中央调度", "多智能体", "自组织", "AI Agent"]
 ---
-
 ## 一句话总结
 
-微软研究院提出了 Agensh，一个**无中央编排器的多智能体自组织框架**——1024 个智能体各自跑同一个协作循环，自发形成分工合作，性能随数量线性扩展。
+Agensh 详解：微软研究院提出了 Agensh，一个**无中央编排器的多智能体自组织框架**——1024 个智能体各自跑同一个协作循环，自发形成分工合作，性能随数量线性扩展。
 
 ---
 
@@ -122,6 +121,8 @@ Agensh 提出了第三条路：**扩展智能体数量（scaling agent count）*
 - 复杂的长任务（需要分工）
 - 严格的延迟约束（时间预算紧张）
 - 需要多人协作但难以预先规划的场景
+
+同类工作可以对照 [Self-Organizing Agent Teams 详解](/blog/paper-reading/self-organizing-agent-teams/)（让 AI 团队自己改写协作策略），以及 [多 Agent 团队的 System Prompt 设计](/blog/multi-agent-team-system-prompts/)。
 
 ---
 

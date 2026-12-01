@@ -22,7 +22,7 @@ GroupCoordinator 与 Consumer Group 状态机强相关，理解它能解释消�
 
 ## 1. 协调者定位
 
-消费者如何知道自己的 Coordinator 在哪个 Broker？
+消费者如何知道自己的 Coordinator 在哪个 Broker？这套定位规则属于消费者组协议的一部分，[Kafka 官方文档](https://kafka.apache.org/documentation/) 有完整描述。
 1.  计算 GroupID 的哈希值。
 2.  对 `__consumer_offsets` Topic 的 Partition 数 (默认 50) 取模。
 3.  该 Partition 的 Leader 所在的 Broker 就是 Coordinator。
@@ -43,3 +43,5 @@ Coordinator 在内存中维护了 Offset Cache，以加速 Commit 请求。
 
 ---
 **Next**: [Kafka 源码阅读：12. Rebalance 机制](../12-consumer-rebalance/)
+
+**相关阅读**：[Purgatory 机制](../08-purgatory/) · [Kafka 源码的十年：不变的核心与读源码的方法](/blog/kafka/kafka-source-decade-invariants/)

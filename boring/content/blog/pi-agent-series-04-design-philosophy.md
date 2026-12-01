@@ -2,7 +2,7 @@
 title: "Pi 的设计哲学：极简内核、四个反主流选择与架构的适用边界"
 date: "2026-08-06"
 update_date: "2026-08-06"
-description: "Pi 的 24% 代码驱动了 100% 的产品形态——这个数字背后是极简内核哲学和四个反主流选择。本文做全系列回顾，并给出这套架构的适用/不适用边界。"
+description: "Pi 的 24% 代码驱动了 100% 的产品形态——这个数字背后是极简内核哲学和四个反主流选择。本文做全系列回顾，回答 Pi 为什么这样设计，并给出这套架构的适用与不适用边界。"
 tldr: "Pi 的设计哲学可以用一句话概括：内核是协议（事件流 + 回调），不是框架（内建功能集）。理解这一点，你就理解了 Pi，也理解了什么时候该用这种设计——以及什么时候不该。"
 taxonomies:
   tags: ["AI", "LLM", "Agent", "Pi", "Architecture", "Design Philosophy", "TypeScript", "系列教程"]
@@ -10,6 +10,8 @@ series: "Pi Agent 系列教程"
 series_order: 4
 keywords: ["Pi", "的设计哲学", "极简内核、四个反主流选择与架构的适用边界", "AI", "LLM", "Agent", "Architecture", "Design Philosophy"]
 ---
+
+Pi 的设计哲学不在代码里，而在每一次「这个功能要不要内建」的取舍里。
 
 > 本文是 **Pi Agent 系列教程**第 4 篇（完结篇）。基于张汉东《[pi 的设计艺术](https://zhanghandong.github.io/pi-book/)》第 30-32 章改编。前三篇讲清了 Pi 的架构、工具设计、Extension 系统。这一篇做哲学层面的总结——Pi 为什么选择这条路，以及你什么时候该走这条路。
 
@@ -183,3 +185,5 @@ async function agentLoop(messages, tools, signal) {
 ---
 
 *本文基于张汉东《[pi 的设计艺术](https://zhanghandong.github.io/pi-book/)》（CC BY-NC-SA 4.0）第 30-32 章与全书内容改编。整个系列用费曼学习法（概念 → 类比 → 动手）重构原书核心架构决策为 4 篇渐进教程。*
+
+**相关阅读**：[Prime Agent 深度技术分析](/blog/prime-agent-architecture-analysis/) · [Super Agent 架构设计](/blog/super-agent-architecture-design/)

@@ -1,7 +1,7 @@
 ---
 title: "HDFS 源码阅读：01. 源码编译与环境搭建"
 date: 2026-01-12T14:00:00+08:00
-description: "HDFS 源码阅读第一步：源码下载、Maven 编译指南、IDEA 项目导入及远程调试环境配置。"
+description: "HDFS 源码阅读的第一步：从 GitHub 拉代码、Maven 编译（不必编 native 库）、IDEA 导入并标记 Generated Sources，最后用 MiniDFSCluster 起单进程集群，在读写流程上挂断点。"
 taxonomies:
   tags: [Hadoop, HDFS, Source Code, Build]
 weight: 1
@@ -9,11 +9,11 @@ tldr: "HDFS 源码阅读第一步：源码下载、Maven 编译指南、IDEA 项
 keywords: ["HDFS", "源码阅读", "01.", "源码编译与环境搭建", "Hadoop", "Source Code", "Build"]
 ---
 
-在开始深入代码之前，我们需要先把环境搭好。Hadoop 是一个庞大的 Java 项目，构建过程可能会遇到各种环境依赖问题。
+在开始 HDFS 源码阅读之前，我们需要先把环境搭好。Hadoop 是一个庞大的 Java 项目，构建过程可能会遇到各种环境依赖问题。
 
 ## 1. 源码下载
 
-建议阅读 **Hadoop 3.3.x** 版本的代码，这是目前生产环境的主流版本。
+建议阅读 **Hadoop 3.3.x** 版本的代码，这是目前生产环境的主流版本。动手前可以先把 [HDFS 架构文档](https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html) 过一遍，弄清楚 NameNode、DataNode 和 Block 各自的职责。
 
 ```bash
 git clone https://github.com/apache/hadoop.git
@@ -23,7 +23,7 @@ git checkout rel/release-3.3.6
 
 ## 2. 项目结构概览
 
-Hadoop 采用 Maven 多模块构建。对于 HDFS 阅读，我们主要关注 `hadoop-hdfs-project` 目录。
+Hadoop 采用 Maven 多模块构建。对于 HDFS 阅读，我们主要关注 `hadoop-hdfs-project` 目录。整条阅读路线的章节顺序，见[HDFS 源码阅读大纲](/blog/hdfs/00-hdfs-source-code-outline/)。
 
 核心模块如下：
 
@@ -122,4 +122,4 @@ public class HdfsDebugDemo {
 }
 ```
 
-运行这个 Test，你就可以在 `DFSOutputStream` 或 `NameNode` 的相关代码中停下来观察了。
+运行这个 Test，你就可以在 `DFSOutputStream` 或 `NameNode` 的相关代码中停下来观察了。环境就绪之后，下一站是[HDFS 的整体架构](/blog/hdfs/02-architecture/)。

@@ -2,14 +2,14 @@
 title: 大模型提示词工程：从入门到精通
 date: "2025-11-13"
 update_date: "2025-11-13"
-description: "Prompt Engineering 从入门到精通：覆盖基础技巧、高级模式、领域应用、评估优化与企业级落地。"
+description: "Prompt Engineering 从入门到精通：从结构化骨架、CoT 与 Few-Shot 的用法，到 RAG、工具调用与自动化评估，再到微调的取舍，覆盖基础技巧、高级模式与工程落地。"
 tldr: 全流程提示词工程方法论与案例，含入门、进阶与精通指南
 taxonomies:
   tags: ["LLM", "Prompt Engineering", "AI"]
 keywords: ["大模型提示词工程", "从入门到精通", "LLM", "Prompt Engineering", "AI"]
 ---
 
-大语言模型（LLM）已成为通用智能应用的核心能力。从软件开发到知识管理、从教育到企业流程自动化，LLM 的价值往往取决于人与模型的“对话界面”质量——**提示词（Prompt）**。
+大模型提示词工程要解决的问题很具体：大语言模型（LLM）已成为通用智能应用的核心能力。从软件开发到知识管理、从教育到企业流程自动化，LLM 的价值往往取决于人与模型的“对话界面”质量——**提示词（Prompt）**。
 
 提示词工程（Prompt Engineering）就是围绕这一界面进行系统化设计、编排、优化与评估的技术与方法论。以体系化的方式，从零开始掌握这项核心技能。
 
@@ -242,3 +242,5 @@ Pod 和 Node 有什么关系？
 3.  **精通**：结合 RAG、工具调用和自动化评估，构建鲁棒的 AI 应用。
 
 *参考资源：[Prompt Engineering Guide (dair-ai)](https://www.promptingguide.ai/)*
+
+站内相关：[提示注入不是谎言，而是角色混淆](/blog/prompt-injection-role-confusion/)、[AI 时代软件工程的变与不变](/blog/ai-era-software-engineering/)

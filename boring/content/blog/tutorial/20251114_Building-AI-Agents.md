@@ -1,7 +1,7 @@
 ---
 title: "Building AI Agents"
 date: "2025-11-14"
-description: "AI Agent 工程实战教程：从单 Agent 到 Multi-Agent 系统设计，涵盖工具调用、规划、记忆与协作模式。"
+description: "AI Agent 工程实战教程：从单 Agent 到 Multi-Agent，覆盖能力图谱、参考架构、工具调用与 MCP 标准化、记忆与检索、评估指标与常见安全的落地路线。"
 taxonomies:
   tags: [AI, Agents, MCP, RAG, ReAct, CoT, ToT]
 categories: [Tutorial]
@@ -11,7 +11,7 @@ keywords: ["Building", "AI", "Agents", "MCP", "RAG", "ReAct", "CoT", "ToT"]
 ---
 
 ## 为什么是代理（Agents）
-- 从聊天到行动：LLM 由“对话”走向“执行”，代理通过工具使用、计划分解、状态记忆与自我反思完成复杂任务。
+- 从聊天到行动：LLM 由“对话”走向“执行”，代理通过工具使用、计划分解、状态记忆与自我反思完成复杂任务——这也是 Building AI Agents 这条主线要解决的问题。
 - 工作方式转变：任务循环为感知 → 计划 → 执行 → 评估 → 记忆更新 → 下一轮行动。
 - 真实价值场景：浏览器操作、代码编辑、知识检索、工作流编排、数据处理与分析、跨系统自动化。
 
@@ -159,3 +159,5 @@ keywords: ["Building", "AI", "Agents", "MCP", "RAG", "ReAct", "CoT", "ToT"]
 - 从“单一工具+单目标”的微型代理开始（如浏览器抓取与总结），先打通端到端闭环。
 - 引入评估与日志后再增加记忆与多步计划；注意限制权限与速率、保障可回滚。
 - 用 MCP 或统一工具接口降低集成复杂度；将评估与迭代纳入常态工作流。
+
+延伸阅读：[Agent 的三笔账：工具、步数与反思](/blog/agent-tools-steps-reflection-computed/)，以及 [Agent 记忆系统的选型](/blog/agent-memory-systems-decision-guide/)。

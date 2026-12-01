@@ -91,7 +91,7 @@ concurrent = (总显存 - weights) / 单请求 KV cache
 
 → 单卡 H100 80GB 跑 Llama-3-70B：`concurrent ≈ (80GB - 14GB) / 4GB ≈ 16 requests/card`
 
-→ **这就是 SLO 的天花板**。要让 100 QPS，**必须上多卡 + PagedAttention（vLLM）**。
+→ **这就是 SLO 的天花板**。要让 100 QPS，**必须上多卡 + PagedAttention（[vLLM](https://docs.vllm.ai/en/latest/)）**。
 
 ---
 
@@ -192,3 +192,5 @@ print(f"32 并发总 KV cache: {kv_cache * 32 / 1e9:.2f} GB")
 *本系列来源：@akshay_pachaar / Twitter (KV Cache 图解) + 原创工程视角 + 国内大厂案例*
 *风格：长文 + 翻译原文 + 中文工程视角 + 结构化对照表*
 *系列 3/3 · KV Cache 显存 + 救兵 + 实操*
+
+相关：[Attention 机制：为什么 K/V 比 Q 窄](/blog/attention-mechanism-and-gqa/) · [FlashAttention：把注意力从显存搬回片上](/blog/flashattention-io-aware-tiling/)

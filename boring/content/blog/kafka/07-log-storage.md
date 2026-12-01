@@ -1,7 +1,7 @@
 ---
 title: "Kafka 源码阅读：07. 日志存储 (Log Storage)"
 date: 2026-01-15T10:00:00+08:00
-description: "Kafka 日志存储源码解析：LogSegment 切分、稀疏索引、磁盘顺序写、零拷贝 sendfile 与 MMAP 的高吞吐实现。"
+description: "Kafka 日志存储源码解析：LogSegment 的切分与 Roll、稀疏索引为什么能整个放进内存、零拷贝 sendfile 省掉哪几次拷贝——磁盘顺序读写撑起高吞吐的全链路。"
 taxonomies:
   tags: [Kafka, Source Code, Storage, Log]
 weight: 7
@@ -14,11 +14,11 @@ Kafka 源码阅读：07. 日志存储 (Log Storage)：本文为源码阅读系�
 
 ## 实战建议
 
-读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
+读源码时建议配合[官方文档](https://kafka.apache.org/documentation/) + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
 
 Kafka 的磁盘存储是其高吞吐的核心。
 
-建议关注 LogSegment 的 Roll 策略与 Index 文件的稀疏索引设计，生产环境磁盘 IO 调优要看这一层。
+建议关注 LogSegment 的 Roll 策略与 Index 文件的稀疏索引设计，生产环境磁盘 IO 调优要看这一层，参数取舍可对照《[Kafka 调优十招](/blog/kafka-top-10-optimizations/)》。
 
 ## 1. 目录结构
 

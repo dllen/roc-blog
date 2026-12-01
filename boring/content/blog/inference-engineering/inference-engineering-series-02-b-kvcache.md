@@ -1,7 +1,7 @@
 ---
 title: "为什么 ChatGPT 第一个字永远慢（中）：KV Cache 修复方案 + TTFT 的真相"
 date: 2026-09-09
-description: "KV Cache三步曲中篇：K/V缓存4步流程（算一次存重复读）、Prefill与Decode双SLO、TTFT与TPOT算力对比。"
+description: "KV Cache 三步曲中篇：K/V 缓存 4 步流程（算一次、存下来、重复读），Prefill 与 Decode 两套延迟账，TTFT 与 TPOT 的优化方向为何完全不同。"
 tldr: "KV Cache让推理从O(n²)降到O(n)，但注意力本身仍是O(n)；TTFT由prefill决定（compute-bound），TPOT由decode决定（memory-bound），优化方向完全不同。"
 taxonomies:
   tags: ["LLM", "KV-Cache", "TTFT", "Prefill", "系列教程"]
@@ -23,6 +23,8 @@ keywords: ["为什么", "ChatGPT", "第一个字永远慢", "KV", "Cache", "修�
 
 - **Part 4**：KV Cache 的 4 步流程——**算一次，存下来，重复读**
 - **Part 5**：为什么第一个字还是慢？**TTFT 的真相**——prefill vs decode 是两个完全不同的世界
+
+工程实现上，这套「存起来重复读」的做法在 vLLM 里就是 [automatic prefix caching](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching.html)：相同前缀的 KV 直接复用，不必重算。
 
 ---
 
@@ -157,6 +159,8 @@ flowchart LR
 **下篇预告（下）**：Part 6 + **三本账完整版 + 救兵技术**——**KV cache 显存账怎么算**（Qwen-72B 80GB）/ **GQA / MQA / PagedAttention / Spec Decoding / Prefix Cache** 五大救兵。
 
 **互动**：你线上 TTFT 现在是多少？**P50 / P99 贴一下**——可以匿名，我帮你对比行业基线。
+
+**延伸阅读**：注意力本身的变体看 [Attention 机制：为什么 K/V 比 Q 窄](/blog/attention-mechanism-and-gqa/)、[FlashAttention：把注意力从显存搬回片上](/blog/flashattention-io-aware-tiling/)；把延迟换算成钱的账在 [从 FLOPS 到美元：LLM 推理成本的数学推导](/blog/llm-inference-cost-deep-dive/)。
 
 ---
 

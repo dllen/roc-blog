@@ -1,7 +1,8 @@
 +++
 title = "1998_buffett_florida"
 date = 1998-01-01
-description = "1998 年巴菲特佛罗里达大学演讲补充材料：完整版问答实录，含未剪辑的学生提问与巴菲特深度回应。"
+description = "1998 年巴菲特佛罗里达大学演讲的补充材料：未剪辑的完整问答实录，学生提问覆盖选人标准、估值、护城河、日本投资与人生选择，附巴菲特对每个问题的深度回应，可作为中文全译版的对读底本。"
+tldr = "巴菲特：招人看三条——品行、头脑、勤奋；没有头一条，后两条会害了你，所以品行不端的人最好又懒又蠢。"
 [extra]
 original_url = "https://github.com/roc-blog/buffett-chinese/blob/main/extra_1998_buffett_florida.md"
 tldr = "Buffett Talk to MBA Students at Florida University 1998 Buffett: (holds mic) Testing: One million dollars, two million dollars."
@@ -315,3 +316,7 @@ Most of you will not want to put your ball back to get 100. So what you are sayi
 Then the way to do it is to play out the game and do something you enjoy all your life and be associated with people you like. I only work with people I like. If I could make $100 million dollars with a guy who causes my stomach to churn, I would say no, because in a way that is very much like marrying for money, which is probably not a very good idea in any circumstances, but if you are already rich, it is crazy. I am not going to marry for money. I would really do almost exactly what I have done except I wouldn't have bought the US Air.
 
 Thank you.
+
+---
+
+**相关阅读**：[从 CSS 盒模型理解能力圈](/blog/box/) ・ [演讲与访谈合集](/blog/speech/) ・ [巴菲特历年致股东信（Berkshire Hathaway 官网）](https://www.berkshirehathaway.com/letters/letters.html)

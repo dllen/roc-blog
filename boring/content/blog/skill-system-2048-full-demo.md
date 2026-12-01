@@ -8,7 +8,7 @@ taxonomies:
 keywords: ["Skill", "系统开发", "2048", "完整的工程流程演示", "AI", "LLM", "Coding Agent", "TDD"]
 ---
 
-用 AI 写代码，直接对话当然可以更快地拿到结果。但当项目需要跨 session 维护、需要多人交接、需要稳定质量时，直接对话的代价就开始累积。
+用 AI 写代码，直接对话当然可以更快地拿到结果。但项目一旦需要跨 session 维护、多人交接、稳定质量，用 Skill 系统把这套流程固定下来才划算——直接对话的代价正是在这些地方开始累积。
 
 本文用开发一个网页版 2048 游戏，完整演示 Skill 系统的工作流程。每一个阶段都给出真实产出，不是概念图。
 
@@ -401,3 +401,5 @@ Commit。下一个 ticket。
 | 交付质量 | 看 AI 当下状态 | 每个 ticket 有 code review |
 
 最后那个 280 行代码，用 Skill 流程做完，每个 commit 都是可验证的小步。Review 的时候是看一个 ticket 的实现是否忠实于 spec。质量门控前置了，而不是留给上线后。
+
+同一套流程换个题目也跑得通：用 opencode + agent-skills 开发俄罗斯方块是[另一份完整记录](/blog/opencode-agent-skills-tetris-tutorial/)。这些 skill 的原始定义见 [aihero.dev/skills](https://www.aihero.dev/skills)，机制层面的拆解见[彻底搞懂 Agent Skills](/blog/deep-dive-into-agent-skills/)。

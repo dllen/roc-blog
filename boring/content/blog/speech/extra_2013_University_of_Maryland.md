@@ -1,10 +1,10 @@
 +++
 title = "2013_University_of_Maryland"
 date = 2013-01-01
-description = "2013 年巴菲特马里兰大学演讲补充：完整版讲稿与现场 Q&A，含芒格参与点评的实录。"
+description = "2013 年巴菲特与马里兰大学 MBA 学生的完整问答实录：八所大学学生到场、十六个问题逐一记录，含现场 Q&A，谈规模如何拖累收益、护城河、投资错误与谈判风格，全部按提问顺序保留。"
+tldr = "Warren Buffett’s Meeting with University of Maryland MBA Students – November 15, 2013 December 8th, 2013 by dkass under Uncategorized."
 [extra]
 original_url = "https://github.com/roc-blog/buffett-chinese/blob/main/extra_2013_University_of_Maryland.md"
-tldr = "Warren Buffett’s Meeting with University of Maryland MBA Students – November 15, 2013 December 8th, 2013 by dkass under Uncategorized."
 +++
 
 Warren Buffett’s Meeting with University of Maryland MBA Students – November 15, 2013
@@ -101,3 +101,5 @@ WB: It is better to learn from other peoples mistakes rather than your own. Look
 (16) When managing other peoples money and making mistakes, how do you deal with the responsibility/burden?
 
 WB: I tell them I’m going to make mistakes, but the goal is to do this and this and this. I might make mistakes in order to do this, but I will still probably achieve this goal. I try to operate in a way where I can’t lose significant sums over time. I might not make the most money this way, but I will minimize the risk of permanent loss. If there’s 1 in 1000 chance that an investment decision can threaten permanent loss to other people, I just won’t do it.
+
+**相关阅读：** [段永平论快乐人生](/blog/speech/extra_段永平论快乐人生/)、[父母需要知道的事](/blog/speech/extra_父母需要知道的事/)。

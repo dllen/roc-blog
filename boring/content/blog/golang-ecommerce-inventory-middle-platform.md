@@ -2,7 +2,7 @@
 title: 基于Golang的电商库存中台系统设计与实现
 date: 2025-10-25
 update_date: 2025-10-25
-description: 电商库存中台的架构与实现，涵盖微服务设计、数据库建模、核心业务流程、秒杀优化、性能与监控，含配套时序/流程图与注释代码。
+description: 电商库存中台的完整设计与实现：微服务拆分与 gRPC 契约、数据库建模与乐观并发、下单锁定扣减的核心流程、秒杀场景下的削峰与对账，以及性能监控与压测数据，附配套时序图与注释代码。
 taxonomies:
   tags: [Golang, Inventory, Microservices, Redis, Kafka, MySQL, gRPC, Seckill]
 tldr: "电商库存中台的架构与实现，涵盖微服务设计、数据库建模、核心业务流程、秒杀优化、性能与监控，含配套时序/流程图与注释代码。"
@@ -10,7 +10,7 @@ keywords: ["Golang", "Inventory", "Microservices", "Redis", "Kafka", "MySQL", "g
 ---
 
 ## 概览
-- 目标：设计并实现一个可扩展、强一致、低延迟的库存中台，支撑电商常规销售与秒杀高峰场景。
+- 目标：基于Golang构建一个可扩展、强一致、低延迟的库存中台，支撑电商常规销售与秒杀高峰场景。
 - 图示：
   - 系统架构：![系统架构](/inventory-system-architecture.svg)
   - 库存ER关系：![数据库ER图](/inventory-db-er.svg)
@@ -18,7 +18,7 @@ keywords: ["Golang", "Inventory", "Microservices", "Redis", "Kafka", "MySQL", "g
 ## 1. 系统架构设计
 - 微服务架构（Golang）：
   - 服务划分：`inventory-service`（核心库存）、`lock-service`（分布式锁）、`flow-service`（流水与对账）、`rule-engine`（分仓与调度）、`sync-service`（仓库同步）、`api-gateway`（BFF）。
-  - 通讯协议：内部 `gRPC` + Protobuf；外部 `REST/GraphQL`（BFF）；消息事件 `Kafka`。
+  - 通讯协议：内部 `gRPC` + Protobuf（协议规范见 [gRPC 官方文档](https://grpc.io/docs/)）；外部 `REST/GraphQL`（BFF）；消息事件 `Kafka`。
   - 存储：MySQL（主库 + 读写分离），Redis（缓存与热点削峰），对象存储（审计与离线对账）。
 - 库存中台定位：
   - 统一库存口径，提供原子动作与强一致出入库能力；对上承接订单、促销与风控，对下对接仓库WMS与供应链。

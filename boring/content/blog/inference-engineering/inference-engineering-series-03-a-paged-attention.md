@@ -20,7 +20,7 @@ keywords: ["Paged", "Attention", "上篇", "60-80%", "显存浪费到", "<4%", "
 > **为什么你的 80GB H100 跑 LLaMA-2-13B 只能并发 4 个请求，而 vLLM 能跑到 16 个？**
 > **——答案藏在"OS 虚拟内存"这个 60 年前的发明里。**
 
-本篇（上）讲**机制**：训练 vs 推理的本质差异 / prefill + decode 两阶段 / KV cache 为什么非上不可 / naive KV cache 的 60-80% 显存碎片化难题。
+本篇（上）讲**机制**：训练 vs 推理的本质差异 / prefill + decode 两阶段 / KV cache 为什么非上不可 / naive KV cache 的 60-80% 显存碎片化难题。KV cache 自身的结构优化（MQA/GQA）另见 [Attention 机制与 GQA](/blog/attention-mechanism-and-gqa/)。
 
 ---
 
@@ -258,7 +258,7 @@ flowchart TD
 | 3 · KV cache 必要性 | O(n²) 重算 → O(n) 缓存，~100× 减少计算量 | ✓ |
 | 4 · naive KV cache 碎片 | 内部碎片（预分配）+ 外部碎片（allocator）= 60-80% 浪费 | ✓ |
 
-**下篇预告（中）**：Paged Attention 三件套——**block table**（逻辑→物理映射）+ **KV cache manager**（free pool）+ **paged attention kernel**。还有 vLLM 实现细节、2-3x 吞吐复现、4% 浪费怎么算出来的。
+**下篇预告（中）**：Paged Attention 三件套——**block table**（逻辑→物理映射）+ **KV cache manager**（free pool）+ **paged attention kernel**。还有 vLLM 实现细节、2-3x 吞吐复现、4% 浪费怎么算出来的，具体拆解见[中篇：vLLM 架构与吞吐复现](/blog/inference-engineering/inference-engineering-series-03-b-paged-attention/)。
 
 **互动**：你生产环境的 H100 每卡能跑多少并发 LLaMA-2-13B？**评论区报一下模型 + context + 并发数**——我帮你算显存瓶颈在哪。
 
@@ -267,3 +267,5 @@ flowchart TD
 *风格沿用：[系列-02-A-KVCache-上篇](@/blog/inference-engineering/inference-engineering-series-02-a-kvcache.md)*
 *系列：Paged Attention & Attention 内存效率 1/3*
 *来源素材：Paged Attention from First Principles: A View Inside vLLM (Hamza El-Shafie, 2025-09-11)*
+
+*实现细节与调度器源码见 [vLLM 官方文档](https://docs.vllm.ai/en/latest/)。*

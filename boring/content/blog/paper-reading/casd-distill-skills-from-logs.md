@@ -11,8 +11,7 @@ keywords: ["CASD", "详解", "让智能体从日志自己总结规则", "Prompt 
 ---
 
 ## 一句话总结
-
-微软提出 **CASD（Coding-Agent Skill Distillation）**：把一批智能体执行日志扔给一个编码智能体，让它写代码分析整个语料库，找出系统性的失败模式，直接蒸馏成行为规则——不需要环境交互，不需要验证数据，效果还更好。
+这篇 CASD 详解的对象是微软的 **CASD（Coding-Agent Skill Distillation）**：把一批智能体执行日志扔给一个编码智能体，让它写代码分析整个语料库，找出系统性的失败模式，直接蒸馏成行为规则——不需要环境交互，不需要验证数据，效果还更好。
 
 ---
 
@@ -130,3 +129,4 @@ CASD 比 GEPA 便宜了大约 **22 倍**。
 - 论文原文：[Coding Agents are Strong Prompt Optimizers](https://academy.dair.ai/papers/coding-agents-are-strong-prompt-optimizers-2609.26261)
 - 数据集：ALFWorld, τ²-bench, SpreadsheetBench-Verified
 - 相关方法：GEPA（验证门控提示优化）, SkillOpt
+- 站内延伸：[SkillGym 详解：把人类技能变成可验证的训练环境](/blog/paper-reading/skillgym-skill-training-ground/)、[SIFT 详解：让 LLM 当裁判，跑树搜索做自我改进](/blog/paper-reading/sift-fast-tree-search-self-improvement/)——和 CASD 一样，都是「让模型自己改自己」这条路。

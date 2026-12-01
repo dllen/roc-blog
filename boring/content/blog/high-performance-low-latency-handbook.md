@@ -1,12 +1,12 @@
 ---
 title: 高性能开发参考手册
 date: "2025-12-13"
-description: "高并发低延迟系统实战手册：从硬件（CPU cache / NUMA / 网卡）到 JVM/网络/存储的全栈调优方法论。"
-tldr: 原则、模式、工具与调优清单，帮助构建低延迟系统
+description: "高并发低延迟系统实战手册：从硬件（CPU cache / NUMA / 网卡）到语言运行时、JVM、网络与存储，给出原则、模式、工具与可直接勾选的调优清单，适合压测前对照。"
+tldr: "先定指标再动手：以端到端延迟与分位数为准，逐层贴近瓶颈、简化路径，把零拷贝、池化、批处理当作默认选项。"
 keywords: ["高性能开发参考手册"]
 ---
 
-## 核心原则
+## 高性能开发参考手册：核心原则
 
 - 明确目标：以端到端延迟、99/99.9 分位、吞吐、稳定性为一等指标，避免只优化平均值。
 - 数据驱动：先度量后优化，建立可复现的基准与环境隔离，避免“改参数碰运气”。
@@ -41,7 +41,7 @@ keywords: ["高性能开发参考手册"]
 ## 内存与对象管理
 
 - 分配器：`jemalloc`/`tcmalloc` 替换系统 `malloc`，降低碎片与锁争用。
-- NUMA 与局部性：`numactl --cpunodebind --membind`；尽量让线程与数据同节点。
+- NUMA 与局部性：`numactl --cpunodebind --membind`；尽量让线程与数据同节点（NUMA 的来龙去脉见[一文读懂 NUMA 非一致性内存访问](/blog/non-uniform-memory-access-numa/)）。
 - 缓存友好：紧凑结构体、消除 false-sharing（使用 `cacheline` 对齐）；预取 `__builtin_prefetch`。
 - 批处理：批量分配/释放、批量序列化；减少系统调用次数与锁进入次数。
 
@@ -70,7 +70,7 @@ keywords: ["高性能开发参考手册"]
 ## 操作系统与内核
 
 - 进程/线程：合理 `taskset` 绑核，降低迁移；为关键线程提升调度类与优先级。
-- 文件与磁盘：`O_DIRECT`/`O_NONBLOCK` 场景化选择；I/O 调度器选择 `none`/`mq-deadline`。
+- 文件与磁盘：`O_DIRECT`/`O_NONBLOCK` 场景化选择；I/O 调度器选择 `none`/`mq-deadline`。page cache 如何影响这类选择，见 [Linux 内存与 PageCache 深度技术手册](/blog/linux-memory-and-pagecache/)。
 - 网络设备：`ethtool` 关闭不必要的 offload，按负载调节 `RPS/RFS/XPS` 与队列并行度。
 - 系统参数：`sysctl` 中 `net.core.*`、`net.ipv4.*` 根据并发与突发特性进行整形。
 

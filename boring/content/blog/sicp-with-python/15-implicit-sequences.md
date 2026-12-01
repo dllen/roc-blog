@@ -5,7 +5,7 @@ draft: false
 taxonomies:
   tags: ["Python", "Iterator", "Generator", "Lazy Evaluation", "SICP"]
 categories: ["SICP-Python"]
-description: "SICP 4.2 核心内容：深入 Python 的迭代器协议与生成器，理解惰性计算如何处理无限序列与大数据流。"
+description: "SICP 4.2 核心内容：从 range 讲到 __iter__ / __next__ 协议，再到 yield 生成器与无限序列，说清惰性计算为什么能用常数内存处理大数据流。"
 tldr: "SICP 4.2 核心内容：深入 Python 的迭代器协议与生成器，理解惰性计算如何处理无限序列与大数据流。"
 keywords: ["15.", "隐式序列与生成器", "惰性计算的力量", "Python", "Iterator", "Generator", "Lazy Evaluation", "SICP"]
 ---
@@ -117,3 +117,5 @@ def lazy_filter(pred, iterable):
 ---
 *参考链接：*
 *   [Composing Programs 4.2 Implicit Sequences](https://www.composingprograms.com/pages/42-implicit-sequences.html)
+
+**延伸**：[函数式编程的三个边界：组合、柯里化与记忆化的实际行为](/blog/functional-programming-toolbox-boundaries/) · [函子与应用函子：讲义的示例有四处跑不起来](/blog/functor-applicative-laws-checked/)

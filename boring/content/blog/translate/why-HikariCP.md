@@ -1,7 +1,7 @@
 ---
 title: "HikariCP: Down the Rabbit Hole"
 date: 2023-12-18T12:13:38+05:30
-description: "HikariCP 译文（Why HikariCP）：作者 Brett Wooldridge 详解 HikariCP 设计哲学、数据结构优化与字节码增强。"
+description: "HikariCP 译文（Why HikariCP）：作者 Brett Wooldridge 详解设计哲学、FastList 与 ConcurrentBag 的数据结构取舍、字节码级微优化，以及「简单」为什么是可靠性的前提。"
 update_date: 2023-12-18T12:13:38+05:30
 tldr: "原文连接 Simplicity is prerequisite for reliability."
 keywords: ["HikariCP", "Down", "the", "Rabbit", "Hole"]
@@ -221,3 +221,7 @@ Another big hit incurred when you can't get your work done in a quanta is CPU ca
 - [Performance Comparison 2](https://nbsoftsolutions.com/blog/the-difficulty-of-performance-evaluation-of-hikaricp-in-dropwizard)
 
 - [参考链接](https://blog.jooq.org/2017/02/21/jooq-tuesdays-brett-wooldridge-shows-what-it-takes-to-write-the-fastest-java-connection-pool/)
+
+- [Javassist tutorial](/blog/Javassist-Tour/)（理解本文「字节码级工程」的背景知识）
+
+- [JVM 问题定位与性能调优实战经验](/blog/jvm-troubleshooting-and-performance-tuning-practices/)（连接池之外的 JVM 侧取舍）

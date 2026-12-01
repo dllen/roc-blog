@@ -25,6 +25,8 @@ Spring 抽象了事务管理器接口，适配不同的持久层框架。
 *   `HibernateTransactionManager`: 用于 Hibernate。
 *   `JtaTransactionManager`: 用于分布式事务 (JTA)。
 
+抽象与各实现的语义见 [Spring Framework: Transaction Management](https://docs.spring.io/spring-framework/reference/data-access/transaction.html)。
+
 ## 2. AOP 增强 (`TransactionInterceptor`)
 
 `@Transactional` 的实现原理是 AOP。
@@ -50,3 +52,5 @@ Spring 使用 `ThreadLocal` 存储当前线程的 Connection 和 Transaction 状
 
 ---
 **Next**: [Spring 源码阅读：11. DispatcherServlet 流程](../11-dispatcher-servlet/)
+
+连接池这一端的取舍见 [Why HikariCP](/blog/translate/why-HikariCP/) 与 [换用 HikariCP 的理由](/blog/translate/why-to-use-hikari-connection-pool/)。

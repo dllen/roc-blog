@@ -1,7 +1,7 @@
 ---
 title: "🧠 Prompt Engineering Tip: Always provide context a"
 date: "2025-11-13"
-description: "Prompt 实战技巧（持续上下文）：通过持续注入上下文信息提升 LLM 输出一致性的工程实践。"
+description: "Prompt 实战技巧：把上下文和示例一起给 LLM，用持续注入的上下文让长对话保持一致；附一条可直接照抄的改写示范，对比只说要写摘要和给出读者、字数与目的之间的差别。"
 taxonomies:
   tags: [Prompt, X]
 categories: [Prompt]
@@ -39,3 +39,5 @@ Context + Examples = Better Results
 - 点赞：42
 - 转发：15
 - 评论：8
+
+**相关阅读**：[提示词工程：从入门到精通](/blog/prompt-engineering-from-entry-to-master/) · [提问教练：用结构化提问打造强韧决策力](/blog/prompt/iwen-jiaolian/)

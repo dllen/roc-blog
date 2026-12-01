@@ -8,7 +8,6 @@ taxonomies:
   tags: ["AI", "LLM", "Agent", "Architecture", "Coding Agent", "Open Source", "RLM", "PrimeIntellect"]
 keywords: ["Prime", "Agent", "深度技术分析", "AI", "代理真正长跑的架构设计", "LLM", "Architecture", "Coding Agent"]
 ---
-
 ## 一、为什么现有 AI Agent "跑不远"？
 
 当前主流编码代理（Claude Code、Cursor、Codex 等）普遍存在三个结构性限制：
@@ -534,3 +533,5 @@ Prime Agent 的架构设计瞄准了一个被忽视的方向：**让 AI 代理�
 - [PrimeIntellect-ai/prime-agent](https://github.com/PrimeIntellect-ai/prime-agent)
 - [PrimeIntellect 官网](https://www.primeintellect.ai/)
 - [Recursive Language Models (RLM) 论文](https://arxiv.org/abs/2512.24601)
+
+站内延伸：[Harness 工程](/blog/harness-engineering/) 讲了这类运行时约束怎么编码进系统；[Agent 循环工程](/blog/loop-engineering-agent-loops/) 讲了长跑循环靠什么收敛。

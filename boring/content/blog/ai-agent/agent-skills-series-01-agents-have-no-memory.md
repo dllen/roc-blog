@@ -10,6 +10,8 @@ series_order: 1
 keywords: ["Agent", "是「没有记忆的新人」", "为什么", "codebase", "结构决定", "AI", "输出质量", "Agent Skills"]
 ---
 
+Agent 是「没有记忆的新人」——这是本系列的地基判断，也是理解 AI 输出质量的起点。
+
 > 本文是 **Agent Skills 系列教程**第 1 篇。这一篇不写任何 skill 文件，只回答一个前置问题：为什么你的 Agent 明明有 AGENTS.md、有精心调过的 prompt，却还是稳定地产出烂代码。答案不在 prompt 里，在 codebase 的结构里。
 
 如果你用过 Claude Code 或 Cursor 这类编码 Agent，大概率经历过这种挫败：你花了一个下午写了份 AGENTS.md，把项目背景、目录约定、测试命令、部署步骤全部交代清楚。你又对着 prompt 反复打磨，告诉它"不要过度设计""复用现有工具函数""改完跑一下测试"。然后你丢给它一个任务，它返回的代码要么放错了层，要么重新发明了一个已经存在的轮子，要么改了 200 行你完全没打算让它动的东西。
@@ -22,7 +24,7 @@ keywords: ["Agent", "是「没有记忆的新人」", "为什么", "codebase", "
 
 ## Agent 是「没有记忆的新人」
 
-要理解 Agent 为什么这么依赖 codebase 结构，先要接受一个反直觉的前提：**Agent 每次开工都是一个失忆的新人。** 原文把这种状态描述为 "new starters with no memory"——这是 Matt Pocock 在 aihero.dev/skills 里的说法。它就像一个刚入职、对公司历史一无所知的新员工，而且比新员工更极端。
+要理解 Agent 为什么这么依赖 codebase 结构，先要接受一个反直觉的前提：**Agent 每次开工都是一个失忆的新人。** 原文把这种状态描述为 "new starters with no memory"——这是 Matt Pocock 在 [aihero.dev/skills](https://aihero.dev/skills) 里的说法。它就像一个刚入职、对公司历史一无所知的新员工，而且比新员工更极端。
 
 它极端在哪？三个特征叠加在一起：
 
@@ -107,3 +109,6 @@ Agent 修改代码之后，最需要的是一件事：**快速验证它改的东
 ## 小结
 
 这一篇想让你带走的只有一句话：**先让代码库「AI 友好」，skill 才有地基。** 在你纠结 AGENTS.md 怎么写、prompt 怎么调之前，先退一步问自己：如果我是一个失忆的新人，第一次打开这个项目，我能看懂它吗？如果答案是否定的，那 Agent 也看不懂，而它产出烂代码，不是它的错，是结构错了。地基打不牢，后面所有的 skill 都是空中楼阁。
+
+---
+**相关**：[彻底搞懂 Agent Skills：从原理到实践](/blog/deep-dive-into-agent-skills/) · [Matt Pocock Skills 体系解析](/blog/mattpocock-skills-design-analysis/)

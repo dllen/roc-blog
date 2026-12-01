@@ -5,7 +5,7 @@ draft: false
 taxonomies:
   tags: ["Interpreter", "Scheme", "Python", "Parsing", "REPL", "SICP"]
 categories: ["SICP-Python"]
-description: "SICP 3.3-3.4 核心内容：动手实现一个 Scheme 语法的计算器。深入理解解释器的核心循环：Read-Eval-Print Loop。"
+description: "SICP 3.3-3.4 核心内容：动手实现一个 Scheme 语法的计算器，从词法分析、语法树到求值，深入理解解释器核心的 Read-Eval-Print Loop 与异常处理。"
 tldr: "SICP 3.3-3.4 核心内容：动手实现一个 Scheme 语法的计算器。深入理解解释器的核心循环：Read-Eval-Print Loop。"
 keywords: ["13.", "构建计算器解释器", "从语法分析到求值", "Interpreter", "Scheme", "Python", "Parsing", "REPL"]
 ---
@@ -136,6 +136,8 @@ def read_eval_print_loop():
 *   **REPL** 让这一切动起来。
 
 下一章，我们将面对真正的挑战：让我们的解释器支持变量定义、环境模型和用户自定义函数，从而构建一个完整的 Scheme 解释器。
+
+延伸阅读：[函数式编程工具箱与边界](/blog/functional-programming-toolbox-boundaries/) 讲这套抽象在工程里的适用面，[纯函数与副作用探测](/blog/pure-functions-and-side-effects-probe/) 讲求值过程里副作用怎么被发现。
 
 ---
 *参考链接：*

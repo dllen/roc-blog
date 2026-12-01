@@ -1,7 +1,7 @@
 ---
 title: "HDFS 源码阅读：17. 纠删码 (Erasure Coding)"
 date: 2026-01-28T10:00:00+08:00
-description: "Hadoop 3.0 的重磅特性。解析 EC 如何用 1.5 倍的存储开销实现 3 倍副本的可靠性。"
+description: "Hadoop 3.0 的纠删码特性：HDFS 源码里 EC 用 1.5 倍的存储开销实现 3 倍副本的可靠性，讲清 Reed-Solomon 原理、Striped Block 布局与冷数据策略。"
 taxonomies:
   tags: [Hadoop, HDFS, Erasure Coding, Storage Efficiency]
 weight: 17
@@ -9,12 +9,12 @@ tldr: "Hadoop 3.0 的重磅特性。解析 EC 如何用 1.5 倍的存储开销�
 keywords: ["HDFS", "源码阅读", "17.", "纠删码", "Erasure", "Coding", "Hadoop", "Erasure Coding"]
 ---
 
-传统的 3 副本机制虽然可靠，但存储利用率只有 33% (1TB 数据占 3TB 空间)。Erasure Coding (EC) 将这一利用率提升到了 50% 甚至更高。
+HDFS 源码阅读的纠删码一章先摆出存储效率这笔账：传统的 3 副本机制虽然可靠，但存储利用率只有 33% (1TB 数据占 3TB 空间)。Erasure Coding (EC) 将这一利用率提升到了 50% 甚至更高。
 
 ## 1. 原理 (Reed-Solomon)
 
 EC 将数据切分为 $k$ 个数据块，计算出 $m$ 个校验块。总共存储 $k+m$ 个块。
-只要任意 $k$ 个块存在，就能通过矩阵运算恢复出所有数据。允许同时损坏 $m$ 个块。
+只要任意 $k$ 个块存在，就能通过矩阵运算恢复出所有数据。允许同时损坏 $m$ 个块。Hadoop 官方对这套编码方案的完整定义在 [HDFS Erasure Coding 文档](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HDFSErasureCoding.html)。
 
 例如 RS(6, 3)：
 *   6 个数据单元 + 3 个校验单元 = 9 个单元。
@@ -46,4 +46,4 @@ HDFS 允许对目录设置 EC 策略，新写入该目录的文件自动采用 E
 
 ## 5. 总结
 
-EC 是大数据存储降本增效的利器。
+EC 是大数据存储降本增效的利器。同样为了省空间，HBase 在 Compaction 上加读写放大的账可以对照 [HBase Compaction 与读写放大](/blog/hbase-compaction-read-write-amplification-gc-computed/)；冷热分层的成本模型见 [对象存储的 IOPS 与版本化](/blog/object-storage-iops-and-versioning-computed/)。

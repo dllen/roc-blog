@@ -2,12 +2,14 @@
 title: "关于Valkey高性能优化的博客文章总结"
 date: 2025-05-27T12:13:32+05:30
 update_date: 2025-05-27T12:13:32+05:30
-description: "分析这两篇关于Valkey高性能优化的博客文章，并用中文总结内容，然后编写C语言实验程序验证结论"
+description: "梳理两篇关于 Valkey 高性能优化的博客，用中文总结 I/O 多线程架构与内存访问优化（预取、交错执行）两条主线，并编写 C 语言实验程序验证这些结论与量化收益。"
 taxonomies:
   tags: [ValKey]
 tldr: "分析这两篇关于Valkey高性能优化的博客文章，并用中文总结内容，然后编写C语言实验程序验证结论"
 keywords: ["关于Valkey高性能优化的博客文章总结", "ValKey"]
 ---
+
+关于Valkey 高性能优化的两篇博客（unlock one million rps 系列）读完后，这里做一份中文总结，并用 C 语言实验程序验证文中提到的优化结论。
 
 - [原文地址-1](https://valkey.io/blog/unlock-one-million-rps/)
 
@@ -540,3 +542,5 @@ make optimized
 ```
 
 这个实验程序验证了 Valkey 文章中提到的核心优化技术。交错执行和预取指令针对的是随机内存访问的等待时间：预取提前把数据搬进缓存，交错执行让多条指令流互相填补空档，CPU 不再卡在等内存上。这是 Valkey 做到百万级 RPS 的基础之一。
+
+站内延伸：[Valkey 与 Redis 的技术对比](/blog/valkey-vs-redis-technical-comparison/) 讲了两者在架构上的分岔；内存访问这一层，可以配合 [Linux 内存与 Page Cache](/blog/linux-memory-and-pagecache/) 一起看。

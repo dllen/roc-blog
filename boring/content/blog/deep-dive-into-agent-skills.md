@@ -1,14 +1,14 @@
 ---
 title: "彻底搞懂 Agent Skills：从原理到实践"
 date: 2026-01-04
-description: "深入解析 Agent Skills 的本质、渐进式披露机制以及与 MCP 的核心差异"
+description: "深入解析 Agent Skills 的本质：一个 Markdown 指令文件如何教 AI「怎么做」，渐进式披露怎么省 Token，以及它和 MCP 在「知识」与「工具」上的分工，附一个能跑的 SVG 图标 Skill。"
 tldr: "Skill 是教 AI “怎么做”的知识胶囊，MCP 是给 AI “用什么”的工具接口。本文带你彻底搞懂 Agent Skills 的方方面面。"
 taxonomies:
   tags: ["Agent", "LLM", "Claude", "MCP"]
 keywords: ["彻底搞懂", "Agent", "Skills", "从原理到实践", "LLM", "Claude", "MCP"]
 ---
 
-随着 AI Agent 生态的演进，Anthropic 最近推出了 **Agent Skills**（智能体技能）。这不仅仅是一个新功能，更是一种让 AI 更加专业化、标准化的新范式。
+随着 AI Agent 生态的演进，Anthropic 最近推出了 **Agent Skills**（智能体技能）。这不仅仅是一个新功能，更是一种让 AI 更加专业化、标准化的新范式——本文从原理到实践，带你彻底搞懂 Agent Skills。
 
 很多开发者容易将 Skills 与 MCP（Model Context Protocol）混淆。结合官方文档与实战经验，彻底搞懂 Agent Skill 的本质、使用方法、背后的设计哲学以及它与 MCP 的根本区别。
 
@@ -186,3 +186,5 @@ Agent Skill 是 AI 时代的“岗位培训手册”。它利用**渐进式披�
 *参考资料：*
 - [Claude Code Docs: Agent Skills](https://code.claude.com/docs/en/skills)
 - [Simon Willison: Claude Skills are awesome](https://simonwillison.net/2025/Oct/16/claude-skills/)
+
+延伸阅读：[用 Agent Skills 走一遍完整开发流程](/blog/opencode-agent-skills-tetris-tutorial/)，以及 [Skill 设计的结构分析](/blog/mattpocock-skills-design-analysis/)。
