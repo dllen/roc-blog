@@ -3,7 +3,7 @@ title: "Agent 的双手：工具调用、MCP 协议与一个双工具 Agent"
 date: "2026-08-06"
 update_date: "2026-08-06"
 description: "工具是 Agent 改变世界的方式。本文拆解工具的五种分类、MCP 协议的设计思路，并带你给 Agent 装上'天气查询 + 便签记录'两个工具。"
-tldr: "没有工具的 Agent 只是顾问，有了工具的 Agent 才是执行者。理解工具不是学会调 API，而是学会设计'Agent 能理解、能正确使用、不会闯祸'的工具接口。"
+tldr: "没有工具的 Agent 只是顾问，有了工具的 Agent 才是执行者。理解工具是学会设计'Agent 能理解、能正确使用、不会闯祸'的工具接口。"
 taxonomies:
   tags: ["AI", "LLM", "Agent", "Tool Calling", "MCP", "Python", "系列教程"]
 series: "AI Agent 系列教程"

@@ -9,7 +9,7 @@ taxonomies:
 keywords: ["eval 设计", "Hillclimbing", "评测噪音", "过拟合", "留出集", "Agent 评测"]
 ---
 
-先说结论：**Eval 设计与自动爬坡这两件事，真正的产出不是分数，而是归因**。看到涨，你要能说清是哪个改动涨的、涨的是不是生产里也在发生的事。做不到这两点，评测就只是给了你一个说服自己的理由。
+先说结论：**Eval 设计与自动爬坡这两件事，真正的产出是归因**。看到涨，你要能说清是哪个改动涨的、涨的是不是生产里也在发生的事。做不到这两点，评测就只是给了你一个说服自己的理由。
 
 Anthropic 的 Lance Martin 在 [Automating eval design and hillclimbing with Claude](https://claude.dev/blog/automating-eval-design-and-hillclimbing/) 里给出了完整做法：评测设计四要素、自动爬坡（hillclimbing）三条选面原则，以及把这两件事包进 Claude Code 的 `/claude-api build-eval` 和 `/claude-api hillclimb` 两个命令。
 

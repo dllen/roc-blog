@@ -163,7 +163,7 @@ print("用 finfo.min 代替 -inf =", torch.softmax(finfo_min, dim=-1))
 
 ## 三、GQA：省的是 KV，不是计算
 
-Llama 系模型的 `k_proj` 和 `v_proj` 输出宽度只有 `q_proj` 的四分之一，这不是配置错误，而是 **Grouped Query Attention（GQA）**。以 LLaMA-3.1-8B 为例：
+Llama 系模型的 `k_proj` 和 `v_proj` 输出宽度只有 `q_proj` 的四分之一，这是**Grouped Query Attention（GQA）**。以 LLaMA-3.1-8B 为例：
 
 - `num_attention_heads = 32`，`num_key_value_heads = 8`，`head_dim = 128`
 - `q_proj` 输出 `32 × 128 = 4096`，`k_proj` / `v_proj` 输出 `8 × 128 = 1024`

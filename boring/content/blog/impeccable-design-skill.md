@@ -114,7 +114,7 @@ npx impeccable update       # 刷新已有安装
 | Codex | `.codex/hooks.json` | 需在 `/hooks` 里批准 |
 | Grok Build | `.grok/hooks/impeccable.json` | 编辑后扫描预热，Stop 时把 findings 回给模型 |
 
-效果：AI 改完 UI 文件，检测器当场把问题甩回 agent 流程里——不是攒成一份给人看的报告，而是形成闭环。
+效果：AI 改完 UI 文件，检测器当场把问题甩回 agent 流程里——是形成闭环。
 
 > 安全提示：Claude Code 里已安装的命令钩子**独立于模型工具审批**运行，第一次编辑就可能下载并缓存引擎，即便本次会话拒绝了模型的启动器命令。无人值守环境跑之前先审钩子；要整体关掉用 `--settings '{"disableAllHooks": true}'`。
 

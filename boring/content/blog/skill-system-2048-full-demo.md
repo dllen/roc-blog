@@ -400,4 +400,4 @@ Commit。下一个 ticket。
 | 边界情况 | 靠 AI 自检 | 合并只一次等 case 写入测试 |
 | 交付质量 | 看 AI 当下状态 | 每个 ticket 有 code review |
 
-最后那个 280 行代码，用 Skill 流程做完，每个 commit 都是可验证的小步。Review 的时候不是看一段大代码对不对，而是看一个 ticket 的实现是否忠实于 spec。质量门控前置了，而不是留给上线后。
+最后那个 280 行代码，用 Skill 流程做完，每个 commit 都是可验证的小步。Review 的时候是看一个 ticket 的实现是否忠实于 spec。质量门控前置了，而不是留给上线后。

@@ -30,7 +30,7 @@ keywords: ["动手写你的第一个", "Skill", "『线上故障排查』从零�
 
 ## 先写 description（触发条件）
 
-第 3 篇反复强调过一句话：**description 比正文重要。** 因为会话开始时，Agent 只读所有 skill 的 name 和 description，靠它们判断「这个任务该不该加载这个 skill」。description 写砸了，正文写得再精彩也没机会被读到。所以写这个 skill 的第一步，不是写正文，而是先把触发条件定下来。
+第 3 篇反复强调过一句话：**description 比正文重要。** 因为会话开始时，Agent 只读所有 skill 的 name 和 description，靠它们判断「这个任务该不该加载这个 skill」。description 写砸了，正文写得再精彩也没机会被读到。所以写这个 skill 的第一步是先把触发条件定下来。
 
 这本身就是灰盒思维。灰盒模块的第一要素是「人定接口」——先划定边界，再谈实现。对 skill 来说，description 就是它的边界：**你先把「这个 skill 管什么、不管什么」写清楚，后面正文里的每一句才有个不越界的参照。** 很多人写 skill 反过来——先把正文写满，最后补一句 description 应付了事。结果正文写得又长又泛，description 却触发不了，等于白写。
 

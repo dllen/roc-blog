@@ -2,7 +2,7 @@
 title: "数据管线的三笔账：token、padding 与 mask"
 date: "2026-11-27"
 description: "从《大语言模型基础》第 9 讲「LLM 解析 VI」的讲义取 tokenizer、批处理与 attention_mask 的机制，补三个可跑的模型：中英文的 token 账单、padding 的浪费与排序的收益、不加 mask 时真实输出被缩小的幅度。"
-tldr: "上下文预算是按 token 算的：中文 token/字符 = 1.000、英文 0.186，同样 32,768 窗口中文能装 32,768 字符、英文 176,443（5.4 倍），token 账单也是 5.4 倍。padding 浪费：静态补到 max_length 浪费 83.2%，动态补到批内最长 74.5%，全局按长度排序后组 batch 只剩 2.1%——但排序收益与 batch 大小反向（batch=512 时回升到 18.1%）。attention_mask 不是让 pad 输出 0，而是保护真实位置：pad 抢走 32.3% 的注意力权重，真实 token 的输出被整体缩小 32.3%。"
+tldr: "上下文预算是按 token 算的：中文 token/字符 = 1.000、英文 0.186，同样 32,768 窗口中文能装 32,768 字符、英文 176,443（5.4 倍），token 账单也是 5.4 倍。padding 浪费：静态补到 max_length 浪费 83.2%，动态补到批内最长 74.5%，全局按长度排序后组 batch 只剩 2.1%——但排序收益与 batch 大小反向（batch=512 时回升到 18.1%）。attention_mask 保护的是真实位置：pad 抢走 32.3% 的注意力权重，真实 token 的输出被整体缩小 32.3%（它并不让 pad 位置输出 0）。"
 keywords: ["tokenizer", "padding", "attention_mask", "批处理", "数据管线"]
 taxonomies:
   tags: ["LLM工程", "数据管线", "技术深度", "课程笔记"]
@@ -23,7 +23,7 @@ LLM 数据管线的三笔账？token 账单、padding 浪费、mask 污染。课
 
 **批处理的必然问题**：变长序列不能直接 `stack`，必须补齐；于是出现三件套——`padding=True` / `padding="max_length"` 补齐、`attention_mask` 标记哪些是真实 token、`truncation=True` 截断超长。讲义的演示直接把形状变化和 mask 的生成打印出来：三条长度 3/4/2 的序列补齐成 `(3, 4)`，mask 里 1 的个数正好等于真实 token 总数。
 
-**数据与模型的装载**：HF datasets 的套路是 `load_dataset` 拿数据集字典，写 `tokenize_function` 交给 `ds.map(batched=True)` 批量预处理；模型侧 `Parameter()` 会自动注册进 `model.parameters()`，`nn.Linear` 的 weight 形状是 `(out_features, in_features)`，存取靠 `state_dict`；safetensors 之于 pickle 是「安全 + zero-copy」，HF 的 `from_pretrained`/`save_pretrained` 是其上封装；LoRA 不是独立模型，而是 PEFT 先加载 base model、再注入 `lora_A`/`lora_B` 低秩分支。
+**数据与模型的装载**：HF datasets 的套路是 `load_dataset` 拿数据集字典，写 `tokenize_function` 交给 `ds.map(batched=True)` 批量预处理；模型侧 `Parameter()` 会自动注册进 `model.parameters()`，`nn.Linear` 的 weight 形状是 `(out_features, in_features)`，存取靠 `state_dict`；safetensors 之于 pickle 是「安全 + zero-copy」，HF 的 `from_pretrained`/`save_pretrained` 是其上封装；LoRA 用 PEFT 先加载 base model、再注入 `lora_A`/`lora_B` 低秩分支，不是独立模型。
 
 ## 二、增量一：token 账单按语言差 5 倍
 
@@ -338,7 +338,7 @@ batch               排序后浪费     每 batch 覆盖长度跨度            
 
 ## 四、增量三：attention_mask 不是让 pad 输出 0，而是保护真实位置
 
-这是最容易讲错的一个机制。讲义说 `attention_mask` 是 padding 过程的副产品，但**它保护的不是 pad 位置，而是真实 token**。用纯 Python 手写一个小 attention 就能证明：
+这是最容易讲错的一个机制。讲义说 `attention_mask` 是 padding 过程的副产品，但**它保护的是真实 token，不是 pad 位置**。用纯 Python 手写一个小 attention 就能证明：
 
 ```python
 """不加 attention_mask 会错到什么程度：污染的不只是 pad 位置。

@@ -204,7 +204,7 @@ print("端点之外会崩的组合数 =", len([r for r in rows if r[3] == "crash
 
 输出里有三处值得停下来看。
 
-第一，第 3 步之后旧程序的写入失败了，报 `NOT NULL constraint failed: courses.campus`。这不是 bug，而是**这条约束的真正含义**：一旦收紧，旧写入入口就必须已经退场；两者不能共存。讲义里那句「等所有写入入口都会填校区、旧写法确实退场」，落到代码上就是这一行错误。
+第一，第 3 步之后旧程序的写入失败了，报 `NOT NULL constraint failed: courses.campus`。这是**这条约束的真正含义**：一旦收紧，旧写入入口就必须已经退场；两者不能共存。讲义里那句「等所有写入入口都会填校区、旧写法确实退场」，落到代码上就是这一行错误。
 
 第二，两个错误次序各自给出了具体的失败点：历史数据还没补齐就收紧，拷贝旧行时直接 `NOT NULL constraint failed: courses_new.campus`；schema 还没加列就先上新程序，则是 `no such column: campus`。**次序不是风格问题，它对应着具体的异常。**
 

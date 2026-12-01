@@ -54,7 +54,7 @@ private List<Cell> getInternal(Get get, boolean withCoprocessor, long nonceGroup
 
 （[完整源码](https://github.com/apache/hbase/blob/rel/2.5.5/hbase-server/src/main/java/org/apache/hadoop/hbase/regionserver/HRegion.java#L7369-L7404)）
 
-同一形态在 `rel/2.4.17` 里也成立——那段代码内联在 `public List<Cell> get(...)` 里（L8028 起），`new Scan(get)`、`getScanner(...)`、`scanner.next(tmp)` 三个关键调用一字不差，只是没有拆成独立的 `getInternal` 方法。所以这个读法不是某个新版本的新花样，而是 2.x 的一贯做法。
+同一形态在 `rel/2.4.17` 里也成立——那段代码内联在 `public List<Cell> get(...)` 里（L8028 起），`new Scan(get)`、`getScanner(...)`、`scanner.next(tmp)` 三个关键调用一字不差，只是没有拆成独立的 `getInternal` 方法。所以这个读法是 2.x 的一贯做法。
 
 关键只有一句：`get` 被实现成 `new Scan(get)` 然后交给 `getScanner(...)` 扫。也就是说——
 

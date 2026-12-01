@@ -3,7 +3,7 @@ title: "RoPE 旋转位置编码：Attention 如何感知顺序"
 date: 2026-11-06T15:30:00+08:00
 update_date: 2026-11-06T15:30:00+08:00
 description: "从查表得到 embedding 到 RoPE 注入位置信息，把 LLM 输入侧的两步拆开：tokenizer 决定 token 数，embedding 是纯索引，RoPE 用旋转替代叠加，让注意力分数只依赖相对位置。"
-tldr: "位置编码不是给词加一个编号，而是让 Q、K 的点积只跟两者的距离有关。RoPE 的做法是转方向、不转长度——这正是它比绝对位置编码更好用的原因。"
+tldr: "位置编码是让 Q、K 的点积只跟两者的距离有关。RoPE 的做法是转方向、不转长度——这正是它比绝对位置编码更好用的原因。"
 keywords: ["RoPE 旋转位置编码", "位置编码", "input embedding", "tokenizer 分词", "相对位置", "Llama 注意力"]
 taxonomies:
   tags: ["LLM原理", "Attention", "位置编码", "工程实践"]

@@ -3,7 +3,7 @@ title: "DeepEval v4：把 LLM 评测变成断言"
 date: 2026-11-02
 update_date: 2026-11-02
 description: "DeepEval 已经到 v4.3.2，定位从 RAG 指标库变成 Agent 评测 harness：三种 Eval Mode 把 LLM-as-Judge 拆成抽取、判定、打分、解释四段，DAG 让你自己定义分数映射。本文也记录了源码核查发现的一条缺陷——判决格式非法时会被移出分母，分数反而虚高。"
-tldr: "DeepEval 最值钱的不是指标数量，而是把评测放进了 pytest 的位置；最危险的不是 judge 不准，而是指标拿不到证据时默认给满分。"
+tldr: "DeepEval 最值钱的是把评测放进了 pytest 的位置；最危险的不是 judge 不准，而是指标拿不到证据时默认给满分。"
 keywords: ["DeepEval", "LLM 评测框架", "LLM-as-Judge", "Eval Mode", "DAG 评测", "pytest 断言"]
 taxonomies:
   tags: ["LLM评测", "AI Agent", "测试工程", "开源项目"]
@@ -144,7 +144,7 @@ def score_qag_verdicts(metric, verdicts, *, passing, empty_score: float = 1) -> 
     return passed / len(verdicts)   # 分母 = 存活下来的条数
 ```
 
-**第三步**，结论：非法判决既不计入分子，也不计入分母。它不是被记为失败，而是被当作不存在。
+**第三步**，结论：非法判决既不计入分子，也不计入分母。它是被当作不存在。
 
 ```mermaid
 flowchart TD

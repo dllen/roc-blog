@@ -3,7 +3,7 @@ title: "Agent 怎么\"学好\"：评估体系、训练方法与持续进化"
 date: "2026-08-06"
 update_date: "2026-08-06"
 description: "Agent 搭好只是第一步——你怎么知道它变好了还是变差了？本文拆解 Agent 评估、模型后训练与持续进化闭环，并动手构建一个评测小平台。"
-tldr: "没有可执行验证的 Agent 是在猜谜。评估不是给系统打分，而是让你能快速跟上模型演进。真正拉开差距的不是谁的模型聪明，而是谁的评估 + 进化闭环转得快。"
+tldr: "没有可执行验证的 Agent 是在猜谜。评估是让你能快速跟上模型演进。真正拉开差距的是谁的评估 + 进化闭环转得快。"
 taxonomies:
   tags: ["AI", "LLM", "Agent", "Evaluation", "RL", "Post-Training", "Python", "系列教程"]
 series: "AI Agent 系列教程"

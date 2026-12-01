@@ -101,7 +101,7 @@ LoopX 的 Gate 完全不同：**每个 gate 必须是一个精确的、可回答
 ✅ 精确 gate："API 返回的字段名用 camelCase 还是 snake_case？当前代码库 80% 用 snake_case，但新增的服务用 camelCase。请选择统一标准。"
 ```
 
-这不是一个措辞上的小改进，而是一个**设计哲学的根本差异**。当 Gate 是精确问题时：
+这是一个**设计哲学的根本差异**。当 Gate 是精确问题时：
 
 - **人类做决策的成本大幅降低**——不用翻代码、不用理上下文，只需要回答一个具体问题
 - **Agent 不会在 gate 前空转**——它知道自己在等什么答案，也知道拿到答案后下一步该做什么
@@ -233,7 +233,7 @@ loopx check --scan-path README.md --scan-path docs/ --scan-path examples/
 
 一个重要的问题：LoopX 和 LangChain、AutoGPT、CrewAI 这类 Agent 框架是什么关系？
 
-**它们不是竞争关系，而是在不同层面上工作**。
+**它们是在不同层面上工作**。
 
 LangChain / AutoGPT / CrewAI 是 Agent 框架——它们关心的是"如何构建一个能执行任务的 Agent"：prompt 模板、tool 定义、chain/orchestration、memory。它们是 LoopX 架构图中 **Agent 层** 的东西。
 

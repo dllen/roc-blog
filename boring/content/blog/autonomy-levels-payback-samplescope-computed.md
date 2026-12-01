@@ -19,7 +19,7 @@ taxonomies:
 
 ## 一、讲者的骨架：自治是 checkpoint 换来的
 
-**论点**：把 coding agent 用得最好的团队，不是第一天交出最多工作的团队，而是**逐级提升自治、一次一个 checkpoint** 的团队。
+**论点**：把 coding agent 用得最好的团队是**逐级提升自治、一次一个 checkpoint** 的团队。
 
 **失败产品 Missions 留下的三条教训**（上线七个月后的复盘）：一是**僵化的 upfront plan**；二是**成本与时间失控**——模型变强后 adversarial review 非常擅长找问题，团队把它加在每个 milestone 边界，结果 scope 从约 60 个 feature 膨胀到 200 多个，token 账单与工期随之膨胀；三是**单人称上下文**（每个人各自一套，没有共享的底座）。
 

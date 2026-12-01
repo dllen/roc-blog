@@ -3,7 +3,7 @@ title: "Pi Agent 是什么？——极简内核、四层洋葱与一个能跑的
 date: "2026-08-06"
 update_date: "2026-08-06"
 description: "Pi 不是又一个 LLM 包装器——它是一个 Agent 运行时。本文拆解 pi 的四层洋葱架构、无状态的 Agent Loop 引擎，并写一个最小可跑的'思考-行动'循环。"
-tldr: "Pi 的核心洞察：Agent 运行时不是关于'怎么调 LLM'，而是关于'调完 LLM 之后发生什么'。循环引擎应该知道得越少越好，所有产品能力都应该外置。"
+tldr: "Pi 的核心洞察：Agent 运行时是关于'调完 LLM 之后发生什么'。循环引擎应该知道得越少越好，所有产品能力都应该外置。"
 taxonomies:
   tags: ["AI", "LLM", "Agent", "Pi", "Agent Runtime", "TypeScript", "系列教程"]
 series: "Pi Agent 系列教程"
@@ -103,7 +103,7 @@ while (任务没完成) {
 - `pi-tui` 独立存在——它是一个与 AI 无关的通用终端 UI 框架
 - `pi-storage-sqlite-node` 独立存在——想用 SQLite 存会话的人不该被迫拉进整个系统
 
-包边界不是组织工具，而是**强制的分层纪律**——如果底层尝试导入上层代码，TypeScript 编译器会直接报错。这比任何团队约定都可靠得多。
+包边界是**强制的分层纪律**——如果底层尝试导入上层代码，TypeScript 编译器会直接报错。这比任何团队约定都可靠得多。
 
 ---
 

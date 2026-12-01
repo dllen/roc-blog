@@ -5,7 +5,7 @@ description: "Kafka Fetcher 源码解析：Consumer 主动拉取模式、sendFet
 taxonomies:
   tags: [Kafka, Source Code, Consumer, Fetcher]
 weight: 13
-tldr: "Consumer 并不是被动接收消息，而是主动拉取 ( )。 1."
+tldr: "Consumer 并主动拉取 ( )。 1."
 keywords: ["Kafka", "源码阅读", "13.", "Fetcher", "Source Code", "Consumer"]
 ---
 ## 0. 本章定位
@@ -16,7 +16,7 @@ Kafka 源码阅读：13. Fetcher：本文为源码阅读系列的一部分，假
 
 读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
 
-Consumer 并不是被动接收消息，而是主动拉取 (`poll`)。
+Consumer 并主动拉取 (`poll`)。
 
 Fetcher 是 Consumer 主动拉取消息的核心组件，理解其 FetchRequest / FetchResponse 协议对调优消费性能至关重要。
 

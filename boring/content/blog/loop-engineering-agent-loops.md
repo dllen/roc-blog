@@ -175,7 +175,7 @@ npx @cobusgreyling/loop-audit . --suggest
 
 ## 八、结语
 
-Loop Engineering 的本质是把人的判断力封装成系统——不是让人退出，而是让人退到更高层的设计位。自动化不等于去掉人：LangChain 四大循环里，人工介入点分别落在敏感操作执行前、边界 case 评分、输出放行审批、harness 配置变更 review。
+Loop Engineering 的本质是把人的判断力封装成系统——是让人退到更高层的设计位。自动化不等于去掉人：LangChain 四大循环里，人工介入点分别落在敏感操作执行前、边界 case 评分、输出放行审批、harness 配置变更 review。
 
 Addy Osmani 的结尾句值得作为原则记住：
 

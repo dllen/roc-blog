@@ -26,7 +26,7 @@ HBase 的三笔账？读放大涨多快、写放大翻几倍、compaction 追不
 
 **触发条件与策略**：minor 通常由「HFile 数超过阈值」触发，major 则由手工或后台按周期触发；讲义提到 major 会清理 delete marker 与过期版本，但**通常禁用自动触发**（因为它贵）。压缩还有线程池与优先级（写路径优先于读路径的压缩）。
 
-**GC 调优**：HBase 的 GC 痛点不是数据本身，而是**请求处理过程中产生的短寿对象**（讲义给的量级是约 30%）；堆的初始占用由 IHOP 控制，设为 **65%** = MemStore 45% + L1-cache 约 10% + 写 Buffer 10%。
+**GC 调优**：HBase 的 GC 痛点是**请求处理过程中产生的短寿对象**（讲义给的量级是约 30%）；堆的初始占用由 IHOP 控制，设为 **65%** = MemStore 45% + L1-cache 约 10% + 写 Buffer 10%。
 
 **读写与 HDFS 调优**：读侧靠 Bloom filter、BlockCache 与预读；写侧靠合理 MemStore 大小（128~256 MB）；Major Compaction 之后数据本地化率可达 100%。关键参数里 `hbase.client.write.buffer` = 2 MB、`compaction.throttle` = 2.5 GB（讲义标注为「大小合并阈值」）。
 

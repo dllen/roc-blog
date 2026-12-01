@@ -33,7 +33,7 @@ Of course, this means that if your goal is just to understand the mechanics of B
 
 **A stylistic note:** Most of my posts are code-oriented. This post is much more focused on mathematical analysis and algebraic manipulation: the point isn’t code, but rather how one could come to invent a particular data structure. That is, it’s the story *behind* the code that implements Bloom filters, and as such it requires rather more attention to mathematical detail.
 
-**风格说明：** 我的大多数文章都是面向代码的。这篇文章更侧重于数学分析和代数推导：重点不是代码，而是人们如何发明一种特定的数据结构。也就是说，这是实现 Bloom filter 的代码 *背后* 的故事，因此它需要更多地关注数学细节。
+**风格说明：** 我的大多数文章都是面向代码的。这篇文章更侧重于数学分析和代数推导：重点是人们如何发明一种特定的数据结构。也就是说，这是实现 Bloom filter 的代码 *背后* 的故事，因此它需要更多地关注数学细节。
 
 **General description of the problem:** Let’s begin by abstracting away from the “safe web browsing” problem that began this post. We want a data structure which represents a set $S$ of objects. That data structure should enable two operations: (1) the ability to `add` an extra object $x$ to the set; and (2) a `test` to determine whether a given object $x$ is a member of $S$. Of course, there are many other operations we might imagine wanting – for example, maybe we’d also like to be able to `delete` objects from the set. But we’re going to start with just these two operations of `add`ing and `test`ing. Later we’ll come back and ask whether operations such as `delete`ing objects are also possible.
 
