@@ -2,7 +2,7 @@
 title: programmer weekly
 date: "2020-04-01"
 update_date: "2020-04-01"
-description: "GitHub ruanyf/weekly 镜像：科技爱好者周刊精选，每周五发布，覆盖技术、产品与行业洞察。"
+description: "GitHub ruanyf/weekly 的镜像与配套站点合集：科技爱好者周刊每周五发布，精选技术、产品与设计文章，按周归档便于回溯历史内容，另有一批独立博客与 RSS 榜单可订阅。"
 tldr: 大佬们的周刊
 keywords: ["programmer", "weekly"]
 ---
@@ -35,4 +35,4 @@ programmer weekly：本文为源码阅读系列的一部分，假设读者已掌
 * https://box.othing.xyz/i/?rid=65bc5974794dc
 
 * [GitHub - saveweb/rss-list](https://github.com/saveweb/rss-list?tab=readme-ov-file)
-ruanyf/weekly 是国内最具影响力的技术周刊，由阮一峰老师维护，每周五更新。每期精选 10-15 篇值得阅读的技术文章，涵盖前端、后端、AI、产品、设计、工具等多个领域。本镜像按周归档，便于回溯历史内容。周刊最大的价值在于筛选成本低——读者不用在信息洪流中自己过滤，由专业编辑做第一道过滤。建议每周末花 30 分钟浏览周刊标题，挑感兴趣的深入阅读。
+ruanyf/weekly 是国内最具影响力的技术周刊，由阮一峰老师维护，每周五更新。每期精选 10-15 篇值得阅读的技术文章，涵盖前端、后端、AI、产品、设计、工具等多个领域。本镜像按周归档，便于回溯历史内容。周刊最大的价值在于筛选成本低——读者不用在信息洪流中自己过滤，由专业编辑做第一道过滤。建议每周末花 30 分钟浏览周刊标题，挑感兴趣的深入阅读。本站也有自己的周报归档，例如 [2026-11-09](/blog/weekly/2026-11-09/) 与 [2026-11-23](/blog/weekly/2026-11-23/)。

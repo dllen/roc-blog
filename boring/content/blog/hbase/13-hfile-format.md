@@ -33,6 +33,8 @@ HFile 从逻辑上由一系列 Block 组成，文件尾部是 Trailer。
 [ Trailer ]
 ```
 
+各版本的格式定义与演进见官方文档 [HBase Book](https://hbase.apache.org/book.html)。
+
 ## 2. Data Block (数据块)
 存储实际的 KeyValue 数据。默认大小 64KB (`hbase.mapreduce.hfileoutputformat.blocksize`)。
 *   **Magic**: Header。
@@ -51,6 +53,8 @@ HFile 从逻辑上由一系列 Block 组成，文件尾部是 Trailer。
 ## 5. Trailer
 *   定长，存储了 File Info 的偏移量、Data Index 的偏移量等核心指针。
 *   读取 HFile 时，首先读取 Trailer。
+
+HFile 是 Flush 与 Compaction 的产物，两条流程分别见 [11. Flush 机制](../11-flush-mechanism/) 和 [12. Compaction 原理](../12-compaction/)。
 
 ---
 **Next**: [HBase 源码阅读：14. BlockCache 缓存](../14-blockcache/)

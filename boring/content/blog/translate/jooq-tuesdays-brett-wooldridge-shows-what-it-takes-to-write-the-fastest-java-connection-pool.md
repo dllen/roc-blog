@@ -84,3 +84,5 @@ Anyway, what I wrote about setting the upper-bound on pool sizing translates to 
 I’ve lived and worked in Tokyo since 2008, though I think my Japanese is far behind where it should be given my time here.  I chalk that up to preferring time at the keyboard to language study.
 
 As you mentioned, Hikari (pronounced Hi-ka-lee) translates to “Light” (as in sunlight).  In English, it is a double entendre in the context of HikariCP; though in Japanese it would not be.  “Light” in the sense of “the speed of…”, and “light” in the sense of being light in terms of code weight.
+
+**相关阅读**：HikariCP 的设计哲学见 [HikariCP: Down the Rabbit Hole](/blog/translate/why-hikaricp/)；连接池该配多大、为什么这么配，见 [Why to use Hikari Connection Pool](/blog/translate/why-to-use-hikari-connection-pool/)。

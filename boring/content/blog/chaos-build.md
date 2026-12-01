@@ -2,7 +2,7 @@
 title: "ChaosBlade 二次开发实践"
 date: 2024-08-18T12:13:32+05:30
 update_date: 2024-08-18T12:13:32+05:30
-description: "混沌工程是一门在系统上进行实验的学科，目的是建立对系统抵御生产环境中失控条件的能力以及信心。"
+description: "ChaosBlade 二次开发的完整路径：从 chaosblade-spec-go 定义场景规范，到 exec-os 写 Executor、注册进 CLI/HTTP 入口，再到 chaosblade-box 平台集成与大规模演练的熔断降速。"
 taxonomies:
   tags: [混沌工程]
 tldr: "混沌工程是一门在系统上进行实验的学科，目的是建立对系统抵御生产环境中失控条件的能力以及信心。"
@@ -10,7 +10,7 @@ keywords: ["ChaosBlade", "二次开发实践", "混沌工程"]
 ---
 
 - 背景与目标
-  - 在企业落地混沌工程时，往往需要定制符合自身技术栈与业务场景的故障注入能力；二次开发的目标是扩展官方场景、统一 CLI/HTTP 入口，并在平台侧形成可审计、可回滚、可观测的闭环。（参考 [0]）
+  - 在企业落地混沌工程时，往往需要定制符合自身技术栈与业务场景的故障注入能力；ChaosBlade 二次开发的目标是扩展官方场景、统一 CLI/HTTP 入口，并在平台侧形成可审计、可回滚、可观测的闭环。（参考 [0]）
 
 - 架构认知（把握扩展点）
   - 模块拆分：`chaosblade`（CLI/HTTP 管理）、`chaosblade-spec-go`（规范定义）、`chaosblade-exec-os`/`-docker`/`-cri`/`-operator`/`-jvm`/`-cplus` 等领域场景，统一由 CLI 调用，遵循混沌实验模型。（参考 [0]）
@@ -127,3 +127,8 @@ keywords: ["ChaosBlade", "二次开发实践", "混沌工程"]
   - [参考链接](https://mp.weixin.qq.com/s?__biz=Mzg3MzgxMjc3NA==&mid=2247484031&idx=1&sn=4bfc81c1ee268dc0c8d529a4b5fc9949)
   - [混沌工程之 ChaosBlade 利刃出鞘 - 掘金](https://juejin.cn/post/7266092256372998196)
   - [ChaosBlade Tool 故障注入百宝箱 - 掘金](https://juejin.cn/post/7267919801779470397)
+
+- 站内相关
+  - [Linux TC 命令材料收集和整理](/blog/linux-tc-tour/)
+  - [iptables 相关资料收集和整理](/blog/iptables-tour/)
+  - [故障、错误与失败：三种测试的边界](/blog/fault-error-failure-testing/)

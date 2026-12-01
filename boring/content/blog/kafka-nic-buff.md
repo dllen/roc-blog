@@ -2,7 +2,7 @@
 title: "Kafka & Nic Buffer"
 date: 2025-08-19T12:13:32+05:30
 update_date: 2025-08-19T12:13:32+05:30
-description: "Kafka 网卡 Buffer 调优：网卡的 RX/TX ring buffer、IRQ 亲和性、TCP 缓冲区与 Kafka 高吞吐场景的最佳配置。"
+description: "从网卡 RX/TX ring buffer 到 socket 缓冲区、Record Accumulator 与 Broker Page Cache，把 Kafka 写入与读取路径上的每一层缓存拆开，附 ethtool 和 sysctl 调优参数。"
 taxonomies:
   tags: [kafka]
 tldr: "NIC buffer（网卡缓冲区）是网络接口卡（Network Interface Card）中用于临时存储数据的内存区域。"
@@ -215,6 +215,8 @@ log.flush.interval.messages=10000
 # 刷盘时间间隔
 log.flush.interval.ms=3000
 ```
+
+这些参数的含义与取值边界见 [Kafka 官方配置文档](https://kafka.apache.org/documentation/)。
 
 ## 监控和调优
 
@@ -515,3 +517,5 @@ props.put("compression.type", "lz4");
 ```
 
 把这些缓存层级配好，Kafka 的读取延迟能降下来，整体吞吐也更高。
+
+**相关阅读**：[Kafka 源码的十年：不变的核心与读源码的方法](/blog/kafka/kafka-source-decade-invariants/)、[Kafka 源码阅读：06. 网络层设计](/blog/kafka/06-network-layer/)——缓冲区调到底层，就是这两篇讲的东西。

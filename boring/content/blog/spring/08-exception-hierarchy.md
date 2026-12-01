@@ -1,7 +1,7 @@
 ---
 title: "Spring 源码阅读：08. 统一异常体系"
 date: 2026-01-14T10:00:00+08:00
-description: "Spring 异常体系源码解析：DataAccessException 子树、Unchecked 异常设计哲学、与 JDK 异常的转换机制。"
+description: "Spring 异常体系源码解析：DataAccessException 子树的结构、Unchecked 异常的设计哲学，以及 SQLExceptionTranslator 如何把 JDBC 异常转换成 Spring 的标准类型。"
 taxonomies:
   tags: [Spring, Source Code, Exception, DataAccess]
 weight: 8
@@ -38,7 +38,7 @@ Spring 定义了一个庞大的异常体系 `DataAccessException`，它是 `Runt
 *   主键冲突 -> `DuplicateKeyException`
 *   SQL 语法错误 -> `BadSqlGrammarException`
 
-这样，业务代码只需要关心特定的业务错误，而不需要处理底层的 JDBC 细节。
+这样，业务代码只需要关心特定的业务错误，而不需要处理底层的 JDBC 细节。`JdbcTemplate` 里的调用点见 [JdbcTemplate 设计模式](/blog/spring/09-jdbctemplate/)；这套 unchecked 异常也是声明式事务默认回滚规则的依据，见 [事务管理](/blog/spring/10-transaction/)。厂商错误码到标准异常的官方对照表在 [Data Access 文档](https://docs.spring.io/spring-framework/reference/data-access.html)。
 
 ---
 **Next**: [Spring 源码阅读：09. JdbcTemplate 设计模式](../09-jdbctemplate/)

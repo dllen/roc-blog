@@ -9,11 +9,13 @@ taxonomies:
 keywords: ["智能体工程模式", "代码免费时代的软件工程实践", "AI", "LLM", "Agent", "Claude Code", "Simon Willison", "软件工程"]
 ---
 
+《Agentic Engineering Patterns》讲的是「智能体工程模式」——当写代码的边际成本趋零，工程师的职责该往哪里挪。
+
 > 解读对象：Simon Willison《Agentic Engineering Patterns》
 > 作者：Simon Willison（Django 联合创造者、AI 辅助编程领域最高产的实践者之一）
 > 性质：持续更新的公开指南，系统总结其每天高强度使用 Claude Code、Codex 等编码 Agent 的方法论
 
-Simon Willison 是 Django 的联合创造者，也是 AI 辅助编程领域最高产的实践者之一。2026 年初开始，他持续更新一份名为《Agentic Engineering Patterns》的指南，系统总结自己每天高强度使用 Claude Code、Codex 等编码 Agent 的方法论。
+Simon Willison 是 Django 的联合创造者，也是 AI 辅助编程领域最高产的实践者之一。2026 年初开始，他持续更新一份名为[《Agentic Engineering Patterns》](https://simonwillison.net/guides/agentic-engineering-patterns/)的指南，系统总结自己每天高强度使用 Claude Code、Codex 等编码 Agent 的方法论。
 
 这份指南的价值是它试图回答一个更根本的问题：**当写代码的边际成本趋近于零，软件工程的重心应该放在哪里。**
 

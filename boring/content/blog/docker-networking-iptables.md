@@ -9,7 +9,7 @@ tldr: "对比 Docker bridge / host / none / overlay 等网络模式下的 iptabl
 keywords: ["容器不同网络模式下iptables配置", "linux", "iptables", "docker"]
 ---
 
-Docker 默认 bridge、host、none 等网络模式对应不同的 iptables 规则集。本文聚焦网络隔离与流量转发两个最常见的运维场景，给出可在生产环境直接复用的命令片段。
+容器不同网络模式的差异，最终都落在 iptables 规则集上。Docker 默认 bridge、host、none 等网络模式对应不同的 iptables 规则集。本文聚焦网络隔离与流量转发两个最常见的运维场景，给出可在生产环境直接复用的命令片段。
 
 ## 容器的网络模式
 
@@ -263,3 +263,7 @@ target     prot opt source               destination
 Chain OUTPUT (policy ACCEPT)
 target     prot opt source               destination
 ```
+
+---
+
+**相关**: [Linux CGroups and Namespaces](/blog/cgroups-and-namespaces/)、[Linux TC 命令材料收集和整理](/blog/linux-tc-tour/)

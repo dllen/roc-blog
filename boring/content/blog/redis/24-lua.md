@@ -1,7 +1,7 @@
 ---
 title: "Redis 源码阅读：24. Lua 脚本"
 date: 2026-01-11T22:00:00+08:00
-description: "Redis 为什么选择 Lua？脚本原子性是如何保证的？EVAL 命令执行原理。"
+description: "Redis 为什么选择 Lua：脚本的原子性是怎么保证的，EVAL 从摘要校验到编译缓存的完整链路，以及超过 lua-time-limit 之后 Redis 为什么不肯直接杀脚本。"
 taxonomies:
   tags: [Redis, Source Code, Lua, Scripting]
 weight: 24
@@ -14,7 +14,7 @@ Redis 源码阅读：24. Lua 脚本：本文为源码阅读系列的一部分，
 
 ## 实战建议
 
-读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
+读源码时建议配合 [Redis 官方文档](https://redis.io/docs/latest/) + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
 
 Redis 从 2.6 版本开始引入 Lua 脚本支持（`EVAL` 命令）。
 代码位于 `src/scripting.c`。
@@ -41,3 +41,5 @@ Redis 启动时，会创建一个 Lua 虚拟机 (`lua_State`)。
 Redis 提供了 `lua-time-limit` 配置（默认 5秒）。
 如果脚本执行时间超过限制，Redis **不会** 强制杀掉脚本（因为这样会破坏原子性，可能导致数据处于中间状态）。
 此时 Redis 会开始接受客户端请求，但只允许执行 `SCRIPT KILL` (如果脚本没写数据) 或 `SHUTDOWN NOSAVE`。
+
+**相关阅读：** [Redis 源码阅读：23. 事务 (Transaction)](/blog/redis/23-transaction/)、[Redis 源码阅读：14. 命令执行模型 (processCommand)](/blog/redis/14-command-execution/)。

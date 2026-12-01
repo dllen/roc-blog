@@ -8,10 +8,9 @@ taxonomies:
   tags: ["AI", "Productivity", "Mental Health", "Reflection", "Work-Life Balance"]
 keywords: ["度假三周后", "我意识到自己被", "AI", "工具奴役了", "Productivity", "Mental Health", "Reflection", "Work-Life Balance"]
 ---
-
 ## 假期归来
 
-这是今年夏末的假期，我在冰冷的河水里游泳，吃了太多棉花糖糖，午饭后睡午觉。很多时候，完全脱离了笔记本电脑和手机——这意味着好几周没有用 AI。
+度假三周后，我意识到自己被 AI 工具奴役了。这是今年夏末的假期，我在冰冷的河水里游泳，吃了太多棉花糖糖，午饭后睡午觉。很多时候，完全脱离了笔记本电脑和手机——这意味着好几周没有用 AI。
 
 我没有想念它。
 
@@ -67,6 +66,8 @@ AI 不会给我完美的解决方案。结果也不会让我效率翻十倍。�
 
 **我们不希望人被锁在 agent 的循环里。人是循环本身，agent 只是偶尔被叫进来，要带着思考。**
 
+这条线索还可以往下读：[《当代码不再值钱》](/blog/code-is-abundant-judgment-is-scarce/) 说代码便宜之后什么变贵；想对照原文，[中英对照版](/blog/the-human-is-the-loop-bilingual/) 把两版并排放着。
+
 ---
 
-*本文改编自 Brent Fitzgerald "The Human is the Loop"。原文链接：brentfitzgerald.com/posts/the-human-is-the-loop/*
+*本文改编自 Brent Fitzgerald "The Human is the Loop"。原文链接：[brentfitzgerald.com/posts/the-human-is-the-loop](https://brentfitzgerald.com/posts/the-human-is-the-loop/)*

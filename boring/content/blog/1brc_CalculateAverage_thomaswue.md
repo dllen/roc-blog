@@ -16,7 +16,7 @@ keywords: ["1brc", "代码解读", "Java"]
 
 读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
 
-这是一个高性能的Java程序，用于解决"1 Billion Row Challenge"（十亿行挑战）问题。该程序专门用于快速处理大量温度测量数据。详细解读：
+这是一个高性能的Java程序，用于解决"1 Billion Row Challenge"（[十亿行挑战](https://github.com/gunnarmorling/1brc)）问题。该程序专门用于快速处理大量温度测量数据。详细解读：
 
 ## 程序整体架构
 
@@ -48,7 +48,7 @@ final long fileStart = fileChannel.map(FileChannel.MapMode.READ_ONLY, 0, fileSiz
     java.lang.foreign.Arena.global()).address();
 ```
 
-- 直接内存映射文件，避免传统IO开销
+- 直接内存映射文件，避免传统IO开销（映射的页走的是 [PageCache](/blog/linux-memory-and-pagecache/)）
 - 使用`sun.misc.Unsafe`进行底层内存操作
 
 ### 2. 分段并行处理
@@ -141,3 +141,7 @@ private static final class Result {
 ```
 
 这个程序靠几件具体的事把速度提上来：内存映射加 `Unsafe` 直接读内存、按固定大小的段做进程 + 线程 + 段内三级并行、用 `long` 比较替代字符串比较。
+
+---
+
+**相关**: [JVM 问题定位与性能调优实战经验](/blog/jvm-troubleshooting-and-performance-tuning-practices/)

@@ -270,3 +270,4 @@ Cordis（形式化保证）：
 - 论文：*A Programming Paradigm for Spatiotemporal Composability* — Yifan Shi, Wei Zhang, Tianyi Cui（PKU & DeepSeek-AI），arXiv:2608.25512
 - 源码对照：`cordis/src/{fiber,reflect,context,registry,utils,service,events}.ts`、`timer/src/index.ts`、`loader/src/config/isolate.ts`
 - 前置：[拆解 DeepSeek Harness](/blog/deepseek-harness-agent-runtime/)
+- 论文全文：[arXiv 页面](https://arxiv.org/abs/2608.25512)（PDF、版本历史与引用格式都在那一页）

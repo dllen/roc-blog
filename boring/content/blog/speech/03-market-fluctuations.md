@@ -1,8 +1,9 @@
 +++
 title = "市场与理性：当潮水退去时"
 date = 2024-01-24
-description = "2008年金融危机前夕，巴菲特面对Emory和UT Austin的学生，谈到了市场波动、分散投资以及如何在恐慌中保持理性。"
+description = "2008 年次贷危机前夕，巴菲特面对 Emory 和 UT Austin 的学生谈市场波动：股价大跌为什么反而是好事、分散与集中怎么选、为什么绝不要用杠杆，以及怎么等那个「桶里的水被抽干」的好球。"
 weight = 3
+tldr = "对净买入者来说，股票打折和汉堡降价是一回事，该多买才对；分散还是集中取决于你是不是专业投资者；而杠杆会把聪明人一次清零。"
 [extra]
 original_url = "https://github.com/roc-blog/buffett-chinese/blob/main/2008巴菲特答Emory与Austin大学商学院学生问巴菲特答.md"
 tldr = "2008年金融危机前夕，巴菲特面对Emory和UT Austin的学生，谈到了市场波动、分散投资以及如何在恐慌中保持理性。"
@@ -57,3 +58,5 @@ LTCM聚集了全世界最聪明的头脑，包括诺贝尔奖得主，却因为�
 
 ---
 * 本文基于 [2008年巴菲特答Emory与Austin大学商学院学生问](https://github.com/roc-blog/buffett-chinese/blob/main/2008巴菲特答Emory与Austin大学商学院学生问巴菲特答.md) 整理。*
+
+**相关阅读**：[品行与选择：巴菲特的「买人」游戏](/blog/speech/01-character-and-choices/) 讲他怎么看人，[能力圈与专注：为什么我不买科技股？](/blog/speech/02-circle-of-competence/) 是同一条理性脉络下关于「知道自己不知道什么」的补充。

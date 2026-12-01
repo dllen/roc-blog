@@ -405,3 +405,5 @@ Human Eval = 安全/关键任务的 Gold Standard（贵，但不可替代）
 *风格沿用：系列-02-A-KVCache-上篇.md（YAML frontmatter / 5段式 / 工程师视角三栏 / LaTeX公式 / Mermaid图 / 对照表）*
 *系列 3/3 · Post-Training 101 · 算法矩阵 + 评估体系*
 *来源素材：Post-training 101 | Tokens for Thoughts（Han Fang & Karthik A. Sankararaman，2026-09-09）*
+*站内延伸：[06-A 上篇 · SFT 全景](/blog/inference-engineering/inference-engineering-series-06-a-post-training/) · [三层 AI 评估指标](/blog/three-layer-ai-evaluation-metrics/)*
+*算法实现对照：Hugging Face TRL 的 [PPO / DPO / GRPO 训练器文档](https://huggingface.co/docs/trl/index)*

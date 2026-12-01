@@ -11,6 +11,8 @@ series_order: 3
 keywords: ["Agent", "的记忆", "RAG、知识库与一个能记住你的问答", "AI", "LLM", "RAG", "Memory", "Vector Database"]
 ---
 
+这一篇专讲 Agent 的记忆：RAG 怎么把文档切成块再检索回来，记忆该分几层，以及怎么用 ChromaDB 搭一个能记住你偏好的问答 Agent。
+
 > 本文是 **AI Agent 系列教程** 第 3 篇。基于李博杰《深入理解 AI Agent》第 2-3 章改编。上一篇我们给 Agent 装了多个工具。但有一个问题——关了进程，什么都忘了。今天解决这个。
 
 ---
@@ -152,7 +154,7 @@ Anthropic 的实践数据：在标准 RAG 基础上加 BM25，检索失败率降
 
 ### 我们要做什么
 
-升级第 2 篇的 Agent：给它装上 ChromaDB 向量数据库，实现：
+升级第 2 篇的[双工具 Agent](/blog/ai-agent/ai-agent-series-02-tools-mcp/)：给它装上 ChromaDB 向量数据库，实现：
 
 1. **跨会话长期记忆**：Agent 从对话中自动提取关键信息，存入向量库。下次对话时检索相关记忆。
 2. **文档知识库**：可以喂给它文档（我们用几篇模拟的 Markdown 文件），它基于文档回答问题。

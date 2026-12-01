@@ -1,7 +1,7 @@
 ---
 title: "HDFS 源码阅读：03. NameNode 启动流程"
 date: 2026-01-14T10:00:00+08:00
-description: "NameNode 启动全流程解析：从 main 函数入口到 RPC 服务就绪，以及 SafeMode 的处理逻辑。"
+description: "NameNode 启动全流程解析：从 main 函数入口到 RPC 服务就绪，拆开 FSNamesystem 加载 FSImage 与回放 EditLog 的耗时环节，以及 SafeMode 的进入与退出条件。"
 taxonomies:
   tags: [Hadoop, HDFS, NameNode, Startup]
 weight: 3
@@ -9,7 +9,7 @@ tldr: "NameNode 启动全流程解析：从 main 函数入口到 RPC 服务就�
 keywords: ["HDFS", "源码阅读", "03.", "NameNode", "启动流程", "Hadoop", "Startup"]
 ---
 
-NameNode 是 HDFS 的大脑，它的启动过程决定了整个集群何时可用。
+NameNode 是 HDFS 源码阅读绕不开的一站：它是 HDFS 的大脑，启动过程决定了整个集群何时可用。
 
 ## 1. 入口：NameNode.main()
 
@@ -97,6 +97,10 @@ Block 的位置信息不会持久化在磁盘，必须等 DataNode 启动并汇�
 2.  统计已汇报的 Block 比例（默认阈值 99.9%）。
 3.  达到阈值后，再等待 30 秒（`dfs.namenode.safemode.extension`），然后退出 SafeMode。
 
+这些阈值与 SafeMode 的整体设计，在 [HDFS 架构文档](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html) 里有对应章节。
+
 ## 6. 总结
 
 NameNode 启动不仅是加载磁盘数据，更依赖于全网 DataNode 的参与来重建完整的元数据视图。
+
+**相关阅读：** [HDFS 源码阅读：02. 整体架构](/blog/hdfs/02-architecture/)、[HDFS 源码阅读：04. 元数据管理 (FSDirectory)](/blog/hdfs/04-fsdirectory/)。

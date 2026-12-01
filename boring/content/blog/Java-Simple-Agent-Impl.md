@@ -6,10 +6,9 @@ description: "Java Agent 是 JVM 提供的字节码增强机制，基于 JVMTI �
 tldr: "Java Agent 是 JVM 提供的字节码增强机制，基于 JVMTI 与 JPLISAgent 实现在类加载前或运行期修改字节码；本文从 Instrumentation API 原理、premain / agentmain 接入方式，到 APM 与热部署的典型应用场景系统讲解。"
 keywords: ["How", "to", "Write", "Javaagent"]
 ---
-
 ## 什么是Java Agent技术
 
-Java Agent 是一个插件：一个精心提供的 Jar 包。这个 Jar 包通过 JVMTI（JVM Tool Interface）加载，最终借助 [JPLISAgent](https://github.com/openjdk/jdk/blob/master/src/java.instrument/share/native/libinstrument/JPLISAgent.c)（Java Programming Language Instrumentation Services Agent）完成对目标代码的修改。
+How to Write a Javaagent 要从概念说起：Java Agent 是一个插件，一个精心提供的 Jar 包。这个 Jar 包通过 JVMTI（JVM Tool Interface）加载，最终借助 [JPLISAgent](https://github.com/openjdk/jdk/blob/master/src/java.instrument/share/native/libinstrument/JPLISAgent.c)（Java Programming Language Instrumentation Services Agent）完成对目标代码的修改。
 
 **Java agent的功能**
 
@@ -517,3 +516,5 @@ public class AttachMain {
 - [GitHub - apache/skywalking: APM, Application Performance Monitoring System](https://github.com/apache/skywalking)
 
 - [GitHub - pandening/Java-debug-tool: Java dynamic debug tool](https://github.com/pandening/Java-debug-tool)
+
+**相关阅读**：[Javassist tutorial](/blog/javassist-tour/) · [BTrace User's Guide](/blog/java-btrace-tour/)

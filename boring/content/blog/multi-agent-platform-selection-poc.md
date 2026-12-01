@@ -173,10 +173,12 @@ PoC 的目标是用有限的真实任务找出哪个方案更适合团队，不�
 
 唯一能确定的是判断方式：**如果现成工具能稳定完成团队的大部分任务，就先用它并补齐最小治理；只有真实任务暴露出明确编排缺口后，才投入建设自定义工作流层。**
 
+**站内延伸**：Pi 的四层洋葱架构与无状态 Agent Loop 见 [Pi Agent 是什么？](/blog/pi-agent-series-01-what-is-pi/)；如果团队还停在「怎么给多个 Agent 分配角色」这一步，先读 [13 个 AI Agent 组成一支研发团队](/blog/multi-agent-team-system-prompts/)。
+
 ---
 
 **参考**
 
-- OpenHands：<https://github.com/All-Hands-AI/OpenHands> ｜ <https://openhands.dev/>
+- OpenHands：[GitHub 仓库](https://github.com/All-Hands-AI/OpenHands) ｜ <https://openhands.dev/>
 - ThinkRail：<https://github.com/ThinkRail/ThinkRail> ｜ <https://thinkrail.dev/>
 - LangGraph：<https://github.com/langchain-ai/langgraph> ｜ <https://docs.langchain.com/oss/python/langgraph/overview>

@@ -2,7 +2,7 @@
 title: "Agent 的双手：工具调用、MCP 协议与一个双工具 Agent"
 date: "2026-08-06"
 update_date: "2026-08-06"
-description: "工具是 Agent 改变世界的方式。本文拆解工具的五种分类、MCP 协议的设计思路，并带你给 Agent 装上'天气查询 + 便签记录'两个工具。"
+description: "工具是 Agent 改变世界的方式。本文拆解工具的五种分类、MCP 协议的设计思路，并带你给 Agent 装上「天气查询 + 便签记录」两个工具，最后讲工具描述与安全边界该怎么写。"
 tldr: "没有工具的 Agent 只是顾问，有了工具的 Agent 才是执行者。理解工具是学会设计'Agent 能理解、能正确使用、不会闯祸'的工具接口。"
 taxonomies:
   tags: ["AI", "LLM", "Agent", "Tool Calling", "MCP", "Python", "系列教程"]
@@ -10,6 +10,8 @@ series: "AI Agent 系列教程"
 series_order: 2
 keywords: ["Agent", "的双手", "工具调用、MCP", "协议与一个双工具", "AI", "LLM", "Tool Calling", "MCP"]
 ---
+
+**Agent 的双手**，指的是它调用的工具——这是模型唯一能伸到外部世界的通道。这篇先把工具拆成五类，再看 MCP 协议解决的是什么问题，最后动手给 Agent 装上两个工具。
 
 > 本文是 **AI Agent 系列教程** 第 2 篇。基于李博杰《深入理解 AI Agent》第 4-5 章改编。上一篇我们搭了一个 50 行的搜索 Agent——它只有一个"手"。今天给它装上更多。
 
@@ -19,7 +21,7 @@ keywords: ["Agent", "的双手", "工具调用、MCP", "协议与一个双工具
 
 ### 回顾：Agent 循环中的工具
 
-还记得上一篇文章的 Agent 循环吗？
+还记得[上一篇](/blog/ai-agent/ai-agent-series-01-what-is-agent/)的 Agent 循环吗？
 
 ```
 用户输入 → LLM 思考 → 需要工具？→ 调用工具 → 结果喂回 LLM → 再思考 → 输出答案
@@ -321,7 +323,7 @@ if __name__ == "__main__":
 
 **2. 自动验证钩子。** `verify_tool_call` 函数在每次工具执行后自动跑。如果 `add_note` 返回失败，或天气查询返回"未找到"，错误信息会被追加上去，Agent 在下一轮就能看到并纠正。这是 Harness 里"验证"组件的最简实现——不需要复杂的 Sidecar，一个 10 行的检查函数就能避免很多静默失败。
 
-**3. 跨轮状态。** `NOTES` 字典在内存里保存了 Agent 写的便签。第二个场景里，Agent 能读到之前记的内容。这就是最简单的"记忆"——但它只在进程存活时有效。下一篇我们会讲真正的持久化记忆系统。
+**3. 跨轮状态。** `NOTES` 字典在内存里保存了 Agent 写的便签。第二个场景里，Agent 能读到之前记的内容。这就是最简单的"记忆"——但它只在进程存活时有效。下一篇我们会讲真正的[持久化记忆系统](/blog/ai-agent/ai-agent-series-03-memory-rag/)。
 
 ### 运行效果
 

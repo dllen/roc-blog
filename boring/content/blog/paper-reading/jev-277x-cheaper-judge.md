@@ -9,10 +9,9 @@ extra:
 tldr: "TypeSafe AI JEV(决策专用模型)+ 级联升级:简单题用 JEV 直接判(每千次 $0.044 vs GPT-6 $12.18,差 277 倍,快 12 倍),难题目升级给 GPT-6;级联方案保留 99% 准确率,只花 57% 费用。"
 keywords: ["JEV", "详解", "便宜", "277", "倍的裁判", "LLM 裁判", "评测", "成本优化"]
 ---
-
 ## 一句话总结
 
-**训练一个"只打分、不解释"的裁判模型 JEV，遇到简单题直接判，遇到难题自动升级给 GPT-6——成本降到原来的 1/277，准确率还保留了 99%。**
+**JEV 详解先说结论：训练一个"只打分、不解释"的裁判模型 JEV，遇到简单题直接判，遇到难题自动升级给 GPT-6——成本降到原来的 1/277，准确率还保留了 99%。**
 
 ---
 
@@ -177,3 +176,5 @@ cost_per_1000 = 12.18 * 0.57  # ≈ 7 美元
 - 原文：[JEV-as-a-Judge: Accept When Confident, Escalate When Unsure](https://academy.dair.ai/papers/jev-as-a-judge-accept-when-confident-escalate-when-unsure-2609.26550)
 - JEV 模型来自 TypeSafe AI
 - JudgeBench 是专门测试"难题判断能力"的基准
+- 相关：[LLM 当裁判的常见坑](/blog/paper-reading/xyeval-agent-bad-advice/)
+- 相关：[Deepeval v4：另一套评测框架](/blog/deepeval-v4-evaluation-framework/)

@@ -385,3 +385,7 @@ $$
 *风格沿用：系列-02-A-KVCache-上篇.md（YAML frontmatter / 5段式 / 工程师视角三栏 / LaTeX公式 / Mermaid图 / 对照表）*
 *系列 2/3 · Post-Training 101 · RL 五大奖励族*
 *来源素材：Post-training 101 | Tokens for Thoughts（Han Fang & Karthik A. Sankararaman，2026-09-09）*
+
+---
+
+**相关阅读**：同组的[上篇 · SFT 全景](/blog/inference-engineering/inference-engineering-series-06-a-post-training/)和[下篇 · 算法矩阵与评估](/blog/inference-engineering/inference-engineering-series-06-c-post-training/)分别讲训练的前一半与评估；KL 正则化这套目标在 [InstructGPT 论文](https://arxiv.org/abs/2203.02155) 里有完整的工程对照。

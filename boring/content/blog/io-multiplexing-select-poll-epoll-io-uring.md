@@ -8,7 +8,7 @@ tldr: "深入解析 Linux I/O 多路复用技术的演进历程：从最早的 s
 keywords: ["select、poll、epoll", "io_uring", "Linux", "多路复用的演进之路", "I/O", "Network", "Performance", "System Programming"]
 ---
 
-在构建高性能服务器时，I/O 多路复用是一个核心话题。从最早期的 `select`、`poll`，到 Linux 特有的 `epoll`，再到最近引入的 `io_uring`，每代技术都在解决前一代的瓶颈。本文梳理这条演进路径，帮助你在实际工程中做出合理的技术选型。
+在构建高性能服务器时，I/O 多路复用是一个核心话题。从 select 出发，经 `poll` 到 Linux 特有的 `epoll`，再到最近引入的 `io_uring`，每代技术都在解决前一代的瓶颈。本文梳理这条演进路径，帮助你在实际工程中做出合理的技术选型。
 
 > **代码示例**：本文所有示例均有完整可运行的 C 语言实现，代码位于 [static/code/io-multiplexing/](/code/io-multiplexing/) 目录，包含 `select`、`poll`、`epoll`（LT/ET 两种模式）、`io_uring` 文件读取和 `io_uring` 网络服务器共 6 个文件。运行 `make run-epoll-lt` 即可启动测试服务器，用 `nc localhost 9999` 连接验证。
 
@@ -224,7 +224,7 @@ ET 模式配合非阻塞 I/O（`O_NONBLOCK`）可以极大减少系统调用次�
 | 维护监控集合 | 每次重置 O(n) | 增量修改 O(log N) |
 | fd 数量上限 | ~1024（select）或动态数组 | 仅受内存限制 |
 
-在 nginx、Redis 等高性能网络服务中，`epoll` 是标准配置。
+在 nginx、Redis 等高性能网络服务中，`epoll` 是标准配置——[Redis 的 AE 事件库](/blog/redis/12-ae/) 就是对 epoll、kqueue、select 这几种系统调用的薄封装。
 
 ### 4.5 一个完整的 epoll 服务器
 

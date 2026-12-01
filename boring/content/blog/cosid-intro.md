@@ -6,12 +6,9 @@ description: "系统梳理 CosId 分布式 ID 生成框架的雪花算法与号�
 tldr: "系统梳理 CosId 分布式 ID 生成框架的雪花算法与号段模式两种主策略，对比 Redis / ZooKeeper / JDBC / MongoDB 四种号段存储后端的适用场景与性能取舍。"
 keywords: ["cosid", "项目学习"]
 ---
-
-
-
 ## 项目概述
 
-me.ahoo.cosid 是一个分布式 ID 生成器框架，提供了多种 ID 生成策略，支持雪花算法（Snowflake）、号段模式（Segment）等多种分布式 ID 生成方案。该项目旨在解决分布式系统中唯一 ID 生成的问题，具有高性能、可扩展、易用等特点。
+cosid 项目（me.ahoo.cosid）是一个分布式 ID 生成器框架，提供了多种 ID 生成策略，支持雪花算法（Snowflake）、号段模式（Segment）等多种分布式 ID 生成方案。该项目旨在解决分布式系统中唯一 ID 生成的问题，具有高性能、可扩展、易用等特点。
 
 ## 主要特性
 
@@ -204,3 +201,5 @@ CosId 在性能方面做了多种优化：
 ## 总结
 
 me.ahoo.cosid 是一个功能丰富、性能优秀的分布式 ID 生成框架，提供了多种 ID 生成策略和存储支持，适用于各种分布式系统场景。通过合理配置和使用，可以解决分布式系统中唯一 ID 生成的问题。
+
+**相关阅读：** [唯一 ID 生成器：把 Snowflake 的位分配算到底](/blog/unique-id-generator-snowflake-computed/)、[分布式锁实践与对比：Redis、ZooKeeper、etcd、数据库](/blog/distributed-locks/)。

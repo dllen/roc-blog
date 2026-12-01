@@ -10,6 +10,8 @@ tldr: "Jev-Mem 用 System-One 轻量控制器专职管记忆,System-Two 大模�
 keywords: ["Jev-Mem", "详解", "把记忆决策从大模型手里拿走", "记忆系统", "AI Agent", "LLM", "认知科学"]
 ---
 
+Jev-Mem 把记忆的存取决策交给一个轻量控制器（系统一），只在复杂推理时才让大模型（系统二）介入。下面拆开它的三平面架构、控制器具体管哪些事，以及这组实验数字说明了什么。
+
 > **核心洞察**：记忆的"存什么、取什么"本来不需要大模型操心——一个轻量控制器就能搞定，只有真正的推理才需要调用 LLM。
 
 ## 一句话总结
@@ -168,4 +170,5 @@ Jev-Mem 的思路可以推广到 Agent 的其他决策环节：
 
 ## 相关阅读
 
-- [JAZ：极简智能体框架](jaz-minimalist-agent-framework.md)——另一个用简化框架提升 Agent 效率的工作
+- [JAZ：极简智能体框架](/blog/paper-reading/jaz-minimalist-agent-framework/)——另一个用简化框架提升 Agent 效率的工作
+- [Agent 记忆系统怎么选](/blog/agent-memory-systems-decision-guide/)——把记忆层拆成存储、检索与决策分工时的对比

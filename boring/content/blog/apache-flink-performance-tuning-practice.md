@@ -2,7 +2,7 @@
 title: "Apache Flink 任务性能调优实践手册"
 date: "2025-10-25"
 update_date: "2025-10-25"
-description: "面向生产的 Flink 性能调优：资源配置、Checkpoint、状态后端、反压与数据倾斜。"
+description: "面向生产的 Flink 性能调优手册：从指标定位瓶颈，到并行度与内存、网络缓冲、Checkpoint、状态后端、反压与数据倾斜的具体参数区间，附优化前后的对比数据。"
 taxonomies:
   tags: [Flink, 性能调优]
 extra:
@@ -10,7 +10,6 @@ extra:
 tldr: "面向生产的 Flink 性能调优：资源配置、Checkpoint、状态后端、反压与数据倾斜。"
 keywords: ["Apache", "Flink", "任务性能调优实践手册", "性能调优"]
 ---
-
 ## 技术背景介绍
 
 Apache Flink 是一款面向有状态流处理的分布式计算引擎，支持事件时间、Exactly-Once 语义、复杂窗口与跨算子状态管理。生产环境中常见的性能问题包括：
@@ -250,3 +249,5 @@ env.setParallelism(4);
 - [RocksDB State Backend](https://nightlies.apache.org/flink/flink-docs-release-1.15/docs/ops/state/rocksdb/)
 - [内存与资源](https://nightlies.apache.org/flink/flink-docs-release-1.15/docs/deployment/memory/)
 - [Backpressure 监控](https://nightlies.apache.org/flink/flink-docs-release-1.15/docs/ops/monitoring/back_pressure/)
+- [Flink 源码阅读 · 反压（Backpressure）](/blog/flink/09-backpressure/)：反压在算子链里怎么传播，对应本文「反压处理策略」一节
+- [Flink 源码阅读 · 状态后端（State Backend）](/blog/flink/15-state-backend/)：RocksDB 与堆内后端的选择，对应本文「状态后端选型指南」一节

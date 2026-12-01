@@ -10,7 +10,7 @@ tldr: "SICP 4.3 核心内容：从命令式转向声明式。学习 SQL 的核�
 keywords: ["16.", "声明式编程与", "SQL", "告诉计算机“要什么”", "Declarative Programming", "Python", "Database", "SICP"]
 ---
 
-# 第十六章：声明式编程与 SQL——告诉计算机“要什么”
+# 16. 声明式编程与 SQL——告诉计算机“要什么”
 
 > "Declarative languages abstract away procedural details, instead focusing on the form of the result." — SICP
 
@@ -150,3 +150,5 @@ class Select:
 ---
 *参考链接：*
 *   [Composing Programs 4.3 Declarative Programming](https://www.composingprograms.com/pages/43-declarative-programming.html)
+
+**相关阅读**：[15. 隐式序列与生成器：惰性计算的力量](/blog/sicp-with-python/15-implicit-sequences/)、[17. 逻辑编程：通过事实与规则进行推理](/blog/sicp-with-python/17-logic-programming/)——声明式这条线的上一站与下一站。

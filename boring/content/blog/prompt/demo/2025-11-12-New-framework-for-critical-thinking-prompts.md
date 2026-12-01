@@ -42,4 +42,4 @@ Use this 5-step process for better decision-making prompts.
 - 评论：5
 
 ---
-**相关**：[prompt linter：哪些失败模式能机械判出来](/blog/prompt-lint-failure-modes/) · [提问教练：用结构化提问打造强韧决策力](/blog/prompt/iwen-jiaolian/)
+**相关**：[prompt linter：哪些失败模式能机械判出来](/blog/prompt-lint-failure-modes/) · [提问教练：用结构化提问打造强韧决策力](/blog/prompt/tiwen-jiaolian/)

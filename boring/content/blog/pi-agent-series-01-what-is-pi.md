@@ -329,6 +329,8 @@ $ npx tsx mini-agent-loop.ts
 >
 > Pi 为什么不做"万能 bash"而要提供 6+1 个专用工具？为什么 Edit 工具要求 oldText 精确匹配？为什么搜索工具有截断策略？学完你会发现：给 LLM 设计工具和给人设计 UI 是一回事。
 
+下一篇 [《Pi 的工具设计》](/blog/pi-agent-series-02-tool-design/) 从工具层展开，再往后 [扩展与 Skill 机制](/blog/pi-agent-series-03-extension-skill/) 讲怎么把能力挂到内核上。
+
 ---
 
 *本文基于张汉东《[pi 的设计艺术](https://zhanghandong.github.io/pi-book/)》（CC BY-NC-SA 4.0）第 1-3、8-10 章内容改编，用费曼学习法重构为"概念 → 类比 → 动手"三段式教程。*

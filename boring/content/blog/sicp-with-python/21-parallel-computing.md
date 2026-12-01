@@ -10,6 +10,8 @@ tldr: "SICP 4.8 核心内容：探索并行计算的世界。理解多线程与�
 keywords: ["21.", "并行计算", "驾驭多线程的野兽", "Parallel Computing", "Concurrency", "Threading", "Multiprocessing", "Locks"]
 ---
 
+[21. 并行计算](/blog/sicp-with-python/)把程序从单核推到多核：多线程、锁、屏障、死锁，全是共享可变状态的代价。
+
 # 第二十一章：并行计算——驾驭多线程的野兽
 
 > "The speed of individual processor cores has increased much more slowly... Instead, CPU manufacturers began to place multiple cores in a single processor."
@@ -130,6 +132,8 @@ q.task_done()
 计算机科学的本质，就是**管理复杂性**。无论是通过函数封装逻辑，还是通过锁同步线程，我们都在试图在一个混乱的世界中建立秩序。
 
 希望这系列博客能成为你编程之路上的坚实阶梯。
+
+这一路从[函数抽象](/blog/sicp-with-python/01-building-abstractions-with-functions/)、[数据抽象](/blog/sicp-with-python/05-data-abstraction/)走到并行与分布式，前面每一章都是这里的地基。
 
 ---
 *参考链接：*

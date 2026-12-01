@@ -9,7 +9,7 @@ tldr: "从 15816 字节一路瘦身到 131 字节：仅靠 GCC 编译参数、�
 keywords: ["131字节的", "程序", "一次", "ELF", "瘦身之旅", "C", "链接器", "GCC"]
 ---
 
-五 行 C 代 码，能 生 成 多 大 的 可 执 行 文 件？
+五 行 C 代 码，能 生 成 多 大 的 可 执 行 文 件？这 趟 瘦 身 之 旅 的 终 点，是 一 个 只 有 [131字节的 C 程序](https://en.wikipedia.org/wiki/Executable_and_Linkable_Format)，它 依 然 是 一 个 结 构 完 整 的 ELF 文 件。
 
 ```c
 int main() {}

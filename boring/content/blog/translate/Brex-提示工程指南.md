@@ -2,7 +2,7 @@
 title: "Brex 提示工程指南（双语对照）"
 date: "2025-11-13"
 update_date: "2025-11-13"
-description: "Brex's Prompt Engineering Guide 专业双语译稿，保留原结构与代码"
+description: "Brex 内部提示工程指南的完整中文译稿：从 LLM 简史、token 与上下文窗口，讲到隐藏提示词、命令语法、ReAct、思维链与微调的取舍，保留原文结构与代码。"
 tldr: "完整保留原文结构与格式，逐段英中对照翻译，术语统一"
 keywords: ["Brex", "提示工程指南", "双语对照"]
 ---
@@ -1218,3 +1218,7 @@ Some of the downsides include:
 - :star2: [OpenAI Cookbook](https://github.com/openai/openai-cookbook) :star2:
 - :technologist: [Prompt Hacking](https://learnprompting.org/docs/category/-prompt-hacking) :technologist: 
 - :books: [Dair.ai Prompt Engineering Guide](https://github.com/dair-ai/Prompt-Engineering-Guide) :books:
+
+---
+
+**相关阅读**：[大模型提示词工程：从入门到精通](/blog/prompt-engineering-from-entry-to-master/) 是同一主题的中文体系化版本，[提示注入不是谎言，而是角色混淆](/blog/prompt-injection-role-confusion/) 则把本文 Jailbreaks 与 Leaks 两节的安全问题讲得更深。

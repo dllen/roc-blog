@@ -141,3 +141,5 @@ prophitt 写的是 BCHS（OpenBSD 生态），但有几条对国内工程师格�
 prophitt 提到的「fork 成本已经很低」，和 Linux 内核 [mm_struct 优化](https://lwn.net/Articles/936885/)、OpenBSD 的 `pledge`/`unveil` 沙箱 API 的成熟都有关。如果你正在设计一个「想要简单部署 + 强隔离」的内部工具，这套思路值不值得抄？用 Go/Rust 写一个「每个请求一个进程」的服务，是不是比 K8s + 微服务更适合你的场景？
 
 他自嘲的「在 C 里写 HTML」那段，戳中了一个更深的点——**当编辑器永远在「半识别」你的模板语言时，生产力是被悄悄偷走的**，这件事在 AI 时代反而被放大了。而「单语言、纯文本」的工作流，会不会是一种被低估的工程美学？prophitt 期待有人「像 stb 那样」做一套可扔进去就用的 C Web 工具集——在 C/CGI 复兴的早期，先占住「标准工具集」的位置，就是占住了未来十年的生态位。
+
+**相关阅读**：[Loco.rs：Rust 的一人框架](/blog/loco-rs-one-person-framework/)、[AI 时代软件工程的变与不变](/blog/ai-era-software-engineering/)——同一件事的两种算法：栈越薄，越能一个人扛。

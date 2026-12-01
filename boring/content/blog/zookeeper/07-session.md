@@ -1,7 +1,7 @@
 ---
 title: "ZooKeeper 源码阅读：07. Session 管理"
 date: 2026-01-13T10:00:00+08:00
-description: "ZooKeeper Session 管理源码解析：SessionTracker、SessionID 生成、过期检查（1/3 timeout）、临时节点清理。"
+description: "ZooKeeper Session 管理源码解析：SessionTracker 的分桶策略、SessionID 的生成方式、过期检查为什么按 1/3 timeout 推进，以及临时节点随之清理的过程。"
 taxonomies:
   tags: [ZooKeeper, Source Code, Session]
 weight: 7
@@ -14,7 +14,7 @@ ZooKeeper 源码阅读：07. Session 管理：本文为源码阅读系列的一�
 
 ## 实战建议
 
-读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
+读源码时建议配合 [ZooKeeper 官方文档](https://zookeeper.apache.org/doc/current/) + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
 
 Session 是 ZK 中临时节点 (Ephemeral Node) 的基础。
 
@@ -39,3 +39,5 @@ Server 只需要检查当前时间点之前的 Bucket，如果有 Session，直�
 
 ---
 **Next**: [ZooKeeper 源码阅读：08. Watcher 监听机制](../08-watcher/)
+
+**相关阅读：** [ZooKeeper 源码阅读：04. DataTree](/blog/zookeeper/04-datatree/)、[ZooKeeper 源码阅读：06. 网络通信](/blog/zookeeper/06-networking/)。

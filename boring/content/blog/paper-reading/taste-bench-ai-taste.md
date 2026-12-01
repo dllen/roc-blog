@@ -9,7 +9,6 @@ extra:
 tldr: "微软等机构 Taste-Bench:首次系统测量 AI 智能体在长周期任务分叉点上的方向选择能力;自动挖掘 12000+ 分叉选择题,最强模型准确率不到 60%(人类基线 90%);增加推理预算几乎无效,只能通过蒸馏教师判断来训练。"
 keywords: ["Taste-Bench", "详解", "AI", "的品味到底有多差", "AI 评测", "递归自我改进", "LLM", "品味"]
 ---
-
 ## 一句话总结
 
 微软等机构提出了 **Taste-Bench**，首次系统测量 AI 智能体的「品味」——即面对多条岔路时，能否选出更可能通向成功的方向。当前最强模型的准确率不到 60%，且单纯增加推理预算几乎无法提升，但可以通过「蒸馏教师判断」来训练更好的品味。
@@ -137,3 +136,7 @@ Taste-Bench 的意义远超一个评测基准。
 
 - 论文原文：[The Tasteful Agent: Measuring and Improving Taste in Long-Horizon Tasks](https://academy.dair.ai/papers/the-tasteful-agent-measuring-and-improving-taste-in-long-horizon-tasks-2609.25804)
 - 作者：Microsoft 及合作机构
+
+- 站内相关
+  - [递归改进的三笔账：循环节奏、失败分桶与可验证性](/blog/recursive-self-improvement-cadence-buckets-verifiable-loop-computed/)
+  - [SIFT 详解：让 LLM 当裁判，跑树搜索做自我改进](/blog/paper-reading/sift-fast-tree-search-self-improvement/)

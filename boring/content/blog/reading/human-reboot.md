@@ -1,7 +1,7 @@
 ---
 title: "模型训练崩了可以重来，人崩了怎么重启？"
 date: 2026-02-07T12:00:00+08:00
-description: "《Human Re-boot》读书笔记：人类重启时代的能力栈迁移，谈个人技能树更新与终身学习策略。"
+description: "《Human Re-boot》读书笔记：Naval Ravikant 与 Kevin Kelly 谈为什么 burnout 是身体在执行保护机制、为什么「离线」比「降频」有用，以及怎么用复利视角给人生重算权重。"
 draft: false
 taxonomies:
   tags: ["Naval Ravikant", "Kevin Kelly", "Burnout", "Wisdom", "Career", "Life"]
@@ -9,6 +9,8 @@ categories: ["Reading"]
 tldr: "编者按 ： 这是一个关于“重启”的讨论。当我们在硅谷的 Hacker News 上看到那份《硅谷老哥血泪自救指南》时，我们意识到这不仅仅是一个职业倦怠（Burnout）的问题，而是一个关于人类如何在加速的“技术元素”（Technium）中保持生物性本质的哲学命题。"
 keywords: ["模型训练崩了可以重来", "人崩了怎么重启？", "Naval Ravikant", "Kevin Kelly", "Burnout", "Wisdom", "Career", "Life"]
 ---
+
+模型训练崩了可以重来，人崩了怎么重启？《Human Re-boot》想回答的就是这个问题：崩溃不是需要修复的错误，而是身体在执行保护机制。
 
 > **编者按**： 这是一个关于“重启”的讨论。当我们在硅谷的 Hacker News 上看到那份[《硅谷老哥血泪自救指南》](https://news.ycombinator.com/item?id=38433302)时，我们意识到这不仅仅是一个职业倦怠（Burnout）的问题，而是一个关于人类如何在加速的“技术元素”（Technium）中保持生物性本质的哲学命题。
 >
@@ -104,3 +106,5 @@ Hacker News 上的这些老哥们，他们不是失败者，他们是第一批�
 
 ---
 *本文基于 Hacker News 热门讨论 [Ask HN: What to Do After Burnout?](https://news.ycombinator.com/item?id=38433302) 编写。*
+
+**相关阅读**：[我们一直把“聪明”想窄了：深度理解才是真正的护城河](/blog/reading/rethinking-intelligence/)、[给迷惘一代的哲学药方：当尼采、佛陀与老子在十字路口相遇](/blog/guidance-for-the-lost-soul-five-philosophies/)

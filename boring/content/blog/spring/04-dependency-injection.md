@@ -16,7 +16,7 @@ Spring 源码阅读：04. 依赖注入 (DI) 的实现：本文为源码阅读系
 
 读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
 
-依赖注入 (Dependency Injection) 是 IoC 的具体实现。Spring 如何解决最棘手的“循环依赖”问题？
+依赖注入 (Dependency Injection) 是 IoC 的具体实现，官方文档把这一节放在 [Dependencies](https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html)。Spring 如何解决最棘手的“循环依赖”问题？
 
 ## 1. getBean 的递归逻辑
 
@@ -27,7 +27,7 @@ Spring 源码阅读：04. 依赖注入 (DI) 的实现：本文为源码阅读系
 4.  `populateBean(B)` -> 发现依赖 A。
 5.  `getBean(A)` -> **?**
 
-如果直接递归，会死循环。Spring 引入了“三级缓存”。
+如果直接递归，会死循环。Spring 引入了“三级缓存”，而这段 `getBean` 递归的起点在 [IoC 容器启动流程](/blog/spring/02-ioc-startup/)。
 
 ## 2. 三级缓存 (`DefaultSingletonBeanRegistry`)
 

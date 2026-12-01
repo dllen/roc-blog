@@ -10,7 +10,7 @@ keywords: ["Guided", "Decoding", "选型决策表", "条规则终结选择困难
 
 # Guided Decoding 选型决策表：3 条规则终结选择困难（下篇）
 
-> **系列导航**：[上篇·Why + 工作流](@/blog/inference-engineering/inference-engineering-series-04-a-guided-decoding.md) | [中篇·Benchmark 数据](@/blog/inference-engineering/inference-engineering-series-04-b-guided-decoding.md)
+> **系列导航**：[上篇·Why + 工作流](/blog/inference-engineering/inference-engineering-series-04-a-guided-decoding/) | [中篇·Benchmark 数据](/blog/inference-engineering/inference-engineering-series-04-b-guided-decoding/)
 > **完整长文**：[公众号文-04-Guided-Decoding-详解](#)
 
 ---
@@ -302,6 +302,6 @@ response = model.generate(
 
 ---
 
-*本系列来源：SqueezeBits Blog · Guided Decoding Performance on vLLM and SGLang (https://blog.squeezebits.com/guided-decoding-performance-vllm-sglang) · 2025-09-16 · Eunik Park*
-*风格沿用：[系列-02-C-KVCache-下篇](@/blog/inference-engineering/inference-engineering-series-02-c-kvcache.md) · 选型决策 + 国内案例 + Checklist*
+*本系列来源：SqueezeBits Blog · [Guided Decoding Performance on vLLM and SGLang](https://blog.squeezebits.com/guided-decoding-performance-vllm-sglang) · 2025-09-16 · Eunik Park*
+*风格沿用：[系列-02-C-KVCache-下篇](/blog/inference-engineering/inference-engineering-series-02-c-kvcache/) · 选型决策 + 国内案例 + Checklist*
 *系列 3/3 · Guided Decoding 选型篇*

@@ -5,7 +5,7 @@ description: "HBase 与 ZooKeeper 协调源码解析：ZKWatcher 注册机制、
 taxonomies:
   tags: [HBase, Source Code, ZooKeeper, Coordination]
 weight: 6
-tldr: "ZooKeeper (ZK) 是 HBase 集群的协调者，虽然 HBase 2."
+tldr: "ZooKeeper 是 HBase 集群的协调者：Master 选举、RegionServer 注册、Meta 表定位都靠它；HBase 2.x 减少了依赖，但没有替代它。"
 keywords: ["HBase", "源码阅读", "06.", "ZooKeeper", "协调机制", "Source Code", "Coordination"]
 ---
 ## 0. 本章定位
@@ -42,7 +42,9 @@ ZooKeeper (ZK) 是 HBase 集群的协调者，虽然 HBase 2.x 试图减少对 Z
 ### 3.2 节点宕机检测
 *   Master 监听 `/hbase/rs` 目录的 Children 变化。
 *   当某个 RS 挂掉，临时节点消失。
-*   Master 收到 NodeChildrenChanged 事件，触发 `ServerCrashProcedure` (SCP)，开始数据恢复流程（切分 WAL，重新分配 Region）。
+*   Master 收到 NodeChildrenChanged 事件，触发 `ServerCrashProcedure` (SCP)，开始数据恢复流程（切分 WAL，重新分配 Region）。重新分配的细节见 [16. 负载均衡 (Assignment & Balancer)](/blog/hbase/16-region-assignment/)。
 
 ---
 **Next**: [HBase 源码阅读：07. Meta 表管理](../07-meta-table/)
+
+ZK 在 HBase 里承担的角色，参考手册有完整清单：[HBase Book](https://hbase.apache.org/book.html)。

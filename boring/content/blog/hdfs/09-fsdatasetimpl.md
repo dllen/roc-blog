@@ -1,7 +1,7 @@
 ---
 title: "HDFS 源码阅读：09. 存储管理 (FsDatasetImpl)"
 date: 2026-01-20T10:00:00+08:00
-description: "深入 DataNode 内部的 FsDatasetImpl，解析 HDFS 如何在本地文件系统上组织 Block。"
+description: "深入 DataNode 内部的 FsDatasetImpl：Block 与 meta 文件如何在两级 subdir 下落盘、FsVolumeList 如何轮询选盘并在坏盘时降级，以及 ReplicaState 的几种状态与 Lazy Persist 的取舍。"
 taxonomies:
   tags: [Hadoop, HDFS, DataNode, Storage]
 weight: 9
@@ -9,7 +9,7 @@ tldr: "深入 DataNode 内部的 FsDatasetImpl，解析 HDFS 如何在本地文�
 keywords: ["HDFS", "源码阅读", "09.", "存储管理", "FsDatasetImpl", "Hadoop", "DataNode", "Storage"]
 ---
 
-`FsDatasetImpl` 是 DataNode 端管理磁盘数据的核心类，实现了 `FsDatasetSpi` 接口。
+HDFS 源码阅读的存储管理一章：`FsDatasetImpl` 是 DataNode 端管理磁盘数据的核心类，实现了 `FsDatasetSpi` 接口。
 
 ## 1. 目录结构
 
@@ -56,3 +56,7 @@ HDFS 支持将数据写入内存 (RAM Disk)，然后异步持久化到磁盘。�
 ## 5. 总结
 
 `FsDatasetImpl` 屏蔽了底层文件系统的差异，向 DataNode 上层提供了一个统一的 Block 视图。
+
+**相关章节**：[04. FsDirectory](/blog/hdfs/04-fsdirectory/) · [10. 心跳与 Block 上报](/blog/hdfs/10-heartbeat-blockreport/)
+
+**延伸**：[HDFS Architecture Guide（官方）](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html)

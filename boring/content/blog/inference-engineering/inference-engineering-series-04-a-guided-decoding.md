@@ -323,6 +323,8 @@ def extract_json(text: str) -> dict:
 
 ---
 
-*本系列来源：SqueezeBits Blog · Guided Decoding Performance on vLLM and SGLang (https://blog.squeezebits.com/guided-decoding-performance-vllm-sglang) · 2025-09-16 · Eunik Park*
-*风格沿用：[系列-02-A-KVCache-上篇](@/blog/inference-engineering/inference-engineering-series-02-a-kvcache.md) · Why + What 叙事结构*
+*本系列来源：SqueezeBits Blog · [Guided Decoding Performance on vLLM and SGLang](https://blog.squeezebits.com/guided-decoding-performance-vllm-sglang) · 2025-09-16 · Eunik Park*
+*风格沿用：[系列-02-A-KVCache-上篇](/blog/inference-engineering/inference-engineering-series-02-a-kvcache/) · Why + What 叙事结构*
 *系列 1/3 · Guided Decoding 原理篇*
+
+**相关阅读：** [中篇·2×2 Benchmark 全图](/blog/inference-engineering/inference-engineering-series-04-b-guided-decoding/)、[下篇·选型决策表 + 国内案例](/blog/inference-engineering/inference-engineering-series-04-c-guided-decoding/)。

@@ -1,7 +1,7 @@
 ---
 title: "HDFS 源码阅读：06. 块管理 (BlockManager)"
 date: 2026-01-17T10:00:00+08:00
-description: "BlockManager 是 NameNode 中最繁忙的组件，负责副本管理、损坏块处理与副本放置策略。"
+description: "BlockManager 是 NameNode 中最繁忙的组件：BlocksMap 与 BlockInfo 的存储结构、副本放置策略、RedundancyMonitor 的监控逻辑，以及损坏块与安全模式下的处理。"
 taxonomies:
   tags: [Hadoop, HDFS, NameNode, BlockManager]
 weight: 6
@@ -9,7 +9,7 @@ tldr: "BlockManager 是 NameNode 中最繁忙的组件，负责副本管理、�
 keywords: ["HDFS", "源码阅读", "06.", "块管理", "BlockManager", "Hadoop", "NameNode"]
 ---
 
-`BlockManager` 负责管理 Block 的元数据（Block -> DataNodes 的映射），并确保副本数满足要求。
+在 HDFS 源码阅读里，`BlockManager` 负责管理 Block 的元数据（Block -> DataNodes 的映射），并确保副本数满足要求。
 
 ## 1. 核心数据结构
 
@@ -36,6 +36,8 @@ private Object[] triplets;
 *   **第 3 副本**: 与第 2 副本相同机架的另一个节点（减少跨机架网络流量）。
 *   **更多副本**: 随机，但尽量不放在已有的机架。
 
+机架感知的官方描述见 [HDFS Architecture](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html)；这几个副本真正写下去的完整链路见 [写路径](/blog/hdfs/13-write-path/)。
+
 ## 3. 副本监控 (ReplicationMonitor)
 
 `RedundancyMonitor` 线程定期检查：
@@ -49,6 +51,8 @@ private Object[] triplets;
     *   加入 `invalidateBlocks` 集合。
     *   通知 DataNode 删除多余副本。
     *   删除策略：优先删除磁盘空间不足的、负载高的节点上的副本。
+
+这两类判定的输入都来自 DataNode 的心跳与块汇报，见 [心跳与块汇报](/blog/hdfs/10-heartbeat-blockreport/)。
 
 ## 4. 损坏块处理 (Corrupt Blocks)
 

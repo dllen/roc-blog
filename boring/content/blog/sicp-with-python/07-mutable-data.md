@@ -9,8 +9,9 @@ description: "SICP 2.4 深入解析：当引入赋值语句和状态后，程序
 tldr: "SICP 2.4 深入解析：当引入赋值语句和状态后，程序的世界发生了翻天覆地的变化。探讨同一性（Identity）与相等性（Equality）的区别，以及非局部赋值（nonlocal）带来的副作用。"
 keywords: ["07.", "可变数据", "时间、状态与同一性", "Python", "SICP", "可变性", "状态", "nonlocal"]
 ---
+# 07. 可变数据——时间、状态与同一性
 
-# 第七章：可变数据——时间、状态与同一性
+07. 可变数据这一章讲的是：一旦引入赋值，函数就不再是纯粹的黑盒，时间与同一性也随之进入视野。
 
 > "Change is the only constant in life."  
 > — Heraclitus
@@ -54,9 +55,9 @@ def make_withdraw(balance):
 
 在 Python 中，`nonlocal` 关键字的作用很直接。它告诉解释器：“不要在当前帧（Frame）中查找或创建 `balance`，而去父级帧中查找并修改它。”
 
-如果没有 `nonlocal`，`balance = balance - amount` 会报错，因为 Python 会认为你在试图修改一个未定义的局部变量。
+如果没有 `nonlocal`，`balance = balance - amount` 会报错，因为 Python 会认为你在试图修改一个未定义的局部变量。这条绑定规则在 Python 官方的 [执行模型](https://docs.python.org/3/reference/executionmodel.html) 一节里有精确表述。
 
-**这标志着我们失去了引用透明性。** 我们的替代模型从**代换模型 (Substitution Model)** 变成了更复杂的**环境模型 (Environment Model)**。
+**这标志着我们失去了引用透明性。** 我们的替代模型从**代换模型 (Substitution Model)** 变成了更复杂的**环境模型 (Environment Model)**（前一章的 [06. 序列与树](/blog/sicp-with-python/06-sequences-and-trees/) 还完全在代换模型里）。
 
 ### 2.4.3 同一性与相等性 (Identity vs. Equality)
 
@@ -103,4 +104,4 @@ True  # 它们指向同一个列表
 *   **nonlocal**：打破了函数式编程的洁癖，引入了副作用。
 *   **同一性**：在可变世界中，知道“你是谁”比“你像谁”更重要。
 
-在下一章，我们将正式进入 **2.5 面向对象编程 (Object-Oriented Programming)**。我们将看到 Python 的 `class` 机制是如何封装这些状态管理逻辑的，以及继承、多态等核心概念。
+在下一章 [08. 面向对象编程](/blog/sicp-with-python/08-object-oriented-programming/)，我们将正式进入 **2.5 面向对象编程 (Object-Oriented Programming)**。我们将看到 Python 的 `class` 机制是如何封装这些状态管理逻辑的，以及继承、多态等核心概念。

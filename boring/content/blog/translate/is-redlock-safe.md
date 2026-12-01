@@ -1,7 +1,7 @@
 ---
 title: "Is Redlock safe?"
 date: 2020-03-18T12:13:38+05:30
-description: "Redlock 安全性译文（Is Redlock safe?）：Martin Kleppmann 与 Antirez 之争，分布式锁的时序假设与容错边界。"
+description: "Redlock 安全性译文（Is Redlock safe?）：Martin Kleppmann 与 Antirez 关于分布式锁时序假设与容错边界的争论，中英对照并逐点跟读 antirez 的反驳。"
 update_date: 2020-03-18T12:13:38+05:30
 tldr: "原文链接 Is Redlock safe? antirez 3539 days ago."
 keywords: ["Is", "Redlock", "safe?"]
@@ -321,5 +321,9 @@ It would be great to both receive more feedbacks from experts and to test the al
 A big thank you to the friends of mine that helped me to review this post.
 
 非常感谢帮助我审阅这篇文章的朋友们。
+
+---
+
+**相关阅读**：[分布式锁实践与对比：Redis、ZooKeeper、etcd、数据库](/blog/distributed-locks/)，以及 [线性一致性：共识给不了，得自己配](/blog/linearizability-and-raft-read-paths/)。
 
 

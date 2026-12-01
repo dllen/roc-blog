@@ -10,7 +10,7 @@ tldr: "Tool Calling 是 Agent 的核心能力之一。但如果你仔细看它�
 keywords: ["Agent", "的工具调用", "90%", "1996", "年的", "SSH", "AI", "LLM"]
 ---
 
-上篇聊了 Agent 的"基础设施"——systemd、namespace、日志——本质上都是 Linux 早已解决的问题。有读者问：那 Tool Calling 呢？Agent 调用外部工具，这个能力在 Linux 里有没有对应物？
+Agent 的工具调用，本质上是一次远程执行。上篇聊了 Agent 的["基础设施"](/blog/linux-is-the-agent/01-infrastructure/)——systemd、namespace、日志——本质上都是 Linux 早已解决的问题。有读者问：那 Tool Calling 呢？Agent 调用外部工具，这个能力在 Linux 里有没有对应物？
 
 有。而且历史更长。
 
@@ -99,7 +99,7 @@ JSON-RPC 做的，是把 SSH 的文本协议结构化了——方法名变成 `m
 
 Tool Calling 的一个核心设计是"参数校验"——Agent 传给工具的参数必须有类型、有约束，否则 LLM 乱传参工具就崩了。
 
-这在 MCP（Model Context Protocol）里是这样定义的：
+这在 MCP（[Model Context Protocol](https://modelcontextprotocol.io/)）里是这样定义的：
 
 ```typescript
 {
@@ -382,3 +382,7 @@ SSH 的答案是管道、exit code、authorized_keys、pty。MCP 的答案是 JS
 理解了这个等价关系，你就既懂了 SSH 的设计哲学，也懂了 Tool Calling 的本质——以及它们各自的局限性。
 
 工具调用的未来，可能是回到 SSH 的某种简洁，不是更复杂的协议：让 LLM 面对一台它可以信任的"远程机器"，给它一个受限的 shell，让它自己探索。
+
+---
+
+**下一篇**: [Agent 的记忆，90% 是 1996 年的文件系统](/blog/linux-is-the-agent/03-memory/)

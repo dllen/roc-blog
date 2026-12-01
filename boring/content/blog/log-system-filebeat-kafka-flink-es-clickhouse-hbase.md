@@ -8,8 +8,10 @@ taxonomies:
 tldr: "概览 目标：构建可扩展、低延迟、可检索与可分析的日志平台，支持实时处理与历史归档。"
 keywords: ["基于", "的日志系统建设", "日志", "Filebeat", "Kafka", "Flink", "Elasticsearch", "ClickHouse"]
 ---
-
 ## 概览
+
+基于 Filebeat → Kafka → Flink 的采集与计算链路，先把目标、数据流与架构图摆出来。
+
 - 目标：构建可扩展、低延迟、可检索与可分析的日志平台，支持实时处理与历史归档。
 - 数据流：`Filebeat → Kafka → Flink → {Elasticsearch | ClickHouse | HBase}`。
 - 架构图：
@@ -520,3 +522,5 @@ flink run -c com.example.LogPipeline ./log-pipeline.jar
   - 顺序与乱序：事件时间窗口处理，迟到数据允许度 `allowedLateness`；
   - 抑制策略：重复告警聚合与限流，按 `dedupKey` 与时间窗去重；
   - 故障自愈：checkpoint 失败报警与自动重启；通道失败重试与 DLQ。
+
+**官方文档**：[Filebeat](https://www.elastic.co/guide/en/beats/filebeat/current/index.html) · [Apache Kafka](https://kafka.apache.org/documentation/) · [ClickHouse](https://clickhouse.com/docs/en/intro)

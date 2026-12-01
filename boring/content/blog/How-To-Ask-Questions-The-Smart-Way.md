@@ -9,6 +9,8 @@ tldr: "How To Ask Questions The Smart Way 《提问的智慧》中文版"
 keywords: ["How", "To", "Ask", "Questions", "The", "Smart", "Way", "认知升级"]
 ---
 
+这篇是《提问的智慧》（How To Ask Questions The Smart Way）的完整中文译本。
+
 [原文链接](https://github.com/tvvocold/How-To-Ask-Questions-The-Smart-Way) ![《提问的智慧》原文封面 / 文章头图](https://scp-net-cn.oss-cn-beijing.aliyuncs.com/blog-images/how-to-ask.png)
 
 # 提问的智慧
@@ -686,4 +688,4 @@ Thyrsus Enterprises
 伊夫林.米切尔（Evelyn Mitchell）贡献了一些愚蠢问题例子并启发了编写`如何更好地回答问题`这一节，米哈伊尔.罗门迪克（Mikhail Ramendik）贡献了一些特别有价值的建议和改进。
 
 ---
-**相关阅读**：[提问教练：用结构化提问打造强韧决策力](/blog/prompt/iwen-jiaolian/) · [向经典致敬：用大师的提问艺术驯服大模型](/blog/efficient-llm-dialogue-with-classic-books/)
+**相关阅读**：[提问教练：用结构化提问打造强韧决策力](/blog/prompt/tiwen-jiaolian/) · [向经典致敬：用大师的提问艺术驯服大模型](/blog/efficient-llm-dialogue-with-classic-books/)

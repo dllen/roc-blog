@@ -1,7 +1,7 @@
 ---
 title: "Flink 源码阅读：07. 内存管理机制"
 date: 2026-01-12T17:00:00+08:00
-description: "Flink 如何管理堆外内存？MemorySegment 与 Network Buffer 的设计。"
+description: "Flink 如何管理堆外内存？从 TaskManager 的四块内存划分讲到 MemorySegment 与 Network Buffer Pool，解释自研内存管理为何能绕开 JVM GC，以及 taskmanager.memory.* 配错为何会直接 OOM。"
 taxonomies:
   tags: [Flink, Source Code, Memory, Buffer]
 weight: 7
@@ -9,7 +9,7 @@ tldr: "Flink 如何管理堆外内存？MemorySegment 与 Network Buffer 的设�
 keywords: ["Flink", "源码阅读", "07.", "内存管理机制", "Source Code", "Memory", "Buffer"]
 ---
 
-Flink 并没有完全依赖 JVM 的垃圾回收，而是自己实现了一套内存管理机制。
+Flink 源码里并没有完全依赖 JVM 的垃圾回收，而是自己实现了一套内存管理机制。
 
 
 
@@ -28,6 +28,8 @@ TaskManager 的内存分为：
     *   **Managed Memory**: 用于 RocksDB StateBackend, Batch 排序/Join 算法。
     *   **Framework Off-Heap**: Flink 框架自身使用。
 
+各块的默认比例与推导规则见官方文档 [Memory Configuration](https://nightlies.apache.org/flink/flink-docs-stable/docs/deployment/memory/mem_setup/)。
+
 ## 2. MemorySegment
 Flink 内存管理的最小单元是 `MemorySegment`。
 它是一个抽象类，封装了对一段内存的访问（支持 Heap 和 Off-Heap）。
@@ -39,3 +41,5 @@ Flink 内存管理的最小单元是 `MemorySegment`。
 Flink 预先申请一大块 Direct Memory，切分成 32KB 的片段，放入 `NetworkBufferPool`。
 每个 InputGate/ResultPartition 向 Pool 申请 Buffer。
 **零拷贝**: 数据从 Netty 接收 -> Network Buffer -> Operator 处理，全程使用 Direct Memory，减少了拷贝。
+
+这一章属于 [Flink 源码阅读](/blog/flink/) 的内存部分，Buffer 在网络层怎么流转，见下一章 [08. Network Stack](/blog/flink/08-network-stack/)。

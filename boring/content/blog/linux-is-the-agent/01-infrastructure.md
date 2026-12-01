@@ -103,7 +103,7 @@ chroot /opt/agent-sandbox /bin/bash
 
 chroot 把进程可见的文件系统视角限定在指定目录。简单，但不够安全——有逃逸方法。
 
-**更安全：Linux Namespaces + unshare**
+**更安全：Linux Namespaces + unshare**（[man7: namespaces](https://man7.org/linux/man-pages/man7/namespaces.7.html)）
 
 ```bash
 # 隔离 PID（进程树）
@@ -331,3 +331,5 @@ seccomp 规则白名单
 Agent 框架的贡献不是造轮子——是把这些分散的轮子组合起来、加上 LLM 的推理能力，让"不太靠谱的普通用户"变得真正有用。
 
 理解这一点，你就既懂了 Linux 的安全哲学，也懂了 Agent 的本质。
+
+**相关阅读**：[Agent 的工具调用，90% 是 1996 年的 SSH](/blog/linux-is-the-agent/02-tool-calling/)、[Agent 的记忆，90% 是 1996 年的文件系统](/blog/linux-is-the-agent/03-memory/)——这篇讲边界，那两篇讲边界里能干的事。

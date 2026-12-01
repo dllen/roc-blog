@@ -1,7 +1,7 @@
 ---
 title: "Flink 源码阅读：10. StreamGraph 生成"
 date: 2026-01-12T20:00:00+08:00
-description: "DataStream API 如何转化为流图。StreamGraphGenerator 源码解析。"
+description: "DataStream API 如何转化为流图：StreamGraphGenerator 源码解析，讲清 Transformation 树到 StreamNode/StreamEdge 的转换、并行度与 SlotSharingGroup 的分配。"
 taxonomies:
   tags: [Flink, Source Code, StreamGraph, DataStream]
 weight: 10
@@ -9,7 +9,7 @@ tldr: "DataStream API 如何转化为流图。StreamGraphGenerator 源码解析�
 keywords: ["Flink", "源码阅读", "10.", "StreamGraph", "生成", "Source Code", "DataStream"]
 ---
 
-`StreamGraph` 是 Flink 作业的第一层拓扑结构。
+`StreamGraph` 是 Flink 源码里作业的第一层拓扑结构。
 
 
 
@@ -20,7 +20,7 @@ keywords: ["Flink", "源码阅读", "10.", "StreamGraph", "生成", "Source Code
 
 ## 实战建议
 
-生产中遇到 Pipeline 大小异常，先 dump StreamGraph 看 Chain 是否被错误合并；理解这一层是后续调优的前提。
+生产中遇到 Pipeline 大小异常，先 dump StreamGraph 看 Chain 是否被错误合并；理解这一层是后续调优的前提。从 StreamGraph 到 JobGraph、ExecutionGraph 的调度链路，Flink 官方文档的 [Jobs and Scheduling](https://nightlies.apache.org/flink/flink-docs-stable/docs/internals/job_scheduling/) 一节有整体描述。
 
 进一步可在本地 fork Flink 源码，单步调试 StreamGraphGenerator 观察 StreamNode / StreamEdge 的创建时机。
 
@@ -42,3 +42,5 @@ StreamGraph 是用户 API 到 JobGraph 的中间表示。本章讲 Transformatio
 `keyBy` 会引入一个 `PartitionTransformation`，对应 StreamGraph 中的 `PARTITION_HASH` 类型的边。
 
 进一步可在本地 fork Flink 1.18 或更新分支的源码，编写单测调用 StreamGraphGenerator 验证生成结果。
+
+**相关阅读：** [11. Operator Chain](/blog/flink/11-operator-chain/)、[09. Backpressure](/blog/flink/09-backpressure/)。

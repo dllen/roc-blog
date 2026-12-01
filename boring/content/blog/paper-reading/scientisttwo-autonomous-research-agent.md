@@ -9,7 +9,6 @@ extra:
 tldr: "Google + 滑铁卢大学 ScientistTwo:24 个专业化 Agent 组成流水线,自主完成读论文/找问题/做实验/写论文/同行评审全流程;107 个研究问题上 80.4% 成功率,平均相对 SOTA 提升 25.2%,通过 Stanford Agentic Reviewer 评审。"
 keywords: ["ScientistTwo", "详解", "24", "AI", "Agent", "自主完成科研全流程", "自主科研", "AI Agent"]
 ---
-
 ## 一句话总结
 
 ScientistTwo 是一个由 Google 和滑铁卢大学研发的"AI 科研梦之队"——24 个专业化 AI Agent 组成流水线，自主完成从读论文、找问题、做实验、写论文到模拟同行评审的全流程，不需要人类插手。最终发表的论文居然通过了顶会评审门槛，部分指标还超过了人类学者的平均水平。
@@ -196,3 +195,7 @@ ScientistTwo 的出现，第一次让人看到了 AI **自主完成完整科研�
 - [ScientistTwo 官网](https://scientist-two.github.io/)
 - [arXiv:2609.19644](https://arxiv.org/html/2609.19644)
 - [DAIR Academy 论文页](https://academy.dair.ai/papers/scientisttwo-pioneering-the-human-knowledge-frontier-with-autonomous-ai-2609.19644)
+
+---
+
+**相关阅读**：[自组织 Agent 团队](/blog/paper-reading/self-organizing-agent-teams/) 讲多 Agent 怎么分工，[SkillGym](/blog/paper-reading/skillgym-skill-training-ground/) 讲技能怎么被练出来；同类论文都收在 [Paper Reading](/blog/paper-reading/)。

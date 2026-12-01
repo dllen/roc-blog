@@ -176,7 +176,7 @@ loss = F.cross_entropy(
 # 内部自动做 log-sum-exp 数值稳定实现
 ```
 
-**Loss 只在 response tokens 上算**（原文强调）：prompt tokens 的 loss 被 mask 掉，不参与梯度更新。
+**Loss 只在 response tokens 上算**（原文强调）：prompt tokens 的 loss 被 mask 掉，不参与梯度更新。`F.cross_entropy` 的签名、`reduction` 取值与数值稳定实现见 [PyTorch 官方文档](https://pytorch.org/docs/stable/generated/torch.nn.functional.cross_entropy.html)。
 
 ---
 
@@ -287,3 +287,5 @@ Attention mask（告诉模型忽略 PAD）：
 *风格沿用：系列-02-A-KVCache-上篇.md（YAML frontmatter / 5段式 / 工程师视角三栏 / LaTeX公式 / Mermaid图）*
 *系列 1/3 · Post-Training 101 · SFT 全景*
 *来源素材：Post-training 101 | Tokens for Thoughts（Han Fang & Karthik A. Sankararaman，2026-09-09）*
+
+**相关阅读**：[中篇 · RL 五大奖励族](/blog/inference-engineering/inference-engineering-series-06-b-post-training/) · [SFT 数据流水线：从 Alpaca 到可训练的 batch](/blog/sft-data-pipeline-labels-and-collate/)

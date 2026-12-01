@@ -5,11 +5,10 @@ draft: false
 taxonomies:
   tags: ["Python", "SICP", "函数", "抽象", "表达式"]
 categories: ["SICP-Python"]
-description: "SICP Python版第一章：从交互式编程开始，探索表达式、函数调用、变量绑定以及纯函数与非纯函数的区别。理解计算机程序的基本构造元素。"
+description: "SICP Python 版第一章：从交互式会话开始，讲表达式、调用表达式、命名与环境，以及纯函数与非纯函数的区别，用表达式树走一遍嵌套求值，并给出增量测试的调试原则。"
 tldr: "SICP Python版第一章：从交互式编程开始，探索表达式、函数调用、变量绑定以及纯函数与非纯函数的区别。理解计算机程序的基本构造元素。"
-keywords: ["01.", "函数抽象", "编程的基石", "Python", "SICP", "函数", "抽象", "表达式"]
+keywords: ["函数抽象", "编程的基石", "Python", "SICP", "函数", "抽象", "表达式"]
 ---
-
 # 第一章：使用函数构建抽象
 
 > "A language isn't something you learn so much as something you join."  
@@ -20,7 +19,7 @@ keywords: ["01.", "函数抽象", "编程的基石", "Python", "SICP", "函数",
 2.  **处理逻辑** (Specifying logic)
 3.  **设计抽象** (Designing abstractions) —— 用于管理复杂性。
 
-本章我们将使用 Python 语言来探索这些基本思想。
+本章（01. 函数抽象）用 Python 语言来探索这些基本思想。
 
 ## 1.1 起步 (Getting Started)
 
@@ -219,7 +218,7 @@ None       # 返回值：print 函数本身没有有意义的返回值，所以�
 ```
 
 **为什么要区分？**
-纯函数更容易测试、组合和并行化，因为它们是独立的。在编写程序时，我们应尽量多使用纯函数，将非纯函数（如输入输出）限制在特定区域。
+纯函数更容易测试、组合和并行化，因为它们是独立的。在编写程序时，我们应尽量多使用纯函数，将非纯函数（如输入输出）限制在特定区域。把函数本身当作参数传进另一个函数，就是 [高阶函数](/blog/sicp-with-python/03-higher-order-functions/) 那一章要展开的用法。
 
 ---
 
@@ -232,4 +231,6 @@ None       # 返回值：print 函数本身没有有意义的返回值，所以�
 *   **环境**存储了名字和值的绑定。
 *   **纯函数**与**非纯函数**的区别。
 
-在下一章中，我们将深入探讨**如何定义自己的函数**，从而构建更强大的抽象。
+在[下一章](/blog/sicp-with-python/02-defining-functions-and-control/)中，我们将深入探讨**如何定义自己的函数**，从而构建更强大的抽象。
+
+本章内容对应 [Composing Programs](https://www.composingprograms.com/) 第一章，原文的交互式示例可以直接在网页里跑。

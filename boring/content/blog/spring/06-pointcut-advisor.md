@@ -25,6 +25,8 @@ AOP 的三个核心概念：Where (Pointcut), What (Advice), When (Interceptor)�
 *   **Pointcut**: 切点。定义了“在哪些类、哪些方法”上应用增强。
 *   **Advice**: 通知。定义了“做什么”（Before, After, Around）。
 
+声明式事务本质上是 Spring 内置的一组 Advisor（`TransactionInterceptor`），见 [事务管理](/blog/spring/10-transaction/)；这些 Advisor 最终要挂到代理对象上，代理的生成见 [AOP 代理](/blog/spring/05-aop-proxy/)。
+
 ## 2. 拦截器链 (`ReflectiveMethodInvocation`)
 
 当代理对象的方法被调用时，Spring 会构造一个拦截器链 (Interceptor Chain)。
@@ -40,7 +42,7 @@ AOP 的三个核心概念：Where (Pointcut), What (Advice), When (Interceptor)�
 ## 3. `Pointcut` 解析
 
 Spring 使用 AspectJ 的表达式解析器 (`AspectJExpressionPointcut`) 来解析 `@Pointcut("execution(* com.example..*.*(..))")`。
-虽然解析用了 AspectJ 的 jar 包，但执行期依然是 Spring 的动态代理，而非 AspectJ 的编译期织入。
+虽然解析用了 AspectJ 的 jar 包，但执行期依然是 Spring 的动态代理，而非 AspectJ 的编译期织入。pointcut 表达式语法的完整说明在 [Spring AOP 官方文档](https://docs.spring.io/spring-framework/reference/core/aop.html)。
 
 ---
 **Next**: [Spring 源码阅读：07. Event 事件驱动模型](../07-event-model/)

@@ -27,7 +27,7 @@ keywords: ["Distributed", "Training", "中篇", "Data", "Parallel", "ZeRO-1", "�
 
 ### 1.1 什么是 DP
 
-Data Parallel（DP）：**每张卡存一份完整模型**，各自跑不同的 micro-batch，最后用 All-Reduce 同步梯度。
+Data Parallel（DP）：**每张卡存一份完整模型**，各自跑不同的 micro-batch，最后用 All-Reduce 同步梯度。单卡显存这笔账怎么算，见 [上篇](/blog/inference-engineering/inference-engineering-series-05-a-distributed-training/)。
 
 ```
 ┌──────────┐   ┌──────────┐   ┌──────────┐   ┌──────────┐
@@ -240,7 +240,7 @@ $$
 | **策略** | **ZeRO-3**：optimizer/gradient/parameter 全部切分 | **FSDP**（Fully Sharded Data Parallel）：ZeRO-3 的 PyTorch 版本 |
 | **接口** | DeepSpeed API | `prepare_model(parallel_strategy="fsdp")` |
 
-**结论**：**ZeRO-3 = FSDP 的概念基础，FSDP = ZeRO-3 的 PyTorch 原生实现**。两者内存优化策略完全相同，区别只在框架和 API。
+**结论**：**ZeRO-3 = FSDP 的概念基础，FSDP = ZeRO-3 的 PyTorch 原生实现**。两者内存优化策略完全相同，区别只在框架和 API。框架层面的配置项见 [DeepSpeed 的 ZeRO 教程](https://www.deepspeed.ai/tutorials/zero/)。
 
 ```python
 # DeepSpeed ZeRO-3
@@ -309,6 +309,8 @@ flowchart LR
 | ZeRO-3/FSDP | 0.25 bytes | ~320B | $3\Psi$ AG×2+RS | 全量分片 |
 
 **下篇预告**：知道 ZeRO-3/FSDP 的原理后，下一篇讲怎么用 **Ray Train** 的 5 个最小 API 把 **CIFAR-10 + ViT 多机多卡训练**跑通。这五个 API 是 ScalingConfig / TorchTrainer / prepare_model / checkpoint / ray.train.report。另外预告 Pipeline/Tensor/Sequence Parallel 这三块。
+
+下篇正文见 [Distributed Training 下篇](/blog/inference-engineering/inference-engineering-series-05-c-distributed-training/)。
 
 ---
 

@@ -9,7 +9,7 @@ tldr: "Docker 包括一个网络系统，用于管理容器、 Docker 主机和�
 keywords: ["Docker", "网络模式"]
 ---
 
-Docker 包括一个网络系统，用于管理容器、 Docker 主机和外部世界之间的通信。支持几种不同的网络类型，支持不同的使用场景。
+Docker 网络系统负责管理容器、Docker 主机和外部世界之间的通信，支持几种不同的网络类型与使用场景。
 
 ## Docker网络类型
 
@@ -105,7 +105,7 @@ Docker还支持[第三方网络插件]([Plugins and Services | Docker Docs](http
 
 ## Docker网络怎么工作的？
 
-Docker使用主机的网络栈来实现容器的网络系统。
+Docker使用主机的网络栈来实现容器的网络系统，逐条 iptables 规则的拆解见 [容器不同网络模式下 iptables 配置](/blog/docker-networking-iptables/)。
 
 它通过配置[iptables]([Packet filtering and firewalls | Docker Docs](https://docs.docker.com/network/iptables))规则将流量路由到容器来工作。
 
@@ -459,3 +459,5 @@ Docker的网络为容器与其他容器、宿主机之间的通信提供了灵�
 - [参考链接](https://medium.com/@prajwal.chin/understanding-docker-dns-2ed4b070a0)
 
 - [docker网络模式 · Docker -- 从入门到实战](http://docker.baoshu.red/network/mode.html)
+
+- [Wireshark 深度解析：macOS 网络抓包与分析实战指南](/blog/wireshark-macos-deep-dive/)

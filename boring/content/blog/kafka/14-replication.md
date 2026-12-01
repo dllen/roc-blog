@@ -1,7 +1,7 @@
 ---
 title: "Kafka 源码阅读：14. 副本同步机制"
 date: 2026-01-15T10:00:00+08:00
-description: "Kafka 副本同步机制源码解析：ReplicaFetcherThread、Leader/Follower LEO 与 HW 更新、ISR 维护与数据一致性。"
+description: "Kafka 副本同步机制源码解析：ReplicaFetcherThread 如何拉取、Leader 与 Follower 的 LEO 和 HW 如何更新、ISR 如何维护，以及截断（Truncation）的两种触发场景。"
 taxonomies:
   tags: [Kafka, Source Code, Replication, HW]
 weight: 14
@@ -14,7 +14,7 @@ Kafka 源码阅读：14. 副本同步机制：本文为源码阅读系列的一�
 
 ## 实战建议
 
-读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
+读源码时建议配合 [Kafka 官方文档](https://kafka.apache.org/documentation/) + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
 
 Kafka 的多副本同步是基于 Leader-Follower 模型的。
 
@@ -42,3 +42,5 @@ High Watermark 的更新是保证数据一致性的关键。
 
 ---
 **Next**: [Kafka 源码阅读：15. 事务 (Transaction)](../15-transaction/)
+
+**相关阅读：** [Kafka 源码阅读：13. Fetcher](/blog/kafka/13-fetcher/)、[Kafka 源码阅读：10. KRaft 共识协议](/blog/kafka/10-kraft-consensus/)。

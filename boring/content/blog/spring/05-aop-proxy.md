@@ -21,7 +21,7 @@ Rod Johnson 在《J2EE without EJB》中提出，业务逻辑应该纯粹，不�
 ## 1. 代理工厂 (`ProxyFactory`)
 
 Spring AOP 的核心是代理。Spring 不会修改字节码（除非使用 AspectJ LTW），而是通过运行期生成代理对象来拦截方法调用。
-`ProxyFactory` 是生成代理的工厂，它会根据情况选择具体的实现。
+`ProxyFactory` 是生成代理的工厂，由 [Bean 生命周期](/blog/spring/03-bean-lifecycle/) 里的后置处理器调用，并根据情况选择具体的实现。
 
 ## 2. JDK 动态代理 vs CGLIB
 
@@ -50,7 +50,7 @@ public interface AopProxy {
     Object getProxy(ClassLoader classLoader);
 }
 ```
-两个实现类：`JdkDynamicAopProxy` 和 `CglibAopProxy`。
+两个实现类：`JdkDynamicAopProxy` 和 `CglibAopProxy`。官方的 [AOP 参考文档](https://docs.spring.io/spring-framework/reference/core/aop.html) 对两者的选择有更细的说明。
 
 ---
 **Next**: [Spring 源码阅读：06. Pointcut 与 Advisor](../06-pointcut-advisor/)

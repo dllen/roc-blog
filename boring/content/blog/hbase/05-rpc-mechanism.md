@@ -1,7 +1,7 @@
 ---
 title: "HBase 源码阅读：05. RPC 通信机制"
 date: 2026-01-12T10:00:00+08:00
-description: "HBase RPC 机制源码解析：Protobuf 接口定义、Connection 复用、CallQueue 优先级队列、错误重试与超时控制。"
+description: "HBase RPC 机制源码解析：Protobuf 定义的请求与响应、Netty 传输层、Scheduler 里几条优先级队列的分发，以及超时与重试在客户端侧落在哪里。"
 taxonomies:
   tags: [HBase, Source Code, RPC, Netty, Protobuf]
 weight: 5
@@ -14,7 +14,7 @@ HBase 源码阅读：05. RPC 通信机制：本文为源码阅读系列的一部
 
 ## 实战建议
 
-读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
+读源码时建议配合[HBase 官方参考手册](https://hbase.apache.org/book.html) + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
 
 HBase 的高性能离不开其定制的 RPC 框架。HBase 2.x 全面拥抱 Netty，实现了异步非阻塞的 IO 模型。
 
@@ -36,7 +36,7 @@ HBase 的高性能离不开其定制的 RPC 框架。HBase 2.x 全面拥抱 Nett
 Scheduler 内部维护了多个队列，将请求分发给不同的 Handler 线程池：
 *   **Priority Queue**: 高优先级请求（如 Meta 表操作）。
 *   **General Queue**: 普通读写请求。
-*   **Replication Queue**: 复制请求。
+*   **Replication Queue**: 复制请求（见 [复制机制](/blog/hbase/17-replication/)）。
 
 ### 2.3 RpcHandler
 工作线程，从队列中取出 Call，执行真正的业务逻辑（调用 `RSRpcServices` 的方法），然后将结果写回 Netty Channel。

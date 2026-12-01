@@ -1,7 +1,7 @@
 ---
 title: "Flink 源码阅读：19. Flink SQL 编译流程"
 date: 2026-01-13T05:00:00+08:00
-description: "从 SQL 语句到 Physical Plan。Calcite 在 Flink SQL 中的应用。"
+description: "从 SQL 语句到 Physical Plan：Flink 源码里 Calcite 的 Parser、Validator 与 Optimizer 各做了什么，为什么 Column not found 只在 Validator 阶段抛出，慢查询又该看哪一棵 RelNode 树。"
 taxonomies:
   tags: [Flink, Source Code, SQL, Calcite, Planner]
 weight: 19
@@ -9,7 +9,7 @@ tldr: "从 SQL 语句到 Physical Plan。Calcite 在 Flink SQL 中的应用。"
 keywords: ["Flink", "源码阅读", "19.", "SQL", "编译流程", "Source Code", "Calcite", "Planner"]
 ---
 
-Flink SQL 引擎基于 Apache Calcite。
+Flink 源码中，SQL 引擎基于 Apache Calcite。
 
 
 
@@ -39,6 +39,10 @@ Flink SQL 基于 Apache Calcite：Parser（SQL → SqlNode）→ Validator（结
 *   **Cost-based Optimization (CBO)**: Join Reorder。
 最终生成 Flink 的物理执行计划 (`FlinkPhysicalRel`)。
 
+规则与代价模型本身是 Calcite 的，细节见官方文档 [Apache Calcite](https://calcite.apache.org/docs/)。
+
 ## 4. Translation (翻译)
 最后，将 Physical Plan 翻译为 `Transformation` 树（DataStream API 的底层对象）。
 这样，SQL 任务就变成了普通的 DataStream 任务。
+
+本章属于 [Flink 源码阅读](/blog/flink/) 的 Table 部分，物理计划之后如何落成代码，见 [20. Table Runtime](/blog/flink/20-table-runtime/)。

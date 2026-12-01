@@ -192,3 +192,5 @@ Addy Osmani 的结尾句值得作为原则记住：
 - [cobusgreyling — Loop Engineering / Goal Engineering](https://cobusgreyling.substack.com/p/loop-engineering)
 - [cobusgreyling/loop-engineering（GitHub）](https://github.com/cobusgreyling/loop-engineering)
 - [groundcover — AI Agent Observability](https://www.groundcover.com/learn/observability/ai-agent-observability)
+
+**延伸阅读**：[AgentOps 实战：让 Agent 从能跑变成能管](/blog/agentops-production-observability/)、[按成功任务算 Token 成本](/blog/agent-token-cost-per-task/)

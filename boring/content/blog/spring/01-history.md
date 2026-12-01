@@ -1,7 +1,7 @@
 ---
 title: "Spring 源码阅读：01. 历史的回响：从 interface21 到 Spring"
 date: 2026-01-14T10:00:00+08:00
-description: "Spring 框架发展史与生态：从 2003 年 IoC 容器到 Spring Boot / Cloud / Native，模块演进与设计哲学。"
+description: "Spring 发展史：从 Rod Johnson 在 2003 年对 EJB 的批评与那份随书示例框架讲起，到 Core Container / AOP / Data Access 的模块划分，以及 Spring Boot 时代的演进。"
 taxonomies:
   tags: [Spring, Source Code, History, Rod Johnson]
 weight: 1
@@ -37,7 +37,7 @@ Rod 提出的解决方案是：**POJO (Plain Old Java Object)**。业务逻辑�
 
 ## 3. 现代 Spring 架构
 
-虽然经过了 20 年的演进，Spring 的核心模块结构依然清晰可见：
+虽然经过了 20 年的演进，Spring 的核心模块结构依然清晰可见（模块清单见 [Spring Framework 项目页](https://spring.io/projects/spring-framework)）：
 
 ### 3.1 Core Container
 *   `spring-core`: 基础工具类。
@@ -46,7 +46,7 @@ Rod 提出的解决方案是：**POJO (Plain Old Java Object)**。业务逻辑�
 *   `spring-expression`: SpEL 表达式语言。
 
 ### 3.2 AOP
-*   `spring-aop`: 基于代理的 AOP 实现。
+*   `spring-aop`: [基于代理的 AOP](/blog/spring/05-aop-proxy/) 实现。
 *   `spring-aspects`: 集成 AspectJ。
 
 ### 3.3 Data Access

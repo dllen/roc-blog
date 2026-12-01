@@ -8,7 +8,6 @@ taxonomies:
 tldr: "内核机制 · NUMA · cgroup · 云原生数据库调优 · 实战排障。深入解析 Linux PageCache 核心原理、驱逐算法、eBPF 监控及数据库内核级调优实战。"
 keywords: ["Linux", "内存与", "PageCache", "深度技术手册", "linux", "memory", "pagecache", "performance"]
 ---
-
 ## 目录
 
 1.  Linux 内存模型概述
@@ -168,7 +167,7 @@ Generation N (Youngest)
 
 ## 5. 🛡️ cgroup 对 PageCache 的隔离与限制机制
 
-在 cgroup v2 中，PageCache 的管理更加精细。
+在 cgroup v2 中，PageCache 的管理更加精细。cgroup 的资源隔离本身见 [CGroups 与 Namespaces](/blog/cgroups-and-namespaces/)。
 
 > **关键点：PageCache 计入 memory.current**
 
@@ -199,7 +198,7 @@ mem_cgroup
 
 ## 6. 🌐 NUMA 下 PageCache 分布机制
 
-在 NUMA（Non-Uniform Memory Access）架构下：
+在 NUMA（Non-Uniform Memory Access）架构下（机制本身见 [NUMA 架构](/blog/non-uniform-memory-access-numa/)）：
 
 *   **本地分配**：默认情况下，PageCache 分配在当前发起 I/O 的 CPU 所在的 NUMA node 上。
 *   **独立 LRU**：每个 NUMA node 都有自己独立的 LRU 链表和回收机制。

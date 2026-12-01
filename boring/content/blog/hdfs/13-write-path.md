@@ -1,7 +1,7 @@
 ---
 title: "HDFS 源码阅读：13. 文件写入流程 (Write Path)"
 date: 2026-01-24T10:00:00+08:00
-description: "HDFS 最复杂的流程之一。解析 DFSOutputStream, DataStreamer, Packet 队列与 Pipeline 恢复机制。"
+description: "HDFS 写流程全链路：create 之后的 DFSOutputStream、dataQueue 与 ackQueue 双队列、DataStreamer 线程，Packet 在 Pipeline 上的流转，以及节点故障时的 GenerationStamp 恢复。"
 taxonomies:
   tags: [Hadoop, HDFS, Client, Write]
 weight: 13
@@ -9,7 +9,7 @@ tldr: "HDFS 最复杂的流程之一。解析 DFSOutputStream, DataStreamer, Pac
 keywords: ["HDFS", "源码阅读", "13.", "文件写入流程", "Write", "Path", "Hadoop", "Client"]
 ---
 
-`FileSystem.create()` 返回的是 `FSDataOutputStream`，其底层包装了 `DFSOutputStream`。
+HDFS 源码阅读里，`FileSystem.create()` 返回的是 `FSDataOutputStream`，其底层包装了 `DFSOutputStream`。
 
 ## 1. 宏观流程
 
@@ -71,4 +71,4 @@ public void run() {
 
 ## 5. 总结
 
-HDFS 的写入流程设计极其健壮，能够容忍网络抖动和节点故障，保证数据不丢。
+HDFS 的写入流程设计极其健壮，能够容忍网络抖动和节点故障，保证数据不丢。Pipeline 上 Packet 的传输与校验细节见 [11. 数据传输协议](/blog/hdfs/11-datatransferprotocol/)，数据落盘之后的读取侧见 [14. 文件读取流程](/blog/hdfs/14-read-path/)；整体设计可对照官方的 [HDFS Architecture](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html)。

@@ -10,7 +10,7 @@ tldr: "Agent 评估是 Agent 落地最难的问题之一：怎么知道一个 Ag
 keywords: ["Agent", "的评估", "90%", "1996", "年的日志分析", "AI", "LLM", "Linux"]
 ---
 
-前两篇聊了 Agent 的"基础设施"和"工具调用"，第三篇聊了"记忆"。有读者继续追问：Agent 的评估呢？怎么知道一个 Agent 好不好、怎么量化它的进步？
+前两篇聊了 Agent 的"[基础设施](/blog/linux-is-the-agent/01-infrastructure/)"和"[工具调用](/blog/linux-is-the-agent/02-tool-calling/)"，第三篇聊了"[记忆](/blog/linux-is-the-agent/03-memory/)"。有读者继续追问：Agent 的评估呢？怎么知道一个 Agent 好不好、怎么量化它的进步？
 
 这是 Agent 落地最难的问题之一。Agent 的输出是自然语言，Agent 的行为是动态的，Agent 的目标是模糊的——不像传统软件，输入输出都能精确断言。
 
@@ -20,7 +20,7 @@ keywords: ["Agent", "的评估", "90%", "1996", "年的日志分析", "AI", "LLM
 - 怎么发现"最近这次变更有没有引入问题"？
 - 怎么建立"性能基线"并监控偏差？
 
-SRE（Site Reliability Engineering）花了几十年回答这些问题。Agent 评估需要的，正是同一套方法论。
+SRE（[Site Reliability Engineering](https://sre.google/sre-book/table-of-contents/)）花了几十年回答这些问题。Agent 评估需要的，正是同一套方法论。
 
 ---
 

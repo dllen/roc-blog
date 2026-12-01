@@ -1,7 +1,7 @@
 ---
 title: "ZooKeeper 源码阅读：11. ZAB 协议：发现与同步"
 date: 2026-01-13T10:00:00+08:00
-description: "ZooKeeper ZAB Discovery 与 Sync 阶段源码解析：epoch 提议、TRX 差异比对、内存状态同步至 Follower。"
+description: "ZooKeeper ZAB 的 Discovery 与 Sync 两阶段源码解析：epoch 提议怎么来、Leader 如何用 lastZxid 比对差异，以及 DIFF / TRUNC / SNAP 三种同步策略各自的触发条件。"
 taxonomies:
   tags: [ZooKeeper, Source Code, ZAB, Synchronization]
 weight: 11
@@ -19,7 +19,7 @@ ZooKeeper 源码阅读：11. ZAB 协议：发现与同步：本文为源码阅�
 选举结束后，Follower 需要连接 Leader 并同步数据，以保证一致性。
 
 ## 1. 发现 (Discovery)
-Follower 连接 Leader，发送自己最新的 `lastZxid`。
+Follower 连接 Leader，发送自己最新的 `lastZxid`。ZAB 两个阶段的完整描述见官方 [ZooKeeper Internals](https://zookeeper.apache.org/doc/r3.9.3/zookeeperInternals.html)。
 Leader 根据 Follower 的 `lastZxid` 计算同步策略。
 
 ## 2. 同步策略 (Synchronization)
@@ -36,7 +36,7 @@ Follower 的 zxid 比 Leader 还大（可能是旧 Leader 未提交的数据）�
 
 ### 2.3 SNAP (全量同步)
 Follower 落后太多，缓存中找不到。
-*   Leader 发送 `SNAP` 指令，直接传输整个 Snapshot 文件。这是最耗时的。
+*   Leader 发送 `SNAP` 指令，直接传输整个 [Snapshot 文件](/blog/zookeeper/05-persistence/)。这是最耗时的。
 
 ## 3. 完成同步
 同步完成后，Leader 发送 `NEWLEADER`，Follower 回复 `ACK`。

@@ -106,4 +106,4 @@ original_url = "https://github.com/roc-blog/buffett-chinese/blob/main/2008巴菲
 作者：RanRan
 [链接](https://xueqiu.com/1173786903/96071052?page=2)
 
-**相关阅读：** [段永平论快乐人生](/blog/speech/extra_段永平论快乐人生/)、[给迷惘一代的哲学药方：当尼采、佛陀与老子在十字路口相遇](/blog/guidance-for-the-lost-soul-five-philosophies/)。
+**相关阅读：** [段永平论快乐人生](/blog/speech/extra-duan-yong-ping-lun-kuai-le-ren-sheng/)、[给迷惘一代的哲学药方：当尼采、佛陀与老子在十字路口相遇](/blog/guidance-for-the-lost-soul-five-philosophies/)。

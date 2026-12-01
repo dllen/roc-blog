@@ -1,7 +1,7 @@
 ---
 title: "Redis 源码阅读：10. List, Hash, Set, ZSet 的编码演进"
 date: 2026-01-10T19:00:00+08:00
-description: "Redis 集合类型的底层编码是如何动态切换的？一文看懂 List, Hash, Set, ZSet 的编码策略。"
+description: "List、Hash、Set、ZSet 各自的两种编码与切换阈值：quicklist、listpack 对 hashtable、intset 对 skiplist，以及 Redis 为什么要在省内存和查得快之间来回换编码。"
 taxonomies:
   tags: [Redis, Source Code, List, Hash, Set, ZSet, Encoding]
 weight: 10
@@ -54,4 +54,4 @@ Redis 的集合类型（List, Hash, Set, ZSet）都有两种编码：一种用�
 
 ## 5. 总结
 
-Redis 的这种动态编码策略，体现了它对**内存效率**的极致追求。在阅读源码时，你会发现大量的代码都在处理这些编码转换（`convertAndCreate` 等函数）。
+Redis 的这种动态编码策略，体现了它对**内存效率**的极致追求。在阅读源码时，你会发现大量的代码都在处理这些编码转换（`convertAndCreate` 等函数）。具体实现见 [04. ZipList & ListPack](/blog/redis/04-ziplist-listpack/)、[05. IntSet](/blog/redis/05-intset/) 与 [06. SkipList](/blog/redis/06-skiplist/)，而按阈值触发切换的那层逻辑在 [08. RedisObject](/blog/redis/08-redisobject/)；各类编码的阈值对照可以看官方的 [Redis data types](https://redis.io/docs/latest/develop/data-types/)。

@@ -10,12 +10,12 @@ tldr: "SICP 2.3 深入解析：从 Python 的列表推导式，到手写递归�
 keywords: ["06.", "序列与树", "数据的递归结构", "Python", "SICP", "链表", "树", "递归"]
 ---
 
-# 第六章：序列与树——数据的递归结构
+# 06. 序列与树——数据的递归结构
 
 > "Bad programmers worry about the code. Good programmers worry about data structures and their relationships."  
 > — Linus Torvalds
 
-在上一章，我们学会了如何定义抽象数据类型（如`rational`）。今天，我们将探索计算机科学中最基础也最重要的两种数据结构：**序列 (Sequences)** 和 **树 (Trees)**。
+在上一章，我们学会了如何定义[抽象数据类型](/blog/sicp-with-python/05-data-abstraction/)（如`rational`）。今天，我们将探索计算机科学中最基础也最重要的两种数据结构：**序列 (Sequences)** 和 **树 (Trees)**——对应原书 [2.3 节](https://sarabander.github.io/sicp/html/2_002e3.xhtml) 的内容。
 
 有趣的是，我们依然不依赖 Python 的类（class），而是仅用函数和简单的列表来实现它们。这能让我们看清数据结构的**递归本质**。
 
@@ -161,5 +161,5 @@ def print_tree(t, indent=0):
 *   **处理模式**：处理递归数据结构的最佳方式就是编写递归函数。
 *   **声明式思维**：列表推导式让我们关注数据的变换，而不是循环的细节。
 
-在下一章，我们将进入 **2.4 可变数据 (Mutable Data)**。
+在下一章，我们将进入 **2.4 可变数据 (Mutable Data)**（[第七章：可变数据](/blog/sicp-with-python/07-mutable-data/)）。
 到目前为止，我们的函数都是**纯函数**，数据都是**不可变**的。一旦引入**状态 (State)** 和**变化 (Mutation)**，编程的世界将变得更加强大，但也更加危险（因为时间成为了一个复杂的维度）。

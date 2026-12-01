@@ -10,7 +10,7 @@ tldr: "多 Agent 协作、任务依赖图、工作流引擎——这些听起来
 keywords: ["Agent", "的编排", "90%", "1976", "年的", "Makefile", "AI", "LLM"]
 ---
 
-前四篇聊了 Agent 的基础设施、工具调用、记忆和评估。有读者继续问：多 Agent 协作呢？
+前四篇聊了 Agent 的[基础设施](/blog/linux-is-the-agent/01-infrastructure/)、[工具调用](/blog/linux-is-the-agent/02-tool-calling/)、记忆和评估。有读者继续问：多 Agent 协作、Agent 的编排，到底新在哪？
 
 这是目前最热门的方向之一——Multi-Agent System、Agent Workflow、Orchestration。框架们画着复杂的架构图，节点连着节点，Agent 调用 Agent，看起来像是全新的问题。
 
@@ -430,3 +430,7 @@ Multi-Agent 工作流的答案：完全一样的。
 理解了 Makefile，就理解了 Agent 编排器的核心逻辑。剩下的只是把"编译 C 代码"翻译成"调度 Agent 任务"——表层语言变了，底层的计算模型没有变。
 
 Makefile 已经 47 岁了，但它仍然是软件工程里最优雅的工作流定义语言之一。Multi-Agent 编排器们，与其花时间发明新概念，不如好好读一读 Make 的源码——里面藏着你需要的答案。
+
+---
+
+**相关阅读**：Make 的规则语义在 POSIX 里有一条完整的 [make 规范](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/make.html)；同一系列的下一篇是 [Agent 的安全边界](/blog/linux-is-the-agent/06-security/)，把这套编排思路落到长程任务上的实践见 [LoopX 技术深度解析](/blog/loopx-technical-deep-dive/)。

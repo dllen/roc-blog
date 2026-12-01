@@ -92,3 +92,7 @@ Finally, we measured total GC time (milliseconds) for ParNew collection and CMS 
 ## Summary
 
 In the new design, we use Hierarchical Timing Wheels for the timeout timer and DelayQueue of timer buckets to advance the clock on demand. Completed requests are removed from the timer queue immediately with O(1) cost. The buckets remain in the delay queue, however, the number of buckets is bounded. And, in a healthy system, most of the requests are satisfied before timeout, and many of the buckets become empty before pulled out of the delay queue. Thus, the timer should rarely have the buckets of the lower interval. The advantage of this design is that the number of requests in the timer queue is the number of pending requests exactly at any time. This allows us to estimate the number of requests need to be purged. We can avoid unnecessary purge operation of the watcher lists. As the result we achieve a higher scalability in terms of request rate with much better CPU usage.
+
+---
+
+**Related reading**: [Kafka Purgatory 与分层时间轮（中文译文）](/blog/translate/apache-kafka-purgatory-hierarchical-timing-wheels-cn/) · [Kafka 源码阅读：08. Purgatory](/blog/kafka/08-purgatory/) · [分层时间轮源码分析](/blog/hierarchical-timing-wheels-analysis/)

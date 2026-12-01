@@ -1,7 +1,8 @@
 +++
 title = "能力圈与专注：为什么我不买科技股？"
 date = 2024-01-24
-description = "在1985年的采访中，巴菲特坦言自己错过了科技革命。但他并不遗憾，因为他坚守着自己的“能力圈”。这或许是投资者最难学会的一课。"
+description = "1985 年那次电视采访里，巴菲特坦言自己错过了科技革命，并不遗憾——他守着自己的“能力圈”。这篇记录把能力圈、边界与专注三件事讲清楚，也解释了投资者最难学会的一课。"
+tldr = "能力圈的关键不是它有多大，而是你知道边界在哪：圈内重拳出击，圈外按兵不动；承认不懂，比假装全懂需要更大的智慧和勇气。"
 weight = 2
 [extra]
 original_url = "https://github.com/roc-blog/buffett-chinese/blob/main/1985巴菲特电视采访.md"
@@ -65,3 +66,5 @@ keywords = ["能力圈与专注", "为什么我不买科技股？"]
 
 ---
 * 本文基于 [1985年巴菲特电视采访](https://github.com/roc-blog/buffett-chinese/blob/main/1985巴菲特电视采访.md) 与 [1991年巴菲特对圣母大学演讲](https://github.com/roc-blog/buffett-chinese/blob/main/1991巴菲特对圣母大学对MBA学生的演讲.md) 整理。*
+
+**相关阅读**：[从 CSS 盒模型理解能力圈](/blog/box/) · [品行与选择：巴菲特的“买人”游戏](/blog/speech/01-character-and-choices/)。

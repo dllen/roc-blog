@@ -1,7 +1,7 @@
 ---
 title: "ZooKeeper 源码阅读：08. Watcher 监听机制"
 date: 2026-01-13T10:00:00+08:00
-description: "ZooKeeper Watcher 机制源码解析：一次性触发、WatcherManager 维护、客户端 WatcherSet 路径匹配与回调派发。"
+description: "ZooKeeper Watcher 机制源码解析：一次性触发的代价、服务端 WatchManager 里正反两张表的用途，以及客户端 ZKWatchManager 如何按路径匹配并派发回调。"
 taxonomies:
   tags: [ZooKeeper, Source Code, Watcher]
 weight: 8
@@ -14,7 +14,7 @@ ZooKeeper 源码阅读：08. Watcher 监听机制：本文为源码阅读系列�
 
 ## 实战建议
 
-读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
+读源码时建议配合[ZooKeeper 官方编程指南](https://zookeeper.apache.org/doc/r3.9.3/zookeeperProgrammers.html) + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
 
 Watcher 是 ZK 的核心特性，用于实现发布-订阅模式。
 
@@ -29,6 +29,8 @@ Client 在调用 `getData("/path", true)` 时，将 Watcher 注册到本地的 `
 Server 收到请求后，将 ServerCnxn (代表该客户端连接) 保存到 `DataTree` 的 `WatchManager` 中。
 *   `watchTable`: Path -> Set<Watcher> (触发时用)
 *   `watch2Paths`: Watcher -> Set<Path> (连接断开清理时用)
+
+连接断开时的清理与会话过期绑在一起，见 [Session 管理](/blog/zookeeper/07-session/)。
 
 ## 3. 触发与通知
 1.  **触发**: 当节点数据变更（如 `setData`），`DataTree` 查找 `watchTable`，取出所有 Watcher。

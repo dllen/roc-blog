@@ -9,7 +9,7 @@ tldr: "Region Split 是 HBase 实现水平扩展（Scale out）的基础。"
 keywords: ["HBase", "源码阅读", "15.", "Region", "切分", "Split", "Source Code"]
 ---
 
-Region Split 是 HBase 实现水平扩展（Scale-out）的基础。当一个 Region 过大时，它会自动分裂成两个。
+HBase 源码阅读里，Region Split 是实现水平扩展（Scale-out）的基础。当一个 Region 过大时，它会自动分裂成两个。
 
 ## 1. 触发时机 (`SplitPolicy`)
 
@@ -30,12 +30,14 @@ HBase 提供了多种 Split 策略，默认是 `IncreasingToUpperBoundRegionSpli
     *   **Close Parent**: 关闭父 Region，停止写入。
     *   **Create Daughters**: 在 HDFS 上创建两个子 Region 目录。
     *   **Reference File**: 此时并不真正移动数据，而是创建引用文件（Reference File）指向父 Region 的 HFile。
-    *   **Update Meta**: 在 Meta 表中标记父 Region Offline，插入两个子 Region。
+    *   **Update Meta**: 在 [Meta 表](/blog/hbase/07-meta-table/)中标记父 Region Offline，插入两个子 Region。
     *   **Open Daughters**: 开启两个子 Region 服务。
 3.  **Rollback**: 如果中间失败，回滚操作。
 
 ## 3. Reference File 清理
-Split 完成后，父 Region 的数据仍然物理存在。只有当子 Region 发生 Compaction 时，才会将引用文件重写为独立的 HFile。当父 Region 的所有 HFile 都被子 Region 重写后，父 Region 才会被 Master 的 GC 线程清理。
+Split 完成后，父 Region 的数据仍然物理存在。只有当子 Region 发生 [Compaction](/blog/hbase/12-compaction/) 时，才会将引用文件重写为独立的 HFile。当父 Region 的所有 HFile 都被子 Region 重写后，父 Region 才会被 Master 的 GC 线程清理。
 
 ---
 **Next**: [HBase 源码阅读：16. 负载均衡 (Assignment & Balancer)](../16-region-assignment/)
+
+切分策略与 Compaction 的官方口径见 [Apache HBase Book](https://hbase.apache.org/book.html)，本文对应 Regions 与 Compaction 两节。

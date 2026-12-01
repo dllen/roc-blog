@@ -7,14 +7,13 @@ taxonomies:
 categories: ["SICP-Python"]
 description: "SICP 4.7 核心内容：深入理解 MapReduce 编程模型。从 Unix 管道的单机模拟到 Hadoop 集群的分布式执行，掌握大规模数据处理的核心思想。"
 tldr: "SICP 4.7 核心内容：深入理解 MapReduce 编程模型。从 Unix 管道的单机模拟到 Hadoop 集群的分布式执行，掌握大规模数据处理的核心思想。"
-keywords: ["20.", "MapReduce", "大数据处理的瑞士军刀", "Big Data", "Distributed Systems", "Hadoop", "Unix Pipes", "SICP"]
+keywords: ["MapReduce", "大数据处理的瑞士军刀", "Big Data", "Distributed Systems", "Hadoop", "Unix Pipes", "SICP"]
 ---
-
 # 第二十章：MapReduce——大数据处理的瑞士军刀
 
 > "MapReduce enforces a separation of concerns between two parts of a distributed data processing application: the map and reduce functions, and the communication and coordination between machines."
 
-在上一章我们了解了分布式系统的基本架构。当数据量大到单台机器无法存储或处理时，我们需要一种能够**自动分发任务**并**汇总结果**的框架。这就是 **MapReduce**。
+在[上一章](/blog/sicp-with-python/19-distributed-computing/)我们了解了分布式系统的基本架构。当数据量大到单台机器无法存储或处理时，我们需要一种能够**自动分发任务**并**汇总结果**的框架——这就是 **20. MapReduce**。
 
 ## 4.7.1 MapReduce 编程模型
 
@@ -109,7 +108,7 @@ Hadoop 的 Streaming 接口允许我们直接使用上面的 `mapper.py` 和 `re
 
 MapReduce 展示了如何通过**抽象**来驾驭复杂性。通过限制编程模型（必须是纯函数，必须是 Key-Value 对），我们获得了极大的可扩展性和容错能力。
 
-下一章，我们将探讨**并行计算 (Parallel Computing)**，解决多线程环境下的状态共享与同步问题。
+[下一章](/blog/sicp-with-python/21-parallel-computing/)，我们将探讨**并行计算 (Parallel Computing)**，解决多线程环境下的状态共享与同步问题。
 
 ---
 *参考链接：*

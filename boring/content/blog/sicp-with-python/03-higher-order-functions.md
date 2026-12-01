@@ -7,17 +7,16 @@ taxonomies:
 categories: ["SICP-Python"]
 description: "从 SICP 1.6 出发，探讨高阶函数如何体现 UNIX 的'组合'哲学，以及它与策略模式、工厂模式等现代软件设计模式的深刻联系。学会像设计语言一样设计程序。"
 tldr: "从 SICP 1.6 出发，探讨高阶函数如何体现 UNIX 的'组合'哲学，以及它与策略模式、工厂模式等现代软件设计模式的深刻联系。学会像设计语言一样设计程序。"
-keywords: ["03.", "高阶函数", "抽象的艺术与软件设计哲学", "Python", "SICP", "设计模式", "UNIX哲学", "Currying"]
+keywords: ["高阶函数", "抽象的艺术与软件设计哲学", "Python", "SICP", "设计模式", "UNIX哲学", "Currying"]
 ---
-
 # 第三章：高阶函数——抽象的艺术与软件设计哲学
 
 > "Make each program do one thing well. To do a new job, build afresh rather than complicate old programs by adding new 'features'."  
 > — Doug McIlroy (UNIX Philosophy)
 
-在前面的章节中，我们学习了如何通过函数抽象具体的**值**和**操作**。现在，我们将进入更抽象的领域：**高阶函数 (Higher-Order Functions)**。
+在[前面的章节](/blog/sicp-with-python/01-building-abstractions-with-functions/)中，我们学习了如何通过函数抽象具体的**值**和**操作**。现在，我们将进入更抽象的领域：**高阶函数 (Higher-Order Functions)**。
 
-这不仅仅是一个语法特性，它是**软件复用**和**系统解耦**的基石。在这一章，我们将不仅仅学习“怎么写”，更要结合 **UNIX 哲学** 和 **设计模式** 来探讨“为什么这么写”。
+这不仅仅是一个语法特性，它是**软件复用**和**系统解耦**的基石。在这一章（03. 高阶函数），我们不仅要学习“怎么写”，更要结合 **UNIX 哲学** 和 **设计模式** 来探讨“为什么这么写”。
 
 ## 1.6 高阶函数 (Higher-Order Functions)
 
@@ -151,4 +150,6 @@ def triple(x):
 *   **抽象层级**：从“抽象数字”到“抽象过程”，再到“抽象过程的生成器”，我们的编程能力随着抽象层级的提升而指数级增长。
 *   **设计哲学**：高阶函数完美体现了“开闭原则” (Open/Closed Principle) —— 对扩展开放（传入新函数），对修改关闭（通用逻辑不用变）。
 
-在下一章，我们将探索 **递归 (Recursion)**。如果说高阶函数是横向的组合，那么递归就是纵向的深入，它是分治算法和很多复杂数据结构的基础。
+在[下一章](/blog/sicp-with-python/04-recursion/)，我们将探索 **递归 (Recursion)**。如果说高阶函数是横向的组合，那么递归就是纵向的深入，它是分治算法和很多复杂数据结构的基础。
+
+本章内容对应 [Composing Programs](https://www.composingprograms.com/) 的高阶函数一节，原文的交互式示例可以直接在网页里跑。

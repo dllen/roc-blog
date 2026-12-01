@@ -1,7 +1,7 @@
 ---
 title: "HDFS 源码阅读：11. 数据传输协议 (DataTransferProtocol)"
 date: 2026-01-22T10:00:00+08:00
-description: "解析 HDFS 的数据高速公路：基于 TCP/Netty 的 DataTransferProtocol，以及 DataXceiver 的工作原理。"
+description: "解析 HDFS 的数据高速公路：基于 TCP/Netty 的 DataTransferProtocol、DataXceiver 的线程模型、BlockReceiver 的写 Pipeline 与 BlockSender 的零拷贝读取。"
 taxonomies:
   tags: [Hadoop, HDFS, DataNode, Network]
 weight: 11
@@ -9,7 +9,7 @@ tldr: "解析 HDFS 的数据高速公路：基于 TCP/Netty 的 DataTransferProt
 keywords: ["HDFS", "源码阅读", "11.", "数据传输协议", "DataTransferProtocol", "Hadoop", "DataNode", "Network"]
 ---
 
-RPC 用于传输元数据，而真正海量的数据传输走的是 **Data Transfer Protocol**。这是一个基于 TCP 的流式协议。
+HDFS 源码阅读到数据面这一章：RPC 用于传输元数据，而真正海量的数据传输走的是 **Data Transfer Protocol**。这是一个基于 TCP 的流式协议。
 
 ## 1. 协议概览
 
@@ -61,7 +61,7 @@ public void run() {
     5.  DN2 收到 Ack 后，发送 Ack 给 DN1。
     6.  DN1 发送 Ack 给 Client。
 
-这种流水线机制使得延时是线性的，但吞吐量是并行的（受限于最慢的节点）。
+这种流水线机制使得延时是线性的，但吞吐量是并行的（受限于最慢的节点）。客户端侧的 Pipeline 建立与恢复在 [13. 文件写入流程](/blog/hdfs/13-write-path/) 里展开。
 
 ## 4. BlockSender (读取)
 
@@ -77,4 +77,4 @@ HDFS 支持 **Short Circuit Read**：Client 直接通过 UNIX Domain Socket 获�
 
 ## 6. 总结
 
-DataTransferProtocol 是 HDFS 吞吐量的关键。排查写入慢的问题要理解 Pipeline 和 Packet 机制。
+DataTransferProtocol 是 HDFS 吞吐量的关键。排查写入慢的问题要理解 Pipeline 和 Packet 机制。从客户端看，读这条路径对应 [14. 文件读取流程](/blog/hdfs/14-read-path/)；整体设计见 [HDFS 架构文档](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html)。

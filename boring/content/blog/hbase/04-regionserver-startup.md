@@ -26,7 +26,7 @@ HRegionServer (RS) 是真正干活的节点，负责数据的读写。
 
 ### 2.1 初始化 (`initializeMemStoreChunkCreator`, `setupWALAndReplication`)
 *   初始化 MemStore 的内存分配器（ChunkCreator，使用 Netty 的堆外内存池）。
-*   初始化 WAL 工厂（FSHLog 或 AsyncFSWAL）。
+*   初始化 [WAL 工厂](/blog/hbase/10-wal-mechanism/)（FSHLog 或 AsyncFSWAL）。
 *   初始化 Replication 服务。
 
 ### 2.2 启动 RPC 服务 (`createRpcServices`)
@@ -34,7 +34,7 @@ HRegionServer (RS) 是真正干活的节点，负责数据的读写。
 
 ### 2.3 向 Master 汇报 (`handleReportForDutyResponse`)
 1.  **ReportForDuty**: RS 启动后，向 Master 发送 RPC 请求，告知自己的存在。
-2.  **ZooKeeper 注册**: 在 `/hbase/rs` 目录下创建临时节点。
+2.  **[ZooKeeper 注册](/blog/hbase/06-zookeeper-coordination/)**: 在 `/hbase/rs` 目录下创建临时节点。
 3.  **等待上线**: 只有 Master 确认后，RS 才能正式对外服务。
 
 ### 2.4 启动后台线程
@@ -61,3 +61,5 @@ public class RSRpcServices implements HBaseRPCErrorHandler,
 
 ---
 **Next**: [HBase 源码阅读：05. RPC 通信机制](../05-rpc-mechanism/)
+
+启动流程里的配置项与报错码，以官方 [Apache HBase Book](https://hbase.apache.org/book.html) 的 RegionServer 一节为准。

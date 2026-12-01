@@ -1,7 +1,7 @@
 ---
 title: "HDFS 源码阅读：04. 元数据管理 (FSDirectory)"
 date: 2026-01-15T10:00:00+08:00
-description: "深入 FSDirectory 内部，解析 INode 内存结构与目录树的锁机制。"
+description: "FSDirectory 是 NameNode 的目录树本体：INode 的类层次与内存优化、全局锁和细粒度锁的分工，以及 Copy-on-Write 的 Diff List 如何把创建快照做成常数时间。"
 taxonomies:
   tags: [Hadoop, HDFS, NameNode, Metadata]
 weight: 4
@@ -9,7 +9,7 @@ tldr: "深入 FSDirectory 内部，解析 INode 内存结构与目录树的锁�
 keywords: ["HDFS", "源码阅读", "04.", "元数据管理", "FSDirectory", "Hadoop", "NameNode", "Metadata"]
 ---
 
-`FSDirectory` 是 NameNode 维护文件系统目录树的核心组件。它管理着所有的 `INode`。
+HDFS 源码阅读走到第四章，主角是 `FSDirectory`——NameNode 维护文件系统目录树的核心组件，它管理着所有的 `INode`。
 
 ## 1. INode 类层次结构
 
@@ -62,7 +62,7 @@ Hadoop 2.x/3.x 引入了**细粒度锁 (Fine-grained Locking)** 的尝试，但�
 
 ## 5. 快照 (Snapshot)
 
-HDFS 支持目录级别的快照。
+HDFS 支持目录级别的快照（[HDFS 架构文档](https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html)里有完整设计）。
 
 当对目录 `/data` 创建快照 `s1` 时，HDFS **不会复制**该目录下的所有 INode。而是采用 **Copy-on-Write (写时复制)** 机制。
 
@@ -71,3 +71,5 @@ HDFS 支持目录级别的快照。
 *   读取快照时，通过应用 Diff List 还原出当时的状态。
 
 这使得创建快照非常快（O(1)），且节省内存。
+
+**相关阅读**：[HDFS 源码阅读：05. 持久化机制 (FsImage & EditLog)](/blog/hdfs/05-fsimage-editlog/)、[HDFS 源码阅读：03. NameNode 启动流程](/blog/hdfs/03-namenode-startup/)——目录树在内存里长什么样，落地就在 EditLog 里。

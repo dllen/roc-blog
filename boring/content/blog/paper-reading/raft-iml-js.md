@@ -2,16 +2,13 @@
 title: "Raft 共识算法详解与 JavaScript 实现"
 date: 2024-12-15T12:13:32+05:30
 update_date: 2024-12-15T12:13:32+05:30
-description: "结合 Raft 论文和 JavaScript 实现，详细介绍 Raft 算法的核心概念和工作原理。"
+description: "结合 Raft 论文与一份 JavaScript 实现，逐段对照领导人选举、日志复制与安全性三个子问题，并给出五节点集群的实跑代码，以及这份实现离生产还差哪些环节。"
 taxonomies:
   tags: [raft,JavaScript]
 tldr: "结合 Raft 论文和 JavaScript 实现，详细介绍 Raft 算法的核心概念和工作原理。"
 keywords: ["Raft", "共识算法详解与", "JavaScript", "实现", "raft"]
 ---
-
-
-
-Raft 是一种为了易于理解而设计的共识算法，由 Diego Ongaro 和 John Ousterhout 在 2014 年提出。相比于 Paxos 算法，Raft 更加直观和易于实现，同时保持了相同的功能和性能。
+Raft 是一种为了易于理解而设计的共识算法，由 Diego Ongaro 和 John Ousterhout 在 2014 年提出。相比于 [Paxos](/blog/paper-reading/paxos-in-action/) 算法，Raft 更加直观和易于实现，同时保持了相同的功能和性能。本文把这个 Raft 共识算法拆成选举、日志复制与安全性三块，再用一份 JavaScript 实现逐段对照。
 
 ## 目录
 
@@ -417,4 +414,4 @@ Raft 算法的设计理念是"易于理解"，这使得它成为分布式系统�
 
 4. [Raft算法原理 - codedump的网络日志](https://www.codedump.info/post/20180921-raft/)
 
-
+**相关阅读**：[线性一致性与 Raft 读路径](/blog/linearizability-and-raft-read-paths/)

@@ -2,16 +2,15 @@
 title: "Linux iptables、ipset 与 tc 的综合应用实践"
 date: "2025-10-25T10:00:00+08:00"
 update_date: "2025-10-25T10:00:00+08:00"
-description: "以可操作的完整案例讲解防火墙过滤与带宽控制的组合方案，覆盖命令参数、验证与最佳实践。"
+description: "以可操作的完整案例讲解防火墙过滤与带宽控制的组合方案：ipset 管理名单、iptables 打标与准入、tc 按标记整形，附命令参数、验证方法、cgroup 集成与排查清单。"
 taxonomies:
   tags: ["Linux", "网络", "iptables", "ipset", "tc", "流量控制", "防火墙"]
 tldr: "以可操作的完整案例讲解防火墙过滤与带宽控制的组合方案，覆盖命令参数、验证与最佳实践。"
 keywords: ["Linux", "iptables、ipset", "tc", "的综合应用实践", "网络", "iptables", "ipset", "流量控制"]
 ---
-
 ## 引言
 
-在中小规模到企业生产环境中，常需要同时满足“连接访问控制”与“带宽/队列管理”。Linux 生态提供了三件利器：
+在中小规模到企业生产环境中，常需要同时满足“连接访问控制”与“带宽/队列管理”。Linux iptables、ipset 与 tc 是常被一起使用的三件利器：
 - iptables：基于 Netfilter 的防火墙规则管理，负责匹配并决定包的命运（ACCEPT/DROP/LOG 等）
 - ipset：高效维护 IP、网段等集合，供 iptables 高速匹配，适合批量名单/黑白名单场景
 - tc（Traffic Control）：基于 qdisc/class/filter 的流量控制，对包进行分类、整形与队列管理，实现带宽限制与延迟优化
@@ -41,6 +40,8 @@ keywords: ["Linux", "iptables、ipset", "tc", "的综合应用实践", "网络",
     - 为某 IP 集合限制总带宽，同时禁止其访问敏感端口
     - DDoS 下快速封禁集合并限速保护核心服务
     - 多租户/环境隔离：不同租户 IP 集合分配不同通道与速率
+
+三件工具各自的用法在 [iptables 入门](/blog/iptables-tour/) 和 [tc 命令速查](/blog/a-tc-commond-intro/) 里有更细的展开；容器场景下这些规则落在哪条链上，见 [Docker 网络与 iptables](/blog/docker-networking-iptables/)。
 
 ---
 

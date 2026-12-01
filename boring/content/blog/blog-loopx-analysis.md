@@ -1,7 +1,7 @@
 ---
 title: LoopX：给 AI Agent 装上「目标记忆」的控制平面
 date: 2025-08-06
-description: LoopX 是一个轻量级本地控制平面，为长时间运行的 AI Agent 工作流提供目标级状态管理。
+description: LoopX 是一个给 AI Agent 装「目标记忆」的本地控制平面：Goal、Todo、Gate、Evidence、Quota 都持久化成本地状态，让跨会话、跨 Agent 的长任务交接不靠口耳相传。
 tags:
   - AI Agent
   - 工作流
@@ -10,6 +10,8 @@ tags:
 tldr: "LoopX 是一个轻量级本地控制平面，为长时间运行的 AI Agent 工作流提供目标级状态管理。"
 keywords: ["LoopX", "AI", "Agent", "装上「目标记忆」的控制平面"]
 ---
+
+LoopX 把「目标」做成 Agent 之间可交接的共享状态：目标、待办、门控、证据、配额都落在本地文件里，跨会话续跑时不用再从聊天记录里拼上下文。
 
 > 当一个需求要横跨三天、三个会话、三个 Agent 才能完成时，Chat 记忆不够用了。
 >
@@ -214,6 +216,8 @@ loopx quota spend-slot --goal-id <id> --run-id <id>  # 成功后才追加 spend
 - **GitHub**: [huangruiteng/loopx](https://github.com/huangruiteng/loopx)
 - **文档**: [huangruiteng.github.io/loopx](https://huangruiteng.github.io/loopx/)
 - **用户手册**: [飞书](https://my.feishu.cn/wiki/CaL5wMk9ui17ngkWzeUcMlAYnZg)
+- **技术细节**: [LoopX 技术深度解析：为长程 AI Agent 构建可管理的本地控制面](/blog/loopx-technical-deep-dive/)
+- **延伸阅读**: [Agent 记忆选型：四个方案的真实分数、互斥口径与边界](/blog/agent-memory-systems-decision-guide/) 对比了向量库、文件系统等记忆方案的取舍
 
 ## 总结
 

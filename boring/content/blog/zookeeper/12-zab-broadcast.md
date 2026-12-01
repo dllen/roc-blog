@@ -1,7 +1,7 @@
 ---
 title: "ZooKeeper 源码阅读：12. ZAB 协议：原子广播"
 date: 2026-01-13T10:00:00+08:00
-description: "ZooKeeper ZAB Broadcast 阶段源码解析：Proposal 提议、ACK 收集、Commit 应用、顺序保证与崩溃恢复。"
+description: "ZooKeeper ZAB Broadcast 阶段源码解析：Proposal 提议、ACK 收集、Commit 与 Apply 的完整流程、全局顺序的保证，以及它在崩溃恢复中如何衔接。"
 taxonomies:
   tags: [ZooKeeper, Source Code, ZAB, Broadcast]
 weight: 12
@@ -32,8 +32,12 @@ ZAB 与 Paxos 的关键差异：ZAB 保证全局顺序，Paxos 只保证选主�
     *   执行本地 Commit（更新 DataTree）。
 5.  **Apply**: Follower 收到 `Commit`，更新内存 DataTree。
 
+广播阶段开始之前，Leader 选举与数据同步见 [ZAB 发现与同步](/blog/zookeeper/11-zab-discovery-sync/)。
+
 ## 2. 顺序一致性
 ZAB 保证了事务的全局顺序。TCP 的 FIFO 特性保证了先发的 Proposal 先到达。
+
+这条顺序保证与 Raft 的读路径不是一回事，对比见 [线性一致性与 Raft 读路径](/blog/linearizability-and-raft-read-paths/)。官方对 ZAB 的定位与术语见 [ZooKeeper Internals](https://zookeeper.apache.org/doc/r3.8.4/zookeeperInternals.html)。
 
 ---
 **End**: [回到目录](../)

@@ -9,10 +9,9 @@ extra:
 tldr: "GAVEL 给 LLM 配备图世界模型:独立于 LLM 的因果地图负责预演/检测/修复;成功把机器人规划成功率从 41% 提到 92%,同时推理成本更低;解决 LLM 物理约束违反/无法恢复/物体跟丢三大噩梦。"
 keywords: ["GAVEL", "详解", "LLM", "配一张会预测后果的图", "图世界模型", "机器人规划", "LLM Agent", "状态追踪"]
 ---
-
 ## 一句话总结
 
-GAVEL 就像给大语言模型（LLM）配备了一张**动态的"因果地图"**：每做一个动作之前，先在地图上"预演"一遍后果，发现不对就自动修复，不用每次都去问模型。这样做出来的机器人规划，成功率从 41% 暴涨到 92%，而且推理成本更低。
+这篇 GAVEL 详解的结论一句话就能说完：GAVEL 就像给大语言模型（LLM）配备了一张**动态的"因果地图"**：每做一个动作之前，先在地图上"预演"一遍后果，发现不对就自动修复，不用每次都去问模型。这样做出来的机器人规划，成功率从 41% 暴涨到 92%，而且推理成本更低。
 
 ---
 
@@ -261,3 +260,5 @@ GAVEL 的核心贡献是引入了**图世界模型（Graph World Model）**作�
 ---
 
 > 论文地址：[GAVEL: Graph World Models for Verified and Efficient Long-Horizon LLM Task Planning](https://academy.dair.ai/papers/gavel-graph-world-models-for-verified-and-efficient-long-horizon-llm-task-planni-2609.19315)
+
+**相关阅读：** [Jev-Mem 详解：把记忆决策从大模型手里拿走](/blog/paper-reading/jev-mem-memory-controller/)、[Agent 记忆选型：四个方案的真实分数、互斥口径与边界](/blog/agent-memory-systems-decision-guide/)。

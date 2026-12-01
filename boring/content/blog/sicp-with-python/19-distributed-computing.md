@@ -9,8 +9,9 @@ description: "SICP 4.6 核心内容：探索分布式计算的基础架构。从
 tldr: "SICP 4.6 核心内容：探索分布式计算的基础架构。从 TCP/IP 协议到 Client/Server 模型，再到 Peer-to-Peer 系统，了解现代互联网背后的协作机制。"
 keywords: ["19.", "分布式计算", "连接世界的架构", "Distributed Computing", "Client-Server", "Peer-to-Peer", "TCP/IP", "SICP"]
 ---
-
 # 第十九 章：分布式计算——连接世界的架构
+
+从单机到多机，[19. 分布式计算](https://www.composingprograms.com/pages/46-distributed-computing.html) 要回答的问题很朴素：程序跑在不止一台机器上时，它们怎么协作？
 
 > "A distributed computing application is one in which multiple interconnected but independent computers coordinate to perform a joint computation."
 
@@ -70,8 +71,9 @@ P2P 系统的核心挑战是**组织结构**。节点需要知道如何找到其
 
 分布式计算将编程的维度从“单机算法”扩展到了“网络协议”。无论是经典的 Client/Server 还是去中心化的 P2P，核心都是**独立组件通过消息传递进行协作**。
 
-下一章，我们将探讨在分布式系统中如何处理大规模数据——**MapReduce** 及其背后的思想。
+下一章，我们将探讨在分布式系统中如何处理大规模数据——**[MapReduce](/blog/sicp-with-python/20-mapreduce/)** 及其背后的思想。
 
 ---
 *参考链接：*
 *   [Composing Programs 4.6 Distributed Computing](https://www.composingprograms.com/pages/46-distributed-computing.html)
+*   [18. Unification 算法](/blog/sicp-with-python/18-unification-algorithm/)

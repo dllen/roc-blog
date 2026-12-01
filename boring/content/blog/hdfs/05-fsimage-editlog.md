@@ -1,7 +1,7 @@
 ---
 title: "HDFS 源码阅读：05. 持久化机制 (FsImage & EditLog)"
 date: 2026-01-16T10:00:00+08:00
-description: "解析 FSEditLog 的双缓冲机制与 Checkpoint 流程。"
+description: "从源码解析 NameNode 的持久化：FSImage 快照与 EditLog 事务日志怎样拼出当前状态、FSEditLog 的双缓冲如何批量刷盘，以及 Standby 上 Checkpoint 的五个步骤。"
 taxonomies:
   tags: [Hadoop, HDFS, NameNode, Persistence]
 weight: 5
@@ -9,7 +9,7 @@ tldr: "解析 FSEditLog 的双缓冲机制与 Checkpoint 流程。"
 keywords: ["HDFS", "源码阅读", "05.", "持久化机制", "FsImage", "EditLog", "Hadoop", "NameNode"]
 ---
 
-为了保证数据不丢失，NameNode 必须将内存中的元数据持久化到磁盘。
+在 HDFS 源码阅读里，为了保证数据不丢失，NameNode 必须将内存中的元数据持久化到磁盘。
 
 ## 1. 核心概念
 
@@ -17,6 +17,8 @@ keywords: ["HDFS", "源码阅读", "05.", "持久化机制", "FsImage", "EditLog
 *   **EditLog**: 记录自上一次 FSImage 以来所有的**写操作**（事务日志）。
 
 **当前状态 = FSImage + EditLog**
+
+这两者的分工在官方 [HDFS 架构文档](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html) 里有专门一节。
 
 ## 2. FSEditLog 双缓冲机制 (Double Buffer)
 
@@ -44,7 +46,7 @@ class FSEditLog {
 
 ## 3. JournalSet 与 QJM
 
-EditLog 不仅仅写本地磁盘，为了 HA，通常写到 **JournalNodes (JN)**。
+EditLog 不仅仅写本地磁盘，为了 [HA](/blog/hdfs/15-ha/)，通常写到 **JournalNodes (JN)**。
 
 `JournalSet` 抽象了输出流。在 HA 模式下，使用 `QuorumJournalManager`，遵循 Paxos 思想，只要写入大多数（N/2+1）JN 成功即认为成功。
 
@@ -59,7 +61,7 @@ EditLog 不仅仅写本地磁盘，为了 HA，通常写到 **JournalNodes (JN)*
 
 1.  **Roll EditLog**: Active NN 切割日志，生成新的 EditLog segment。
 2.  **Download**: Standby NN 从 JN 拉取最新的 EditLog。
-3.  **Load & Merge**: Standby NN 将 EditLog 回放到自己的内存目录树中（Standby 一直在做这个事以保持同步）。
+3.  **Load & Merge**: Standby NN 将 EditLog 回放到自己的[内存目录树](/blog/hdfs/04-fsdirectory/)中（Standby 一直在做这个事以保持同步）。
 4.  **Save FSImage**: Standby NN 将内存状态 dump 成新的 FSImage 文件。
 5.  **Upload**: Standby NN 将新的 FSImage 上传回 Active NN。
 

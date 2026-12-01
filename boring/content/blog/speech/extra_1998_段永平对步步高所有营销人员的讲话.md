@@ -24,4 +24,4 @@ tldr = "1998年:段永平对步步高所有营销人员的讲话 各位同事，
 
 ---
 
-**相关阅读**：[从CSS盒模型理解能力圈](/blog/box/) · [我们一直把“聪明”想窄了：深度理解才是真正的护城河](/blog/reading/rethinking-intelligence/)
+**相关阅读**：[从CSS盒模型理解能力圈](/blog/box/) · [我们一直把“聪明”想窄了：深度理解才是真正的护城河](/blog/reading/rethinking-intelligence/) · [段永平（维基百科条目）](https://zh.wikipedia.org/wiki/%E6%AE%B5%E6%B0%B8%E5%B9%B3)

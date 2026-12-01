@@ -754,3 +754,5 @@ Of course, that’s just the basic idea behind counting Bloom filters. A full an
 *Interested in more? Please [subscribe to this blog](https://michaelnielsen.org/ddi/feed/), or [follow me on Twitter](http://twitter.com/\#!/michael_nielsen). You may also enjoy reading my new book about open science, [Reinventing Discovery](http://www.amazon.com/Reinventing-Discovery-New-Networked-Science/dp/product-description/0691148902).*
 
 *有兴趣了解更多吗？请 [订阅此博客](https://michaelnielsen.org/ddi/feed/)，或 [在 Twitter 上关注我](http://twitter.com/\#!/michael_nielsen)。你可能也会喜欢阅读我关于开放科学的新书，[Reinventing Discovery](http://www.amazon.com/Reinventing-Discovery-New-Networked-Science/dp/product-description/0691148902)。*
+
+**相关阅读**：[HFile 里的 Bloom Filter](/blog/hbase/13-hfile-format/) · [BlockCache 的两层缓存怎么用 Bloom Filter](/blog/hbase/14-blockcache/)

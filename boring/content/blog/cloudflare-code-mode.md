@@ -1,7 +1,7 @@
 ---
 title: "Cloudflare Code Mode：让 LLM 写代码而非调工具，把 MCP 变成 TypeScript API"
 date: 2026-08-31T13:00:00+08:00
-description: "本文拆解 Cloudflare Code Mode：把 MCP 工具渲染成 TypeScript API、让模型写代码而非发 tool-call 的新范式。从「莎士比亚学中文」的类比讲起，拆解类型生成、V8 isolate 沙箱隔离、网络封锁与密钥保护，再结合 cloudflare/agents 框架的 connector 与 snippet 机制，最后给出何时值得引入的判断清单。"
+description: "Cloudflare Code Mode 拆解：把 MCP 工具渲染成 TypeScript API，让模型写代码而非发 tool-call。从类型生成、V8 isolate 沙箱隔离、网络封锁与密钥保护，讲到 cloudflare/agents 的 connector 机制，最后给出引入判断清单。"
 taxonomies:
   tags: ["AI", "LLM", "Agent", "MCP", "Tool Calling", "Cloudflare"]
 extra:

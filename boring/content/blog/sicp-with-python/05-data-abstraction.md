@@ -9,13 +9,12 @@ description: "从 SICP 2.2 出发，探讨数据抽象（Data Abstraction）的�
 tldr: "从 SICP 2.2 出发，探讨数据抽象（Data Abstraction）的核心理念：构造函数与选择函数、抽象屏障（Abstraction Barriers）的重要性。这是大型软件系统能够保持可维护性的关键。"
 keywords: ["05.", "数据抽象", "构建系统的防火墙", "Python", "SICP", "抽象屏障", "有理数", "软件架构"]
 ---
-
 # 第五章：数据抽象——构建系统的防火墙
 
 > "There are two ways of constructing a software design: One way is to make it so simple that there are obviously no deficiencies, and the other way is to make it so complicated that there are no obvious deficiencies."  
 > — C.A.R. Hoare
 
-在第一章中，我们学习了如何通过函数来抽象**过程**。现在，我们将进入编程的另一个维度：**数据**。
+这一篇对应系列中的 [05. 数据抽象](/blog/sicp-with-python/)：在第一章中，我们学习了如何通过函数来抽象**过程**，现在进入编程的另一个维度——**数据**。
 
 **数据抽象 (Data Abstraction)** 是一种方法论，它要求我们将“如何使用数据”与“如何表示数据”隔离开来。这就像在软件系统中建立了一道道“防火墙”——**抽象屏障 (Abstraction Barriers)**。
 
@@ -147,4 +146,6 @@ def denom(x):
 *   **抽象屏障**：它是软件架构中应对变化的保险丝。
 *   **数据即行为**：打破了数据与代码的界限，为后续的面向对象编程埋下了伏笔。
 
-在下一章，我们将探索更复杂的数据结构——**序列 (Sequences)** 和 **树 (Trees)**，并学习如何用递归来处理它们。
+在[下一章](/blog/sicp-with-python/06-sequences-and-trees/)，我们将探索更复杂的数据结构——**序列 (Sequences)** 和 **树 (Trees)**，并学习如何用递归来处理它们。
+
+*参考：[SICP 原书](https://web.mit.edu/6.001/6.037/sicp.pdf)（Harold Abelson 与 Gerald Jay Sussman 著）中关于数据抽象的一节。*

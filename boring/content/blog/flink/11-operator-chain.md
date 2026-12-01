@@ -1,7 +1,7 @@
 ---
 title: "Flink 源码阅读：11. Operator Chain (算子链)"
 date: 2026-01-12T21:00:00+08:00
-description: "Flink 如何通过 Operator Chain 减少序列化开销和线程切换。"
+description: "Flink 的 Operator Chain 把满足 Forward 连接、同并行度、同 Slot Group 且未禁用 Chain 的算子合并成一个 Task，省掉序列化、网络传输与线程切换；本章顺着 StreamingJobGraphGenerator 讲判定逻辑与 disableChaining 的用法。"
 taxonomies:
   tags: [Flink, Source Code, Optimization, Operator Chain]
 weight: 11
@@ -9,7 +9,7 @@ tldr: "Flink 如何通过 Operator Chain 减少序列化开销和线程切换。
 keywords: ["Flink", "源码阅读", "11.", "Operator", "Chain", "算子链", "Source Code", "Optimization"]
 ---
 
-Operator Chain 是 Flink 最重要的优化之一。
+Operator Chain 是 Flink 源码里最重要的优化之一。
 
 
 
@@ -20,7 +20,7 @@ Operator Chain 是 Flink 最重要的优化之一。
 
 ## 实战建议
 
-Operator Chain 是 Flink 性能优势的核心之一；建议在自己的作业上跑 disableChain() 对比，理解 Chain 的实际收益。
+Operator Chain 是 Flink 性能优势的核心之一；建议在自己的作业上跑 disableChain() 对比，理解 Chain 的实际收益。算子与 Chain 的官方说明见 [Flink 算子概览](https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/operators/overview/)。
 
 阅读 OperatorChain 类时关注 startNewChain / disableChaining 等方法，是 Chain 行为的入口。
 
@@ -47,3 +47,5 @@ Operator Chain 是 Flink 最重要的优化之一：满足 Forward 连接 + 同�
 数据传递不再经过 Netty，甚至不再经过序列化/反序列化。
 上游算子直接调用下游算子的 `processElement()` 方法。
 这使得 Flink 的性能远超 Storm 等传统引擎。
+
+**相关阅读**：[Flink 源码阅读：13. Window Operator](/blog/flink/13-window/)、[Flink 源码阅读：08. 通信层实现 (RPC & Data)](/blog/flink/08-network-stack/)——Chain 省掉的正是这两层之间的开销。

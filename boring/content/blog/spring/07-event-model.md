@@ -14,7 +14,7 @@ Spring 源码阅读：07. Event 事件驱动模型：本文为源码阅读系列
 
 ## 实战建议
 
-读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
+读源码时建议配合 [官方文档](https://docs.spring.io/spring-framework/reference/core/beans/context-introduction.html) + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
 
 Spring 的事件机制实现了观察者模式，是模块间解耦的利器。
 
@@ -47,3 +47,4 @@ Spring 4.2 引入了注解式监听。
 
 ---
 **Next**: [Spring 源码阅读：08. 统一异常体系](../08-exception-hierarchy/)
+**相关**: [Spring 源码阅读：10. 声明式事务管理](/blog/spring/10-transaction/)

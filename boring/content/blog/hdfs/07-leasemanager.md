@@ -1,7 +1,7 @@
 ---
 title: "HDFS 源码阅读：07. 租约管理 (LeaseManager)"
 date: 2026-01-18T10:00:00+08:00
-description: "HDFS 如何保证只有一个客户端能写入同一个文件？深入解析 LeaseManager 的软硬限制与恢复机制。"
+description: "HDFS 如何保证只有一个客户端能写入同一个文件？拆解 Lease 结构、租约续约周期、软限制与硬限制的分工，以及过期后 Block Recovery 截断副本、关闭文件的完整流程。"
 taxonomies:
   tags: [Hadoop, HDFS, NameNode, Lease]
 weight: 7
@@ -9,7 +9,7 @@ tldr: "HDFS 如何保证只有一个客户端能写入同一个文件？深入�
 keywords: ["HDFS", "源码阅读", "07.", "租约管理", "LeaseManager", "Hadoop", "NameNode", "Lease"]
 ---
 
-HDFS 支持 **WORM (Write-Once-Read-Many)** 模型，且同一时刻只允许一个 Client 写入同一个文件。这是通过 **Lease (租约)** 机制实现的。
+HDFS 源码阅读写到写路径时，第一个要过的约束就是租约：HDFS 支持 **[WORM (Write-Once-Read-Many)](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html)** 模型，且同一时刻只允许一个 Client 写入同一个文件。这是通过 **Lease (租约)** 机制实现的。
 
 ## 1. Lease 结构
 
@@ -51,3 +51,8 @@ class Lease {
 5.  **释放 Lease**: 允许新的写入。
 
 这保证了即使 Client 宕机，文件也不会一直被锁死，且数据保持一致（虽然可能丢失最后一部分未确认写入的数据）。
+
+---
+
+**Next**: [HDFS 源码阅读：08. DataNode 启动与注册](/blog/hdfs/08-datanode-startup/)
+**写路径**: [HDFS 源码阅读：13. 文件写入流程](/blog/hdfs/13-write-path/)

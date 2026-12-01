@@ -1,14 +1,14 @@
 ---
 title: "向经典致敬：用大师的提问艺术驯服大模型"
 date: "2026-01-05"
-description: "基于《学会提问》、《如何解决问题》等经典著作，构建与 AI 高效对话的思维框架"
+description: "基于《学会提问》《如何解决问题》《思考，快与慢》等十本经典著作，把批判性思维、解题四步法、苏格拉底追问迁移到与 LLM 的对话里，拼出一套能反复用的提问框架，而不是又一份提示词模板。"
 tldr: "不要只学 Prompt 技巧，要学提问的本质。本文汇总 10 本经典著作的智慧，重构你与 AI 的对话逻辑。"
 taxonomies:
   tags: ["LLM", "Prompt Engineering", "Reading", "Thinking"]
 keywords: ["向经典致敬", "用大师的提问艺术驯服大模型", "LLM", "Prompt Engineering", "Reading", "Thinking"]
 ---
 
-在 AI 时代，"Prompt Engineering"（提示词工程）似乎成了一门显学。但剥去技术的外衣，其内核依然是人类几千年来不断探索的**“提问的艺术”**。
+在 AI 时代，"Prompt Engineering"（[提示词工程](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview)）似乎成了一门显学——但真要说起来，这不过是向经典致敬：剥去技术的外衣，其内核依然是人类几千年来不断探索的**“提问的艺术”**。
 
 与其在网上搜寻零散的“咒语”或模板，不如回归经典。本文基于 10 本关于提问与思考的经典著作，探讨如何将其中的智慧迁移到与大模型（LLM）的对话中，实现真正的高效交互。
 
@@ -16,7 +16,7 @@ keywords: ["向经典致敬", "用大师的提问艺术驯服大模型", "LLM", 
 
 ## 一、基础篇：构建“好问题”的骨架
 
-很多时候，AI 回答不好，是因为我们问得太“随意”。这一阶段的目标是**消除歧义**。
+很多时候，AI 回答不好，是因为我们问得太“随意”——这属于典型的[提示词失败模式](/blog/prompt-lint-failure-modes/)。这一阶段的目标是**消除歧义**。
 
 ### 1. 识别假设与边界 ——《学会提问》
 **原著精华**：
@@ -36,7 +36,7 @@ Neil Browne 在书中提出了“海绵式思维”与“淘金式思维”的�
 Richard Paul 提出了“思维的八要素”：目的、问题、信息、概念、假设、意涵、观点、推论。一个严谨的思维过程必须覆盖这些维度。
 
 **AI 对话迁移**：
-不要只给 AI 一个关键词，要给它一个完整的“思考框架”。这对应了 Prompt Engineering 中的 **Context（背景）** 和 **Constraints（约束）**。
+不要只给 AI 一个关键词，要给它一个完整的“思考框架”。这对应了 [Prompt Engineering](/blog/prompt-engineering-from-entry-to-master/) 中的 **Context（背景）** 和 **Constraints（约束）**。
 *   **核心策略**：**结构化指令（Structured Prompting）**。
 *   **实战案例**：
     *   ❌ **Bad Prompt**: “帮我写一个贪吃蛇游戏。”

@@ -9,7 +9,7 @@ tldr: "How can we efficiently keep track of tens of thousands of requests that a
 keywords: ["Apache", "Kafka", "Purgatory", "and", "Hierarchical", "Timing", "Wheels", "kafka"]
 ---
 
-Kafka 中有很多HTTP请求需要处理，例如：生产者 ack=all、消费者 min.bytes=1 、集群内部 broker 之间通信，需要跟踪这些请求的状态（成功、失败、超时）；
+Apache Kafka 中有很多 HTTP 请求需要处理，例如：生产者 ack=all、消费者 min.bytes=1 、集群内部 broker 之间通信，需要跟踪这些请求的状态（成功、失败、超时）；
 
 Kafka 会同时有成千上万的异步请求操作同时进行，面对大规模的请求处理，使用 DelayQueue 去跟踪请求状态会有以下问题：
 
@@ -123,3 +123,7 @@ References
 ----------
 
 [1] [George Varghese , Anthony Lauck, Hashed and hierarchical timing wheels: efficient data structures for implementing a timer facility, IEEE/ACM Transactions on Networking (TON), v.5 n.6, p.824-834, Dec. 1997](http://www.cs.columbia.edu/~nahum/w6998/papers/ton97-timing-wheels.pdf)
+
+---
+
+**相关阅读**：这套设计对应 Kafka 源码里的 [Purgatory 实现](/blog/kafka/08-purgatory/)；`min.bytes` 长轮询那一侧的调用栈见 [Fetcher](/blog/kafka/13-fetcher/)。

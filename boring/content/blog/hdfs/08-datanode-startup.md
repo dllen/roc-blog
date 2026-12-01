@@ -1,7 +1,7 @@
 ---
 title: "HDFS 源码阅读：08. DataNode 启动与注册"
 date: 2026-01-19T10:00:00+08:00
-description: "DataNode 启动全流程解析：从存储初始化、BlockPool 管理到向 NameNode 注册。"
+description: "DataNode 从 main() 到注册完成的全流程：startDataNode 里的存储、数据传输、HTTP 与 IPC 服务初始化，BPServiceActor 的握手与 registerDatanode，以及 Federation 下的 BlockPool 管理。"
 taxonomies:
   tags: [Hadoop, HDFS, DataNode, Startup]
 weight: 8
@@ -14,7 +14,7 @@ HDFS 源码阅读：08. DataNode 启动与注册：本文为源码阅读系列�
 
 ## 实战建议
 
-读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
+读源码时建议配合 [官方文档](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html) + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
 
 DataNode 是 HDFS 的苦力，负责真正的磁盘 IO。它的启动流程比 NameNode 稍微简单一些，但涉及多线程协作。
 
@@ -67,7 +67,7 @@ DataNode 为每个 Block Pool 启动一个 `BPOfferService`，其中包含两个
 
 1.  **Handshake**: 连接 NameNode，获取 NamespaceInfo（ClusterID, BlockPoolID 等），验证版本是否匹配。
 2.  **Register**: 调用 RPC `registerDatanode` 向 NameNode 注册自己。
-3.  **OfferService**: 进入主循环，定期发送心跳和块汇报。
+3.  **OfferService**: 进入主循环，定期发送心跳和块汇报（这一段的细节见 [心跳与块汇报](/blog/hdfs/10-heartbeat-blockreport/)）。
 
 ```java
 // BPServiceActor.java
@@ -83,7 +83,7 @@ void connectToNNAndHandshake() throws IOException {
 
 ## 4. 存储初始化
 
-在连接 NameNode 之前，DataNode 必须先扫描本地磁盘，加载已有的 Block 信息。这由 `FsDatasetImpl` 完成（详见下一篇）。
+在连接 NameNode 之前，DataNode 必须先扫描本地磁盘，加载已有的 Block 信息。这由 [FsDatasetImpl](/blog/hdfs/09-fsdatasetimpl/) 完成（详见下一篇）。
 
 ## 5. 总结
 

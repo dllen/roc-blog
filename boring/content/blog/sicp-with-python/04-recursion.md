@@ -10,11 +10,13 @@ tldr: "深度解析递归（Recursion）：从数学归纳法的理论基础，�
 keywords: ["04.", "递归与分治", "跨越抽象的鸿沟", "Python", "SICP", "递归", "分治算法", "数学归纳法"]
 ---
 
+[04. 递归与分治](/blog/sicp-with-python/)，是把「重复」这件事交给函数自己解决的一章。原书对应的递归函数小节，可对照 [Composing Programs](https://www.composingprograms.com/pages/17-recursive-functions.html)。
+
 # 第四章：递归与分治——跨越抽象的鸿沟
 
 > "To understand recursion, you must first understand recursion."
 
-如果说高阶函数是编程的“瑞士军刀”，那么**递归 (Recursion)** 就是“魔法”。在这一章，我们将深入探讨递归的本质，并结合《深入理解计算机系统》(CSAPP) 和《具体数学》中的思想，揭示它背后的原理。
+如果说[高阶函数](/blog/sicp-with-python/03-higher-order-functions/)是编程的“瑞士军刀”，那么**递归 (Recursion)** 就是“魔法”。在这一章，我们将深入探讨递归的本质，并结合《深入理解计算机系统》(CSAPP) 和《具体数学》中的思想，揭示它背后的原理。
 
 ## 1.7 递归函数 (Recursive Functions)
 
@@ -132,4 +134,4 @@ def count_partitions(n, m):
 *   **递归与迭代**：理论上它们是等价的（图灵完备）。迭代更省内存，递归更符合人类思维（尤其是处理树形结构时）。
 *   **分治思想**：将大问题拆解为小问题，是解决复杂系统问题的唯一途径（无论是软件架构还是算法设计）。
 
-在下一章，我们将离开纯粹的函数世界，开始探索**数据抽象 (Data Abstraction)** —— 如何构造属于我们自己的数据类型。
+在下一章，我们将离开纯粹的函数世界，开始探索[**数据抽象 (Data Abstraction)**](/blog/sicp-with-python/05-data-abstraction/) —— 如何构造属于我们自己的数据类型。

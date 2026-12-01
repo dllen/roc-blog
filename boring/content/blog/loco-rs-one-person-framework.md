@@ -192,6 +192,8 @@ curl -X POST http://localhost:5150/todos \
 
 Loco 填补了 Rust 生态的一个空白：**在 Axum 之上提供 Rails 级的「开箱即用」体验**。Rust 长期被诟病「组装复杂度太高」，Loco 用代码生成器和约定把这条路铺平。代价是接受它的选型绑定（SeaORM、Axum、Tokio）。对于不想在组件选型上花时间、只想把业务逻辑写出来的独立开发者，这是一个值得认真考虑的选项。
 
+反方向的取向是最小依赖、自己接线，[BCHS 栈](/blog/bchs-stack-modern-web-app-in-c/) 那篇讲的就是这条路；服务上线后对延迟敏感的那部分，可以对照[高性能开发参考手册](/blog/high-performance-low-latency-handbook/) 排查。
+
 ---
 
 **相关资源**

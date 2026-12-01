@@ -2,15 +2,14 @@
 title: "Kafka 调优十招：原理、实践与取舍"
 date: 2025-10-23T10:00:00+08:00
 update_date: 2025-10-23T10:00:00+08:00
-description: "围绕分区、复制滞后、线程、压缩、确认、消费者抓取、Socket缓冲、KRaft超时、日志目录和复制因子十项关键调优，给出配置示例与工程化取舍。"
+description: "围绕分区、复制滞后、线程、压缩、确认、消费者抓取、Socket 缓冲、KRaft 超时、日志目录和复制因子十项关键调优，给出参数示例、取舍原则与监控清单，并区分哪些是结构性优化。"
 taxonomies:
   tags: [kafka, performance, tuning]
 tldr: "围绕分区、复制滞后、线程、压缩、确认、消费者抓取、Socket缓冲、KRaft超时、日志目录和复制因子十项关键调优，给出配置示例与工程化取舍。"
 keywords: ["Kafka", "调优十招", "原理、实践与取舍", "kafka", "performance", "tuning"]
 ---
-
 ## 摘要
-本文梳理 Kafka 吞吐与稳定性的十项调优，每项给参数示例、取舍和监控要点：主题分区、复制滞后、代理线程、生产者压缩、确认策略、消费者抓取、网络缓冲、KRaft 元数据超时、磁盘日志目录与复制因子。
+本文梳理 Kafka 调优的十项要点，覆盖吞吐与稳定性的取舍，每项给参数示例、取舍和监控要点：主题分区、复制滞后、代理线程、生产者压缩、确认策略、消费者抓取、网络缓冲、KRaft 元数据超时、磁盘日志目录与复制因子。
 
 ## 架构总览（图解）
 ```
@@ -20,7 +19,7 @@ Broker Socket Receive → Broker Threads → Page Cache → Log Segments (log.di
                                                ↓
 Consumer Fetch → Socket Receive → Application
 ```
-关键瓶颈通常出现在：分区并行度不足、复制滞后、网络/磁盘 IO 饱和、抓取批次过小或等待过长。
+关键瓶颈通常出现在：分区并行度不足、复制滞后、网络/磁盘 IO 饱和、抓取批次过小或等待过长。网络层与生产者侧的细节，分别见[网络层](/blog/kafka/06-network-layer/)和[批次累积](/blog/kafka/04-record-accumulator/)两章。
 
 ---
 

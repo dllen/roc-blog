@@ -490,4 +490,4 @@ keywords = ["2025段永平浙大"]
 
 ---
 
-**相关阅读**：[从段永平与巴菲特最新访谈：用第一性原理提炼普世智慧](/blog/duan-buffett-first-principles-wisdom-2025/) · [品行与选择：巴菲特的「买人」游戏](/blog/speech/01-character-and-choices/)
+**相关阅读**：[从段永平与巴菲特最新访谈：用第一性原理提炼普世智慧](/blog/duan-buffett-first-principles-wisdom-2025/) · [品行与选择：巴菲特的「买人」游戏](/blog/speech/01-character-and-choices/) · [段永平 — 维基百科](https://zh.wikipedia.org/wiki/%E6%AE%B5%E6%B0%B8%E5%B9%B3)

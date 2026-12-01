@@ -9,6 +9,8 @@ taxonomies:
 keywords: ["AI", "Native", "SDLC", "如何重构软件开发", "LangChain", "四份报告深度解读", "LLM", "Agent"]
 ---
 
+讨论 AI Native SDLC 时最容易犯的错，是把「AI 写代码更快」当成终点。这篇解读把四份报告放进同一张坐标系，逐段看它们各自补上了哪一块。
+
 > 本文交叉比较四份行业材料：Google《The New SDLC with Vibe Coding》、Anthropic《The AI-Native SDLC Playbook》、OpenAI《Building an AI-Native Engineering Team》、LangChain《The Agent Development Lifecycle》
 
 AI 带来的真正变化是企业必须重新设计从意图、实现、验证到生产反馈的整个软件生产系统。
@@ -346,6 +348,8 @@ AI Native SDLC 的实质是建立一个让 AI 能够可靠工作、让人类能�
 成熟度的分界线在于：**当 Agent 出错时，团队能否及时发现错误、限制影响、解释原因，并确保同类错误不再发生。**光看"团队是否使用了 Agent"看不出这个差别。
 
 如果不能，这仍然只是速度更快的 vibe coding。如果能够，组织才真正开始走向 agentic engineering，以及完整意义上的 AI Native SDLC。
+
+四份材料的原文可以在各家官方渠道读到，例如 LangChain 的 [The Agent Development Lifecycle](https://blog.langchain.com/the-agent-development-lifecycle/)。
 
 ---
 

@@ -1,7 +1,8 @@
 +++
 title = "2015沃伦·巴菲特答Ivey商学院MBA学生问沃伦·巴菲特答"
 date = 2015-01-01
-description = "2015 年 Ivey 商学院 MBA 学生问答：巴菲特详谈能力圈、独立思考、避免群体谬误的投资铁律。"
+description = "2015 年 Ivey 商学院 MBA 学生问答实录：巴菲特谈如何挑选人才、如何定义成功、能力圈与逆向投资、在信息海洋里坚持独立思考，也谈公司治理、估值该问什么与财富慈善。"
+tldr = "选人的第一标准是「我愿意和他做朋友、当家人」；投资只做能力圈之内的事，好机会一辈子只有六次左右。"
 [extra]
 original_url = "https://github.com/roc-blog/buffett-chinese/blob/main/2015沃伦·巴菲特答Ivey商学院MBA学生问沃伦·巴菲特答.md"
 tldr = "2015 沃伦·巴菲特答 Ivey 商学院 MBA 学生问沃伦·巴菲特答 Q: 1：请问您如何挑选杰出的人才？"
@@ -126,3 +127,5 @@ tldr = "2015 沃伦·巴菲特答 Ivey 商学院 MBA 学生问沃伦·巴菲特�
 [链接](https://xueqiu.com/1173786903/95374145)
 
 来源：雪球
+
+**相关阅读：** [能力圈与专注：为什么我不买科技股？](/blog/speech/02-circle-of-competence/)、[品行与选择：巴菲特的“买人”游戏](/blog/speech/01-character-and-choices/)。

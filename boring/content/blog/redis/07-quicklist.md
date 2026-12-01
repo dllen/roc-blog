@@ -1,7 +1,7 @@
 ---
 title: "Redis 源码阅读：07. QuickList (快速列表)"
 date: 2026-01-10T16:00:00+08:00
-description: "Redis List 类型的底层实现。QuickList 是如何结合双向链表和压缩列表的优点，既省内存又高性能？"
+description: "Redis List 的底层实现 QuickList：双向链表串起多个 ZipList 节点，用 fill 与 list-max-ziplist-size 平衡内存与更新性能，再对两端之外的节点做 LZF 压缩。"
 taxonomies:
   tags: [Redis, Source Code, Data Structure, QuickList, List]
 weight: 7
@@ -29,7 +29,7 @@ Redis 源码阅读：07. QuickList (快速列表)：本文为源码阅读系列�
 QuickList 是 **LinkedList + ZipList** 的混合体。
 
 宏观上看，它是一个双向链表。
-微观上看，链表中的**每个节点 (Node) 都是一个 ZipList**。
+微观上看，链表中的**每个节点 (Node) 都是一个 ZipList**（结构细节见 [04. ZipList / ListPack](/blog/redis/04-ziplist-listpack/)）。
 
 ```c
 typedef struct quicklist {
@@ -66,3 +66,5 @@ Redis 通过 `list-max-ziplist-size` 参数（对应 `fill` 字段）来控制�
 
 List 通常用于队列或栈，操作主要集中在头尾。中间的数据很少被访问。
 因此，QuickList 支持 **LZF 压缩**。除了头尾两端的 N 个节点外，中间的节点可以被压缩存储，进一步节省内存。由 `list-compress-depth` 参数控制。
+
+**Next**：[Redis 源码阅读：08. RedisObject](/blog/redis/08-redisobject/) ｜ 官方文档：[Lists](https://redis.io/docs/latest/develop/data-types/lists/)

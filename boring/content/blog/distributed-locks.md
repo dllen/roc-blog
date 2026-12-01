@@ -2,7 +2,7 @@
 title: "分布式锁实践与对比：Redis、ZooKeeper、etcd、数据库"
 date: 2025-10-19T12:35:00+08:00
 update_date: 2025-10-19T12:35:00+08:00
-description: "系统梳理分布式锁的实现方案与取舍，结合《数据密集型应用》与高评分博客（如左耳朵耗子）给出不同场景的最佳实践与示例。"
+description: "分布式锁的正确性不只是「拿到锁」：Redis 的 SET NX PX、ZooKeeper 的顺序临时节点、etcd 的租约与事务、数据库行锁，各种方案在一致性、公平性与故障行为上逐项对比，最后落到锁 + fencing token + 幂等的组合。"
 taxonomies:
   tags: ["分布式系统", "锁", "一致性", "Redis", "ZooKeeper", "etcd", "数据库"]
 tldr: "系统梳理分布式锁的实现方案与取舍，结合《数据密集型应用》与高评分博客（如左耳朵耗子）给出不同场景的最佳实践与示例。"
@@ -10,7 +10,7 @@ keywords: ["分布式锁实践与对比", "分布式系统", "锁", "一致性",
 ---
 
 ## 背景与目标
-分布式锁用于在多节点间对共享资源的互斥访问进行协调。正确的分布式锁不仅要“拿到锁”，更要保证在网络分区、节点崩溃、时钟漂移等故障下行为可预期。《数据密集型应用》提出关键原则：
+分布式锁用于在多节点间对共享资源的互斥访问进行协调，这也是分布式锁实践与对比要回答的第一件事。正确的分布式锁不仅要“拿到锁”，更要保证在网络分区、节点崩溃、时钟漂移等故障下行为可预期。《数据密集型应用》提出关键原则：
 - 使用线性一致（linearizable）的存储实现锁，或在架构中引入防护策略（如 fencing token）。
 - 锁只是建议（advisory），业务层仍需幂等与回滚保障。
 - 赋予锁“租约”（lease/TTL）并持续续约；结合会话（session）与心跳释放过期锁。
@@ -109,7 +109,9 @@ WHERE name = :resource AND (owner IS NULL OR expired_at < NOW());
 ## 参考资料
 - 《数据密集型应用》：一致性、锁、Fencing Token 与分布式系统实践。
 - 官方文档：
-  - Redis SET NX/PX 与 Lua 原子释放
+  - Redis [SET NX/PX 与 Lua 原子释放](https://redis.io/docs/latest/develop/use/patterns/distributed-locks/)
   - ZooKeeper Recipes（Curator）
   - etcd `lease`/`lock`/`txn`
   - PostgreSQL Advisory Lock / MySQL GET_LOCK
+
+**相关阅读**：[线性一致性：共识给不了，得自己配](/blog/linearizability-and-raft-read-paths/)、[ZooKeeper 源码阅读：08. Watcher 监听机制](/blog/zookeeper/08-watcher/)——锁的正确性最后都落在会话、监听与一致性模型上。

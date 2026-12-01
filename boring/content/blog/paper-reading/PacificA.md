@@ -9,7 +9,7 @@ tldr: "PacificA是微软为大规模分布式存储系统开发的一个通用�
 keywords: ["PacificA", "微软设计的分布式存储框架分析"]
 ---
 
-本文主要阅读下面2篇文章整理完成 (有歧义以原文为主)：
+PacificA 这篇分析主要阅读下面 2 篇文章整理完成 (有歧义以原文为主)：
 
 - [PacificA：微软设计的分布式存储框架](https://zhuanlan.zhihu.com/p/27582424)
 
@@ -212,3 +212,7 @@ pacificA通过契约(lease)的方式来进行primary和secondary间的互相检�
 - [参考链接](https://www.microsoft.com/en-us/research/wp-content/uploads/2008/02/tr-2008-25.pdf)
 
 - [参考链接](http://bos.itdks.com/2e8c552646f44c66b038cb76fd728167.pdf)
+
+- 站内相关
+  - [Paxos 协议](/blog/paper-reading/paxos-in-action/)
+  - [Raft 共识算法详解与 JavaScript 实现](/blog/paper-reading/raft-iml-js/)

@@ -9,7 +9,6 @@ extra:
 tldr: "SkillGym 把人类技能指南转成 2756 个带代码验证的训练环境(覆盖 12 个类别),让 AI 真正把技能内化到模型权重里;Qwen3.5-35B-A3B 在 Terminal-Bench 2.1 上从 2.1% 提升到 21.2%,不加载技能上下文也跑赢带技能的基座模型。"
 keywords: ["SkillGym", "详解", "把人类技能变成可验证的训练环境", "技能学习", "AI Agent", "LLM", "RL"]
 ---
-
 ## 一句话总结
 
 SkillGym 核心思想是：**把人类写的技能指南转成 2756 个带代码验证的训练环境，让 AI 智能体在"可检验对错"的场景中练习技能，最终把技能内化到自己身上——不需要边学边查手册了。**
@@ -148,3 +147,4 @@ SkillGym 证明了：**技能是可以被内化的**。通过把技能转成可�
 ## 参考链接
 
 - 论文原文：[SkillGym: Internalizing Human Skills into LLMs for Real-World Problem Solving](https://academy.dair.ai/papers/skillgym-internalizing-human-skills-into-llms-for-real-world-problem-solving-2609.27717)
+- 相关：[彻底搞懂 Agent Skills：从原理到实践](/blog/deep-dive-into-agent-skills/) 讲的是把技能写进上下文里的做法，正好是本文要内化的那个对象；[AutoGym 详解：从零生成完整的 RL 训练场](/blog/paper-reading/autogym-auto-generated-training-ground/) 是自动生成训练环境的另一条路线。

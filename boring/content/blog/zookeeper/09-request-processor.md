@@ -28,7 +28,7 @@ PrepRequestProcessor 是事务性请求的检查站，理解它能避免 ZK 集�
 `PrepRequestProcessor` -> `ProposalRequestProcessor` -> `CommitProcessor` -> `ToBeAppliedRequestProcessor` -> `FinalRequestProcessor`
 
 *   **Prep**: 预处理。鉴权，生成 ZXID，创建事务 Header。
-*   **Proposal**: 发起 ZAB 提议。将请求发送给所有 Followers。
+*   **Proposal**: 发起 ZAB 提议。将请求发送给所有 Followers（提议与广播的实现见 [ZAB 协议：原子广播](/blog/zookeeper/12-zab-broadcast/)）。
 *   **Commit**: 等待集群过半 Ack。
 *   **Final**: 更新内存 DataTree，返回 Response。
 
@@ -42,6 +42,8 @@ PrepRequestProcessor 是事务性请求的检查站，理解它能避免 ZK 集�
 ## 3. Observer 链
 `ObserverRequestProcessor` -> `CommitProcessor` -> `FinalRequestProcessor`
 *   类似于 Follower，但不参与投票（Ack）。
+
+ZAB 协议与请求在这条链上的推进方式，官方文档的 [ZooKeeper Internals](https://zookeeper.apache.org/doc/r3.9.2/zookeeperInternals.html) 有系统说明。
 
 ---
 **Next**: [ZooKeeper 源码阅读：10. Leader 选举 (FastLeaderElection)](../10-leader-election/)

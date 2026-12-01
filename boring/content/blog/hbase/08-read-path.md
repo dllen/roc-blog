@@ -44,7 +44,9 @@ HBase 的读路径比写路径复杂得多，因为需要合并内存（MemStore
 
 ## 4. 读优化
 *   **Bloom Filter**: 快速判断 RowKey 是否在 HFile 中，避免无效 IO。
-*   **BlockCache**: 缓存热点 Data Block。
+*   **BlockCache**: 缓存热点 Data Block（实现见 [14. BlockCache 缓存](/blog/hbase/14-blockcache/)）。
+
+读优化这两项都依赖 HFile 的内部结构，官方 [HBase Reference Guide](https://hbase.apache.org/book.html) 对 Bloom Filter 与 BlockCache 有专门的章节。
 
 ---
 **Next**: [HBase 源码阅读：09. 写流程详解 (Write Path)](../09-write-path/)

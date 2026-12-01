@@ -26,6 +26,8 @@ FastLeaderElection 是 ZK 选举核心算法，投票轮次 + ZXID + myid 三者
 *   **LogicalClock**: 选举轮次。
 *   **State**: LOOKING, FOLLOWING, LEADING, OBSERVING。
 
+选举与 Zab 的协议背景见官方文档 [ZooKeeper Internals](https://zookeeper.apache.org/doc/r3.9.2/zookeeperInternals.html)。
+
 ## 2. 票据结构 (`Vote`)
 每个节点广播自己的选票：`(sid, zxid, electionEpoch)`。
 *   **优先规则**:
@@ -41,6 +43,8 @@ FastLeaderElection 是 ZK 选举核心算法，投票轮次 + ZXID + myid 三者
     *   如果自己更优，忽略对方。
 4.  **统计**: 检查收到的选票中，是否有一个候选人获得了“过半” (Quorum) 支持。
 5.  **确认**: 如果过半，且等待一段时间无更优票，则选举结束，更新状态。
+
+选出 Leader 之后，客户端请求进入 [09. 请求处理链 (RequestProcessor)](../09-request-processor/)。
 
 ---
 **Next**: [ZooKeeper 源码阅读：11. ZAB 协议：发现与同步](../11-zab-discovery-sync/)

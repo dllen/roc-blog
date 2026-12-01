@@ -2,7 +2,7 @@
 title: "Agent 是什么？—— 一个公式、一个类比、一个能跑的 Demo"
 date: "2026-08-06"
 update_date: "2026-08-06"
-description: "从 Agent = LLM + 上下文 + 工具 这个核心公式出发，用一个实习生类比和一个 50 行 Python Demo，讲清 AI Agent 的本质。"
+description: "从 Agent = LLM + 上下文 + 工具 这个核心公式出发，用实习生类比和一个 50 行 Python Demo，讲清 AI Agent 是什么、为什么会跑偏，以及 Harness 为什么决定它稳不稳。"
 tldr: "Agent 不是魔法——它是有大脑（LLM）、有眼睛（上下文）、有双手（工具），再套上一副缰绳（Harness）的系统。读完这篇，你会理解 Agent 为什么能干活，以及它为什么会跑偏。"
 taxonomies:
   tags: ["AI", "LLM", "Agent", "Harness Engineering", "Python", "系列教程"]
@@ -10,6 +10,8 @@ series: "AI Agent 系列教程"
 series_order: 1
 keywords: ["Agent", "是什么？——", "一个公式、一个类比、一个能跑的", "Demo", "AI", "LLM", "Harness Engineering", "Python"]
 ---
+
+Agent 是什么？答案可以压缩成一个公式，也可以展开成一整套工程。这篇先给公式，再把公式真的跑起来。
 
 > 本文是 **AI Agent 系列教程** 第 1 篇。基于李博杰《深入理解 AI Agent》改编，用费曼学习法（概念 → 类比 → 动手）带你从零理解 Agent。
 
@@ -90,7 +92,7 @@ while 任务没完成：
 > **Agent = LLM + 上下文 + 工具 + 约束 + 验证 + 纠偏**
 > ​    ​    ​    ​= **模型 + Harness（缰绳）**
 
-**Harness Engineering**（缰绳工程）是李博杰这本书最核心的主张：当模型能力趋同时，拉开差距的是谁给模型搭的"缰绳系统"更好，不是谁的模型更聪明——约束、验证、反馈、纠偏、熵管理。你可以把它理解为给一匹千里马配上的鞍具和缰绳：马再能跑，没有缰绳也是乱跑。
+**[Harness Engineering](/blog/harness-engineering/)**（缰绳工程）是李博杰这本书最核心的主张：当模型能力趋同时，拉开差距的是谁给模型搭的"缰绳系统"更好，不是谁的模型更聪明——约束、验证、反馈、纠偏、熵管理。你可以把它理解为给一匹千里马配上的鞍具和缰绳：马再能跑，没有缰绳也是乱跑。
 
 ---
 
@@ -289,3 +291,5 @@ Agent 判断这个问题需要最新信息 → 调用搜索 → 拿到结果 →
 ---
 
 *本文基于李博杰《[深入理解 AI Agent](https://bojieli.github.io/ai-agent-book/)》（Apache 2.0 协议）第 1 章内容改编，用费曼学习法重构为"概念 → 类比 → 动手"三段式教程。*
+
+**相关阅读**：[Agent 的双手：工具调用、MCP 协议与一个双工具 Agent](/blog/ai-agent/ai-agent-series-02-tools-mcp/)、[Pi Agent 是什么？——极简内核、四层洋葱与一个能跑的 Agent Loop](/blog/pi-agent-series-01-what-is-pi/)。

@@ -1,7 +1,7 @@
 ---
 title: "Flink 源码阅读：06. Task 调度与执行"
 date: 2026-01-12T16:00:00+08:00
-description: "TaskManager 如何启动 Task？Slot、Task、SubTask 的关系，以及 Task 线程模型。"
+description: "TaskManager 收到 SubmitTask 之后怎么把任务跑起来：Slot、Task、SubTask 的层级关系，Slot Sharing 与 CoLocation 的取舍，以及单线程加 Mailbox 模型的执行方式。"
 taxonomies:
   tags: [Flink, Source Code, Task, Thread Model]
 weight: 6
@@ -9,7 +9,7 @@ tldr: "TaskManager 如何启动 Task？Slot、Task、SubTask 的关系，以及 
 keywords: ["Flink", "源码阅读", "06.", "Task", "调度与执行", "Source Code", "Thread Model"]
 ---
 
-JobMaster 分配好 Slot 后，TaskManager 接收到 `SubmitTask` 请求。
+Flink 源码里，JobMaster 分配好 Slot 后，TaskManager 接收到 `SubmitTask` 请求。
 
 
 
@@ -18,7 +18,7 @@ JobMaster 分配好 Slot 后，TaskManager 接收到 `SubmitTask` 请求。
 
 ## 0. 本章定位
 
-Task 调度涉及 Slot 分配、Slot Sharing、CoLocation Constraint 三层机制。本章配合 ExecutionGraph 看：JobMaster 通过 SlotPool 申请 Slot，TaskManager 的 TaskSlot 表分配具体资源。同 SlotSharingGroup 的算子共享一个 Slot——这是 Flink 资源利用率比 Spark 高的关键（Spark 每个 Task 一个 Executor）。CoLocation 用于迭代计算强制两个算子在同一 TM。生产中遇到 Slot 不够或调度慢，看 ResourceManager 日志和反压指标。
+Task 调度涉及 Slot 分配、Slot Sharing、CoLocation Constraint 三层机制。本章配合 [ExecutionGraph](/blog/flink/05-executiongraph/) 看：JobMaster 通过 SlotPool 申请 Slot，TaskManager 的 TaskSlot 表分配具体资源。同 SlotSharingGroup 的算子共享一个 Slot——这是 Flink 资源利用率比 Spark 高的关键（Spark 每个 Task 一个 Executor）。CoLocation 用于迭代计算强制两个算子在同一 TM。生产中遇到 Slot 不够或调度慢，看 ResourceManager 日志和 [反压指标](/blog/flink/09-backpressure/)。
 
 ## 1. Task 与 SubTask
 *   **SubTask**: Flink 并行执行的最小单位。一个 ExecutionVertex 对应一个 SubTask。
@@ -45,4 +45,4 @@ Task 线程不仅处理数据，还处理“邮件”（Action）。
 *   Timer 触发
 *   数据处理
 所有操作都在 Main Thread 中串行执行，**避免了复杂的锁竞争**。
-这是 Flink 高性能的关键之一。
+这是 Flink 高性能的关键之一。Task 线程从创建、运行到结束的状态流转，官方文档的 [Task Lifecycle](https://nightlies.apache.org/flink/flink-docs-stable/docs/internals/task_lifecycle/) 一节讲得最清楚，可以对照着读。

@@ -2,13 +2,12 @@
 title: "Apache DolphinScheduler 二次开发技术手册"
 date: "2025-10-25"
 update_date: "2025-10-25"
-description: "面向工程实践的 DolphinScheduler 二次开发指南：环境搭建、扩展点、示例、测试部署与最佳实践。"
+description: "面向工程实践的 Apache DolphinScheduler 二次开发指南：环境搭建、Task 与 Alert 插件的扩展点、示例代码、测试部署与生产环境的最佳实践。"
 taxonomies:
   tags: [DolphinScheduler, 二次开发]
 tldr: "面向工程实践的 DolphinScheduler 二次开发指南：环境搭建、扩展点、示例、测试部署与最佳实践。"
 keywords: ["Apache", "DolphinScheduler", "二次开发技术手册", "二次开发"]
 ---
-
 ## 1. 项目介绍
 
 Apache DolphinScheduler 是一款面向数据工程的现代化工作流编排平台。它支持通过 Web 可视化拖拽构建复杂的依赖拓扑，具备高可用与高性能的分布式架构。它提供丰富的内置任务类型（Shell、Python、Spark、Flink、HTTP、SQL 等），并支持跨云与多数据中心编排。[参考：GitHub 项目主页](https://github.com/apache/dolphinscheduler)
@@ -171,6 +170,7 @@ public class FeishuAlertChannel implements AlertChannel {
 
 参考资料与延伸阅读：
 - [Apache DolphinScheduler GitHub](https://github.com/apache/dolphinscheduler)
+- 对照另一套调度实现：[Flink 源码阅读 · 06. Task 调度与执行](/blog/flink/06-task-scheduling/)、[Kafka 源码阅读 · 09. Controller](/blog/kafka/09-controller/)
 - 官方文档与 QuickStart（不同版本入口可能不同，请以官方文档为准）
 - Helm Chart 与 K8s 部署示例（社区维护）
 

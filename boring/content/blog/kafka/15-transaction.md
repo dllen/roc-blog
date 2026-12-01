@@ -14,7 +14,7 @@ Kafka 源码阅读：15. 事务 (Transaction)：本文为源码阅读系列的�
 
 ## 实战建议
 
-读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
+读源码时建议配合 [Kafka 官方文档](https://kafka.apache.org/documentation/) + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
 
 Kafka 0.11 引入了事务，支持 "Exactly Once Semantics" (EOS) 和跨分区写入原子性。
 
@@ -42,3 +42,5 @@ Consumer 端通过 `isolation.level` 控制可见性。
 
 ---
 **End**: [回到目录](../)
+
+**相关阅读：** [Kafka 源码阅读：11. GroupCoordinator](/blog/kafka/11-coordinator/)、[Kafka 源码阅读：14. 副本同步机制](/blog/kafka/14-replication/)。

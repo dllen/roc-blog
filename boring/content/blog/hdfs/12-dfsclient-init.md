@@ -1,7 +1,7 @@
 ---
 title: "HDFS 源码阅读：12. DFSClient 初始化"
 date: 2026-01-23T10:00:00+08:00
-description: "DFSClient 是 HDFS 交互的入口。解析 DistributedFileSystem 与 DFSClient 的关系，以及 RPC 代理的创建。"
+description: "DFSClient 是 HDFS 交互的入口。解析 DistributedFileSystem 与 DFSClient 的关系、RPC 代理的创建，以及 RetryPolicy 与 FailoverProxyProvider 如何决定 HA 切换。"
 taxonomies:
   tags: [Hadoop, HDFS, Client, Initialization]
 weight: 12
@@ -22,7 +22,7 @@ HDFS 源码阅读：12. DFSClient 初始化：本文为源码阅读系列的一�
 
 ## 1. FileSystem 与 DistributedFileSystem
 
-`FileSystem` 是 Hadoop 的抽象基类，支持 LocalFileSystem, S3AFileSystem, DistributedFileSystem (HDFS) 等多种实现。
+`FileSystem` 是 Hadoop 的抽象基类，支持 LocalFileSystem, S3AFileSystem, DistributedFileSystem (HDFS) 等多种实现。抽象类的接口定义见 [FileSystem Javadoc](https://hadoop.apache.org/docs/stable/api/org/apache/hadoop/fs/FileSystem.html)。
 
 HDFS 的实现类是 `org.apache.hadoop.hdfs.DistributedFileSystem`。
 
@@ -69,3 +69,5 @@ public DFSClient(URI nameNodeUri, Configuration conf, ...) {
 ## 4. 总结
 
 `DFSClient` 初始化建立了与 NameNode 的控制通道。接下来的读写操作，将由 `DFSClient` 指挥，并在必要时建立与 DataNode 的数据通道。
+
+读写两条路径分别在 [13. 文件写入流程](/blog/hdfs/13-write-path/) 与 [14. 文件读取流程](/blog/hdfs/14-read-path/)，客户端怎么感知 NameNode 主备切换见 [15. 高可用机制](/blog/hdfs/15-ha/)，系列目录在 [HDFS 源码阅读](/blog/hdfs/)。

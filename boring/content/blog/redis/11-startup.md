@@ -1,7 +1,7 @@
 ---
 title: "Redis 源码阅读：11. Server 启动流程 (main 函数)"
 date: 2026-01-11T09:00:00+08:00
-description: "Redis 服务器启动时都做了什么？从 main 函数开始，一步步追踪 Redis 的初始化过程。"
+description: "Redis 服务器启动时都做了什么？从 main 函数开始，一步步追踪 initServerConfig、initServer 与 loadDataFromDisk，看清端口绑定、事件循环创建与 AOF/RDB 加载的先后顺序。"
 taxonomies:
   tags: [Redis, Source Code, Startup, Server]
 weight: 11
@@ -31,7 +31,7 @@ Redis 启动流程涉及配置加载、数据持久化恢复、AOF / RDB 选择�
 *   默认持久化策略等
 
 ## 2. 加载配置文件
-如果启动时指定了配置文件（如 `./redis-server redis.conf`），Redis 会调用 `loadServerConfig()` 解析配置文件，并覆盖默认配置。
+如果启动时指定了配置文件（如 `./redis-server redis.conf`），Redis 会调用 `loadServerConfig()` 解析配置文件，并覆盖默认配置。配置项全集见官方文档 [Redis configuration](https://redis.io/docs/latest/operate/oss_and_stack/management/config/)。
 
 ## 3. 初始化服务器
 `initServer()` 是启动流程中最核心的函数：
@@ -55,3 +55,5 @@ void aeMain(aeEventLoop *eventLoop) {
 }
 ```
 至此，Redis 启动完成，开始等待客户端的请求。
+
+事件循环本身在 [12. ae 事件驱动](/blog/redis/12-ae/)，启动时加载的持久化文件见 [18. RDB](/blog/redis/18-rdb/) 与 [19. AOF](/blog/redis/19-aof/)，系列目录在 [Redis 源码阅读](/blog/redis/)。

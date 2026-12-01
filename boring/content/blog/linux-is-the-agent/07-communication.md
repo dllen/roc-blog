@@ -10,7 +10,7 @@ tldr: "Agent 之间的通信、Agent 和外部服务的交互——这些听起�
 keywords: ["Agent", "的通信", "90%", "1979", "年的", "Unix", "Socket", "AI"]
 ---
 
-写完 Agent 安全，有读者问最后一个方向：Agent 之间的通信呢？
+写完 Agent 安全，有读者问最后一个方向：Agent 的通信——Agent 之间到底怎么传消息？
 
 Multi-Agent 系统需要 Agent 之间传递消息；Agent 和外部服务需要交互；Agent 需要调用远程 API。这些听起来是分布式系统的新挑战。
 
@@ -67,6 +67,8 @@ UDS 的特点：
 - **支持字节流和数据报**：SOCK_STREAM（面向流）和 SOCK_DGRAM（面向消息）
 
 **Agent 对应的场景**：同一台机器上运行的多个 Agent，用 Unix Domain Socket 通信是最高效、最安全的选择。
+
+完整语义（含 SCM_RIGHTS 与 SO_PEERCRED）在 [unix(7) man page](https://man7.org/linux/man-pages/man7/unix.7.html) 里。
 
 ---
 
@@ -394,3 +396,7 @@ Unix IPC 已经回答了这些问题。gRPC、WebSocket、Redis 不过是把 Uni
 本地 Agent 用 Unix Socket，跨机器 Agent 用 gRPC，异步任务用消息队列——这和 45 年前的进程间通信策略没有本质区别。
 
 区别只在于，当年我们叫"进程间通信"，现在叫"Agent 通信"。但问题域，还是同一个。
+
+---
+
+*同系列的 [01 基础设施](/blog/linux-is-the-agent/01-infrastructure/) 与 [06 安全](/blog/linux-is-the-agent/06-security/) 可以对照阅读。*

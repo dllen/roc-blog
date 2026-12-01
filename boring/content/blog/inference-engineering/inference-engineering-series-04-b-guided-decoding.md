@@ -10,7 +10,7 @@ keywords: ["Guided", "Decoding", "性能实测", "2×2", "Benchmark", "全图", 
 
 # Guided Decoding 性能实测：2×2 Benchmark 全图（中篇）
 
-> **系列导航**：[上篇·Why + 工作流](@/blog/inference-engineering/inference-engineering-series-04-a-guided-decoding.md) | [下篇·选型决策表 + 国内案例](@/blog/inference-engineering/inference-engineering-series-04-c-guided-decoding.md)
+> **系列导航**：[上篇·Why + 工作流](/blog/inference-engineering/inference-engineering-series-04-a-guided-decoding/) | [下篇·选型决策表 + 国内案例](/blog/inference-engineering/inference-engineering-series-04-c-guided-decoding/)
 > **完整长文**：[公众号文-04-Guided-Decoding-详解](#)
 
 ---
@@ -244,6 +244,6 @@ XGrammar   ████   ▼▼▼  ████   ▼▼▼  ████   �
 
 ---
 
-*本系列来源：SqueezeBits Blog · Guided Decoding Performance on vLLM and SGLang (https://blog.squeezebits.com/guided-decoding-performance-vllm-sglang) · 2025-09-16 · Eunik Park*
-*风格沿用：[系列-02-B-KVCache-中篇](@/blog/inference-engineering/inference-engineering-series-02-b-kvcache.md) · Benchmark 数据复现 + 工程师视角*
+*本系列来源：[SqueezeBits Blog · Guided Decoding Performance on vLLM and SGLang](https://blog.squeezebits.com/guided-decoding-performance-vllm-sglang) · 2025-09-16 · Eunik Park*
+*风格沿用：[系列-02-B-KVCache-中篇](/blog/inference-engineering/inference-engineering-series-02-b-kvcache/) · Benchmark 数据复现 + 工程师视角*
 *系列 2/3 · Guided Decoding Benchmark 篇*

@@ -1,7 +1,7 @@
 ---
 title: "Flink 源码阅读：14. TimerService (时间轮)"
 date: 2026-01-13T00:00:00+08:00
-description: "Flink 如何高效管理数百万个定时器？基于时间轮 (Timing Wheel) 还是优先队列？"
+description: "Flink 如何高效管理数百万个定时器？HeapStateBackend 用 PriorityQueue 按触发时间排序，RocksDBStateBackend 把 Timer 存进 ColumnFamily，靠 Key 有序性撑起十亿级定时器。"
 taxonomies:
   tags: [Flink, Source Code, Timer, Timing Wheel]
 weight: 14
@@ -9,7 +9,7 @@ tldr: "Flink 如何高效管理数百万个定时器？基于时间轮 (Timing W
 keywords: ["Flink", "源码阅读", "14.", "TimerService", "时间轮", "Source Code", "Timer", "Timing Wheel"]
 ---
 
-Flink 允许用户注册 ProcessingTime 和 EventTime 定时器。
+Flink 允许用户注册 ProcessingTime 和 EventTime 定时器，Flink 源码里这些定时器统一由 TimerService 管理。
 
 
 
@@ -22,7 +22,7 @@ Flink 允许用户注册 ProcessingTime 和 EventTime 定时器。
 
 Timer 数量爆炸是隐形性能陷阱：监控 registeredTimers 指标，超过千万级立即清理或拆分作业。
 
-建议结合 ProcessFunction 的 onTimer 回调阅读，看 TimerService 在用户代码中的使用模式。
+建议结合 [ProcessFunction 的 onTimer 回调](https://nightlies.apache.org/flink/flink-docs-release-1.17/docs/dev/datastream/operators/process_function/) 阅读，看 TimerService 在用户代码中的使用模式。
 
 ## 0. 本章定位
 
@@ -41,4 +41,9 @@ Key 是 `(Timestamp, Key)`。
 
 ## 3. 触发逻辑
 *   **ProcessingTime**: 依赖 `System.currentTimeMillis()` 和 `ScheduledThreadPoolExecutor`。
-*   **EventTime**: 依赖 Watermark 的推进。当 Watermark >= Timer Timestamp 时触发。
+*   **EventTime**: 依赖 [Watermark 的推进](/blog/flink/12-watermark/)。当 Watermark >= Timer Timestamp 时触发。
+
+---
+
+**Next**: [Flink 源码阅读：15. StateBackend](/blog/flink/15-state-backend/)
+**前一章**: [Flink 源码阅读：13. Window Operator](/blog/flink/13-window/)

@@ -1,7 +1,7 @@
 ---
 title: "HBase 源码阅读：09. 写流程详解 (Write Path)"
 date: 2026-01-12T10:00:00+08:00
-description: "HBase 写路径源码解析：Put → WAL append → MemStore 写入 → 异步 flush，附 ACID 保证与 RowLock 实现。"
+description: "HBase 写路径源码解析：Put → WAL append → MemStore 写入 → 异步 flush，按 HRegion.put 的执行顺序逐段拆，并解释 ACID 保证与 RowLock 的实现。"
 taxonomies:
   tags: [HBase, Source Code, Write Path, WAL]
 weight: 9
@@ -35,8 +35,10 @@ HBase 的写路径设计遵循 LSM-Tree 原则，追求极致的写入性能（�
 *   调用 `FSHLog.append()` 将日志写入 RingBuffer。
 *   调用 `sync()` 确保日志落盘（根据 Durability 设置）。
 
+Durability 各取值的语义与 WAL 写入策略，官方 [Reference Guide](https://hbase.apache.org/book.html) 有完整表格。
+
 ### 2.3 更新 MemStore
-WAL 写成功后，将数据写入 MemStore。
+WAL 写成功后，将数据写入 MemStore（写满或达到阈值后由 [flush 机制](/blog/hbase/11-flush-mechanism/) 落盘）。
 *   MemStore 内部是一个 `ConcurrentSkipListMap` (CSLM)，支持并发写入。
 *   写入内存非常快。
 

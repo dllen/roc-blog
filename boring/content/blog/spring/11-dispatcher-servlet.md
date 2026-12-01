@@ -1,7 +1,7 @@
 ---
 title: "Spring 源码阅读：11. DispatcherServlet 流程"
 date: 2026-01-14T10:00:00+08:00
-description: "Spring DispatcherServlet 源码解析：initStrategies 初始化九大组件、doDispatch 请求处理 12 步流程。"
+description: "Spring DispatcherServlet 源码解析：initStrategies 初始化九大组件、doDispatch 请求处理 12 步流程，以及 HandlerMapping 与 HandlerAdapter 的协作方式。"
 taxonomies:
   tags: [Spring, Source Code, MVC, DispatcherServlet]
 weight: 11
@@ -14,7 +14,7 @@ Spring 源码阅读：11. DispatcherServlet 流程：本文为源码阅读系列
 
 ## 实战建议
 
-读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
+读源码时建议配合 [官方文档](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-servlet.html) + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
 
 Spring MVC 的核心是 `DispatcherServlet`，它是前端控制器 (Front Controller) 模式的实现。
 
@@ -44,3 +44,4 @@ doDispatch 12 步是 Spring MVC 请求处理核心：HandlerMapping 找处理器
 
 ---
 **Next**: [Spring 源码阅读：12. 参数解析与返回值处理](../12-argument-resolver/)
+**上一章**: [Spring 源码阅读：10. 声明式事务管理](/blog/spring/10-transaction/)

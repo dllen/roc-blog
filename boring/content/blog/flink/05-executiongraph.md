@@ -1,7 +1,7 @@
 ---
 title: "Flink 源码阅读：05. 调度中心 (ExecutionGraph)"
 date: 2026-01-12T15:00:00+08:00
-description: "JobMaster 如何将 JobGraph 转化为可执行的 ExecutionGraph，并申请 Slot。"
+description: "JobMaster 把 JobGraph 展开成 ExecutionGraph 的全过程：ExecutionJobVertex 与 ExecutionVertex 如何对应、Pipelined Region 为何必须一起调度、Slot 申请与 SubmitTask 部署。"
 taxonomies:
   tags: [Flink, Source Code, ExecutionGraph, Scheduler]
 weight: 5
@@ -9,7 +9,7 @@ tldr: "JobMaster 如何将 JobGraph 转化为可执行的 ExecutionGraph，并�
 keywords: ["Flink", "源码阅读", "05.", "调度中心", "ExecutionGraph", "Source Code", "Scheduler"]
 ---
 
-JobMaster 启动后，接管了 JobGraph。它的首要任务是构建 `ExecutionGraph`。
+在 Flink 源码里，JobMaster 启动后接管了 JobGraph，它的首要任务是构建 `ExecutionGraph`。
 
 
 
@@ -42,3 +42,7 @@ ResourceManager 从空闲的 TaskManager 中分配 Slot，并告知 JobMaster。
 ## 4. 部署 Task
 JobMaster 拿到 Slot 后，向对应的 TaskManager 发送 `SubmitTask` RPC 请求。
 TaskManager 收到请求后，启动线程执行 Task。
+
+调度与资源模型的完整说明见 [Flink 官方文档](https://nightlies.apache.org/flink/flink-docs-stable/)。
+
+**上一章**：[04. 提交流程 (JobGraph)](/blog/flink/04-jobgraph/) ｜ **下一章**：[06. Task 调度与执行](/blog/flink/06-task-scheduling/)

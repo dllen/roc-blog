@@ -9,9 +9,9 @@ tldr: "Hadoop Distributed File System (HDFS) 源码阅读系列大纲。涵盖 N
 keywords: ["HDFS", "源码阅读", "00.", "阅读大纲与学习路线", "Hadoop", "Source Code", "Outline", "Roadmap"]
 ---
 
-Hadoop Distributed File System (HDFS) 是大数据生态系统的基石。尽管对象存储（如 S3）日益流行，但 HDFS 依然是理解分布式存储系统设计思想的最佳范本。
+Hadoop Distributed File System (HDFS) 是大数据生态系统的基石，也常常是 HDFS 源码阅读的起点。尽管对象存储（如 S3）日益流行，但 HDFS 依然是理解分布式存储系统设计思想的最佳范本。
 
-本系列将基于 **Hadoop 3.3+** 源码，深入剖析其底层原理。
+本系列将基于 **Hadoop 3.3+** 源码，深入剖析其底层原理；设计目标与整体架构的官方说明见 [HDFS Architecture](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html)。
 
 ## 🗺️ 整体蓝图
 
@@ -33,7 +33,7 @@ Hadoop Distributed File System (HDFS) 是大数据生态系统的基石。尽管
     *   Hadoop 源码目录结构解析
     *   使用 Maven 编译 Hadoop
     *   IDEA 远程调试环境配置
-*   **02. HDFS 核心架构设计**
+*   **02. [HDFS 核心架构设计](/blog/hdfs/02-architecture/)**
     *   Master/Slave 架构回顾
     *   Block 的设计理念
     *   通信协议 (Hadoop RPC) 概览
@@ -76,7 +76,7 @@ DataNode 负责实际的数据块存储与读写。
 *   **10. 心跳与块汇报 (Heartbeat & BlockReport)**
     *   增量汇报 vs 全量汇报
     *   IBR (Incremental Block Report) 优化
-*   **11. 数据传输协议 (DataTransferProtocol)**
+*   **11. [数据传输协议 (DataTransferProtocol)](/blog/hdfs/11-datatransferprotocol/)**
     *   基于 Netty 的数据传输服务端
     *   `DataXceiver` 与 `BlockReceiver`
 

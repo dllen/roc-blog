@@ -9,7 +9,7 @@ tldr: "用「工厂分厂」的小故事讲透 NUMA（非一致性内存访问�
 keywords: ["从「独木桥」到「分厂」", "一文读懂", "NUMA", "非一致性内存访问", "numa", "linux", "memory", "performance"]
 ---
 
-NUMA 是「多核服务器性能」这条路上绕不开的一个词。很多人在看数据库、中间件的调优文档时，都会撞见 `numactl --interleave=all`、`numa_miss`、`绑定到 NUMA 节点` 这些说法，却说不清它们到底在解决什么问题。
+从「独木桥」到「分厂」，讲的就是内存从 UMA 走向 NUMA 的那次改造。NUMA 是「多核服务器性能」这条路上绕不开的一个词。很多人在看数据库、中间件的调优文档时，都会撞见 `numactl --interleave=all`、`numa_miss`、`绑定到 NUMA 节点` 这些说法，却说不清它们到底在解决什么问题。
 
 本文借一个「工厂分厂」的小故事建立直觉，再用真实的命令和 C 代码把 NUMA 从「是什么」讲到「怎么调」。
 
@@ -489,7 +489,7 @@ numactl --hardware && numastat -p $(pgrep mysqld)
 - 数据库缓冲池是 NUMA 的重灾区，`interleave` 和 `bind` 是两种主流的应对姿势；
 - 别忘了用 `numastat` 和 `numa_maps` 做「事前的测量」和「事后的验证」。
 
-下次再看到 `numactl --interleave=all`，你应该能一眼看出它在解决什么了：把内存均匀撒到所有节点，让多节点的 CPU 都尽量命中本地内存。
+下次再看到 `numactl --interleave=all`，你应该能一眼看出它在解决什么了：把内存均匀撒到所有节点，让多节点的 CPU 都尽量命中本地内存。分配器那一侧的对应设计（每线程缓存、Arena 绑定）见 [现代 malloc 库核心内存管理策略](/blog/modern-malloc-core-strategies/)，内存页的回收与页缓存见 [Linux 内存与 PageCache](/blog/linux-memory-and-pagecache/)。
 
 ## 参考资料
 

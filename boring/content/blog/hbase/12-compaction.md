@@ -1,7 +1,7 @@
 ---
 title: "HBase 源码阅读：12. Compaction 原理"
 date: 2026-01-12T10:00:00+08:00
-description: "HBase Compaction 机制源码解析：Minor / Major Compaction 触发策略、合并选择算法、Compactor 线程池调度。"
+description: "HBase Compaction 机制源码解析：Minor / Major Compaction 的触发策略、RatioBasedCompactionPolicy 的文件选择算法、Compactor 的执行流程与线程池调度。"
 taxonomies:
   tags: [HBase, Source Code, Compaction, LSM]
 weight: 12
@@ -14,7 +14,7 @@ HBase 源码阅读：12. Compaction 原理：本文为源码阅读系列的一�
 
 ## 实战建议
 
-读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
+读源码时建议配合 [官方文档](https://hbase.apache.org/book.html) + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
 
 Compaction 把相邻的小 HFile 合并成更大的文件，顺带清掉已删除的数据；一次读要打开的 HFile 因此变少。
 
@@ -49,3 +49,4 @@ Compaction 把相邻的小 HFile 合并成更大的文件，顺带清掉已删�
 
 ---
 **Next**: [HBase 源码阅读：13. HFile 格式解析](../13-hfile-format/)
+**上一章**: [HBase 源码阅读：11. Flush 机制](/blog/hbase/11-flush-mechanism/)

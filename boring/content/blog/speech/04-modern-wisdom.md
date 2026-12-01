@@ -2,6 +2,7 @@
 title = "传承与未来：后芒格时代的伯克希尔"
 date = 2024-05-04
 description = "2024年，伯克希尔迎来了没有查理·芒格的第一场股东大会。巴菲特如何面对这位老搭档的离去？他对接班人Greg Abel有何期待？在现金储备创纪录的当下，他对未来又有怎样的思考？"
+tldr = "芒格去世后的第一场股东大会：巴菲特只摆一本《穷查理宝典》致敬，明确格雷格接班后投资原则不变，宁可持有创纪录的现金也不为花钱而花钱。"
 weight = 4
 [extra]
 original_url = "https://github.com/roc-blog/buffett-chinese/blob/main/2024年伯克希尔股东大会.md"
@@ -62,3 +63,7 @@ keywords = ["传承与未来", "后芒格时代的伯克希尔"]
 > “伯克希尔能取得今时今日的成就，靠的不是什么奇迹，而是持之以恒的储蓄。”
 
 这或许是巴菲特留给未来最朴素也最深刻的智慧。
+
+---
+
+**相关阅读**：[能力圈与专注](/blog/speech/02-circle-of-competence/) 是这套原则的另一半，[市场与理性](/blog/speech/03-market-fluctuations/) 解释了股价波动为什么不该影响判断；历年股东信与会议材料可查 [伯克希尔官网](https://www.berkshirehathaway.com/letters/letters.html)。

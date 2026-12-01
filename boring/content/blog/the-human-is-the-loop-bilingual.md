@@ -2,12 +2,14 @@
 title: "【中英对照】The Human is the Loop：人是循环本身"
 date: "2026-08-13"
 update_date: "2026-08-13"
-description: "Brent Fitzgerald 离开 AI 几周后回来，发现自己形成了很多不健康的习惯。本文为中英对照版本，便于对照阅读原文与译文。"
+description: "Brent Fitzgerald 离开 AI 几周后回来，发现自己攒了一堆没跑完的 agent 标签页、没人要求的 fork、永远不会读的 markdown 输出。中英对照版本，逐段对读原文与译文。"
 tldr: "AI 工具没有让我更高效、更聪明、更快乐。真正重要的是：人必须是循环的核心，AI 只是偶尔被叫进来帮个忙。"
 taxonomies:
   tags: ["AI", "Productivity", "Mental Health", "Reflection", "Bilingual"]
 keywords: ["中英对照", "The", "Human", "is", "the", "Loop", "人是循环本身", "AI"]
 ---
+
+【中英对照】The Human is the Loop 按小节排列：英文原文在前，中文译文在后，方便逐段核对原话。
 
 ## 中英对照阅读
 
@@ -109,3 +111,7 @@ AI 不会给我完美的解决方案。结果也不会让我效率翻十倍。�
 
 *原文：Brent Fitzgerald "The Human is the Loop"*
 *[原文链接](https://brentfitzgerald.com/posts/the-human-is-the-loop/)*
+
+---
+
+**相关阅读**：[AI 原生开发实践](/blog/agent-native-development-practices/) 讲工具该怎么嵌进流程，[代码变便宜之后判断力才稀缺](/blog/code-is-abundant-judgment-is-scarce/) 讲同一件事的另一面。

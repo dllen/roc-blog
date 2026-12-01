@@ -1,7 +1,8 @@
 +++
 title = "品行与选择：巴菲特的“买人”游戏"
 date = 2024-01-24
-description = "在1998年佛罗里达大学的演讲中，巴菲特提出了一个有趣的思想实验：如果你可以买入一位同学未来10%的收入，你会选谁？这个问题的答案揭示了成功的真正秘密。"
+description = "在1998年佛罗里达大学的演讲中，巴菲特提出一个思想实验：如果你可以买入一位同学未来10%的收入，你会选谁？答案不是智商或成绩，而是品行——慷慨、诚实、愿意把功劳让给别人的人。"
+tldr = "买入同学未来收入的十分之一，该选谁？答案不是智商最高的，而是慷慨、诚实、愿意把功劳让给别人的人——品行可以自己养出来。"
 weight = 1
 [extra]
 original_url = "https://github.com/roc-blog/buffett-chinese/blob/main/1998巴菲特在佛罗里达大学商学院的演讲.md"
@@ -65,3 +66,5 @@ keywords = ["品行与选择", "巴菲特的“买人”游戏"]
 
 ---
 * 本文基于 [1998年巴菲特在佛罗里达大学商学院的演讲](https://github.com/roc-blog/buffett-chinese/blob/main/1998巴菲特在佛罗里达大学商学院的演讲.md) 整理。*
+
+**相关阅读**：这场演讲的全文收在 [1998 巴菲特佛罗里达大学演讲](/blog/speech/1998ba-fei-te-zai-fo-luo-li-da-da-xue-shang-xue-yuan-de-yan-jiang/)；同一系列的更多实录见 [演讲与访谈实录](/blog/speech/)。

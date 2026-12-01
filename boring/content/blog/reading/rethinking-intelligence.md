@@ -1,7 +1,7 @@
 ---
 title: "我们一直把“聪明”想窄了：深度理解才是真正的护城河"
 date: 2026-02-07T14:00:00+08:00
-description: "《重塑智能》读书笔记：环境、饮食、运动对认知能力的可塑性影响，谈大脑可塑性的最新神经科学证据。"
+description: "读 Nabeel Qureshi《Understanding》：真正的聪明不是反应快、算得准，而是对理解本身的执着——思考的意志、自我诚实与落地，以及这三样为什么很难被应试训练出来。"
 draft: false
 taxonomies:
   tags: ["Thinking", "Learning", "Cognition", "Wisdom", "Nabeel Qureshi"]
@@ -9,6 +9,8 @@ categories: ["Reading"]
 tldr: "编者按 ：在这个追求速度和效率的时代，我们往往误以为“聪明”就是反应快、算得准。"
 keywords: ["我们一直把“聪明”想窄了", "深度理解才是真正的护城河", "Thinking", "Learning", "Cognition", "Wisdom", "Nabeel Qureshi"]
 ---
+
+这篇文章想回答一个问题：为什么有些人看起来并不“聪明”，却能把事情做透？答案藏在 Nabeel Qureshi 对「理解」的定义里——我们一直把“聪明”想窄了。
 
 > **编者按**：在这个追求速度和效率的时代，我们往往误以为“聪明”就是反应快、算得准。但 Nabeel Qureshi 在他的文章 *Understanding* 中提出了一个发人深省的观点：真正的聪明，是一种对“理解”的执着追求。这是一篇关于如何打破“假懂”幻觉，构建深度认知结构的思考。
 
@@ -96,3 +98,5 @@ keywords: ["我们一直把“聪明”想窄了", "深度理解才是真正的�
 **🔎 理解不是背稿，是亲自看见。**
 
 越靠近事实，你越不容易被“假懂”骗。在这个信息过载的时代，慢下来的深度理解，才是真正的快。
+
+如果想把这条线继续往下走，可以接着看[注意力与元认知](/blog/attention-and-metacognition/)（怎么把注意力放在真正难的地方），以及[判断力比代码更稀缺](/blog/code-is-abundant-judgment-is-scarce/)（同一件事在 AI 时代的版本）。

@@ -1,7 +1,7 @@
 ---
 title: "Redis 源码阅读：06. SkipList (跳表)"
 date: 2026-01-10T15:00:00+08:00
-description: "为什么 Redis 的 ZSet 选择跳表而不是红黑树？深入理解跳表的概率平衡机制与实现细节。"
+description: "为什么 Redis 的 ZSet 用跳表而不是红黑树？拆解 zskiplistNode 的多层索引、Span 跨度如何算出 Rank，以及四分之一的概率增层带来的概率平衡机制。"
 taxonomies:
   tags: [Redis, Source Code, Data Structure, SkipList, ZSet]
 weight: 6
@@ -14,9 +14,9 @@ Redis 源码阅读：06. SkipList (跳表)：本文为源码阅读系列的一�
 
 ## 实战建议
 
-读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
+读源码时建议配合 [官方文档](https://redis.io/docs/latest/) + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
 
-ZSet (Sorted Set) 是 Redis 最强大的数据结构之一，支持范围查询、排名等操作。它的底层主要由两个结构组成：**Dict (字典)** 和 **SkipList (跳表)**。
+ZSet (Sorted Set) 是 Redis 最强大的数据结构之一，支持范围查询、排名等操作。它的底层主要由两个结构组成：**[Dict (字典)](/blog/redis/03-dict/)** 和 **SkipList (跳表)**。
 
 *   Dict 负责 O(1) 查分 (Score)。
 *   SkipList 负责排序和范围查找 (Range Query)。
@@ -72,3 +72,7 @@ typedef struct zskiplist {
 *   ...
 
 这种随机机制保证了跳表的层数大致呈金字塔形状，从而保证查询效率稳定在 O(log N)。
+
+---
+
+**Next**: [Redis 源码阅读：07. QuickList (快速列表)](/blog/redis/07-quicklist/)

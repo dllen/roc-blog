@@ -8,12 +8,11 @@ keywords: ["提示注入", "prompt injection", "角色混淆", "LLM 安全", "La
 taxonomies:
   tags: ["LLM安全", "提示注入", "Agent", "LangChain"]
 ---
-
 # 提示注入是角色混淆，不是谎言
 
 > 从 ICML 2026 论文 *Prompt Injection as Role Confusion* 看 LLM 安全的另一层抽象
 
-如果你在做 Agent、聊天机器人或者任何把 LLM 接入生产环境的系统，提示注入（Prompt Injection）一定是安全清单上的头号项目。常见的防御思路是：把不可信输入和系统指令隔离开，让模型「不要听信用户的花言巧语」。
+如果你在做 Agent、聊天机器人或者任何把 LLM 接入生产环境的系统，提示注入（Prompt Injection）一定是安全清单上的头号项目。这篇论文的核心主张很反直觉：**提示注入不是谎言**，模型不是被骗了，是认错了说话人。常见的防御思路是：把不可信输入和系统指令隔离开，让模型「不要听信用户的花言巧语」。
 
 但 Charles Ye、Jasmine Cui 和 Dylan Hadfield-Menell 在 ICML 2026 上提出了一种更根本的解释：**提示注入之所以奏效，是因为模型对「这段话是谁说的」产生了混淆，不是被「谎言」骗了。** 攻击者不需要让模型相信一个虚假事实，只需要让模型把一段外部文本误判成自己的内部推理、系统指令或者用户命令。
 
@@ -260,5 +259,7 @@ def detect_role_confusion(text: str) -> bool:
 **参考**
 
 - Ye, C., Cui, J., & Hadfield-Menell, D. (2026). *Prompt Injection as Role Confusion*. ICML 2026.
-- 项目代码：<https://github.com/role-confusion/prompt-injection-as-role-confusion>
+- 项目代码：[GitHub 仓库](https://github.com/role-confusion/prompt-injection-as-role-confusion)
 - 项目主页：<https://role-confusion.github.io/>
+
+**相关阅读：** [大模型提示词工程：从入门到精通](/blog/prompt-engineering-from-entry-to-master/)、[AI 安全的三笔账：ε、误伤与投毒](/blog/ai-safety-dp-guardrails-poisoning-computed/)。

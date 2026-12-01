@@ -9,9 +9,9 @@ tldr: "结合《Expert One-on-One J2EE Development without EJB》，规划 Sprin
 keywords: ["Spring", "源码阅读", "00.", "阅读大纲与学习路线", "Source Code", "Outline", "Rod Johnson"]
 ---
 
-Spring Framework 的诞生源于 Rod Johnson 在 2002 年出版的经典著作 **《Expert One-on-One J2EE Development without EJB》**。这本书不仅批判了当时 EJB 的臃肿与复杂，更提出了一套基于 **POJO (Plain Old Java Object)** 的轻量级开发理念，这正是 Spring 框架的雏形。
+Spring Framework 的诞生源于 Rod Johnson 在 2002 年出版的经典著作 **《Expert One-on-One J2EE Development without EJB》**。这本书不仅批判了当时 EJB 的臃肿与复杂，更提出了一套基于 **POJO (Plain Old Java Object)** 的轻量级开发理念，这正是 Spring 框架的雏形，也是这套 Spring 源码阅读路线的起点。
 
-本系列将尝试“回到未来”，结合书中的原始设计思想，深入剖析 Spring 5.x/6.x 的源码实现，看看当年的愿景是如何一步步演化为今天的 Java 事实标准的。
+本系列将尝试“回到未来”，结合书中的原始设计思想，深入剖析 Spring 5.x/6.x 的源码实现，看看当年的愿景是如何一步步演化为今天的 Java 事实标准的。读源码时的对照物是 [Spring 官方参考文档](https://docs.spring.io/spring-framework/reference/)。
 
 ## Phase 1: 起源与核心容器 (Origins & Core Container)
 *《J2EE without EJB》核心思想：Inversion of Control (IoC) 是解耦的关键。*
@@ -46,3 +46,5 @@ Spring Framework 的诞生源于 Rod Johnson 在 2002 年出版的经典著作 *
 1.  **对照阅读**: 强烈建议在阅读源码的同时，翻阅《J2EE without EJB》的第 4 章 (J2EE Design Solutions) 和第 11 章 (Infrastructure and Application Implementation)。
 2.  **关注接口**: Spring 的美在于接口设计。关注 `BeanPostProcessor`, `BeanFactoryPostProcessor` 等扩展点。
 3.  **调试**: 跟着 `AbstractApplicationContext.refresh()` 跑一遍是必修课。
+
+**从这里开始**：[Spring 源码阅读：01. 历史的回响：从 interface21 到 Spring](/blog/spring/01-history/)、[Spring 源码阅读：02. IoC 容器启动流程](/blog/spring/02-ioc-startup/)。

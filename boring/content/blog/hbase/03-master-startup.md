@@ -9,7 +9,7 @@ tldr: "解析 HMaster 启动入口、HMasterCommandLine 参数解析、Master �
 keywords: ["HBase", "源码阅读", "03.", "Master", "启动流程", "Source Code", "Startup"]
 ---
 
-HMaster 是 HBase 集群的主脑，负责元数据管理、Region 分配、负载均衡等；本文从源码入口开始，逐步拆解 Master 启动的全流程，包括线程组、Procedure 状态机恢复与集群初始化三个关键阶段。
+HBase 源码里，HMaster 是集群的主脑，负责元数据管理、Region 分配、负载均衡等；本文从源码入口开始，逐步拆解 Master 启动的全流程，包括线程组、Procedure 状态机恢复与集群初始化三个关键阶段。
 
 ## 1. 入口类：`HMaster`
 
@@ -34,7 +34,7 @@ HMaster 启动后会竞争 ZK 锁，成为 Active Master 后，会执行初始�
 ## 3. 关键组件
 
 ### 3.1 `AssignmentManager` (AM)
-负责维护所有 Region 的位置信息和状态。HBase 2.x 引入了 Procedure V2，AM 严重依赖 Procedure 来进行 Region 的 Assign/Unassign，解决了旧版状态不一致的问题。
+负责维护所有 Region 的位置信息和状态。HBase 2.x 引入了 Procedure V2，AM 严重依赖 Procedure 来进行 Region 的 Assign/Unassign，解决了旧版状态不一致的问题。这套 Procedure 的设计在 [HBase 官方参考书](https://hbase.apache.org/book.html) 中有完整章节。
 
 ### 3.2 `ServerManager`
 管理所有在线的 RegionServer。处理 RS 的 Heartbeat，检测 RS 宕机（ServerCrashProcedure）。
@@ -55,3 +55,5 @@ HMaster.run()
 
 ---
 **Next**: [HBase 源码阅读：04. RegionServer 启动流程](../04-regionserver-startup/)
+
+**相关阅读：** [HBase 源码阅读：02. 工程结构](/blog/hbase/02-project-structure/)、[HBase 源码阅读：05. RPC 机制](/blog/hbase/05-rpc-mechanism/)。

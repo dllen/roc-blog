@@ -10,6 +10,8 @@ series_order: 5
 keywords: ["Skill", "更强并落地团队", "sidecar", "扩展与「idea→ship", "主线」", "AI", "Agent Skills", "Claude"]
 ---
 
+一个 skill 写完之后，还能怎么**让 Skill 更强**、又怎么让它真正落进团队？这篇是系列的收官，答案分三步：先扩展（给 `incident-diagnosis` 装 sidecar），再组合（把五个 skill 串成 idea→ship 主线），最后落地（一张能照着打勾的 adoption 清单）。
+
 > 本文是 **Agent Skills 系列教程**第 5 篇，也是收官之作。前四篇铺完了一条完整的路：第 1 篇说 Agent 是「没有记忆的新人」，codebase 结构决定它的产出质量；第 2 篇说结构该怎么改——深模块把接口做窄，灰盒模块把「人定接口、AI 管实现、测试锁行为」固定下来；第 3 篇给了写 skill 的三条规则——分层架构、命名约定、「skill 不必长」的克制；第 4 篇拿这套规则写出了一个能跑的 `incident-diagnosis` skill。这一篇回答最后两个问题：**一个 skill 写完之后，怎么让它更强、更经得起真实故障的检验？以及，当 skill 不止一个时，怎么把它们串成一条「idea→ship」的主线，真正落进团队？**
 
 答案分三步。第一步是**扩展**——给 `incident-diagnosis` 装上 sidecar（`references/`、`scripts/`、`agents/`），让它在不臃肿的前提下覆盖深水区。第二步是**组合**——用五个 skill 跑通一条从「盘问需求」到「ship 代码」的主线，演示第 3 篇那句「主线是脊椎，塑形/维护喂养它」在实战里长什么样。第三步是**落地**——把这一整套装进团队，附一张 adoption 清单，让你能照着打勾。
@@ -262,4 +264,6 @@ description: 对故障排查中的根因假设做对抗式评审，找出最可�
 
 但这套方法论的真正起点，其实是一个更诚实的姿态：**承认 Agent 是「没有记忆、但严格照章办事的新人」，不是「更聪明的同事」。** 从这个姿态出发，一切都顺理成章——你不能指望它记得怎么做，所以你写 skill；你不能指望它自己权衡，所以你定铁律；你不能指望它自己质疑，所以你配子代理；你不能指望它自己知道「什么先做什么后做」，所以你把它们串成一条有方向的主线。**skill 的全部力量，都在于「把你不放心交给 Agent 自由发挥的东西，提前写成它每次都会走的路径」。**
 
-系列的作者是 Matt Pocock，他的 skill 设计哲学（以及完整的 skill catalog）都在 **aihero.dev/skills**。下一步很明确：**去那里把整套 catalog 读一遍，挑一个对你团队最痛的点，改造进自己的项目。** 不要一次全上——先挑一个（比如先上 `/tdd`），把它用透，再用这篇的扩展方法给它加 sidecar，再慢慢把它串进你自己的「idea→ship 主线」。单个 skill 让你在「一件事」上可靠，一套 skill 系统让你在「一整条链路」上可靠。**这条路，现在你可以自己走下去了。**
+系列的作者是 Matt Pocock，他的 skill 设计哲学（以及完整的 skill catalog）都在 **[aihero.dev/skills](https://aihero.dev/skills)**。下一步很明确：**去那里把整套 catalog 读一遍，挑一个对你团队最痛的点，改造进自己的项目。** 不要一次全上——先挑一个（比如先上 `/tdd`），把它用透，再用这篇的扩展方法给它加 sidecar，再慢慢把它串进你自己的「idea→ship 主线」。单个 skill 让你在「一件事」上可靠，一套 skill 系统让你在「一整条链路」上可靠。**这条路，现在你可以自己走下去了。**
+
+**相关阅读：** [第 1 篇：Agent 是「没有记忆的新人」](/blog/ai-agent/agent-skills-series-01-agents-have-no-memory/)、[第 2 篇：深模块与灰盒模块](/blog/ai-agent/agent-skills-series-02-deep-modules/)、[第 3 篇：写 skill 的三条规则](/blog/ai-agent/agent-skills-series-03-skill-best-practices/)、[第 4 篇：写一个能跑的 incident-diagnosis](/blog/ai-agent/agent-skills-series-04-incident-skill/)。

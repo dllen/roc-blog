@@ -1,7 +1,7 @@
 ---
 title: "深度解析 Spec-Driven Development：AI 编程的未来"
 date: 2026-02-01T10:00:00+08:00
-description: "Spec-Driven Development 深度解析：与 Vibe Coding 的对比、Spec Kit 工具链、企业落地的挑战与最佳实践。"
+description: "Spec-Driven Development 深度解析：与 Vibe Coding 的对比、Fowler 的三层分级、GitHub Spec Kit 的实操工具链、规格漂移的风险与企业落地的最佳实践。"
 draft: false
 taxonomies:
   tags: ["SDD", "Spec-Driven Development", "AI Coding", "Spec Kit", "Martin Fowler", "ThoughtWorks"]
@@ -10,7 +10,7 @@ tldr: "在 2025 年的 AI 编程浪潮中，一个新的热词悄然兴起——
 keywords: ["拒绝", "'Vibe", "Coding'", "的虚幻快感", "深度解析", "Spec-Driven", "Development", "SDD"]
 ---
 
-在 2025 年的 AI 编程浪潮中，一个新的热词悄然兴起——**Spec-Driven Development (SDD，规格驱动开发)**。
+在 2025 年的 AI 编程浪潮中，一个新的热词悄然兴起——**Spec-Driven Development (SDD，规格驱动开发)**。深度解析 Spec-Driven Development 的第一步，是承认它有三种不同的实现层级。
 
 随着 AI 编码工具（如 Cursor, Windsurf, GitHub Copilot）的普及，开发者们陷入了一种被称为 **"Vibe Coding" (氛围编码)** 的状态：你描述一个模糊的目标，AI 给你一段看起来不错的代码，你凭感觉（Vibe）运行它。如果跑通了，皆大欢喜；如果跑不通，就再试一次。
 
@@ -26,7 +26,7 @@ SDD 的定义目前仍处于演变之中，但核心理念已逐渐清晰。
 
 ### 1. Martin Fowler 的定义与分级
 
-软件开发教父 **Martin Fowler** 在其文章《Understanding Spec-Driven-Development》中，对 SDD 进行了非常精准的定义。为了保留原意，我们引用他的核心观点：
+软件开发教父 **Martin Fowler** 在其文章《[Understanding Spec-Driven-Development](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html)》中，对 SDD 进行了非常精准的定义。为了保留原意，我们引用他的核心观点：
 
 > **"Spec-driven development means writing a 'spec' before writing code with AI ('documentation first'). The spec becomes the source of truth for the human and the AI."**
 >
@@ -154,3 +154,5 @@ Spec-Driven Development 正在重新定义人与 AI 的协作模式。
 *   而在**未来**，我们或许会像 Tessl 预言的那样，只维护 Spec，让代码成为 AI 时代的汇编语言。
 
 在这个转型期，保持清醒，不盲目追求速度，回归对软件行为（Behavior）的深度定义，或许才是程序员在 AI 时代的核心竞争力。
+
+**相关阅读**：[彻底搞懂 Agent Skills：从原理到实践](/blog/deep-dive-into-agent-skills/) · [Matt Pocock Skills 体系解析](/blog/mattpocock-skills-design-analysis/)

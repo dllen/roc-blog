@@ -10,7 +10,7 @@ keywords: ["Distributed", "Training", "下篇", "Ray", "Train", "实战与分布
 
 # 系列-05 · Distributed Training · 从单卡到集群（下篇）：Ray Train 实战与分布式未来
 
-> **系列导航**：[上篇·单卡账本 + 省钱三件套](@/blog/inference-engineering/inference-engineering-series-05-a-distributed-training.md) | [中篇·DP + ZeRO-1/2/3 全图](@/blog/inference-engineering/inference-engineering-series-05-b-distributed-training.md)
+> **系列导航**：[上篇·单卡账本 + 省钱三件套](/blog/inference-engineering/inference-engineering-series-05-a-distributed-training/) | [中篇·DP + ZeRO-1/2/3 全图](/blog/inference-engineering/inference-engineering-series-05-b-distributed-training/)
 > **完整长文**：[公众号文-05-Distributed-Training-详解.md](#)
 
 ---
@@ -443,9 +443,9 @@ result = trainer.fit()   # 多机多卡 FSDP 启动
 | + Tensor Parallel | 突破单卡层参数限制 | intra-layer All-Reduce | NVLink 带宽 |
 
 **资源索引**：
-- Megatron-LM（NVIDIA）：https://github.com/NVIDIA/Megatron-LM
-- DeepSpeed ZeRO + PP/TP：https://github.com/microsoft/DeepSpeed
-- Colossus-AI（国产）：https://github.com/hpcaitech/ColossalAI
+- [Megatron-LM（NVIDIA）](https://github.com/NVIDIA/Megatron-LM)
+- [DeepSpeed ZeRO + PP/TP](https://github.com/microsoft/DeepSpeed)
+- [Colossus-AI（国产）](https://github.com/hpcaitech/ColossalAI)
 
 > **系列-07 候选主题**：Pipeline Parallel / Tensor Parallel / Sequence Parallel 工程细节。
 

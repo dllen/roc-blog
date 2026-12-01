@@ -10,7 +10,7 @@ tldr: "SICP 4.2 核心内容：深入 Python 的迭代器协议与生成器，�
 keywords: ["15.", "隐式序列与生成器", "惰性计算的力量", "Python", "Iterator", "Generator", "Lazy Evaluation", "SICP"]
 ---
 
-# 第十五章：隐式序列与生成器——惰性计算的力量
+# 15. 隐式序列与生成器——惰性计算的力量
 
 > "Computer science is the study of how to describe and process information."
 

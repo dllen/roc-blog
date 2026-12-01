@@ -14,7 +14,7 @@ Spring 源码阅读：03. Bean 的生命周期：本文为源码阅读系列的�
 
 ## 实战建议
 
-读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
+读源码时建议配合 [Spring 官方文档](https://docs.spring.io/spring-framework/reference/core/beans/factory-nature.html) + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
 
 在《J2EE without EJB》中，Rod 强调了 Bean Factory 应该管理对象的生命周期，而不只是简单的 `new`。
 
@@ -59,3 +59,5 @@ Spring Bean 的生命周期可以概括为：
 
 ---
 **Next**: [Spring 源码阅读：04. 依赖注入 (DI) 的实现](../04-dependency-injection/)
+
+**相关阅读：** [Spring 源码阅读：02. IoC 容器启动](/blog/spring/02-ioc-startup/)、[Spring 源码阅读：05. AOP 代理机制](/blog/spring/05-aop-proxy/)。

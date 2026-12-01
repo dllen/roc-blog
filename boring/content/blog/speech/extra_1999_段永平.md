@@ -39,4 +39,4 @@ keywords = ["1999_段永平"]
 
 ---
 
-**相关阅读**：[段永平论快乐人生](/blog/speech/extra_段永平论快乐人生/)、[父母需要知道的事](/blog/speech/extra_父母需要知道的事/)。
+**相关阅读**：[段永平论快乐人生](/blog/speech/extra-duan-yong-ping-lun-kuai-le-ren-sheng/)、[父母需要知道的事](/blog/speech/extra-fu-mu-xu-yao-zhi-dao-de-shi/)。段永平本人的公开资料见 [Wikipedia 条目](https://zh.wikipedia.org/wiki/段永平)。

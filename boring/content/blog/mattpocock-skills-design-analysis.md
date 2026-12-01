@@ -8,7 +8,7 @@ taxonomies:
 keywords: ["Matt", "Pocock", "Skills", "体系解析", "设计哲学与核心", "Skill", "导读", "AI"]
 ---
 
-Matt Pocock 是 TypeScript 社区的知名布道者，同时也是一位在 AI 编程工具上投入很深的工程师。他开源了一套 AI Coding Skills，目标是给 AI 编程建立**工程纪律**。
+Matt Pocock 是 TypeScript 社区的知名布道者，同时也是一位在 AI 编程工具上投入很深的工程师。他开源了一套 [AI Coding Skills](https://github.com/mattpocock/skills)，目标是给 AI 编程建立**工程纪律**。
 
 本文不带滤镜地解析这套系统的设计思路、核心 Skill 的实现逻辑，以及它实际要解决什么问题。
 

@@ -1,7 +1,7 @@
 ---
 title: "Redis 源码阅读：09. String 对象 (int, embstr, raw)"
 date: 2026-01-10T18:00:00+08:00
-description: "Redis String 只有一种吗？不，它有三种编码：int, embstr, raw。它们有何区别？Redis 何时会进行编码转换？"
+description: "Redis String 有三种编码 int、embstr、raw：各自的适用场景、embstr 字节分界线的由来，以及 SET/APPEND 如何触发向 raw 的强制转换。"
 taxonomies:
   tags: [Redis, Source Code, String, Encoding]
 weight: 9
@@ -16,7 +16,7 @@ Redis 源码阅读：09. String 对象 (int, embstr, raw)：本文为源码阅�
 
 读源码时建议配合官方文档 + 单测用例 + 实际日志三件套：单测展示 happy path，日志展示异常路径，文档提供整体架构。生产环境遇到问题，回到对应章节能节省大量调试时间。
 
-String 是 Redis 最基本的数据类型。但你知道吗？当你执行 `SET key value` 时，底层可能会生成三种完全不同的结构。
+三种编码都建在 [SDS](/blog/redis/02-sds/) 与 [redisObject](/blog/redis/08-redisobject/) 之上。String 是 Redis 最基本的数据类型，但当你执行 `SET key value` 时，底层可能会生成三种完全不同的结构。
 
 ## 1. 三种编码
 
@@ -49,3 +49,5 @@ Redis 总是尝试使用最节省内存的编码。
 2.  `APPEND key "a"` -> 100a (不再是整数) -> **raw** (注意：APPEND 操作会直接导致 int 转 raw，embstr 转 raw)
 3.  `SET key "hello"` -> **embstr**
 4.  `SET key "a...a"` (45个a) -> **raw**
+
+编码与转换规则的官方说明见 [Redis 文档：Strings](https://redis.io/docs/latest/develop/data-types/strings/)。

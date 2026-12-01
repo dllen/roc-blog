@@ -8,7 +8,7 @@ taxonomies:
 keywords: ["LoopX", "技术深度解析", "为长程", "AI", "Agent", "构建可管理的本地控制面", "AI Agent", "Loop Engineering"]
 ---
 
-当一个需求需要横跨三天、三个会话、三个 Agent 才能完成时，"在 Chat 里写提示词"彻底不够用了。
+当一个需求需要横跨三天、三个会话、三个 Agent 才能完成时，"在 Chat 里写提示词"彻底不够用了。这篇 LoopX 技术解析从它真正缺的那一层说起。
 
 Codex、Claude Code、Cursor 这些 Agent Runtime 都很强，但它们共享一个根本局限：**会话之间是割裂的**。Agent 不会自动记住"上一个 turn 我做了什么决定、为什么这样做、下一步应该谁来接手"。当你让它"继续"，它需要重新扫描上下文、重新推断状态，甚至重新犯同样的错。
 
@@ -274,3 +274,7 @@ LoopX 仍在活跃开发中（当前 v0.4.x），但它的设计思想——**�
 ---
 
 *本文基于 LoopX v0.4.x 编写。参考来源：[AGENTS.md](https://github.com/huangruiteng/loopx/blob/main/AGENTS.md)、[Architecture](https://github.com/huangruiteng/loopx/blob/main/docs/architecture.md)、[Quota Allocation](https://github.com/huangruiteng/loopx/blob/main/docs/quota-allocation.md)、[Extensions](https://github.com/huangruiteng/loopx/blob/main/docs/reference/extensions.md)、[Worker Bridge](https://github.com/huangruiteng/loopx/blob/main/docs/integrations/worker-bridge-install-contract.md)。*
+
+---
+
+**相关阅读**：更早的一版[架构与目标记忆分析](/blog/blog-loopx-analysis/)偏整体设计，[Agent 记忆系统的选型](/blog/agent-memory-systems-decision-guide/)讲同一类问题的另一种解法。

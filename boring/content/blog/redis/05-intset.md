@@ -1,7 +1,7 @@
 ---
 title: "Redis 源码阅读：05. IntSet (整数集合)"
 date: 2026-01-10T14:00:00+08:00
-description: "Redis Set 类型的底层优化。当集合中只有整数时，Redis 如何用 IntSet 节省内存？什么是编码升级？"
+description: "Redis Set 类型的底层优化：集合里只有整数时如何用 IntSet 省内存，元素为什么保持有序、查找为什么走二分，以及编码升级只能升不能降的原因与内存代价。"
 taxonomies:
   tags: [Redis, Source Code, Data Structure, IntSet]
 weight: 5
@@ -9,11 +9,11 @@ tldr: "Redis Set 类型的底层优化。当集合中只有整数时，Redis 如
 keywords: ["Redis", "源码阅读", "05.", "IntSet", "整数集合", "Source Code", "Data Structure"]
 ---
 
-当我们在 Redis 中创建一个 Set，并且只往里面塞整数（例如 `SADD myset 1 2 3`），Redis 底层并不会立刻创建一个庞大的 HashTable，而是使用一种名为 **IntSet (整数集合)** 的特殊结构。
+Redis 源码里，Set 的内存优化藏在一个不起眼的结构里：当我们在 Redis 中创建一个 Set，并且只往里面塞整数（例如 `SADD myset 1 2 3`），Redis 底层并不会立刻创建一个庞大的 HashTable，而是使用一种名为 **IntSet (整数集合)** 的特殊结构。
 
 ## 1. 结构定义
 
-IntSet 的定义非常简单 (`intset.h`)：
+IntSet 的定义非常简单，见源码 [`intset.h`](https://github.com/redis/redis/blob/unstable/src/intset.h)：
 
 ```c
 typedef struct intset {
@@ -49,3 +49,5 @@ IntSet 中的元素是 **从小到大有序排列** 的，且 **不包含重复�
 ## 4. 总结
 
 IntSet 是 Redis "时间换空间" 策略的典型体现。对于小规模整数集合，它用 O(log N) 的查找时间换取了极高的内存利用率。
+
+**相关阅读：** [Redis 源码阅读：04. ZipList & ListPack (内存紧凑之道)](/blog/redis/04-ziplist-listpack/)、[Redis 源码阅读：06. SkipList (跳表)](/blog/redis/06-skiplist/)。

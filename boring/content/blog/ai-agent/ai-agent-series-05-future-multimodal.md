@@ -2,7 +2,7 @@
 title: "Agent 的未来：多模态、实时交互与多 Agent 协作"
 date: "2026-08-06"
 update_date: "2026-08-06"
-description: "Agent 不只活在对话框里。本文拆解语音 Agent、GUI 操作、多 Agent 协作架构，并动手实现两个 Agent 对话协作完成一个任务。"
+description: "Agent 不只活在对话框里。本文拆解语音 Agent、GUI 操作、多 Agent 协作架构，并动手实现两个 Agent 对话协作完成一个任务，附完整可跑代码与运行输出。"
 tldr: "Agent 的未来不在打字框里——它在听你说话、在操作你的桌面、在和其他 Agent 组队干活。这篇既是技术展望，也是一个可跑的协作 Demo。"
 taxonomies:
   tags: ["AI", "LLM", "Agent", "Multimodal", "Multi-Agent", "Python", "系列教程"]
@@ -10,6 +10,8 @@ series: "AI Agent 系列教程"
 series_order: 5
 keywords: ["Agent", "的未来", "多模态、实时交互与多", "协作", "AI", "LLM", "Multimodal", "Multi-Agent"]
 ---
+
+语音、GUI 操作、多 Agent 协作——三条战线正在同时把 Agent 的未来推出对话框。
 
 > 本文是 **AI Agent 系列教程** 第 5 篇（完结篇）。基于李博杰《深入理解 AI Agent》第 9-10 章改编。前四篇讲清了 Agent 的基础概念、工具调用、记忆系统、评估进化。这一篇看向 Agent 正在走向的前沿。
 
@@ -374,5 +376,7 @@ Product X 需要在 2.4GHz Wi-Fi 下工作，红灯闪烁表示连接失败...
 关于"模型会不会吃掉 Harness"——源书后记给出答案：模型会不断内化 Harness 的功能，但 Harness 的边界也会不断外扩。就像编程语言从汇编演进到 Python，但软件工程不但没消失，反而更复杂了。**Harness 工程才是核心竞争力。**
 
 ---
+
+**系列其他篇**：[01. Agent 是什么](/blog/ai-agent/ai-agent-series-01-what-is-agent/)、[02. 工具与 MCP](/blog/ai-agent/ai-agent-series-02-tools-mcp/)、[03. 记忆与 RAG](/blog/ai-agent/ai-agent-series-03-memory-rag/)、[04. 评估与进化](/blog/ai-agent/ai-agent-series-04-evaluation-evolution/)
 
 *本文基于李博杰《[深入理解 AI Agent](https://bojieli.github.io/ai-agent-book/)》（Apache 2.0 协议）第 9-10 章内容改编。整个系列用费曼学习法（概念 → 类比 → 动手）重构原书核心内容为 5 篇渐进教程。*

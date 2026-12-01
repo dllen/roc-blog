@@ -10,7 +10,7 @@ tldr: "Agent 的长期记忆靠 RAG，短期记忆靠 context window。但如果
 keywords: ["Agent", "的记忆", "90%", "1996", "年的文件系统", "AI", "LLM", "Linux"]
 ---
 
-前两篇聊了 Agent 的"基础设施"和"工具调用"——分别对应 Linux 的进程管理和 SSH 远程执行。有读者接着问：那 Agent 的"记忆"呢？
+前两篇聊了 Agent 的["基础设施"](/blog/linux-is-the-agent/01-infrastructure/)和["工具调用"](/blog/linux-is-the-agent/02-tool-calling/)——分别对应 Linux 的进程管理和 SSH 远程执行。有读者接着问：那 Agent 的记忆该怎么设计？
 
 RAG（检索增强生成）是目前最热门的 Agent 记忆方案。但 RAG 的核心问题——把信息存下来、需要时找出来、保持新鲜、处理容量限制——Linux 文件系统在 90 年代就逐一解决过了。
 
@@ -164,7 +164,7 @@ async def cleanup_expired_memories():
 
 ## 6. 记忆压缩：logrotate = summarization
 
-context window 是固定大小，但记忆是无限增长的。Linux 用 **logrotate** 处理日志膨胀：
+context window 是固定大小，但记忆是无限增长的。Linux 用 **logrotate**（[man page](https://man7.org/linux/man-pages/man8/logrotate.8.html)）处理日志膨胀：
 
 ```bash
 # /etc/logrotate.d/agent

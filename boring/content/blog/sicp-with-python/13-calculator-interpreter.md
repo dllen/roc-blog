@@ -9,8 +9,9 @@ description: "SICP 3.3-3.4 核心内容：动手实现一个 Scheme 语法的计
 tldr: "SICP 3.3-3.4 核心内容：动手实现一个 Scheme 语法的计算器。深入理解解释器的核心循环：Read-Eval-Print Loop。"
 keywords: ["13.", "构建计算器解释器", "从语法分析到求值", "Interpreter", "Scheme", "Python", "Parsing", "REPL"]
 ---
-
 # 第十三章：构建计算器解释器——元语言抽象的起点
+
+本章是 [13. 构建计算器解释器](/blog/sicp-with-python/)：要把解释器的两个核心组件拆开看清楚——解析 (Parsing) 与求值 (Evaluation)。
 
 > "The evaluator, which determines the meaning of expressions in a programming language, is just another program." — SICP
 

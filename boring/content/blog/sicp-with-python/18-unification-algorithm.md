@@ -9,8 +9,9 @@ description: "SICP 4.5 核心内容：深入逻辑编程的底层机制——Uni
 tldr: "SICP 4.5 核心内容：深入逻辑编程的底层机制——Unification 算法。了解解释器如何通过模式匹配和递归搜索来证明查询。"
 keywords: ["18.", "Unification", "算法", "逻辑编程的引擎", "Logic Programming", "Pattern Matching", "Algorithm", "SICP"]
 ---
-
 # 第十八章：Unification 算法——逻辑编程的引擎
+
+[18. Unification 算法](https://www.composingprograms.com/pages/45-unification.html) 是逻辑解释器的引擎：它决定一条查询能不能被证明，而证明的路径则由搜索去走。
 
 > "Unification is a general method of matching a query to a fact, each of which may contain variables."
 

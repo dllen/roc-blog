@@ -1,7 +1,8 @@
 +++
 title = "父母需要知道的事"
 date = 2024-01-24
-description = "父母需要知道的事：依恋理论与儿童心理发展综述，谈安全感、独立性、共情能力与早期教育的关键窗口。"
+description = "父母需要知道的事：从依恋理论与儿童心理发展出发，谈安全感、不打孩子、共情能力与早期教育的关键窗口，也讨论如何把孩子当成独立的精神存在去尊重，并附一份能对照自查的问题清单。"
+tldr = "「一个人和父母的关系，是他和所有其他关系的原型」——养育的重点不是把孩子的身体照顾好，而是把他当成精神存在去尊重。"
 [extra]
 original_url = "https://github.com/roc-blog/buffett-chinese/blob/main/extra_父母需要知道的事.md"
 tldr = "父母需要知道的事 日本作家伊坂幸太郎在《一首小夜曲》中有一句话：“ 一想到为人父母居然不用经过考试，就觉得真是太可怕了 ”。"
@@ -963,3 +964,5 @@ keywords = ["父母需要知道的事"]
 
 
 [Source](https://weibo.com/ttarticle/p/show?id=2309404704141317636657)
+
+**相关阅读：** [我们一直把“聪明”想窄了：深度理解才是真正的护城河](/blog/reading/rethinking-intelligence/)、[如何超过大多数人：注意力、元认知与可持续训练](/blog/attention-and-metacognition/)。

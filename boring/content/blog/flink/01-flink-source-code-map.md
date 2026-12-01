@@ -1,7 +1,7 @@
 ---
 title: "Flink 源码阅读：01. 源码编译与环境搭建"
 date: 2026-01-12T11:00:00+08:00
-description: "工欲善其事，必先利其器。如何编译 Flink 源码，并在 IDEA 中运行 WordCount 示例进行 Debug。"
+description: "编译 Flink 源码并在 IDEA 里跑通 WordCount：JDK 与 Maven 的版本要求、跳过测试的全量构建命令、各核心模块的分工，以及用 MiniCluster 打断点追踪 env.execute() 的源码调用链。"
 taxonomies:
   tags: [Flink, Source Code, Build, Maven, IDEA]
 weight: 1
@@ -9,7 +9,7 @@ tldr: "工欲善其事，必先利其器。如何编译 Flink 源码，并在 ID
 keywords: ["Flink", "源码阅读", "01.", "源码编译与环境搭建", "Source Code", "Build", "Maven", "IDEA"]
 ---
 
-阅读源码的第一步，是把源码跑起来。只有能 Debug 的源码，才是活的源码。
+阅读 Flink 源码的第一步，是把源码跑起来。只有能 Debug 的源码，才是活的源码。
 
 
 ## 0. 本章定位
@@ -66,3 +66,9 @@ public class MyDebug {
 }
 ```
 在该代码中打断点，即可追踪 `env.execute()` 背后的源码逻辑。
+
+---
+
+**Next**: [Flink 源码阅读：02. 项目结构与核心模块](/blog/flink/02-project-structure/)
+**系列大纲**: [Flink 源码阅读：00. 阅读大纲与学习路线](/blog/flink/00-flink-source-code-outline/)
+**官方文档**: [Apache Flink 1.17 Documentation](https://nightlies.apache.org/flink/flink-docs-release-1.17/)

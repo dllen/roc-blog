@@ -102,4 +102,4 @@ WB: It is better to learn from other peoples mistakes rather than your own. Look
 
 WB: I tell them I’m going to make mistakes, but the goal is to do this and this and this. I might make mistakes in order to do this, but I will still probably achieve this goal. I try to operate in a way where I can’t lose significant sums over time. I might not make the most money this way, but I will minimize the risk of permanent loss. If there’s 1 in 1000 chance that an investment decision can threaten permanent loss to other people, I just won’t do it.
 
-**相关阅读：** [段永平论快乐人生](/blog/speech/extra_段永平论快乐人生/)、[父母需要知道的事](/blog/speech/extra_父母需要知道的事/)。
+**相关阅读：** [段永平论快乐人生](/blog/speech/extra-duan-yong-ping-lun-kuai-le-ren-sheng/)、[父母需要知道的事](/blog/speech/extra-fu-mu-xu-yao-zhi-dao-de-shi/)、[伯克希尔历年致股东信](https://www.berkshirehathaway.com/letters/letters.html)。

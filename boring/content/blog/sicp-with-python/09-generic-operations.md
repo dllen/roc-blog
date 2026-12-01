@@ -9,8 +9,9 @@ description: "SICP 2.7 深入解析：从 `__str__` 与 `__repr__` 的区别切�
 tldr: "SICP 2.7 深入解析：从 `__str__` 与 `__repr__` 的区别切入，探讨 Python 的通用接口设计。如何实现跨越不同数据类型的泛型函数 (Generic Functions)？"
 keywords: ["09.", "对象抽象", "接口与泛型操作", "Python", "SICP", "泛型", "多态", "接口"]
 ---
-
 # 第九章：对象抽象——通用接口与泛型操作
+
+本章是 [09. 对象抽象](/blog/sicp-with-python/)：要解决的是一个很实际的问题——让不同类型的对象接进同一套接口，`add(x, y)` 既能算整数，也能算复数。
 
 > "A language that doesn't affect the way you think about programming, is not worth knowing." — Alan Perlis
 
@@ -55,6 +56,8 @@ half = Rational(1, 2)
 ```
 
 **多态的体现**：`print` 函数是一个**泛型函数**，它可以作用于任何实现了 `__str__` 方法的对象。
+
+这两个方法的规范定义与默认实现见 Python 数据模型文档 [Special method names](https://docs.python.org/3/reference/datamodel.html)。
 
 ### 2.7.2 特殊方法 (Special Methods)
 
@@ -121,3 +124,5 @@ def add_complex_and_rational(c, r):
 
 ---
 *注：Composing Programs 2.8 (Efficiency) 和 2.9 (Recursive Objects) 将作为本部分的补充阅读，接下来进入激动人心的第三部分。*
+
+上一章 [08. 面向对象编程](/blog/sicp-with-python/08-object-oriented-programming/)，下一章 [10. 递归对象](/blog/sicp-with-python/10-recursive-objects/)，目录在 [SICP with Python](/blog/sicp-with-python/)。

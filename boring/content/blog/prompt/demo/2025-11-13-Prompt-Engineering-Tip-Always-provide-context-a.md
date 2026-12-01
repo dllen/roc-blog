@@ -40,4 +40,4 @@ Context + Examples = Better Results
 - 转发：15
 - 评论：8
 
-**相关阅读**：[提示词工程：从入门到精通](/blog/prompt-engineering-from-entry-to-master/) · [提问教练：用结构化提问打造强韧决策力](/blog/prompt/iwen-jiaolian/)
+**相关阅读**：[提示词工程：从入门到精通](/blog/prompt-engineering-from-entry-to-master/) · [提问教练：用结构化提问打造强韧决策力](/blog/prompt/tiwen-jiaolian/)

@@ -5,16 +5,18 @@ draft: false
 taxonomies:
   tags: ["Python", "SICP", "函数定义", "控制流", "斐波那契"]
 categories: ["SICP-Python"]
-description: "SICP Python版 1.3-1.5：深入理解如何定义函数、使用环境图分析函数调用、编写高质量的文档字符串，以及掌握 if/while 控制流和布尔逻辑。"
+description: "SICP Python版 1.3-1.5：深入理解如何定义函数、使用环境图分析函数调用、编写高质量的文档字符串，以及掌握 if/while 控制流和布尔逻辑，并用斐波那契与质数检测演练迭代。"
 tldr: "SICP Python版 1.3-1.5：深入理解如何定义函数、使用环境图分析函数调用、编写高质量的文档字符串，以及掌握 if/while 控制流和布尔逻辑。"
 keywords: ["02.", "定义函数与控制流", "掌握程序的控制权", "Python", "SICP", "函数定义", "控制流", "斐波那契"]
 ---
+
+[02. 定义函数与控制流](/blog/sicp-with-python/)，是从「调用现成的函数」到「自己造工具」的分界线。这一章对应原书的定义函数、设计函数与控制流三节，原文可对照 [Composing Programs](https://www.composingprograms.com/pages/13-defining-new-functions.html)。
 
 # 第二章：定义函数与控制流
 
 > "Software design is an exercise in human communication."
 
-在掌握了基本的表达式和内置函数调用后，我们需要迈出关键的一步：**定义自己的函数**。这赋予了我们将复杂操作命名、抽象并重复使用的能力。同时，为了让程序不再只是从头执行到尾，我们需要引入**控制流**。
+在掌握了[基本的表达式和内置函数调用](/blog/sicp-with-python/01-building-abstractions-with-functions/)后，我们需要迈出关键的一步：**定义自己的函数**。这赋予了我们将复杂操作命名、抽象并重复使用的能力。同时，为了让程序不再只是从头执行到尾，我们需要引入**控制流**。
 
 ## 1.3 定义新函数 (Defining New Functions)
 
@@ -160,4 +162,4 @@ def is_prime(n):
 2.  **环境图** 让我们理解变量的作用域和生命周期。
 3.  **控制流** (`if`, `while`) 让我们能处理复杂的逻辑。
 
-在下一章中，我们将进入函数式编程最迷人的领域：**高阶函数 (Higher-Order Functions)** —— 即“将函数作为参数传递”或“返回一个函数”的函数。
+在下一章中，我们将进入函数式编程最迷人的领域：**[高阶函数 (Higher-Order Functions)](/blog/sicp-with-python/03-higher-order-functions/)** —— 即“将函数作为参数传递”或“返回一个函数”的函数。

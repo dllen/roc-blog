@@ -1,7 +1,7 @@
 ---
 title: "Flink 源码阅读：12. Watermark 机制"
 date: 2026-01-12T22:00:00+08:00
-description: "水位线 (Watermark) 的生成、传播与处理乱序数据的原理。"
+description: "Watermark 是 Flink 处理 Event Time 与乱序数据的核心。本文从源码看 Periodic / Punctuated 两种生成策略、跨算子传播的「下取最小」规则，以及它和 Allowed Lateness、Idle Source 的配合。"
 taxonomies:
   tags: [Flink, Source Code, Watermark, Time]
 weight: 12
@@ -9,7 +9,7 @@ tldr: "水位线 (Watermark) 的生成、传播与处理乱序数据的原理。
 keywords: ["Flink", "源码阅读", "12.", "Watermark", "机制", "Source Code", "Time"]
 ---
 
-Watermark 是 Flink 处理 Event Time 和乱序数据的核心机制。
+在 Flink 源码里，Watermark 是处理 Event Time 和乱序数据的核心机制。
 
 
 
@@ -20,7 +20,7 @@ Watermark 是 Flink 处理 Event Time 和乱序数据的核心机制。
 
 ## 实战建议
 
-Watermark 与 Allowed Lateness、EventTime 触发器共同决定窗口的最终行为，建议三章一起读，避免单独理解产生偏差。
+Watermark 与 Allowed Lateness、EventTime 触发器共同决定窗口的最终行为，建议和[窗口](/blog/flink/13-window/)、[TimerService](/blog/flink/14-timerservice/) 两章一起读，避免单独理解产生偏差。
 
 ## 0. 本章定位
 
@@ -29,7 +29,7 @@ Watermark 让 Flink 能用 Event Time 处理乱序数据。本章讲 Periodic / 
 ## 1. Watermark 生成
 Watermark 是一种特殊的流元素 (`StreamElement`)。
 通常在 Source 之后，通过 `assignTimestampsAndWatermarks` 生成。
-`WatermarkGenerator` 接口定义了生成逻辑（Periodic 或 Punctuated）。
+`WatermarkGenerator` 接口定义了生成逻辑（Periodic 或 Punctuated）；两种策略的语义在官方 [Timely Stream Processing](https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/) 文档里有对照说明。
 
 ## 2. Watermark 传播
 Watermark 随着数据流向下游传播。

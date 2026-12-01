@@ -1,7 +1,7 @@
 ---
 title: "给 Java 插上翅膀：Alibaba Dragonwell Wisp 协程深度解析与实战避坑指南"
 date: 2026-02-01T12:00:00+08:00
-description: "阿里 Dragonwell Wisp 协程实战：基于 OpenJDK 协程改造的 Java 异步编程实践、性能对比与生产落地。"
+description: "阿里 Dragonwell Wisp 协程实战：从 M:N 调度原理讲到 PingPong 性能对比，再到 JNI 阻塞、锁竞争、CPU 饥饿、ThreadLocal 膨胀五个生产陷阱。"
 draft: false
 taxonomies:
   tags: ["Java", "Dragonwell", "Wisp", "Coroutine", "Performance", "Concurrency"]
@@ -10,7 +10,7 @@ tldr: "在云原生时代，高并发已成为后端服务的标配。Java 作�
 keywords: ["Java", "插上翅膀", "Alibaba", "Dragonwell", "Wisp", "协程深度解析与实战避坑指南", "Coroutine", "Performance"]
 ---
 
-在云原生时代，高并发已成为后端服务的标配。Java 作为服务端霸主，其传统的 1:1 线程模型（一个 Java 线程对应一个内核线程）在面对海量轻量级任务时，往往因频繁的内核态/用户态切换和高昂的内存开销而显得力不从心。
+在云原生时代，高并发已成为后端服务的标配。想给 Java 插上翅膀，先得看清它最贵的成本在哪：Java 作为服务端霸主，其传统的 1:1 线程模型（一个 Java 线程对应一个内核线程）在面对海量轻量级任务时，往往因频繁的内核态/用户态切换和高昂的内存开销而显得力不从心。
 
 Go 语言凭借 Goroutine 协程机制在并发领域异军突起，让 Java 开发者羡慕不已。虽然 OpenJDK 的 Project Loom（Virtual Threads）已经正式发布，但在它到来之前，阿里巴巴 Dragonwell JDK 的 **Wisp 协程**技术早已在电商核心生产环境经历了数次双十一的考验。
 
@@ -34,7 +34,7 @@ Wisp 是在 JVM 层面实现的**有栈对称式协程**。
 ## 二、 实战：从 0 到 1 体验 Wisp
 
 ### 2.1 环境准备
-Wisp 是 Alibaba Dragonwell JDK 的特性。你需要下载安装 Dragonwell 8 或 11+。
+Wisp 是 [Alibaba Dragonwell JDK](https://github.com/dragonwell-project/dragonwell8) 的特性。你需要下载安装 Dragonwell 8 或 11+。
 
 ```bash
 # 示例：安装 Dragonwell (以 Linux 为例)
@@ -137,3 +137,5 @@ Dragonwell Wisp 是 Java 生态中一个极具创新性的技术，它让 Java �
 *   ❌ 强依赖 JNI 阻塞调用的遗留系统。
 
 使用 Wisp 时，请时刻牢记：**你的“线程”不再是操作系统调度的了，请善待那个在底层默默扛活的 Carrier 线程。**
+
+**相关阅读：** [从 select、poll、epoll 到 io_uring：Linux I/O 多路复用的演进之路](/blog/io-multiplexing-select-poll-epoll-io-uring/)、[JVM 问题定位与性能调优实战经验](/blog/jvm-troubleshooting-and-performance-tuning-practices/)。

@@ -1,7 +1,7 @@
 ---
 title: "Flink 源码阅读：00. 阅读大纲与学习路线"
 date: 2026-01-12T10:00:00+08:00
-description: "Apache Flink 源码阅读系列大纲。从 JobGraph 到 Task 调度，从 Checkpoint 到反压机制，全链路源码解析。"
+description: "Apache Flink 源码阅读系列大纲：按准备与架构、调度与资源、流处理运行时、状态与容错、SQL 进阶五个阶段排列章节，并给出抓大放小、Debug 驱动的阅读方法。"
 taxonomies:
   tags: [Flink, Source Code, Outline, Roadmap]
 weight: 0
@@ -9,7 +9,7 @@ tldr: "Apache Flink 源码阅读系列大纲。从 JobGraph 到 Task 调度，�
 keywords: ["Flink", "源码阅读", "00.", "阅读大纲与学习路线", "Source Code", "Outline", "Roadmap"]
 ---
 
-Apache Flink 是目前最流行的大数据流计算引擎。本系列将基于 Flink 1.17+ 源码，深入剖析其底层原理。
+Apache Flink 是目前最流行的大数据流计算引擎，[官方文档](https://flink.apache.org/) 里有完整的 DataStream API 说明。本系列将基于 Flink 源码 1.17+，深入剖析其底层原理。
 
 ## Phase 1: 准备与核心架构 (Preparation & Core Architecture)
 *   **01. 源码编译与环境搭建**: 如何构建 Flink 源码，IDEA 调试环境配置。
@@ -47,3 +47,5 @@ Flink 源码量巨大（超过 200 万行），建议：
 1.  **抓大放小**：先看主流程（提交、调度、Checkpint），再看细节。
 2.  **Debug 驱动**：编写简单的 WordCount，打断点跟踪执行流程。
 3.  **关注接口**：Flink 大量使用接口抽象（如 `StreamOperator`, `StateBackend`），先看接口定义。
+
+章节按顺序连载，可以从 [项目结构](/blog/flink/02-project-structure/)、[JobGraph 的生成](/blog/flink/04-jobgraph/)、[反压机制](/blog/flink/09-backpressure/) 一路读到 [Checkpoint 核心流程](/blog/flink/16-checkpoint/)。

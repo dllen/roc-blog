@@ -9,12 +9,13 @@ description: "SICP 2.5 深入解析：从消息传递（Message Passing）的本
 tldr: "SICP 2.5 深入解析：从消息传递（Message Passing）的本质出发，剖析类（Class）与实例（Instance）的关系。探讨继承与多态如何实现代码复用与接口统一。"
 keywords: ["08.", "面向对象编程", "万物皆对象", "Python", "SICP", "面向对象", "继承", "多态"]
 ---
-
 # 第八章：面向对象编程——万物皆对象
+
+[08. 面向对象编程](/blog/sicp-with-python/) 是本系列从「数据抽象」走向「对象抽象」的一章：数据和方法一旦绑在一起，继承与多态就成了组织代码的主要手段。
 
 > "Alan Kay (Smalltalk 发明者) 曾说：'OOP to me means only messaging, local retention and protection and hiding of state-process, and extreme late-binding of all things.'"
 
-在上一章，我们通过 `make_withdraw` 函数和 `nonlocal` 模拟了拥有状态的“对象”。这种手动管理状态的方式虽然强大，但不够通用。
+在[上一章](/blog/sicp-with-python/07-mutable-data/)，我们通过 `make_withdraw` 函数和 `nonlocal` 模拟了拥有状态的“对象”。这种手动管理状态的方式虽然强大，但不够通用。
 
 本章我们将介绍 Python 内置的 **对象系统 (Object System)**。
 
@@ -112,3 +113,5 @@ class CleverBank(CheckingAccount, SavingsAccount):
 
 至此，SICP 的第二部分（数据抽象）告一段落。
 在接下来的第三部分，我们将进入更加抽象和底层的领域——**解释计算机程序的程序**（解释器）。但在那之前，SICP 2.9 还探讨了**泛型操作 (Generic Operations)**，这是构建大型系统的关键技术。
+
+Python 官方教程的 [Classes](https://docs.python.org/3/tutorial/classes.html) 一章，对类属性、实例属性与继承的语义有更细的说明，可以和本章对照着读。
