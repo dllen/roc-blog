@@ -9,7 +9,7 @@ tldr: "深入解析如何使用 tc 和 iptables 对特定网络流量施加延�
 keywords: ["Linux", "TC", "进阶", "一行命令实现特定流量延迟", "Network", "Chaos Engineering"]
 ---
 
-本文将详细解析一行复杂的 `tc` (Traffic Control) 命令。这行命令通常用于混沌工程（Chaos Engineering）或网络模拟测试中，目的是**在不影响其他流量的情况下，精准地对特定数据包施加延迟**。
+一行复杂的 `tc` (Traffic Control) 命令。这行命令通常用于混沌工程（Chaos Engineering）或网络模拟测试中，目的是**在不影响其他流量的情况下，精准地对特定数据包施加延迟**。
 
 ## 命令全貌
 

@@ -61,7 +61,7 @@ Effect 落在 Γ → Γ 变换的幺半群上：闭合性（两个 effect 顺序
 
 **Coeffect** 是 effect 的数学对偶，描述程序**依赖**什么环境：环境 comonad `D(X) = E × X` 依赖固定环境，流 comonad `D(X) = ℕ → X` 依赖时间序列。带等级的版本（Petricek et al.）用预有序半环 S 量化每个变量的使用方式：0 未使用、1 线性使用、n 有限次、∞ 无限制。
 
-对应关系一目了然：
+对应关系是：
 
 ```text
 时间可组合性 → Effect（需要逆）    → revertible effects（本论文）

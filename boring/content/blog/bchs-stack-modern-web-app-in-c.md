@@ -16,7 +16,7 @@ keywords: ["写现代", "Web", "应用", "BCHS", "栈与", "CGI", "复兴", "C�
 
 ## 引言：三十年的轮回
 
-1994 年，如果你想做一个动态网站，做法很简单：写一个 C 程序，丢进 `cgi-bin` 目录，让 Apache 每次请求 `fork` 一下它。
+1994 年，如果你想做一个动态网站，写一个 C 程序，丢进 `cgi-bin` 目录，让 Apache 每次请求 `fork` 一下它。
 
 **三十二年后的 2026 年，prophitt 用本质上完全相同的技术栈，上线了一个商业产品**——[marketyour.games](https://marketyour.games/) 什么都有：用户账户、面向内容创作者的搜索面板、内容文件夹分类、Stripe 支付、Postmark 事务邮件，而且遵循渐进增强（progressive enhancement），**完全不需要 JavaScript**。
 
