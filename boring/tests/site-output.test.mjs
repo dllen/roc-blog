@@ -258,8 +258,8 @@ test('top-level nav groups collapse the previous flat list into 5 group triggers
     const dropdownPanels = [...document.querySelectorAll('[data-site-navigation] [data-site-nav] .site-dropdown__panel')];
     const dropdownItems = [...document.querySelectorAll('[data-site-navigation] [data-site-nav] a.site-dropdown__item')];
 
-    assert.equal(flatItems.length, 1, 'only the standalone 分类 link must remain a plain nav item');
-    assert.equal(flatItems[0].getAttribute('href'), '/blog/sections/');
+    assert.equal(flatItems.length, 2, '分类 与 三笔账 是仅有的两个平级单向链接');
+    assert.deepEqual(flatItems.map((el) => el.getAttribute('href')), ['/blog/sections/', '/blog/sanbizhang/']);
     assert.equal(groupTriggers.length, 4, 'four group triggers must be present (后端/AI/翻译/其他)');
     assert.equal(dropdownPanels.length, 4, 'each group must render a dropdown panel');
     assert.equal(dropdownItems.length, 19, 'all 19 grouped sections must be reachable as dropdown children');
@@ -301,7 +301,7 @@ test('sections landing exposes data-section slugs for future filtering', async (
     const { document } = (await loadOutput('blog/sections/index.html')).window;
     const sectionCards = [...document.querySelectorAll('a.section-card[href]')];
 
-    assert.equal(sectionCards.length, 22, '22 non-self subsections must remain after the self-ref guard');
+    assert.equal(sectionCards.length, 23, '23 non-self subsections must remain after the self-ref guard');
 
     const cardsWithDataSection = sectionCards.filter((card) => card.getAttribute('data-section'));
     assert.equal(cardsWithDataSection.length, sectionCards.length, 'every section card must declare data-section');

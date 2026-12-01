@@ -39,13 +39,17 @@ for (const file of walkMd(root)) {
   const filename = parts[parts.length - 1];
   const slug = filename.replace(/\.md$/, '');
 
+  // Permalink: /blog/<slug>/ at the top level, /blog/<section>/<slug>/ inside a
+  // section (matches Zola's layout; home-index.mjs uses the same rule).
+  const permalink = section === 'blog' ? `/${section}/${slug}/` : `/blog/${section}/${slug}/`;
+
   // Tags: prefer taxonomies.tags (migrated), fall back to top-level tags
   const tags = data.taxonomies?.tags || data.tags || [];
   if (!Array.isArray(tags)) continue;
 
   articles.push({
     title: String(data.title),
-    permalink: `/${section}/${slug}/`,
+    permalink,
     slug,
     section,
     date: String(data.date || '1970-01-01').slice(0, 10),

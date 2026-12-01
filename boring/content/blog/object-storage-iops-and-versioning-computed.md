@@ -255,7 +255,7 @@ GC 要做的是：把「已被新版本取代且超过保留期」的版本删�
 
 ## 六、这一章不重复已发的内容
 
-- **副本、同步与一致性**（跨可用区分布、ISR 之类的机制）：见《[消息队列的三笔账](/blog/message-queue-partitions-and-idempotency-computed/)》与《[扩展的每一步都在换瓶颈](/blog/scaling-bottleneck-transfer/)》——本文只算对象存储自己的三笔账。
+- **副本、同步与一致性**（跨可用区分布、ISR 之类的机制）：见《[消息队列的三笔账](/blog/sanbizhang/message-queue-partitions-and-idempotency-computed/)》与《[扩展的每一步都在换瓶颈](/blog/scaling-bottleneck-transfer/)》——本文只算对象存储自己的三笔账。
 - **一致性哈希**（对象到节点的映射）：见《[一致性哈希实测](/blog/consistent-hashing-measured/)》。
 - **大文件分片上传**（讲义「优化大文件上传」一节）：与本文的三个模型无关，未展开。
 

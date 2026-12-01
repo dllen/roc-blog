@@ -110,4 +110,4 @@ PUT _cluster/settings
   - [参考链接](https://www.elastic.co/guide/en/elasticsearch/reference/6.8/tune-for-indexing-speed.html#_disable_refresh_and_replicas_for_initial_loads)
 - Elastic Docs：Optimize indexing speed（批量、并发与退避等）
   - [参考链接](https://www.elastic.co/docs/deploy-manage/production-guidance/optimize-performance/indexing-speed)
-- 站内延伸：[日志链路全景（Filebeat → Kafka → Flink → ES → ClickHouse → HBase）](/blog/log-system-filebeat-kafka-flink-es-clickhouse-hbase/)、[HBase 的 Compaction 与读写放大](/blog/hbase-compaction-read-write-amplification-gc-computed/)——写入侧拿吞吐换成本的思路是相通的。
+- 站内延伸：[日志链路全景（Filebeat → Kafka → Flink → ES → ClickHouse → HBase）](/blog/log-system-filebeat-kafka-flink-es-clickhouse-hbase/)、[HBase 的 Compaction 与读写放大](/blog/sanbizhang/hbase-compaction-read-write-amplification-gc-computed/)——写入侧拿吞吐换成本的思路是相通的。

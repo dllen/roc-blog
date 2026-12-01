@@ -78,7 +78,7 @@ mvn clean package -DskipTests -Dcheckstyle.skip=true -Drat.skip=true
 ```
 
 ### 4.2 验证
-启动成功后，访问 Master UI: `http://localhost:16010`。环境跑通之后，建议先看 [HBase 读写放大与 Compaction](/blog/hbase-compaction-read-write-amplification-gc-computed/) 建立全局观，再回源码逐章节 Debug。
+启动成功后，访问 Master UI: `http://localhost:16010`。环境跑通之后，建议先看 [HBase 读写放大与 Compaction](/blog/sanbizhang/hbase-compaction-read-write-amplification-gc-computed/) 建立全局观，再回源码逐章节 Debug。
 
 ---
 **Next**: [HBase 源码阅读：02. 项目结构概览](../02-project-structure/)

@@ -160,4 +160,4 @@ keywords: ["Building", "AI", "Agents", "MCP", "RAG", "ReAct", "CoT", "ToT"]
 - 引入评估与日志后再增加记忆与多步计划；注意限制权限与速率、保障可回滚。
 - 用 MCP 或统一工具接口降低集成复杂度；将评估与迭代纳入常态工作流。
 
-延伸阅读：[Agent 的三笔账：工具、步数与反思](/blog/agent-tools-steps-reflection-computed/)，以及 [Agent 记忆系统的选型](/blog/agent-memory-systems-decision-guide/)。
+延伸阅读：[Agent 的三笔账：工具、步数与反思](/blog/sanbizhang/agent-tools-steps-reflection-computed/)，以及 [Agent 记忆系统的选型](/blog/agent-memory-systems-decision-guide/)。

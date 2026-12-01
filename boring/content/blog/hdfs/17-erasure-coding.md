@@ -46,4 +46,4 @@ HDFS 允许对目录设置 EC 策略，新写入该目录的文件自动采用 E
 
 ## 5. 总结
 
-EC 是大数据存储降本增效的利器。同样为了省空间，HBase 在 Compaction 上加读写放大的账可以对照 [HBase Compaction 与读写放大](/blog/hbase-compaction-read-write-amplification-gc-computed/)；冷热分层的成本模型见 [对象存储的 IOPS 与版本化](/blog/object-storage-iops-and-versioning-computed/)。
+EC 是大数据存储降本增效的利器。同样为了省空间，HBase 在 Compaction 上加读写放大的账可以对照 [HBase Compaction 与读写放大](/blog/sanbizhang/hbase-compaction-read-write-amplification-gc-computed/)；冷热分层的成本模型见 [对象存储的 IOPS 与版本化](/blog/object-storage-iops-and-versioning-computed/)。

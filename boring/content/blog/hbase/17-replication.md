@@ -46,4 +46,4 @@ HBase Replication 主要用于主备容灾（Disaster Recovery）。它是基于
 ---
 **End**: [回到目录](../)
 
-相关系列：[读写放大与 GC](/blog/hbase-compaction-read-write-amplification-gc-computed/)、[线性一致性与 Raft 读路径](/blog/linearizability-and-raft-read-paths/)。官方文档见 [HBase Book: Replication](https://hbase.apache.org/book.html#replication)。
+相关系列：[读写放大与 GC](/blog/sanbizhang/hbase-compaction-read-write-amplification-gc-computed/)、[线性一致性与 Raft 读路径](/blog/linearizability-and-raft-read-paths/)。官方文档见 [HBase Book: Replication](https://hbase.apache.org/book.html#replication)。
