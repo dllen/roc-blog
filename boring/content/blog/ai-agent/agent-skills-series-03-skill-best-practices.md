@@ -64,7 +64,7 @@ description: Test-driven development. Use when the user wants to build features 
 
 **Upkeep（维护）**：维护 codebase 与 issue 列表，为主线生成工作。主线会消耗工作，Upkeep 则负责制造工作——它盯着代码库和 issue 列表，把需要做的事整理成一条条可执行的任务，喂给主线。
 
-**Productivity（人面向）**：人面向的工作流，非代码。这一层是给人自己用的——那些提升个人效率、但不直接产出代码的工作流。
+**Productivity（人面向）**：人面向的工作流，非代码。这一层是给人自己用的——那些帮个人省事、但不直接产出代码的工作流。
 
 **Reference（可复用底层）**：其他 skill 调用/引用的可复用底层。它不是一条独立的流程，而是被别的 skill 引用的一块「公共积木」——比如「怎么读 CONTEXT.md」「怎么写一条好测试」这类底层知识。
 

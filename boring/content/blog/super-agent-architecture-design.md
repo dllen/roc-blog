@@ -228,7 +228,7 @@ DeepSeek Harness 内部用户群配了一条「静默复现并修复」策略：
 | Router 需做的决定数 | 基准 | — | 约 +30% |
 | 总读缓存 token | 2323 万 | 3177 万 | 约 +37% |
 
-即：**直通机制不提升任务完成质量与速度，但为 Router 节省了可观的 token 与推理开销**。反过来，Super-agent 的 token 消耗高于单 Session——这是用更多 token 换更短、更稳定的完成时间。
+即：**直通机制不提升任务完成质量与速度，但为 Router 省下可观的 token 与推理开销**。反过来，Super-agent 的 token 消耗高于单 Session——这是用更多 token 换更短、更稳定的完成时间。
 
 ### Router 层批处理压测
 

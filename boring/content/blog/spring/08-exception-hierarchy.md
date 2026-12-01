@@ -22,7 +22,7 @@ DataAccessException 子树将所有 SQLException 翻译为 unchecked，是 Sprin
 
 翻译机制通过 SQLExceptionTranslator 实现，可自定义 translator 把厂商错误码映射到 Spring 的标准异常类型。
 
-Spring 的 unchecked 异常设计哲学让业务代码不必强制 try-catch，提升可读性。
+Spring 的 unchecked 异常设计哲学让业务代码不必强制 try-catch，读起来更顺。
 
 ## 1. Runtime Exception 策略
 
