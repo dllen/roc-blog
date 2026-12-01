@@ -15,7 +15,7 @@ taxonomies:
 
 ## 一、错在哪：BlockCache 里根本没有「最新写」
 
-先把机制说清楚，再看代码。
+先把机制说清楚，然后看代码。
 
 - **MemStore** 是 Region 进程内的内存写缓冲，刚写进去的数据只在这里，还没 flush 成 HFile。
 - **HFile** 是落盘的不可变文件，MemStore 刷写时才产生。

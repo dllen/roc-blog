@@ -38,6 +38,6 @@ Apache HBase 是基于 Hadoop 的分布式、可扩展的大数据存储系统�
 
 ## 学习建议
 HBase 源码庞大且复杂，建议：
-1.  **理解 LSM-Tree**: HBase 是标准的 LSM-Tree 实现，理解其原理对阅读源码至关重要。
+1.  **理解 LSM-Tree**: HBase 是标准的 LSM-Tree 实现，理解其原理才能读懂源码。
 2.  **关注关键路径**: 先把读写流程（Put/Get）跑通，再看 Flush/Compaction 等后台任务。
 3.  **结合 Metrics**: 观察 HBase 的 Metrics 指标，有助于理解系统运行状态。

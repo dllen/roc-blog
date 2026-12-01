@@ -72,7 +72,7 @@ Pi 的架构是一颗严格执行向内依赖规则的洋葱：每一层只知�
 
 ### Agent Loop：发动机的核心
 
-Agent Loop 的代码本质上就是一个 while 循环：
+Agent Loop 的代码就是一个 while 循环：
 
 ```
 while (任务没完成) {

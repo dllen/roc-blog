@@ -48,7 +48,7 @@ WorkingDirectory=/opt/agent-workspace
 
 **为什么这重要？**
 
-Linux 的用户模型是安全的基石。每一个用户本质上就是一个独立的资源边界——它有自己的家目录（`/home/agent-bot`）、自己的进程树（PID namespace）、自己的文件权限。它的崩溃、泄漏、提权尝试，最多只能在自己那一亩三分地里折腾。
+Linux 的用户模型是安全的基石。每一个用户就是一个独立的资源边界——它有自己的家目录（`/home/agent-bot`）、自己的进程树（PID namespace）、自己的文件权限。它的崩溃、泄漏、提权尝试，最多只能在自己那一亩三分地里折腾。
 
 Agent 天然需要执行外部命令。给它一个普通用户，意味着：即使 Agent 被 prompt injection 劫持，攻击者的"双手"也摸不到 root，顶多能读写 Agent 自己的文件，顶多能 fork 一些受控进程。
 

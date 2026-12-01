@@ -9,7 +9,7 @@ tldr: "Apache ZooKeeper 源码阅读系列大纲。从 ZAB 协议到 DataTree，
 keywords: ["ZooKeeper", "源码阅读", "00.", "阅读大纲与学习路线", "Source Code", "Outline", "Roadmap"]
 ---
 
-Apache ZooKeeper 是 Hadoop 生态系统中至关重要的分布式协调服务。本系列将基于 ZooKeeper 3.7+ 源码，深入剖析其底层原理。
+Apache ZooKeeper 是 Hadoop 生态系统里的分布式协调服务。本系列将基于 ZooKeeper 3.7+ 源码，深入剖析其底层原理。
 
 ## Phase 1: 基础与架构 (Basics & Architecture)
 *   **01. 源码编译与环境搭建**: 如何构建 ZooKeeper 源码，IntelliJ IDEA 调试环境配置。
@@ -34,5 +34,5 @@ Apache ZooKeeper 是 Hadoop 生态系统中至关重要的分布式协调服务�
 ## 学习建议
 ZooKeeper 代码量相对较少（相比 Hadoop/HBase），是学习分布式一致性协议（Paxos/Raft 变种）的绝佳样本。
 1.  **抓住 ZAB**: ZAB 协议是 ZK 的灵魂，理解了 ZAB 就理解了 ZK 的 80%。
-2.  **关注状态机**: ZK 本质上是一个复制状态机，关注 `TxnHeader` 和 `zxid` 的流转。
+2.  **关注状态机**: ZK 是一个复制状态机，关注 `TxnHeader` 和 `zxid` 的流转。
 3.  **调试选举**: 启动 3 个 ZK 实例，断点调试 Leader 选举过程，非常有趣。

@@ -75,7 +75,7 @@ flowchart LR
 
 值得单独强调的是 risk assessment 在这套设计里的位置。它不是九个检查项中的一个，它是**决定人还要不要看这个 PR 的那个开关**。
 
-Finch 描述的终局是：开 automatic merge blocking，对 low-risk change 开 auto approve，对特定类型 PR 开 auto merge，人的 review 带宽被释放出来专审 high-risk 变更。这解释了一件反直觉的事——**变更量涨了 10 倍而质量没降，不是因为 review 变快了，而是 review 的对象被分流了**。
+Finch 描述的终局是：开 automatic merge blocking，对 low-risk change 开 auto approve，对特定类型 PR 开 auto merge，人的 review 带宽被释放出来专审 high-risk 变更。这解释了一件反直觉的事——**变更量涨了 10 倍而质量没降，是因为 review 的对象被分流了，不是 review 变快了**。
 
 没有可靠的风险分级就直接上 auto merge，等同于把闸门拆掉。清单可以照抄，但分级能力得自己长出来。
 
@@ -93,7 +93,7 @@ Finch 描述的终局是：开 automatic merge blocking，对 low-risk change �
 
 Finch 说 knowledge loop 对越来越多公司变得关键。每家公司都有大量 knowledge——文档、product spec、业务决策、以及过往 review 和 outage 学到的教训。**agent 拿到这些知识后表现更好**，这一点他已经观察到。
 
-但这一层有个前提常被跳过：知识必须先 **curated**，再喂给其余所有回路的 agent。不是把历史文本一股脑塞进上下文，而是先筛出有用的部分。
+但这一层有个前提常被跳过：知识必须先 **curated**，再喂给其余所有回路的 agent。是先把有用的部分筛出来，不是把历史文本一股脑塞进上下文。
 
 它对 coding agent 尤其有效，因为收益落在最前面：知识到位，第一次就做对的概率更高、issue 更少，**进而减少 review 阶段的来回轮次**。Finch 的原话是 "fewer review laps at the review stage"——review 轮次是成本项，知识是杠杆。
 

@@ -39,7 +39,7 @@ keywords: ["Building", "AI", "Agents", "MCP", "RAG", "ReAct", "CoT", "ToT"]
 - Tree of Thoughts：分支式思考与搜索，解决开放式与多路径问题。
 - Toolformer：让模型学会何时调用工具与如何处理返回。
 - Generative Agents：模拟具备记忆与日程的“类人代理”，用于交互式环境。
-- Reflexion：自我反思驱动的重试与改进，显著提升任务成功率。
+- Reflexion：自我反思驱动的重试与改进，能提高任务成功率。
 - RAG Survey：系统性检索增强（RAG）实践与评估方法。
 
 ## MCP 与标准化工具调用

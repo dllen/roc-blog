@@ -172,7 +172,7 @@ Redis 中一个 String 类型的 big key 可能占用数个连续的内存页。
 
 ### MySQL InnoDB buffer pool
 
-InnoDB buffer pool 以 16KB 为默认页大小（4 个 OS 4KB 页）。当执行大范围顺序扫描（如 `SELECT * FROM t WHERE id BETWEEN x AND y`）时，如果扫描范围跨越多个非连续的 16KB 页，L1d 的 set 冲突与 TLB miss 会同时发生——这在 NUMA 架构下尤为明显：远程 NUMA 节点的内存访问延迟是本地的 2-3 倍，如果 buffer pool chunk 的物理分布恰好让访问流塌陷到同一 cache set，性能会进一步恶化。
+InnoDB buffer pool 以 16KB 为默认页大小（4 个 OS 4KB 页）。当执行大范围顺序扫描（如 `SELECT * FROM t WHERE id BETWEEN x AND y`）时，如果扫描范围跨越多个非连续的 16KB 页，L1d 的 set 冲突与 TLB miss 会同时发生。这在 NUMA 架构下尤为明显：远程 NUMA 节点的内存访问延迟是本地的 2-3 倍。如果 buffer pool chunk 的物理分布恰好让访问流塌陷到同一 cache set，性能会进一步恶化。
 
 **应对**：使用 `innodb_buffer_pool_instances` 将 buffer pool 分区，减少并发访问时的争用；对大表扫描配合 `STRAIGHT_JOIN` 强制驱动表顺序。
 

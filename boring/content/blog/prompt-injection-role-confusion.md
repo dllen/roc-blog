@@ -248,7 +248,7 @@ def detect_role_confusion(text: str) -> bool:
 
 ## 七、结论
 
-《Prompt Injection as Role Confusion》的价值是**重新定义了问题本身**：提示注入不是内容层面的欺骗，而是结构层面的角色错位。落地到工程上就是四句话：
+《Prompt Injection as Role Confusion》的价值是**重新定义了问题本身**：提示注入是结构层面的角色错位，不是内容层面的欺骗。落地到工程上就是四句话：
 
 1. **不要再把 system prompt 当作防火墙**——它是建议，不是强制策略。
 2. **把外部数据当作「没有角色」的内容处理**——进上下文前先去风格化、结构化。

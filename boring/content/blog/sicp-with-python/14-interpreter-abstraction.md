@@ -24,7 +24,7 @@ keywords: ["14.", "环境模型与解释器", "构建完整的编程语言", "In
 
 ### 核心循环：Eval/Apply 互递归
 
-解释器的执行过程本质上是 `scheme_eval` 和 `scheme_apply` 两个函数的**互递归 (Mutual Recursion)**：
+解释器的执行过程是 `scheme_eval` 和 `scheme_apply` 两个函数的**互递归 (Mutual Recursion)**：
 
 1.  **Eval (求值)**: 在特定**环境**中计算表达式的值。
     *   如果是**基本值**（数字、字符串），直接返回。

@@ -10,7 +10,7 @@ keywords: ["ZooKeeper", "源码阅读", "05.", "持久化机制", "Source Code",
 ---
 ## 0. 本章定位
 
-ZooKeeper 源码阅读：05. 持久化机制：本文为源码阅读系列的一部分，假设读者已掌握对应中间件的基本概念与 Java 并发编程。建议先在本地搭建环境，再跟着章节顺序逐节 Debug，不要一次性读完——Flink / Kafka / HBase 等系统的状态机跨多个类，单纯阅读很难形成肌肉记忆。
+ZooKeeper 源码阅读：05. 持久化机制：本文为源码阅读系列的一部分，假设读者已掌握对应中间件的基本概念与 Java 并发编程。建议在本地搭好环境，跟着章节顺序逐节 Debug，不要一次性读完——Flink / Kafka / HBase 等系统的状态机跨多个类，单纯阅读很难形成肌肉记忆。
 
 ## 实战建议
 
@@ -22,7 +22,7 @@ ZooKeeper 源码阅读：05. 持久化机制：本文为源码阅读系列的一
 所有写请求（Create, SetData, Delete）都会被转换为 Transaction，并追加写入 TxnLog。
 *   **文件格式**: `log.<zxid>`。文件名后缀是该文件第一条事务的 ZXID。
 *   **预分配**: ZK 会预先分配 64MB 的空文件，避免每次写入都修改文件元数据，提高性能。
-*   **Group Commit**: 并不是每条日志都刷盘，而是积攒一批或定时刷盘（`fsync`）。
+*   **Group Commit**: 是积攒一批或定时刷盘（`fsync`），并不是每条日志都刷盘。
 
 ## 2. Snapshot (快照)
 TxnLog 记录的是增量变化，Snapshot 则是某一时刻 DataTree 的全量 Dump。

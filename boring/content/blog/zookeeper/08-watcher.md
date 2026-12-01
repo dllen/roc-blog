@@ -10,7 +10,7 @@ keywords: ["ZooKeeper", "源码阅读", "08.", "Watcher", "监听机制", "Sourc
 ---
 ## 0. 本章定位
 
-ZooKeeper 源码阅读：08. Watcher 监听机制：本文为源码阅读系列的一部分，假设读者已掌握对应中间件的基本概念与 Java 并发编程。建议先在本地搭建环境，再跟着章节顺序逐节 Debug，不要一次性读完——Flink / Kafka / HBase 等系统的状态机跨多个类，单纯阅读很难形成肌肉记忆。
+ZooKeeper 源码阅读：08. Watcher 监听机制：本文为源码阅读系列的一部分，假设读者已掌握对应中间件的基本概念与 Java 并发编程。建议在本地搭好环境，跟着章节顺序逐节 Debug，不要一次性读完——Flink / Kafka / HBase 等系统的状态机跨多个类，单纯阅读很难形成肌肉记忆。
 
 ## 实战建议
 
@@ -18,7 +18,7 @@ ZooKeeper 源码阅读：08. Watcher 监听机制：本文为源码阅读系列�
 
 Watcher 是 ZK 的核心特性，用于实现发布-订阅模式。
 
-Watcher 是 ZK 一次性触发机制，理解 WatcherManager 与客户端 WatcherSet 的协作对开发分布式应用至关重要。
+Watcher 是 ZK 一次性触发机制，开发分布式应用要理解 WatcherManager 与客户端 WatcherSet 怎么协作。
 
 生产建议避免在 Watcher 回调中做耗时操作，否则会影响 ZK 集群的整体性能。
 

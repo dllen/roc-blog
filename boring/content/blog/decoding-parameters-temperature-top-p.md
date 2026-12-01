@@ -290,7 +290,7 @@ vLLM 的 `sampling_params.py` 里对这两个参数的描述是：`presence_pena
 
 ## 六、调参顺序与各场景起点
 
-推荐顺序：**temperature → top-k/p → penalty → 其他限制（stop words、max_tokens）**。理由是前一组决定分布的基本形状，后一组是在这个形状上做修正；如果先调惩罚，再改温度，前面调好的惩罚强度很可能就不合适了。
+推荐顺序：**temperature → top-k/p → penalty → 其他限制（stop words、max_tokens）**。理由是前一组决定分布的基本形状，后一组是在这个形状上做修正；如果先调惩罚再改温度，前面调好的惩罚强度很可能就不合适了。
 
 各场景的常见起点：
 

@@ -29,7 +29,7 @@ cd 2048-game
 
 直接让 AI 写 2048，它大概率直接开干，做完你发现"UI 风格不是我想要的"或者"分数没有持久化"。
 
-`/grill-with-docs` 的做法：先问清楚，再动手。
+`/grill-with-docs` 的做法：问清楚，然后动手。
 
 ```
 /grill-with-docs

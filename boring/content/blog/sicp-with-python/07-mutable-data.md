@@ -52,7 +52,7 @@ def make_withdraw(balance):
 
 ### 2.4.2 nonlocal 语句
 
-在 Python 中，`nonlocal` 关键字至关重要。它告诉解释器：“不要在当前帧（Frame）中查找或创建 `balance`，而去父级帧中查找并修改它。”
+在 Python 中，`nonlocal` 关键字的作用很直接。它告诉解释器：“不要在当前帧（Frame）中查找或创建 `balance`，而去父级帧中查找并修改它。”
 
 如果没有 `nonlocal`，`balance = balance - amount` 会报错，因为 Python 会认为你在试图修改一个未定义的局部变量。
 

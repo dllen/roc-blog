@@ -82,7 +82,7 @@ SGLang 架构：
 Grammar 创建 + Per-step Mask ←───────────→ GPU 执行（完全 overlap）
 ```
 
-**在结构化输出场景下，SGLang 几乎 always 优于 vLLM**——不是因为 SGLang 用了更好的 grammar backend，而是因为 SGLang 把 CPU-bound 和 GPU-bound 任务真正并行化了。
+**在结构化输出场景下，SGLang 几乎 always 优于 vLLM**——是因为 SGLang 把 CPU-bound 和 GPU-bound 任务真正并行化了，不是 SGLang 用了更好的 grammar backend。
 
 **例外情况**：
 - 你已经在 vLLM 上跑了大量业务，换 SGLang 迁移成本极高

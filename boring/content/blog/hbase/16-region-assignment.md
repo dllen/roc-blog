@@ -10,7 +10,7 @@ keywords: ["HBase", "源码阅读", "16.", "负载均衡", "Assignment", "Balanc
 ---
 ## 0. 本章定位
 
-HBase 源码阅读：16. 负载均衡 (Assignment & Balancer)：本文为源码阅读系列的一部分，假设读者已掌握对应中间件的基本概念与 Java 并发编程。建议先在本地搭建环境，再跟着章节顺序逐节 Debug，不要一次性读完——Flink / Kafka / HBase 等系统的状态机跨多个类，单纯阅读很难形成肌肉记忆。
+HBase 源码阅读：16. 负载均衡 (Assignment & Balancer)：本文为源码阅读系列的一部分，假设读者已掌握对应中间件的基本概念与 Java 并发编程。建议在本地搭好环境，跟着章节顺序逐节 Debug，不要一次性读完——Flink / Kafka / HBase 等系统的状态机跨多个类，单纯阅读很难形成肌肉记忆。
 
 ## 实战建议
 
@@ -32,7 +32,7 @@ HBase 2.0 重写了 AM，引入了 Procedure V2 框架（基于状态机），�
 Master 有一个后台线程，定期检查集群负载。默认实现是 `StochasticLoadBalancer`。
 
 ### 2.1 随机模拟算法
-它不只是看 Region 数量，而是综合考虑多种 Cost Function（代价函数）：
+它不仅看 Region 数量，还综合考虑多种 Cost Function（代价函数）：
 *   **RegionCountSkew**: Region 数量是否均匀。
 *   **ReadRequestCost**: 读请求负载。
 *   **WriteRequestCost**: 写请求负载。

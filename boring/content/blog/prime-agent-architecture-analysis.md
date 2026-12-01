@@ -29,7 +29,7 @@ Prime Agent（v0.7.1，MIT 协议）的目标是构建一个**真正适合长时
 
 Prime Agent 默认只给模型**一个工具：`ipython`**。文件读写、Shell 命令、代码执行、网络请求——一切通过一个持久运行的 IPython 内核完成。
 
-关键在于**持久**：内核中的变量、导入、函数定义在整个会话期间始终存活。模型不需要每次重新 import、重新定义数据结构。
+优势在于**持久**：内核中的变量、导入、函数定义在整个会话期间始终存活。模型不需要每次重新 import、重新定义数据结构。
 
 ### 技术实现
 
@@ -64,7 +64,7 @@ model.fit(df[["users", "sessions"]], df["revenue"])
 print(f"R² = {model.score(df[['users','sessions']], df['revenue']):.4f}")
 ```
 
-在无状态 Agent 中，每轮都要重新 `import pandas` 和 `pd.read_csv()`，浪费 token 和时间。Prime Agent 的内核让变量跨轮次存活，效率显著提升。
+在无状态 Agent 中，每轮都要重新 `import pandas` 和 `pd.read_csv()`，浪费 token 和时间。Prime Agent 的内核让变量跨轮次存活，每轮省下重复 import 和读文件的开销。
 
 ---
 
@@ -437,7 +437,7 @@ prime-agent -p \
 
 ### Skills（Python 后端）
 
-Skills 遵循 [Agent Skills 标准](https://agentskills.io)。Prime Agent 扩展了 **Python-backed Skills**——不只是提示词，而是安装到内核中的可调用 Python 包。
+Skills 遵循 [Agent Skills 标准](https://agentskills.io)。Prime Agent 扩展了 **Python-backed Skills**——不仅提示词，还安装到内核中的可调用
 
 ```python
 # 内置 websearch skill
@@ -521,11 +521,11 @@ export default function (pi: ExtensionAPI) {
 
 ## 十三、结论
 
-Prime Agent 的架构设计瞄准了一个被忽视但至关重要的方向：**让 AI 代理真正能"长跑"**。
+Prime Agent 的架构设计瞄准了一个被忽视的方向：**让 AI 代理真正能"长跑"**。
 
 它的六大核心机制（持久内核、三层消息队列、迭代压缩、Daemon 架构、树形会话、跨供应商切换）形成了一个相互支撑的系统——持久内核让执行有状态，迭代压缩让会话无上限，Daemon 让代理不死，树形会话让探索无代价，三层队列让人机协作流畅，跨模型切换让每个子任务用最合适的"大脑"。
 
-虽然项目还处于早期阶段，但其架构思想——RLM 模式、Continual Harness、Daemon-backed 会话——值得所有 AI Agent 开发者关注。这些不是锦上添花的功能，而是解决"代理跑不远"这一根本问题的结构性方案。
+虽然项目还处于早期阶段，但其架构思想——RLM 模式、Continual Harness、Daemon-backed 会话——值得所有 AI Agent 开发者关注。这些是解决"代理跑不远"这一根本问题的结构性方案，不是锦上添花的功能。
 
 ---
 

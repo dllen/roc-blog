@@ -11,7 +11,7 @@ keywords: ["🧠", "Prompt", "Engineering", "Tip", "Always", "provide", "context
 ---
 ## 0. 本章定位
 
-🧠 Prompt Engineering Tip: Always provide context a：本文为源码阅读系列的一部分，假设读者已掌握对应中间件的基本概念与 Java 并发编程。建议先在本地搭建环境，再跟着章节顺序逐节 Debug，不要一次性读完——Flink / Kafka / HBase 等系统的状态机跨多个类，单纯阅读很难形成肌肉记忆。
+🧠 Prompt Engineering Tip: Always provide context a：本文为源码阅读系列的一部分，假设读者已掌握对应中间件的基本概念与 Java 并发编程。建议在本地搭好环境，跟着章节顺序逐节 Debug，不要一次性读完——Flink / Kafka / HBase 等系统的状态机跨多个类，单纯阅读很难形成肌肉记忆。
 
 ## 实战建议
 
@@ -19,7 +19,7 @@ keywords: ["🧠", "Prompt", "Engineering", "Tip", "Always", "provide", "context
 
 持续上下文注入是工业级 Prompt 工程的基础：通过对话历史摘要、关键事实清单、用户偏好档案三种手段，让 LLM 在长对话中保持一致性。生产环境建议建立自动上下文压缩机制，避免每次对话都从零开始。
 
-持续上下文的关键是摘要而非全量：每 10 轮对话做一次摘要，把摘要而非完整历史传给后续 LLM，可大幅降低 token 成本且不损失一致性。
+持续上下文的关键是摘要而非全量：每 10 轮对话做一次摘要，把摘要而非完整历史传给后续 LLM，能省下大量 token 成本，且不损失一致性。
 
 生产建议在每轮对话后用 LLM 自动生成结构化摘要，把用户偏好、关键决策、未解决问题分别记录。
 

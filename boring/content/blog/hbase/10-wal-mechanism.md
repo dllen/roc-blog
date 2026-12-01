@@ -10,7 +10,7 @@ keywords: ["HBase", "源码阅读", "10.", "WAL", "机制", "Source Code", "FSHL
 ---
 ## 0. 本章定位
 
-HBase 源码阅读：10. WAL 机制：本文为源码阅读系列的一部分，假设读者已掌握对应中间件的基本概念与 Java 并发编程。建议先在本地搭建环境，再跟着章节顺序逐节 Debug，不要一次性读完——Flink / Kafka / HBase 等系统的状态机跨多个类，单纯阅读很难形成肌肉记忆。
+HBase 源码阅读：10. WAL 机制：本文为源码阅读系列的一部分，假设读者已掌握对应中间件的基本概念与 Java 并发编程。建议在本地搭好环境，跟着章节顺序逐节 Debug，不要一次性读完——Flink / Kafka / HBase 等系统的状态机跨多个类，单纯阅读很难形成肌肉记忆。
 
 ## 实战建议
 
@@ -24,7 +24,7 @@ WAL (Write Ahead Log) 是 HBase 数据安全性的保障。
 *   **新版**: `AsyncFSWAL` (HBase 2.0+)。基于 Netty 的异步 IO，性能更好，延迟更低。
 
 ## 2. WAL 文件结构
-WAL 文件本质上是 HDFS 上的 SequenceFile。
+WAL 文件是 HDFS 上的 SequenceFile。
 *   **Header**: 版本、加密信息等。
 *   **Entry**: 包含 `HLogKey` (SequenceId, WriteTime, RegionName) 和 `WALEdit` (KeyValue 列表)。
 *   **Trailer**: 文件尾。

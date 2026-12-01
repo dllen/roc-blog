@@ -66,4 +66,4 @@ private BlockReader getBlockReader(LocatedBlock targetBlock, ...) {
 
 ## 5. 总结
 
-读取流程相对简单，核心在于**就近读取**和**故障自动切换**。
+读取流程相对简单，主要是**就近读取**和**故障自动切换**。

@@ -370,7 +370,7 @@ async def websocket_handler(websocket, path):
 
 **零拷贝避免不必要的复制**：文件描述符传递、共享内存——这些机制避免了大量数据复制。Agent 协作处理大文件时尤其重要。
 
-**本地优先，网络备选**：同一台机器上的 Agent 没有理由走网络栈。Unix Socket 的性能比 gRPC 好一个数量级。先用本地 IPC，再考虑网络通信。
+**本地优先，网络备选**：同一台机器上的 Agent 没有理由走网络栈。Unix Socket 的性能比 gRPC 好一个数量级。优先用本地 IPC，网络通信放到后面考虑。
 
 ---
 
@@ -389,7 +389,7 @@ Unix IPC 已经回答了这些问题。gRPC、WebSocket、Redis 不过是把 Uni
 
 理解了这个等价关系，你就既懂了 Unix Socket 的设计哲学，也懂了 Agent 通信的本质：
 
-不是发明新的通信范式，而是选择正确的 IPC 机制，然后在 Agent 的语境里应用 Unix 几十年来打磨的最佳实践。
+是选择正确的 IPC 机制，不是发明新的通信范式，然后在 Agent 的语境里应用 Unix 几十年来打磨的最佳实践。
 
 本地 Agent 用 Unix Socket，跨机器 Agent 用 gRPC，异步任务用消息队列——这和 45 年前的进程间通信策略没有本质区别。
 

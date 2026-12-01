@@ -173,7 +173,7 @@ if (leaderReplica.highWatermark.messageOffset >= requiredOffset) {
 
 这篇讲的东西大部分是结论，真正可复用的是读法。
 
-**第一，从 backtrace 反推调用链。** 读源码时最值钱的不是架构图，而是**一段调用栈**：
+**第一，从 backtrace 反推调用链。** 读源码时最值钱的是**一段调用栈**：
 
 ```
 KafkaRequestHandler.run

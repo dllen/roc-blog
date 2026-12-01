@@ -77,4 +77,4 @@ HDFS 支持 **Short Circuit Read**：Client 直接通过 UNIX Domain Socket 获�
 
 ## 6. 总结
 
-DataTransferProtocol 是 HDFS 吞吐量的关键。理解 Pipeline 和 Packet 机制对于排查写入慢的问题至关重要。
+DataTransferProtocol 是 HDFS 吞吐量的关键。排查写入慢的问题要理解 Pipeline 和 Packet 机制。

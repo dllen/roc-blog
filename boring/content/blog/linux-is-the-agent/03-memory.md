@@ -109,7 +109,7 @@ man -k "network socket"
 
 `man -k` 的底层是 `whatis` 数据库（一个反转索引）：把每个 man page 的标题和简短描述提取出来，构建"关键词 → man page"的映射表。查询时，把关键词去索引里匹配，返回所有相关条目。
 
-向量数据库的 inverted index 本质上是一样的：
+向量数据库的 inverted index 是一样的：
 
 ```
 "网络安全" → [doc_042, doc_108, doc_231, ...]

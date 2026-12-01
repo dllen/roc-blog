@@ -39,6 +39,6 @@ Watermark 随着数据流向下游传播。
     *   只有当所有上游的 Watermark 都推进了，下游的 Watermark 才会推进。
 
 ## 3. 处理乱序
-Watermark 本质上是一个时间戳 T，表示“T 之前的数据都已到齐”。
+Watermark 是一个时间戳 T，表示“T 之前的数据都已到齐”。
 如果来了一个时间戳 t < T 的数据，就是迟到数据 (Late Event)。
 Window Operator 会根据 Watermark 触发窗口计算。

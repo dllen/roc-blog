@@ -10,7 +10,7 @@ keywords: ["ZooKeeper", "源码阅读", "12.", "ZAB", "协议", "原子广播", 
 ---
 ## 0. 本章定位
 
-ZooKeeper 源码阅读：12. ZAB 协议：原子广播：本文为源码阅读系列的一部分，假设读者已掌握对应中间件的基本概念与 Java 并发编程。建议先在本地搭建环境，再跟着章节顺序逐节 Debug，不要一次性读完——Flink / Kafka / HBase 等系统的状态机跨多个类，单纯阅读很难形成肌肉记忆。
+ZooKeeper 源码阅读：12. ZAB 协议：原子广播：本文为源码阅读系列的一部分，假设读者已掌握对应中间件的基本概念与 Java 并发编程。建议在本地搭好环境，跟着章节顺序逐节 Debug，不要一次性读完——Flink / Kafka / HBase 等系统的状态机跨多个类，单纯阅读很难形成肌肉记忆。
 
 ## 实战建议
 
@@ -18,7 +18,7 @@ ZooKeeper 源码阅读：12. ZAB 协议：原子广播：本文为源码阅读�
 
 ZAB (ZooKeeper Atomic Broadcast) 的广播阶段类似于两阶段提交 (2PC)，但移除了中断逻辑（只要过半成功即提交）。
 
-ZAB Broadcast 阶段实现强顺序保证，理解 Proposal / ACK / Commit 三阶段对一致性算法学习至关重要。
+ZAB Broadcast 阶段实现强顺序保证，学一致性算法要理解 Proposal / ACK / Commit 三阶段。
 
 ZAB 与 Paxos 的关键差异：ZAB 保证全局顺序，Paxos 只保证选主后顺序；理解差异能避免误用场景。
 

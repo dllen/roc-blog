@@ -20,7 +20,7 @@ keywords: ["Inference", "Engineering", "学习路线总结", "LLM", "Inference E
 
 > "If you want to learn **Inference Engineering**, here's the **roadmap** I'm following to build the foundations, with resource links to understand how things actually work under the hood. 👇"
 
-整条推文结构非常"工程师导向"：它**不是**教你怎么调用 OpenAI API，而是教你怎么把 LLM 推理这件事**从硅片层面**理解清楚。这恰好是国内大部分 LLM 教程（LangChain 调包、Prompt Engineering 套路）的盲区——
+整条推文结构非常"工程师导向"：它教你怎么把 LLM 推理这件事**从硅片层面**理解清楚，**不是**教你怎么调用 OpenAI API。这恰好是国内大部分 LLM 教程（LangChain 调包、Prompt Engineering 套路）的盲区——
 
 > **做 AI 应用的人很多，做"让 AI 跑得起来 / 跑得便宜 / 跑得稳"的人很少。**
 

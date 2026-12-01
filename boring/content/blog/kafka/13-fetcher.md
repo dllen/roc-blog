@@ -10,7 +10,7 @@ keywords: ["Kafka", "源码阅读", "13.", "Fetcher", "Source Code", "Consumer"]
 ---
 ## 0. 本章定位
 
-Kafka 源码阅读：13. Fetcher：本文为源码阅读系列的一部分，假设读者已掌握对应中间件的基本概念与 Java 并发编程。建议先在本地搭建环境，再跟着章节顺序逐节 Debug，不要一次性读完——Flink / Kafka / HBase 等系统的状态机跨多个类，单纯阅读很难形成肌肉记忆。
+Kafka 源码阅读：13. Fetcher：本文为源码阅读系列的一部分，假设读者已掌握对应中间件的基本概念与 Java 并发编程。建议在本地搭好环境，跟着章节顺序逐节 Debug，不要一次性读完——Flink / Kafka / HBase 等系统的状态机跨多个类，单纯阅读很难形成肌肉记忆。
 
 ## 实战建议
 
@@ -18,7 +18,7 @@ Kafka 源码阅读：13. Fetcher：本文为源码阅读系列的一部分，假
 
 Consumer 并主动拉取 (`poll`)。
 
-Fetcher 是 Consumer 主动拉取消息的核心组件，理解其 FetchRequest / FetchResponse 协议对调优消费性能至关重要。
+Fetcher 是 Consumer 主动拉取消息的核心组件，调优消费性能要理解它的 FetchRequest / FetchResponse 协议。
 
 生产中遇到 Consumer 延迟突增，先看 FetchRequest 大小与 FetchMinBytes 配置，理解数据从 Broker 到 Client 的完整链路。
 
@@ -27,7 +27,7 @@ Fetcher 是 Consumer 主动拉取消息的核心组件，理解其 FetchRequest 
 ## 1. 核心流程
 
 1.  **sendFetches**: 遍历分配给自己的 Partition，构建 `FetchRequest`。
-    *   并不是每次 poll 都发请求，而是检查本地缓存 (`completedFetches`) 是否有数据。
+    *   是检查本地缓存 (`completedFetches`) 是否有数据，并不是每次 poll 都发请求。
 2.  **NetworkClient.poll**: 发送请求，接收响应。
 3.  **handleFetchResponse**: 解析响应，将 RecordBatch 解析出来，放入 `completedFetches` 队列。
 4.  **return**: `poll()` 方法从队列取出记录返回给用户。

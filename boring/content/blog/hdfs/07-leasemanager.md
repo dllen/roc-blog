@@ -13,7 +13,7 @@ HDFS 支持 **WORM (Write-Once-Read-Many)** 模型，且同一时刻只允许一
 
 ## 1. Lease 结构
 
-`Lease` 本质上是一个锁凭证。
+`Lease` 是一个锁凭证。
 
 ```java
 // LeaseManager.java

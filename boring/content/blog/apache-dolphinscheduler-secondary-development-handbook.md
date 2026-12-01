@@ -11,7 +11,7 @@ keywords: ["Apache", "DolphinScheduler", "二次开发技术手册", "二次开�
 
 ## 1. 项目介绍
 
-Apache DolphinScheduler 是一款面向数据工程的现代化工作流编排平台，支持通过 Web 可视化拖拽构建复杂的依赖拓扑，具备高可用与高性能的分布式架构，提供丰富的内置任务类型（Shell、Python、Spark、Flink、HTTP、SQL 等），并支持跨云与多数据中心编排。[参考：GitHub 项目主页](https://github.com/apache/dolphinscheduler)
+Apache DolphinScheduler 是一款面向数据工程的现代化工作流编排平台。它支持通过 Web 可视化拖拽构建复杂的依赖拓扑，具备高可用与高性能的分布式架构。它提供丰富的内置任务类型（Shell、Python、Spark、Flink、HTTP、SQL 等），并支持跨云与多数据中心编排。[参考：GitHub 项目主页](https://github.com/apache/dolphinscheduler)
 
 - 核心功能：工作流定义与版本管理、任务编排与重试、定时调度、资源中心、告警与权限、多租户与项目隔离。
 - 架构设计：去中心化多 Master/Worker 架构，基于队列/注册中心的调度协调，任务类型采用插件化机制，UI 前后端分离。

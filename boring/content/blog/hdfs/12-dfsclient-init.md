@@ -10,7 +10,7 @@ keywords: ["HDFS", "源码阅读", "12.", "DFSClient", "初始化", "Hadoop", "C
 ---
 ## 0. 本章定位
 
-HDFS 源码阅读：12. DFSClient 初始化：本文为源码阅读系列的一部分，假设读者已掌握对应中间件的基本概念与 Java 并发编程。建议先在本地搭建环境，再跟着章节顺序逐节 Debug，不要一次性读完——Flink / Kafka / HBase 等系统的状态机跨多个类，单纯阅读很难形成肌肉记忆。
+HDFS 源码阅读：12. DFSClient 初始化：本文为源码阅读系列的一部分，假设读者已掌握对应中间件的基本概念与 Java 并发编程。建议在本地搭好环境，跟着章节顺序逐节 Debug，不要一次性读完——Flink / Kafka / HBase 等系统的状态机跨多个类，单纯阅读很难形成肌肉记忆。
 
 ## 实战建议
 
@@ -18,7 +18,7 @@ HDFS 源码阅读：12. DFSClient 初始化：本文为源码阅读系列的一�
 
 当我们调用 `FileSystem.get(conf)` 时，发生了什么？
 
-此外需关注 DFSClient 与 NameNode 的 RPC 重试与故障转移机制，对理解 HDFS 客户端行为至关重要。
+此外需关注 DFSClient 与 NameNode 的 RPC 重试与故障转移机制，理解了才能预判 HDFS 客户端行为。
 
 ## 1. FileSystem 与 DistributedFileSystem
 

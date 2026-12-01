@@ -138,7 +138,7 @@ HRegion.internalFlushcache() {
 3.  **关注日志**: 监控日志中出现的 `Too many store files` 或 `Blocking updates` 警告。
 
 ## 6. 总结
-HBase 的 Flush 机制是 LSM-Tree 实现的核心环节。它巧妙地通过“快照+异步IO”实现了高吞吐的写入，同时通过多级触发策略保证了内存的安全。理解 Flush 流程对于排查写入性能抖动（Write Stalls）至关重要。
+HBase 的 Flush 机制是 LSM-Tree 实现的核心环节。它巧妙地通过“快照+异步IO”实现了高吞吐的写入，同时通过多级触发策略保证了内存的安全。排查写入性能抖动（Write Stalls）要先理解 Flush 流程。
 
 ---
 **Next**: [HBase 源码阅读：12. Compaction 原理](../12-compaction/)

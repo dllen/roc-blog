@@ -136,7 +136,7 @@ edits: Type.Array(Type.Object({
 
 ### 我们要做什么
 
-用 TypeScript 写一个带 TypeBox schema 验证的工具定义，展示 Pi 的工具设计模式——不只是 JSON Schema，而是包含 description、边界、示例的完整契约。
+用 TypeScript 写一个带 TypeBox schema 验证的工具定义，展示 Pi 的工具设计模式——不仅 JSON Schema，还包含 description、边界、示例的完整契约。
 
 ### 完整代码
 

@@ -171,7 +171,7 @@ Python 允许一行给多个变量赋值，这在交换变量值时非常有用�
 
 ### 1.2.5 嵌套表达式的求值 (Evaluating Nested Expressions)
 
-理解 Python 如何求值至关重要。对于调用表达式 `f(x)`，求值过程是**递归**的：
+先要看清 Python 怎么求值。对于调用表达式 `f(x)`，求值过程是**递归**的：
 
 1.  **求值操作符** (Evaluate the operator)：找到 `f` 对应的函数。
 2.  **求值操作数** (Evaluate the operands)：计算 `x` 的值。

@@ -49,5 +49,5 @@ TaskManager 的入口类是 `TaskManagerRunner`。
 3.  向 ResourceManager 注册自己，汇报拥有的 Slot 数量。
 
 ## 4. 总结
-启动流程本质上是拉起 RPC 服务，并组装 Dispatcher 和 ResourceManager。
+启动流程是拉起 RPC 服务，并组装 Dispatcher 和 ResourceManager。
 一旦这两个组件就绪，集群就进入了 `READY` 状态，等待 Job 提交。

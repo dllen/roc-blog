@@ -16,7 +16,7 @@ keywords: ["拒绝", "'Vibe", "Coding'", "的虚幻快感", "深度解析", "Spe
 
 然而，ThoughtWorks 的技术专家 Liu Shangqi 指出："Vibe Coding 虽然快，但往往导致不可维护、充满缺陷的一次性代码。"
 
-为了解决这个问题，SDD 应运而生。它不是要回到繁琐的瀑布流，而是要让 AI 编程从“凭感觉”走向“有纪律”。本文将结合 **Martin Fowler** 的最新观察、**ThoughtWorks** 的深度思考，以及 **GitHub Spec Kit** 的实战案例，带你深入理解这一编程范式。
+为了解决这个问题，SDD 应运而生。它要让 AI 编程从“凭感觉”走向“有纪律”，不是回到繁琐的瀑布流。本文将结合 **Martin Fowler** 的最新观察、**ThoughtWorks** 的深度思考，以及 **GitHub Spec Kit** 的实战案例，带你深入理解这一编程范式。
 
 ---
 
@@ -52,7 +52,7 @@ ThoughtWorks 的 **Liu Shangqi** 则从**上下文工程 (Context Engineering)**
 >
 > （提示词工程优化的是“人与大模型”的交互，而上下文工程优化的是“Agent 与大模型”的交互。）
 
-在 SDD 中，Spec 本质上就是一种被精心设计的、压缩了的上下文（Context）。通过将需求分析与编码实现分离，SDD 实际上是在进行一种高级的“少样本提示 (Few-shot prompting)”，用结构化的 Spec 来约束 AI 的发散性。
+在 SDD 中，Spec 就是一种被精心设计的、压缩了的上下文（Context）。通过将需求分析与编码实现分离，SDD 实际上是在进行一种高级的“少样本提示 (Few-shot prompting)”，用结构化的 Spec 来约束 AI 的发散性。
 
 ---
 

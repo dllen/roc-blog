@@ -15,7 +15,7 @@ keywords: ["11.", "算法效率", "增长阶数与大O表示法", "Python", "SIC
 > "Premature optimization is the root of all evil." — Donald Knuth
 
 在前几章中，我们关注的是**正确性**和**抽象**。我们学习了如何写出优雅、可维护的代码。
-但在现实世界中，**效率 (Efficiency)** 同样至关重要。一个计算需要几秒钟还是几百年，决定了它是否可用。
+但在现实世界中，**效率 (Efficiency)** 同样决定成败。一个计算需要几秒钟还是几百年，决定了它是否可用。
 
 本章（Composing Programs 2.8）将带我们进入算法分析的世界。
 

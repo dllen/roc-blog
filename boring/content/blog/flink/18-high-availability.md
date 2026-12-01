@@ -22,7 +22,7 @@ HA 保证了 JobMaster 挂掉后，Job 能够自动恢复。
 
 生产环境强烈建议开 HA + 高可用存储（S3 / OSS），避免单点故障导致作业无法恢复。
 
-HA 切换时 ZK / K8s ConfigMap 的锁状态至关重要，监控 LeaderElection 指标可提前发现异常。
+HA 切换时 ZK / K8s ConfigMap 的锁状态一旦错乱会导致切换失败，监控 LeaderElection 指标可提前发现异常。
 
 ## 0. 本章定位
 
