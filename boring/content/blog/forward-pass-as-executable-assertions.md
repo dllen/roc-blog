@@ -357,7 +357,7 @@ same fold, wider hidden layer
    allclose(atol=1e-5): False
 ```
 
-**非线性是折叠的前提条件，也是折叠的禁区。** 讲义表格里「`linear2(relu(linear1(x)))` 能够表达非线性关系」这句是对的，但它没把边界划清楚：**一旦夹了 ReLU，就再也折不回去了**——而 FFN、GELU、SwiGLU 全都是非线性的，所以真实模型里的每一层 MLP 都不能这样压。
+**非线性是折叠的前提条件，也是折叠的禁区。** 讲义表格里「`linear2(relu(linear1(x)))` 能够表达非线性关系」这句是对的，但它没把边界划清楚：**一旦夹了 ReLU，就再也折不回去了**。FFN、GELU、SwiGLU 全都是非线性的，所以真实模型里的每一层 MLP 都不能这样压。
 
 ## 三、einsum：写错的字符串不一定报错
 

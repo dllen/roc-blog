@@ -113,14 +113,14 @@ Lease Read 和 ReadIndex 类似，但更进一步省去了网络交互。
 
 先说 wait-free 是什么意思：leader 不取 commit index、不等状态机 apply 到位，收到读请求立刻返回本地状态机。这只有在读写都走 leader 时才安全——那时整个系统表现得像单副本，leader 的状态机就是唯一真相。
 
-follower read 打开后就不然了。设想 leader 的磁盘是 HDD、follower 是 SSD：日志本来都是 `[1,2]`，某次写 W3 被 leader 广播、提交，此时 leader 日志 `[1,2,3]`、commitIndex 3、但 applyIndex 还是 2（HDD 慢），而 follower 的 applyIndex 已经到 3。
+follower read 打开后就不然了。设想 leader 的磁盘是 HDD、follower 是 SSD。日志本来都是 `[1,2]`，某次写 W3 被 leader 广播、提交，此时 leader 日志 `[1,2,3]`、commitIndex 3、但 applyIndex 还是 2（HDD 慢），而 follower 的 applyIndex 已经到 3。
 
 1. 客户端读，路由到 follower。follower 走 ReadIndex 拿到 commitIndex 3，确认自己的 applyIndex ≥ 3，从状态机读出**包含 W3** 的值，返回。
 2. 客户端再读，这次路由到 leader。如果 leader 走 wait-free，只能查 applyIndex 为 2 的状态机，返回**不包含 W3** 的旧值。
 
 这两次读和那次写是并发关系，单看每一次似乎都不违反线性一致性。但线性一致性还要求：一旦某个读感知到了某个写，与这个读有全局偏序关系的后续读都应当感知到它。第一次读已经看到了 W3，第二次读就必须看到。
 
-**结论是：**不做 follower read 优化时，读性能无法随节点数线性提升，但 leader 可以 wait-free 直接读；做了 follower read 优化，读性能能线性提升，但 leader 必须严格走 ReadIndex 或 Lease Read，不能再直接读状态机。
+**结论是：**不做 follower read 优化时，所有读都落在 leader 一个节点上，但 leader 可以 wait-free 直接读。做了 follower read 优化，读可以由任意节点服务，代价是 leader 必须严格走 ReadIndex 或 Lease Read，不能再直接读状态机。
 
 顺带一提，这个结论也解释了为什么很多系统默认不做 follower read——它把读延迟从「本机读」变成了「至少一次网络往返」，换来的横向扩展只有在读负载确实是瓶颈时才划算。
 
@@ -153,7 +153,7 @@ A：是，但需要显式选择。etcd 的默认线性一致读走 ReadIndex 协
 A：不需要，这正是它相对「读也走日志」的优势。它只在内存里记一个 commit index，不产生新的日志条目，不影响吞吐。
 
 **Q：follower read 一定比 leader read 快吗？**
-A：不一定。follower read 多了一次网络往返（向 leader 要 ReadIndex），它的价值在于**把读负载分摊到多个节点**，从而提升集群总吞吐。单次读延迟通常是更高的。
+A：不一定。follower read 多了一次网络往返（向 leader 要 ReadIndex），换到的是**读负载摊到多个节点上**——单次读更慢，集群能同时服务的读更多。
 
 ## 相关阅读
 

@@ -17,7 +17,7 @@ RAG 系统最常见的失败模式是：检索回来的文档里根本没有答�
 
 本文整理自南京大学《大语言模型基础：从零到一实现之路》第 14 讲（主讲：徐经纬），[原始幻灯片](https://njudeepengine.github.io/llm-course-lecture/2025/lecture14.html)。文中的数值复现脚本在 CPU 上逐位跑过；Haystack 的实现细节取自其仓库源码（版本标注见文末）。
 
-如果你对 RAG 的整体流程还不熟，先看 [Agent 记忆系统：三层架构 + RAG 实战](/blog/ai-agent/ai-agent-series-03-memory-rag/)；想了解检索结果如何进入上下文并影响最终答案质量，看 [Prompt Engineering 从入门到精通](/blog/prompt-engineering-from-entry-to-master/)。
+如果你对 RAG 的整体流程还不熟，先看 [Agent 记忆系统：三层架构 + RAG 实战](/blog/ai-agent/ai-agent-series-03-memory-rag/)。想了解检索结果如何进入上下文并影响最终答案质量，看 [Prompt Engineering 从入门到精通](/blog/prompt-engineering-from-entry-to-master/)。
 
 ## 一、BM25：词面重叠的打分函数
 
@@ -175,7 +175,7 @@ RRFscore(d) = (k / |R|) · Σ_{r∈R} 1/(k + r(d))，其中 k = 61
 
 **Dense 检索的架构**是 BERT 式的三段：Tokenizer（词 → token）→ Embedding（token → 向量）→ Encoder 堆叠（向量 → 向量）。最终得到一个句子级向量，和 query 向量算余弦相似度。
 
-**Cross-Encoder 与 bi-encoder 的根本区别**在输入形态：bi-encoder（也就是 dense 检索）把 query 和 doc **分别**编码成向量，两边互不知情；cross-encoder 把 query 和 doc **拼在一起**送进模型，让注意力直接看到两者的交互。后者因此更准，但也贵得多——一个候选文档就要跑一次前向。
+**Cross-Encoder 与 bi-encoder 的根本区别**在输入形态。bi-encoder（也就是 dense 检索）把 query 和 doc **分别**编码成向量，两边互不知情；cross-encoder 把 query 和 doc **拼在一起**送进模型，让注意力直接看到两者的交互。后者因此更准，但也贵得多——一个候选文档就要跑一次前向。
 
 这就是为什么生产系统几乎都是「先用便宜的召回一批，再用昂贵的重排精选」的两阶段结构。
 

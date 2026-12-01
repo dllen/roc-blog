@@ -98,7 +98,7 @@ npx impeccable update       # 刷新已有安装
 /impeccable init
 ```
 
-其他安装方式：Git submodule 供团队 vendor（`git submodule add ... .impeccable` + `npx impeccable link`）、Claude Code 插件市场、VS Code 扩展、Grok Build 插件、官网下载、手动 `cp -r dist/claude-code/.claude your-project/`。
+其他安装方式：Git submodule 供团队 vendor（`git submodule add ... .impeccable` + `npx impeccable link`）。另外还有 Claude Code 插件市场、VS Code 扩展、Grok Build 插件、官网下载、手动 `cp -r dist/claude-code/.claude your-project/`。
 
 > 各 harness 有自己的启用步骤：Cursor 要 Nightly + Agent Skills，Gemini 要 preview 版并打开 Skills，Codex 要在 `/hooks` 里批准项目钩子，Trae 要重启 IDE，Hermes 项目级安装要跑 `hermes skills trust`。能力矩阵在 `docs/HARNESSES.md`。
 
@@ -132,7 +132,7 @@ npx impeccable detect --no-config src/       # 忽略项目配置的裸扫
 
 人类可读的 findings 写 stderr（`2> findings.txt`），机器可读走 stdout。退出码：`0` 无主要问题、`2` 有主要问题、`1` 有目标扫不了。
 
-豁免三档：仓库级 `detector.ignoreRules/ignoreFiles/ignoreValues`、文件级行内注释（`<!-- impeccable-disable overused-font: 导出品牌文档 -->`，支持 `-line` / `-next-line` 精确定位）、`--no-config` / `--no-inline-ignores` 整体绕过。
+豁免分三档。仓库级是 `detector.ignoreRules/ignoreFiles/ignoreValues`。文件级是行内注释（`<!-- impeccable-disable overused-font: 导出品牌文档 -->`，支持 `-line` / `-next-line` 精确定位）。另有 `--no-config` / `--no-inline-ignores` 整体绕过。
 
 ### 别把工作文件提交进仓库
 
@@ -158,7 +158,7 @@ npx impeccable detect --no-config src/       # 忽略项目配置的裸扫
 
 **2. `PRODUCT.md` 与 `DESIGN.md` 分家。** 前者是持久产品真相（受众、目的、场景、约束、语气、证据），后者是视觉世界。分离的意义是不要把「谁在用、干什么用」和「长什么样」混为一谈；访客模式与视觉方向是每个界面各自选的，不是全局一次定死。
 
-**3. Craft Floor 是写代码前必须加载的底线。** 对比度（彩色底上的次级文字从同色相调色，**永远不要用灰**）、纵深（阴影必须有偏移 + 柔和模糊，零偏移彩色光晕是装饰）、排版（正文 65–75ch，display 最大 6rem）、动效（**一个被设计过的瞬间**，不是散落的特效）、五个状态（hover/disabled/loading/error/empty）、以及最容易漏的**浏览器原生表面**（选中文本、光标、滚动条、焦点环、下划线偏移、表格数字）——「这些不属于任何设计系统，是你页面被『构建』而非『拼装』的最便宜信号」。
+**3. Craft Floor 是写代码前必须加载的底线。** 对比度（彩色底上的次级文字从同色相调色，**永远不要用灰**）、纵深（阴影必须有偏移 + 柔和模糊，零偏移彩色光晕是装饰）、排版（正文 65–75ch，display 最大 6rem）。动效（**一个被设计过的瞬间**，不是散落的特效）、五个状态（hover/disabled/loading/error/empty）。最容易漏的是**浏览器原生表面**（选中文本、光标、滚动条、焦点环、下划线偏移、表格数字）——「这些不属于任何设计系统，是你页面被『构建』而非『拼装』的最便宜信号」。
 
 **4. Refuse 清单不是审美偏好，是把「默认」和「决定」区分开。** 一段话值得抄进团队规范：「在这些轴还自由的时候就去拿默认，说明你其实没做决定；认识到这一点意味着重写元素，而不是把它软化。」唯一例外是 kicker/eyebrow 压在标题上方——这是禁令，没有任何 brief 能挣回来。
 

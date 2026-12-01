@@ -1,12 +1,12 @@
 +++
 title = "当代码不再值钱：从 Linus 到 LLM，一个行业信条的两次反转"
 date = 2026-08-11
-description = "沿着 Linus Torvalds 的 \"Talk is cheap. Show me the code\" 到 Andres Parra 的回响，再到 Kailash Nadh 的 \"Code is cheap. Show me the talk\"，论证 LLM 时代判断力比写代码本身更稀缺。"
+description = "沿着 Linus Torvalds 的 \"Talk is cheap. Show me the code\" 到 Andres Parra 的回响，再到 Kailash Nadh 的 \"Code is cheap. Show me the talk\"。文章论证在 LLM 时代，判断力比写代码本身更稀缺。"
 [taxonomies]
 tags = ["LLM", "软件工程", "技术思考", "AI"]
 [extra]
 update_date = 2026-08-11
-tldr = "沿着 Linus Torvalds 的 \"Talk is cheap. Show me the code\" 到 Andres Parra 的回响，再到 Kailash Nadh 的 \"Code is cheap. Show me the talk\"，论证 LLM 时代判断力比写代码本身更稀缺。"
+tldr = "沿着 Linus Torvalds 的 \"Talk is cheap. Show me the code\" 到 Andres Parra 的回响，再到 Kailash Nadh 的 \"Code is cheap. Show me the talk\"。文章论证在 LLM 时代，判断力比写代码本身更稀缺。"
 keywords = ["当代码不再值钱", "Linus", "LLM", "一个行业信条的两次反转", "软件工程", "技术思考", "AI"]
 +++
 
@@ -185,7 +185,7 @@ LLM 做的事情，是在这个翻译链条的最末端——从设计到代码�
 
 ## 结语：Code is abundant. Judgment is scarce.
 
-回到开头那个场景：一个中国后端工程师的日常。他的价值不在于他能在 Cursor 里多快地 protype 一个管理后台——LLM 在这方面正在迅速逼近所有人。他的价值在于：他看到产品文档时，能立刻识别出那个看起来简单的需求在事务一致性上的坑；他在三个实现方案中，知道哪个会在三个月后产生可维护性地狱；他能在凌晨三点的故障中，凭经验和直觉在五分钟内锁定根因，而不是在十几个服务日志里漫无目的地 grep。
+回到开头那个场景：一个中国后端工程师的日常。他的价值不在于他能在 Cursor 里多快地 protype 一个管理后台。LLM 在这方面正在迅速逼近所有人。他的价值在于：他看到产品文档时，能立刻识别出那个看起来简单的需求在事务一致性上的坑。他在三个实现方案中，知道哪个会在三个月后产生可维护性地狱。他能在凌晨三点的故障中，凭经验和直觉在五分钟内锁定根因，而不是在十几个服务日志里漫无目的地 grep。
 
 这些能力不会出现在任何 GitHub 的 contribution graph 上，也不是"show me the code"能够验证的。但它们构成了一个软件工程师之所以是工程师——而不是一个"写代码的"——的不可替代部分。
 

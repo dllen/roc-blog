@@ -338,7 +338,7 @@ console.log('  MaybeNote.of(Add) 有 ap 吗: ' + typeof MaybeNote.of(Add).ap);
 
 **缺陷 3：第 3.3 节的 `class Maybe` 里，`ap` 用 `this.value`，而字段名是 `this.x`。** 上面输出里 `new MaybeNote(Add).value = undefined   .x = function` 就是这个：`this.value` 是 `undefined`，`other.map(undefined)` 于是把 `undefined` 当函数调。
 
-**缺陷 4：更根本的是，3.3 节的三套定义互不兼容。** `class Maybe` 的静态方法 `of` 返回的是 02 讲里的工厂对象 `Nothing`/`Just`——**它们没有 `ap`**（上面输出最后一行 `MaybeNote.of(Add) 有 ap 吗: undefined`）；而 `ap` 只定义在 `class Maybe` 的实例上，可 `class Maybe.of` 又不返回自己的实例。
+**缺陷 4：更根本的是，3.3 节的三套定义互不兼容。** `class Maybe` 的静态方法 `of` 返回的是 02 讲里的工厂对象 `Nothing`/`Just`——**它们没有 `ap`**（上面输出最后一行 `MaybeNote.of(Add) 有 ap 吗: undefined`）。而 `ap` 只定义在 `class Maybe` 的实例上，可 `class Maybe.of` 又不返回自己的实例。
 
 讲义 3.3 节写的 `Maybe.of(add).ap(Maybe.of(5)).ap(Maybe.of(3)) // Maybe(8)`，**这一行在讲义自己的定义下跑不起来**。
 

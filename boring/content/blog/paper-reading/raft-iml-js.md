@@ -381,7 +381,7 @@ console.log('No leader elected yet');
 
 ## 5. 总结与思考
 
-通过对 Raft 算法的学习和 JavaScript 实现的分析，我们可以看到 Raft 算法的几个关键优势：
+从这份 JavaScript 实现看，Raft 算法的几个关键优势能直接对上：
 
 1. **可理解性**：Raft 将共识问题分解为选举、日志复制和安全性三个子问题，使其更容易理解和实现。
 

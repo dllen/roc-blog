@@ -23,7 +23,7 @@ taxonomies:
 
 **Q6 扩散生成**：前向过程逐步加噪把图变噪声，反向过程学会从纯噪声逐步去噪；**UNet 预测每步噪声 ε_θ(x_t, t)**，DDPM 采样循环默认 `n_steps=1000`。生成质量与步数直接挂钩，而每一步都是一次 UNet 前向。
 
-**Q17 视频理解**：核心难题是**长序列 token 爆炸**（1 分钟视频 = 1500 帧 = 数十万 token）；主流架构是「帧采样策略（均匀采样每秒 1–4 帧 / 关键帧检测 / 时空 Patch）→ Vision Encoder 逐帧编码 → 时间建模（Average Pool / Temporal Transformer / 3D Conv / Video Swin 式时空 Patch）」。
+**Q17 视频理解**：核心难题是**长序列 token 爆炸**（1 分钟视频 = 1500 帧 = 数十万 token）。主流架构是「帧采样策略（均匀采样每秒 1–4 帧 / 关键帧检测 / 时空 Patch）→ Vision Encoder 逐帧编码 → 时间建模（Average Pool / Temporal Transformer / 3D Conv / Video Swin 式时空 Patch）」。
 
 ## 二、增量一：负样本数是 batch 给的，召回率是 log 给的
 

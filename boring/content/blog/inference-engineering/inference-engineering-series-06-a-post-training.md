@@ -148,7 +148,7 @@ flowchart TD
 | **Distribution Mismatch（分布失配）** | SFT 数据太窄（如只做数学），真实场景泛化差 | 微调后反而变差 |
 | **Spurious Reasoning（伪推理）** | CoT 看起来 step-by-step，实际有逻辑缺口或复制粘贴模板 | 模型学会"装思考" |
 
-**缓解方法**：过滤（自动 / 人工质量检查）+ 验证（held-out gold set）+ 增强（多样本平衡 + 高质量 Teacher 生成）。
+**缓解方法**：过滤（自动 / 人工检查）+ 验证（held-out gold set）+ 增强（多样本平衡 + 更强 Teacher 生成）。
 
 **工程师笔记**：
 

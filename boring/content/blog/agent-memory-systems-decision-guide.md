@@ -30,7 +30,7 @@ Agent 记忆不是一个功能，是一组互斥的取舍。事实会变时，�
 
 **全量上下文始终是一个被低估的基线。** 在 Zep 的 DMR 上，全量上下文拿到 94.4%，几乎追平 Zep 的 94.8%；在 Mem0 的 LOCOMO 上，全量上下文约 73%，高于 Mem0 的 67% 与 Mem0g 的 68.44%。记忆系统的价值来自「用更少的钱拿到接近的分数」，而不是「分数最高」。只有上表末列的前提成立时，它才必然占优。
 
-早期范式是 Generative Agents 提出的记忆流（memory stream）：把每次经历用自然语言存下来，检索时按近因性（recency）、重要性（importance）、相关性（relevance）加权召回，其中近因性按「距上次检索的游戏内小时数」做指数衰减。这套机制今天仍然在用，但它是**只增不减**的——事实变了，旧记录还在。
+早期范式是 Generative Agents 提出的记忆流（memory stream）。做法是把每次经历用自然语言存下来，检索时按近因性（recency）、重要性（importance）、相关性（relevance）加权召回；近因性按「距上次检索的游戏内小时数」做指数衰减。这套机制今天仍然在用，但它是**只增不减**的——事实变了，旧记录还在。
 
 ## 二、事实会变：Zep 的双时态是把「失效」变成一等公民
 
@@ -58,9 +58,9 @@ Agent 记忆不是一个功能，是一组互斥的取舍。事实会变时，�
 
 ## 三、多跳串联：HippoRAG 借海马体索引做一步扩散
 
-传统 RAG 处理多跳要「检索 → 拼接 → 再检索」地循环，每跳都要过一次 LLM。HippoRAG（arXiv:2405.14831，NeurIPS 2024）换了个思路：受人类海马体索引理论启发，把 LLM、知识图谱和 Personalized PageRank 组合起来，检索时从 query 定位种子节点，然后在图上做扩散，**一次完成跨文档的多跳关联**。
+传统 RAG 处理多跳要「检索 → 拼接 → 再检索」地循环，每跳都要过一次 LLM。HippoRAG（arXiv:2405.14831，NeurIPS 2024）换了个思路：受人类海马体索引理论启发，把 LLM、知识图谱和 Personalized PageRank 组合起来。检索时先从 query 定位种子节点，再在图上做扩散，**一次完成跨文档的多跳关联**。
 
-第二版（arXiv:2502.14802，ICML 2025）的论文标题是《From RAG to Memory: Non-Parametric Continual Learning for Large Language Models》——注意它不叫「HippoRAG 2」，叫这个名字的只是论文里对自己框架的称呼。它的增量在于修了一个上一代的问题：给 RAG 加知识图谱会改善 sense-making 和联想性检索，但**在基础事实记忆任务上反而明显掉到标准 RAG 之下**，第二版把这个非预期劣化拉了回来。
+第二版（arXiv:2502.14802，ICML 2025）的论文标题是《From RAG to Memory: Non-Parametric Continual Learning for Large Language Models》。注意它不叫「HippoRAG 2」，叫这个名字的只是论文里对自己框架的称呼。它的增量在于修了一个上一代的问题：给 RAG 加知识图谱会改善 sense-making 和联想性检索，但**在基础事实记忆任务上反而明显掉到标准 RAG 之下**，第二版把这个非预期劣化拉了回来。
 
 选型含义：如果你要串的是「分散在不同文档里的关联事实」，图扩散比多轮 RAG 少几次 LLM 调用；如果问题就是单点事实检索，原始 RAG 可能更省。
 
@@ -87,7 +87,7 @@ Mem0（arXiv:2504.19413）的思路是记忆层不存全部对话，只在多轮
 
 前三个方案解决的是「记住什么」，这两个解决的是「记住怎么做」。
 
-Voyager（arXiv:2305.16291，TMLR 2023）是第一个在 Minecraft 里做开放式终身学习的 LLM Agent，三个组件：自动课程（最大化探索）、持续增长的可执行代码技能库、迭代提示机制（把环境反馈、执行错误、自我校验写进下一次尝试）。技能是可组合的，所以能力会滚雪球式增长。作者强调技能是「时间上延展、可解释、可组合」的。
+Voyager（arXiv:2305.16291，TMLR 2023）是第一个在 Minecraft 里做开放式终身学习的 LLM Agent。它有三个组件：自动课程（最大化探索）、持续增长的可执行代码技能库、迭代提示机制（把环境反馈、执行错误、自我校验写进下一次尝试）。技能是可组合的，所以能力会滚雪球式增长。作者强调技能是「时间上延展、可解释、可组合」的。
 
 Reflexion（arXiv:2303.11366，NeurIPS 2023）走的是另一半：不更新权重，用语言反馈强化 Agent。Agent 口头反思任务反馈，把反思文本存在情景记忆缓冲区里，影响下一次尝试。它能吃标量值也能吃自由文本，反馈既可以来自外部也可以是内部模拟的。
 
@@ -115,7 +115,7 @@ Reflexion（arXiv:2303.11366，NeurIPS 2023）走的是另一半：不更新权�
 
 其二，同样在 LOCOMO 上，Mem0 论文报告 A-Mem 的 search latency 中位数为 0.668s、总响应延迟中位 1.410s，原因是它的记忆库更大、检索开销更高——这是可以直接对比的成本数字，而不是需要跨表换算的分数。想比 A-MEM 和 Mem0 谁强，先看你要比的是准确率还是成本；两个维度上它们各有胜负。
 
-还有一个更隐蔽的坑：**口径细节不会在每篇论文里完整复述**。LoCoMo 原文在问答任务上明确采用 F1 partial match（把预测与标准答案都归一化后做词袋级部分匹配）；A-MEM 论文的附录只给了 precision/recall/F1 的通式，说「F1 用于衡量预测答案与参考答案之间的 exact matches」，并未复述 partial match 这一实现细节。两篇论文都在报 F1，但读者若假定口径一致，就会读出并不存在的结论。
+还有一个更隐蔽的坑：**口径细节不会在每篇论文里完整复述**。LoCoMo 原文在问答任务上明确采用 F1 partial match（把预测与标准答案都归一化后做词袋级部分匹配）。A-MEM 论文的附录只给了 precision/recall/F1 的通式，说「F1 用于衡量预测答案与参考答案之间的 exact matches」，并未复述 partial match 这一实现细节。两篇论文都在报 F1，但读者若假定口径一致，就会读出并不存在的结论。
 
 评测基准本身的分工也要记住：
 
@@ -126,7 +126,7 @@ Reflexion（arXiv:2303.11366，NeurIPS 2023）走的是另一半：不更新权�
 
 一个必须说出口的判断：如果你的 Agent 只需要在一次会话内工作，或者记忆的总量能一次性塞进上下文窗口，那么上面所有复杂度都是净损失。Zep 论文的 DMR 表提供了一个参照：在这个基准上，全量上下文 baseline 拿到 94.4%，几乎追平 Zep 的 94.8%。
 
-记忆系统的收益出现在**上下文装不下、事实会变、或者需要跨会话复用**这三种情况之一。都不满足时，最省事的方案是把历史放文件里让 Agent 自己读——这也是 Anthropic 在上下文工程一文里主张的路线：基于文件系统的扁平透明记忆（渐进式披露的知识库、由 Agent 自己检索和维护）在编码类场景往往比黑盒向量库更可控也更好调试。可对照已发的[上下文工程](/blog/context-engineering-instruction-and-material/)与[会成长的个人助手](/blog/growing-personal-assistant-lab1/)两篇，它们讲的是同一枚硬币的另一半：材料怎么进上下文，以及被纠正后怎么落盘。
+记忆系统的收益出现在**上下文装不下、事实会变、或者需要跨会话复用**这三种情况之一。都不满足时，最省事的方案是把历史放文件里让 Agent 自己读——这也是 Anthropic 在上下文工程一文里主张的路线：基于文件系统的扁平透明记忆（渐进式披露的知识库、由 Agent 自己检索和维护）在编码类场景往往比黑盒向量库更可控也更好调试。可对照已发的[上下文工程](/blog/context-engineering-instruction-and-material/)与[会成长的个人助手](/blog/growing-personal-assistant-lab1/)两篇。它们讲的是同一枚硬币的另一半：材料怎么进上下文，以及被纠正后怎么落盘。
 
 ## 八、读哪些论文
 
@@ -139,7 +139,7 @@ Reflexion（arXiv:2303.11366，NeurIPS 2023）走的是另一半：不更新权�
 | 关心领域全景 | 《Memory in the Age of AI Agents》（arXiv:2512.13564）——按 forms–functions–dynamics 三维梳理；以及《From Storage to Experience》（arXiv:2605.06716，ACL 2026 Findings）——把演进总结为存储、反思、经验三阶段 |
 | 要选型 | 本文第二节到第六节 |
 
-工程博客四条路线各自代表一种取向：[Lilian Weng 的 Agent 入门](https://lilianweng.github.io/posts/2023-06-23-agent/)讲清了感觉记忆、短期上下文学习与长期检索的映射；[LangChain 的 Memory for Agents](https://www.langchain.com/blog/memory-for-agents)与 [LangMem](https://langchain-ai.github.io/langmem/)把 CoALA 理论落成代码模式，并区分 Hot Path（对话中同步更新，延迟高但实时）与 Background（后台异步整理）；[Letta 的 Agent Memory](https://www.letta.com/blog/agent-memory/)与 [Sleep-Time Compute](https://www.letta.com/blog/sleep-time-compute/)提出利用 Agent 空闲时间在后台重组去重记忆，而不只在提问时推理。
+工程博客四条路线各自代表一种取向：[Lilian Weng 的 Agent 入门](https://lilianweng.github.io/posts/2023-06-23-agent/)讲清了感觉记忆、短期上下文学习与长期检索的映射。[LangChain 的 Memory for Agents](https://www.langchain.com/blog/memory-for-agents)与 [LangMem](https://langchain-ai.github.io/langmem/)把 CoALA 理论落成代码模式，并区分 Hot Path（对话中同步更新，延迟高但实时）与 Background（后台异步整理）。[Letta 的 Agent Memory](https://www.letta.com/blog/agent-memory/)与 [Sleep-Time Compute](https://www.letta.com/blog/sleep-time-compute/)提出利用 Agent 空闲时间在后台重组去重记忆，而不只在提问时推理。
 
 开源实现：[letta-ai/letta](https://github.com/letta-ai/letta)、[getzep/graphiti](https://github.com/getzep/graphiti)、[mem0ai/mem0](https://github.com/mem0ai/mem0)、[Shichun-Liu/Agent-Memory-Paper-List](https://github.com/Shichun-Liu/Agent-Memory-Paper-List)（社区维护的论文清单库）。
 

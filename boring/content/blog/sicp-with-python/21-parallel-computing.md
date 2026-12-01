@@ -14,7 +14,7 @@ keywords: ["21.", "并行计算", "驾驭多线程的野兽", "Parallel Computin
 
 > "The speed of individual processor cores has increased much more slowly... Instead, CPU manufacturers began to place multiple cores in a single processor."
 
-随着摩尔定律的放缓，单核 CPU 的性能提升遭遇瓶颈。为了追求更快的速度，硬件厂商转向了多核架构。这意味着，作为程序员，我们必须学会**并行计算 (Parallel Computing)**，让程序同时做多件事。
+摩尔定律放缓后，单核 CPU 的性能提升遭遇瓶颈。为了追求更快的速度，硬件厂商转向了多核架构。这意味着，作为程序员，我们必须学会**并行计算 (Parallel Computing)**，让程序同时做多件事。
 
 ## 4.8.1 并行 vs 并发 (Parallelism vs Concurrency)
 

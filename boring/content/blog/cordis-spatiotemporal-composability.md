@@ -99,7 +99,7 @@ recover_Γ(γ, φ)     = (φ(γ), id_Γ)      应用累积逆，恢复并重置
 
 逆序是因为 LIFO：最后加载的组件先卸载，它的逆函数应该先执行。
 
-而 effect 序列（effect iterator）的类型是 `ℑΓ ≅ μℑ. Γ → Γ × (Γ → Γ) × Maybe(ℑ)`——这正是 **delimited continuation**，主流语言用 `yield` 暴露它（Python、JavaScript 的 generator）。所以这个理论直接映射到已有语言特性，不需要发明新语法。
+而 effect 序列（effect iterator）的类型是 `ℑΓ ≅ μℑ. Γ → Γ × (Γ → Γ) × Maybe(ℑ)`。这正是 **delimited continuation**，主流语言用 `yield` 暴露它（Python、JavaScript 的 generator）。所以这个理论直接映射到已有语言特性，不需要发明新语法。
 
 **Theorem 16（局部保证）**：按顺序应用 `e₁, …, eₙ` 并按逆序撤销，则每次撤销恢复到它自己产生的状态，且所有中间状态都满足 soundness invariant。这就是 Cordis 的 `ctx.effect()` 在做的事。
 
@@ -157,7 +157,7 @@ Context = Γ × (Γ → Γ) × Σ
 
 ## 六、Fiber：组件实例、惯性与三条定理
 
-论文用一个七元组描述 fiber（组件的运行时实例）：`⟨d, p, e, π, σ, τ, θ⟩`——依次是 inject（声明的依赖集合）、provide（提供的 key 集合）、apply（effect iterator，组件主体）、parent uid、committed view（提交时的依赖解析快照）、状态、以及 inertia（飞行中的异步转换句柄）。
+论文用一个七元组描述 fiber（组件的运行时实例）`⟨d, p, e, π, σ, τ, θ⟩`。七个位置依次是 inject（声明的依赖集合）、provide（提供的 key 集合）、apply（effect iterator，组件主体）。后面四项是 parent uid、committed view（提交时的依赖解析快照）、状态，以及 inertia（飞行中的异步转换句柄）。
 
 状态机有五个状态，核心是两条转移链：
 
@@ -173,7 +173,7 @@ stateDiagram-v2
     LOADING --> FAILED: 抛错
 ```
 
-**惯性（inertia）** 是整个设计里最容易被忽略的巧思：一旦进入转换（LOADING/UNLOADING），必须运行到完成才能响应新的 target 变化。源码里 `inertia` 就是一个 Promise 句柄——转换完成前所有新的 `_setEpoch` 调用在 `if (this.inertia) return` 处直接放弃；而转换结束时如果发现 epoch 又变了，不清空 inertia，而是**链入一个新的转换**（`_unload` 里链 `_reload`，反之亦然）。
+**惯性（inertia）** 是整个设计里容易被忽略的一处：一旦进入转换（LOADING/UNLOADING），必须运行到完成才能响应新的 target 变化。源码里 `inertia` 就是一个 Promise 句柄：转换完成前所有新的 `_setEpoch` 调用在 `if (this.inertia) return` 处直接放弃。转换结束时如果发现 epoch 又变了，它不清空 inertia，而是**链入一个新的转换**（`_unload` 里链 `_reload`，反之亦然）。
 
 这样状态机永远不会抖动：一个转换要么完成，要么把新目标排队到当前转换之后。这种「串行化转换」就是论文 Theorem 73（终止性）和 Theorem 80（Quiescence）在代码里的样子。
 
@@ -203,11 +203,11 @@ export class DisposableList<T extends WeakKey> {
 
 `clear()` 返回 `values.reverse()`——**fiber 卸载时按注册顺序的反序拿到所有 wrapper**，这就是 twisted composition 的工程实现。
 
-**2. fiber 的 dispose 是父 fiber 的一个 effect。** `Fiber` 构造函数里 `this.dispose = parent.fiber.effect(...)`，因此子组件的整个卸载过程（包括它所有 effect 的逆序执行）被注册为父 fiber 的一个 effect——**卸载父组件会自动级联卸载子组件**，不需要额外管理。
+**2. fiber 的 dispose 是父 fiber 的一个 effect。** `Fiber` 构造函数里 `this.dispose = parent.fiber.effect(...)`，因此子组件的整个卸载过程（包括它所有 effect 的逆序执行）被注册为父 fiber 的一个 effect。**卸载父组件会自动级联卸载子组件**，不需要额外管理。
 
-**3. epoch 字符串编码依赖身份。** `_refresh()` 把每个依赖的 `impl.fiber.uid` 拼成 `':3:7'` 这样的字符串；`_setEpoch` 拿它和旧值比较：`INACTIVE → 非 INACTIVE` 是 activating（reload），反向是 deactivating（unload），**字符串相同就是 neutral**。这意味着如果只是 logger 对象内部状态变了、但提供者 fiber 没变，组件不会被无谓重启——这正是 Theorem 70 的运行时保证。
+**3. epoch 字符串编码依赖身份。** `_refresh()` 把每个依赖的 `impl.fiber.uid` 拼成 `':3:7'` 这样的字符串。`_setEpoch` 拿它和旧值比较：`INACTIVE → 非 INACTIVE` 是 activating（reload），反向是 deactivating（unload），**字符串相同就是 neutral**。这意味着如果只是 logger 对象内部状态变了、但提供者 fiber 没变，组件不会被无谓重启——这正是 Theorem 70 的运行时保证。
 
-**4. `ctx` 是 Proxy。** `Context` 构造函数最后 `return new Proxy(this, ReflectService.handler)`，所以每个 `ctx.foo` 访问都过代理层：先查 isolation 表得 realm，再查 store 得实现，检查 fiber 处于 ACTIVE，然后沿 fiber 链向上查找（`while(true)` 循环就是依赖解析本体），合并 isolation 过滤和 inject 类型检查。
+**4. `ctx` 是 Proxy。** `Context` 构造函数最后 `return new Proxy(this, ReflectService.handler)`。所以每个 `ctx.foo` 访问都过代理层：先查 isolation 表得 realm，再查 store 得实现，检查 fiber 处于 ACTIVE。之后沿 fiber 链向上查找（`while(true)` 循环就是依赖解析本体），合并 isolation 过滤和 inject 类型检查。
 
 一个完整的服务实现能把这些串起来。`TimerService.timeout` 就是最小样板：
 
@@ -221,9 +221,9 @@ timeout(callback: () => void, delay: number) {
 }
 ```
 
-四个特征：每个副作用操作都返回逆函数（`clearTimeout`）；`ctx.effect()` 把它收集进 `DisposableList` 按 LIFO 执行；fiber 卸载时自动清理，无泄漏；fiber 已卸载时新注册 effect 会直接报错——不会出现「僵尸定时器」。**作者不需要写 uninstall 路径，正确性由抽象保证。**
+四个特征：每个副作用操作都返回逆函数（`clearTimeout`）；`ctx.effect()` 把它收集进 `DisposableList` 按 LIFO 执行。fiber 卸载时自动清理，无泄漏；fiber 已卸载时新注册 effect 会直接报错——不会出现「僵尸定时器」。**作者不需要写 uninstall 路径，正确性由抽象保证。**
 
-顺带一个产物：Cordis 的 HMR 不需要开发者标注「接受边界」。传统 Webpack/Vite HMR 的正确性依赖人工标注哪些模块可热替换；Cordis 里一个 fiber 已经绑定了组件的全部 effects 和 coeffects，模块替换 = dispose 旧 fiber + 从重载模块实例化新 fiber，正确性由 revertible effects 保证。
+顺带一个产物：Cordis 的 HMR 不需要开发者标注「接受边界」。传统 Webpack/Vite HMR 的正确性依赖人工标注哪些模块可热替换。Cordis 里一个 fiber 已经绑定了组件的全部 effects 和 coeffects，模块替换 = dispose 旧 fiber + 从重载模块实例化新 fiber，正确性由 revertible effects 保证。
 
 ## 八、边界：哪些 effect 被追踪
 

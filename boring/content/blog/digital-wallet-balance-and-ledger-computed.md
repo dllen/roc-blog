@@ -26,7 +26,7 @@ taxonomies:
 
 **估算表**：云上关系型数据库约 1000 TPS/节点；要撑 100 万 TPS 需 1000 个节点；但每笔转账两条腿，实际要撑 200 万 TPS。讲义的目标是提高单节点 TPS、减少节点数，给的对应关系是——单节点 100 TPS 要 20000 个节点、1000 TPS 要 2000 个、10000 TPS 要 200 个。
 
-**机制演进线（讲义的推进顺序）**：内存分片（Redis 存 `map<user_id, balance>`，`hash % partitionNumber` 定分片，ZooKeeper 存分区配置，无状态钱包服务）→ 但不能原子转账；→ 分布式事务（2PC 有锁争用与协调者单点；TC/C 用补偿事务；Saga 分编排与集中编排，钱包系统通常选集中编排）→ 为审计引入事件溯源（command / event / state / state machine，FIFO 队列，可重放，CQRS 出只读状态机）→ 为性能把命令与事件落本地磁盘（mmap 缓存、RocksDB 用 LSM 优化写、快照存 HDFS）→ 为可靠用 Raft 复制事件列表（只保证事件列表不丢、顺序一致）→ 为扩展把系统分片成多个 Raft 组，上面再用 TC/C 或 Saga 编排跨组分片事务。
+**机制演进线（讲义的推进顺序）**：内存分片（Redis 存 `map<user_id, balance>`，`hash % partitionNumber` 定分片，ZooKeeper 存分区配置，无状态钱包服务），但它做不了原子转账。于是有了分布式事务（2PC 有锁争用与协调者单点；TC/C 用补偿事务；Saga 分编排与集中编排，钱包系统通常选集中编排）。为审计引入事件溯源（command / event / state / state machine，FIFO 队列，可重放，CQRS 出只读状态机）。为了扛住写量，命令与事件落本地磁盘（mmap 缓存、RocksDB 用 LSM 承接写入、快照存 HDFS）。为可靠用 Raft 复制事件列表（只保证事件列表不丢、顺序一致）。为扩展把系统分片成多个 Raft 组，上面再用 TC/C 或 Saga 编排跨组分片事务。
 
 这五个层级讲义都讲了「是什么、怎么走」，但每一个的量——跨分片占多少、状态表写多少、重放花多少——它都留给了读者。下面补这三笔账。
 

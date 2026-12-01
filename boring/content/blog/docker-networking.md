@@ -91,7 +91,7 @@ ipvlan 网络被分配了它们自己的网络接口，这比基于桥接的网�
 
 **ipvlan网络**，当对容器IP地址、标签和路由有特定要求时，ipvlan网络是一种高级选择。
 
-Docker还支持[第三方网络插件]([Plugins and Services | Docker Docs](https://docs.docker.com/engine/extend/plugins_services))，这些插件使用其他操作模式扩展网络系统。其中包括使用 [OpenStack Neutron](https://docs.openstack.org/neutron/latest/)实现网络的[Kuryr]([GitHub - openstack/kuryr: Bridge between container framework networking and storage models to OpenStack networking and storage abstractions. Mirror of code maintained at opendev.org.](https://github.com/openstack/kuryr))，以及着重于服务发现、安全和容错的覆盖网络 [Weave](https://www.weave.works/docs/net/latest/introducing-weave)。
+Docker还支持[第三方网络插件]([Plugins and Services | Docker Docs](https://docs.docker.com/engine/extend/plugins_services))。这些插件使用其他操作模式扩展网络系统。其中包括使用 [OpenStack Neutron](https://docs.openstack.org/neutron/latest/)实现网络的[Kuryr]([GitHub - openstack/kuryr: Bridge between container framework networking and storage models to OpenStack networking and storage abstractions. Mirror of code maintained at opendev.org.](https://github.com/openstack/kuryr))，以及着重于服务发现、安全和容错的覆盖网络 [Weave](https://www.weave.works/docs/net/latest/introducing-weave)。
 
 > NOTE：Docker 网络在容器级别始终是可选的: 
 > 

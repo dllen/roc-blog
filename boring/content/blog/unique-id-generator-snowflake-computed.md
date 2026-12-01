@@ -11,7 +11,7 @@ taxonomies:
 
 设计分布式系统时，「这个 ID 怎么生成」听起来是个小问题。但**唯一 ID 生成器**同时要满足唯一、有序、64 位内、每秒一万个——这四个约束互相挤着，选错了不是性能问题，是**数据要重写**的问题。它的核心权衡，都在这些约束的配比里。
 
-这篇整理自 Alex Xu《System Design Interview — An Insider's Guide》第 7 章「Design a Unique ID Generator in Distributed Systems」的中文笔记（[译本仓库](https://github.com/lukeTheNeuromancer/system-design-notes-zh)，英文原笔记见 [liquidslr/system-design-notes](https://github.com/liquidslr/system-design-notes)）。原章把四种方案的取舍列得很清楚，Snowflake 的位分配也写得准确——但**没有一个数字被算过**：「10,000 ID/秒」需要多少台机器？41 位时间戳什么时候耗尽？时钟回拨到底会不会撞 ID？文章里我把这些全部实现并测了出来，其中一条结论和常见理解相反。
+这篇整理自 Alex Xu《System Design Interview — An Insider's Guide》第 7 章「Design a Unique ID Generator in Distributed Systems」的中文笔记。译文在[译本仓库](https://github.com/lukeTheNeuromancer/system-design-notes-zh)，英文原笔记见 [liquidslr/system-design-notes](https://github.com/liquidslr/system-design-notes)。原章把四种方案的取舍列得很清楚，Snowflake 的位分配也写得准确。但**没有一个数字被算过**：「10,000 ID/秒」需要多少台机器？41 位时间戳什么时候耗尽？时钟回拨到底会不会撞 ID？文章里我把这些全部实现并测了出来，其中一条结论和常见理解相反。
 
 ## 一、四种方案，先把账算清楚
 

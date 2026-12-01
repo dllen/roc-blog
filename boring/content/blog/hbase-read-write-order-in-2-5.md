@@ -9,7 +9,7 @@ taxonomies:
   tags: ["HBase", "源码核对", "存储", "课程笔记"]
 ---
 
-《HBase 原理与实践》第三章里，HBase 读写路径被画成一张三级阶梯：**BlockCache 没有 → MemStore 没有 → 才去读 HFile**；而同一章的面试问答里，写法却是「先检查 MemStore（最新数据）→ 再看 BlockCache → 最后扫 HFile」。同一份材料里，读取顺序出现了两个版本。
+《HBase 原理与实践》第三章里，HBase 读写路径被画成一张三级阶梯：**BlockCache 没有 → MemStore 没有 → 才去读 HFile**。而同一章的面试问答里，写法却是「先检查 MemStore（最新数据）→ 再看 BlockCache → 最后扫 HFile」。同一份材料里，读取顺序出现了两个版本。
 
 这篇要说的是：这两处都不是 HBase 今天的做法，而且**「BlockCache 优先」那个版本不只是慢，它会读出旧值**。核对方式是直接读 HBase 源码（rel/2.5.5，2026-11-24 抓取），HBase 读路径在 2.x 已经不再是三级阶梯，写入路径的锁序也变了。
 
@@ -54,7 +54,7 @@ private List<Cell> getInternal(Get get, boolean withCoprocessor, long nonceGroup
 
 （[完整源码](https://github.com/apache/hbase/blob/rel/2.5.5/hbase-server/src/main/java/org/apache/hadoop/hbase/regionserver/HRegion.java#L7369-L7404)）
 
-同一形态在 `rel/2.4.17` 里也成立——那段代码内联在 `public List<Cell> get(...)` 里（L8028 起），`new Scan(get)`、`getScanner(...)`、`scanner.next(tmp)` 三个关键调用一字不差，只是没有拆成独立的 `getInternal` 方法。所以这个读法是 2.x 的一贯做法。
+同一形态在 `rel/2.4.17` 里也成立。那段代码内联在 `public List<Cell> get(...)` 里（L8028 起）。`new Scan(get)`、`getScanner(...)`、`scanner.next(tmp)` 三个关键调用一字不差，只是没有拆成独立的 `getInternal` 方法。所以这个读法是 2.x 的一贯做法。
 
 关键只有一句：`get` 被实现成 `new Scan(get)` 然后交给 `getScanner(...)` 扫。也就是说——
 
@@ -166,7 +166,7 @@ HBase 2.5.5 的 `HRegion` 里，写路径被写成了带编号的步骤注释（
 2. **顺序类的陈述回源码核，并标版本。** 本文所有结论都对着 `rel/2.5.5` 的行号写；换版本就要重新核。我把 `rel/2.4.17` 也拉下来对了一遍：**行号有出入**（批量写路径的 STEP 1 在 2.4.17 是 L8194，2.5.5 是 L7531），**但关键结构一致**——`get` 同样是 `new Scan(get)` 交给 `getScanner`（2.4 里这段代码内联在 `public get` 里，还没拆出 `getInternal`），写路径同样是 11 步、顺序一字不差（见下文第四节的对照）。
 3. **版本漂移本身就是内容。** 「讲义说 A，源码是 B」是一个可写、可验证的发现，而不是需要绕开的尴尬。把它写成文章，比复述讲义那 375 行更有增量。
 
-顺带说一个我在核对时注意到的细节：讲义里 Coprocessor 那节的警告（钩子在数据路径上执行、用不好严重影响性能）是对的，方向没问题；但它同样没标版本——Coprocessor 的实现机制在 2.x 换过（Observer 接口的迁移），真要写文章还得再核一遍。这本讲义适合当提纲，不适合当实现规格。
+讲义里 Coprocessor 那节的警告（钩子在数据路径上执行、用不好严重影响性能）是对的，方向没问题。但它同样没标版本：Coprocessor 的实现机制在 2.x 换过（Observer 接口的迁移），真要写文章还得再核一遍。这本讲义适合当提纲，不适合当实现规格。
 
 ## 与已发文章的关系
 

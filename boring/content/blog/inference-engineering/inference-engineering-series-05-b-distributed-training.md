@@ -308,7 +308,7 @@ flowchart LR
 | ZeRO-2 | 2.2 bytes | ~36B | $2\Psi$ RS+AG | +Gradient 分片 |
 | ZeRO-3/FSDP | 0.25 bytes | ~320B | $3\Psi$ AG×2+RS | 全量分片 |
 
-**下篇预告**：知道 ZeRO-3/FSDP 的原理后，下一篇讲怎么用 **Ray Train** 的 5 个最小 API（ScalingConfig / TorchTrainer / prepare_model / checkpoint / ray.train.report）**零基础跑通 CIFAR-10 + ViT 多机多卡训练**，以及 Pipeline/Tensor/Sequence Parallel 的预告。
+**下篇预告**：知道 ZeRO-3/FSDP 的原理后，下一篇讲怎么用 **Ray Train** 的 5 个最小 API 把 **CIFAR-10 + ViT 多机多卡训练**跑通。这五个 API 是 ScalingConfig / TorchTrainer / prepare_model / checkpoint / ray.train.report。另外预告 Pipeline/Tensor/Sequence Parallel 这三块。
 
 ---
 

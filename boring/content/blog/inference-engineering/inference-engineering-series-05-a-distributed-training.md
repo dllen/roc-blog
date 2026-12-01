@@ -201,7 +201,7 @@ for epoch in range(epochs):
             optimizer.zero_grad() # 重置
 ```
 
-**国内大厂案例：阿里 PAI 分布式训练**——阿里云机器学习平台 PAI 文档记载，使用 gradient accumulation + gradient checkpointing 组合，在 V100 32GB 卡上成功训练 Llama-2-7B，effective batch size 达到 2048（micro-bs=1，accum_steps=2048）。
+**国内大厂案例：阿里 PAI 分布式训练**。阿里云机器学习平台 PAI 文档记载，使用 gradient accumulation + gradient checkpointing 组合，在 V100 32GB 卡上成功训练 Llama-2-7B。effective batch size 达到 2048（micro-bs=1，accum_steps=2048）。
 
 ### 4.3 件套三：Mixed Precision（混合精度）
 

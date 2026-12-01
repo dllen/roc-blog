@@ -8,7 +8,7 @@ taxonomies:
   tags: ["AI 工程", "模型适配", "技术深度", "面试笔记"]
 ---
 
-微调与对齐的三笔账？显存省在哪、人工标哪段最贵、PPO 到底多花多少钱。我的面试答案笔记《05 微调与模型适配》里有 11 道题（LoRA、QLoRA、Prefix/Prompt Tuning、adapter、预训练-SFT-偏好优化三阶段、RLHF、Deep RL from Human Preferences、DPO 取代 PPO……），答案都写得很完整，但三笔「各是多少」是定性的。这篇把它们算出来。
+微调与对齐的三笔账？显存省在哪、人工标哪段最贵、PPO 到底多花多少钱。我的面试答案笔记《05 微调与模型适配》里有 11 道题（LoRA、QLoRA、Prefix/Prompt Tuning、adapter、预训练-SFT-偏好优化三阶段、RLHF、Deep RL from Human Preferences、DPO 取代 PPO……）。答案都写得很完整，但三笔「各是多少」是定性的。这篇把它们算出来。
 
 ## 数据口径与边界
 
@@ -19,11 +19,11 @@ taxonomies:
 
 ## 一、笔记的骨架：三个机制
 
-**Q3 LoRA**：冻结预训练权重 `W0`，旁边加一对**低秩矩阵 A、B** 近似权重更新：`W' = W0 + (α/r)BA`，其中 `W0 ∈ R^{d×k}`、`A ∈ R^{r×k}`（随机高斯初始化）、`B ∈ R^{d×r}`（**全零初始化**，保证初始 ΔW = 0），**r 是瓶颈维度、典型 4~64**，α 是缩放因子（常设 α = r 或 2r）。
+**Q3 LoRA**：冻结预训练权重 `W0`，旁边加一对**低秩矩阵 A、B** 近似权重更新：`W' = W0 + (α/r)BA`。其中 `W0 ∈ R^{d×k}`、`A ∈ R^{r×k}`（随机高斯初始化）、`B ∈ R^{d×r}`（**全零初始化**，保证初始 ΔW = 0），**r 是瓶颈维度、典型 4~64**，α 是缩放因子（常设 α = r 或 2r）。
 
-**Q4 QLoRA**：**NF4 量化预训练权重 + LoRA Adapter + Paged Optimizers**，让 **33B 模型在 24GB 单卡（RTX 4090）上微调成为可能**。三个创新：NF4 按正态分位数分配量化区间（比传统 INT4 精度高约 10%）；**双量化**（对量化常数本身再做一次 block-wise INT8 量化，每 block 省约 0.5 bit，33B 省约 3GB）；**Paged Optimizers**（用 NVIDIA 统一内存，optimizer 状态在显存不足时自动 page 到 CPU RAM，防 Adam state 峰值 OOM）。
+**Q4 QLoRA**：**NF4 量化预训练权重 + LoRA Adapter + Paged Optimizers**，让 **33B 模型在 24GB 单卡（RTX 4090）上微调成为可能**。三个创新：NF4 按正态分位数分配量化区间，比传统 INT4 精度高约 10%。**双量化**对量化常数本身再做一次 block-wise INT8 量化，每 block 省约 0.5 bit，33B 省约 3GB。**Paged Optimizers** 用 NVIDIA 统一内存，optimizer 状态在显存不足时自动 page 到 CPU RAM，防 Adam state 峰值 OOM。
 
-**Q8/Q11 三阶段与 DPO**：数据规模——预训练 1–10 TB 文本（1–15 T tokens）、SFT 10k–1M 条指令（100M–1B tokens）、偏好优化 10k–100k 对（50M–200M tokens）；超参——SFT LR=2e-5、2–3 epochs，RLHF/DPO LR=5e-7、KL β=0.1。PPO vs DPO 的八维对比里最硬的两条是：**显存 4×（policy + ref + RM + value）vs 2×（policy + ref）**、**数据效率低（在线采样）vs 高（一次过完数据集）**；而 DPO 取代 PPO 的四条理由是简单、稳定、便宜（少 2–4 个模型副本）、开源友好。笔记还指出**可验证 reward 场景（RLVR/GRPO）仍该用在线 RL**。
+**Q8/Q11 三阶段与 DPO**：数据规模——预训练 1–10 TB 文本（1–15 T tokens）、SFT 10k–1M 条指令（100M–1B tokens）、偏好优化 10k–100k 对（50M–200M tokens）。超参：SFT LR=2e-5、2–3 epochs，RLHF/DPO LR=5e-7、KL β=0.1。PPO vs DPO 的八维对比里最硬的两条是：**显存 4×（policy + ref + RM + value）vs 2×（policy + ref）**、**数据效率低（在线采样）vs 高（一次过完数据集）**。DPO 取代 PPO 的四条理由：简单、稳定、便宜（少 2–4 个模型副本）、开源友好。笔记还指出**可验证 reward 场景（RLVR/GRPO）仍该用在线 RL**。
 
 ## 二、增量一：LoRA 省的是优化器状态，QLoRA 省的是基座权重
 
@@ -363,7 +363,7 @@ K                        生成次数           生成 token          生成成�
 
 ## FAQ（八、常见问题）
 
-**LoRA 到底省了什么？** 省的是**优化器状态与梯度**，不是基座权重：7B 全参微调要 **104.3 GB**（16 bytes/param：权重 2 + 梯度 2 + fp32 master 4 + Adam m/v 8），LoRA(r=16) 只要 **13.2 GB**，因为梯度与优化器状态只覆盖那 0.12% 的 LoRA 参数，基座仍以 fp16 全量驻留。
+**LoRA 到底省了什么？** 省的是**优化器状态与梯度**，不是基座权重：7B 全参微调要 **104.3 GB**（16 bytes/param：权重 2 + 梯度 2 + fp32 master 4 + Adam m/v 8），LoRA(r=16) 只要 **13.2 GB**。梯度与优化器状态只覆盖那 0.12% 的 LoRA 参数，基座仍以 fp16 全量驻留。
 
 **那 QLoRA 省的是什么？** 省的是**基座权重本身**：33B 基座 4-bit 是 16.5 GB，双量化再省 3 GB → 12.4 GB；加上 LoRA 状态与激活共 **16.9 GB**，「33B 在 24GB 单卡上微调」就是这么成立的。**LoRA 与 QLoRA 是叠加的两件事。**
 

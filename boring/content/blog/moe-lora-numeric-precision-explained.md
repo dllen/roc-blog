@@ -34,7 +34,7 @@ taxonomies:
 | 传统模型 / 单专家 | $s$ | $c$ |
 | Sparsely-Gated MoE（$M$ 个专家） | $Ms$ | $c$ |
 
-于是得到两个方向的收益：**不显著增加计算开销地提升模型体积**，以及**在总参数量不变时降低每次推理的计算量**。后面所有 MoE 的工程设计，都是在兑现这两条。
+于是收益落在两个方向：**体积按专家数放大到 $Ms$，单次计算开销仍是 $c$**，以及**在总参数量不变时降低每次推理的计算量**。后面所有 MoE 的工程设计，都是在兑现这两条。
 
 ### 1.2 结构：Gating 与 Top-k
 
@@ -87,7 +87,7 @@ flowchart LR
 
 MoE 训练前，每个专家只是随机初始化，毫无含义。如果不加控制，每次只训 top-2 的专家，就会出现**被选得多的专家拿到更多梯度，进而被训得更好，于是被选得更多**的自我强化循环。
 
-解决办法是 load balancing：训练中让每个专家分到近乎相同样本量。Switch Transformer 用 auxiliary loss；**DeepSeek-V3 改用共享专家 + 容量约束（capacity factor），没有额外引入 auxiliary loss**——这一点在 2024 年之后的 MoE 实践中已成趋势（Qwen3 等同样弱化了 auxiliary loss 的权重）。
+解决办法是 load balancing：训练中让每个专家分到近乎相同样本量。Switch Transformer 用 auxiliary loss；**DeepSeek-V3 改用共享专家 + 容量约束（capacity factor），没有额外引入 auxiliary loss**。这一点在 2024 年之后的 MoE 实践中已成趋势（Qwen3 等同样弱化了 auxiliary loss 的权重）。
 
 实测也能看到负载不均：12 个 token × top-2 的路由里，理想是每个专家 3 次，实际最大的被选 5 次、最小的 1 次——不均衡正是 load balancing 要处理的对象。
 

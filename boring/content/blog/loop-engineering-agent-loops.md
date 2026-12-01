@@ -104,7 +104,7 @@ npx @cobusgreyling/loop-cost --pattern daily-triage --level L1
 npx @cobusgreyling/loop-audit . --suggest
 ```
 
-配套六个 CLI：`loop-init`（脚手架）、`loop-audit`（就绪度评分）、`loop-cost`（token 估算）、`loop-sync`（STATE 与 LOOP 漂移检测）、`loop-context`（带熔断器的状态记忆）、`loop-worktree`（每次修复尝试独立 worktree）。
+配套六个 CLI：`loop-init`（脚手架）、`loop-audit`（就绪度评分）、`loop-cost`（token 估算）、`loop-sync`（STATE 与 LOOP 漂移检测）。另外两个是 `loop-context`（带熔断器的状态记忆）和 `loop-worktree`（每次修复尝试独立 worktree）。
 
 ## 五、三个最危险的坑
 

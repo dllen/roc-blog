@@ -45,7 +45,7 @@ keywords: ["PacificA", "微软设计的分布式存储框架分析"]
     PacificA是一个读写都满足强一致的算法，它通过三个不变式保证了读写的primary的唯一性，读写的强一致性，故障恢复的可靠性。
 
     它把数据的一致性和配置的一致性分开，使用额外的一致性组件（Configuration Manager）维护配置的一致性，结合lease机制保证了Primary Invariant，使得在同一时刻有且仅有一个primary。
-     update操作时，要求所有的secondary均prepare当前update，primary commit当前update，保证了Committed Invariant, 使得读操作可以获取到最新数据，primary故障时，secondary也有全量的数据。
+     update操作时，要求所有的secondary均prepare当前update，primary commit当前update，保证了Committed Invariant。这使得读操作可以获取到最新数据，primary故障时，secondary也有全量的数据。
 
     故障恢复机制保证了当secondary被选为primary时，其commit包含之前primary或secondary的commit，保证了Reconfiguration Invariant，使得在故障恢复后数据不会有丢失。
 
@@ -167,7 +167,7 @@ pacificA通过契约(lease)的方式来进行primary和secondary间的互相检�
 
     要求将primary从configuration中移除并将自己选为primary。多个secondary竞争成为primary时，遵循first win原则。
 
-    当一个secondary被选为primary后 ,它会向所有的secondary发送prepare请求，要求所有的sencodary均以其pareparedList为准进行对齐，当收到所有secondary的ack后，primary将自己的commit point移动到最后，这个时候primary才能对外提供服务。
+    当一个secondary被选为primary后 ,它会向所有的secondary发送prepare请求，要求所有的sencodary均以其pareparedList为准进行对齐。当收到所有secondary的ack后，primary将自己的commit point移动到最后，这个时候primary才能对外提供服务。
 
 ### 网络分区的场景
 
@@ -189,7 +189,7 @@ pacificA通过契约(lease)的方式来进行primary和secondary间的互相检�
 
     重新配置不变式：当一个新的primary在T时刻完成reconfiguration,那么T时刻之前任意节点（包括原primary）的committedList都是新的primary当前committedList的前缀。
 
-    该不变式保证了reconfiguration过程中没有数据丢失，由于update机制保证了任意的sencondary都有所有的数据，而reconfiguration重新选primary要求新的primary commit其所有的prepareList,因此这个不变式可以得到保证。
+    该不变式保证了reconfiguration过程中没有数据丢失。由于update机制保证了任意的sencondary都有所有的数据，而reconfiguration重新选primary要求新的primary commit其所有的prepareList,因此这个不变式可以得到保证。
 
 ## 参考资料
 

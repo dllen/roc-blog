@@ -73,13 +73,13 @@ OpenAI 认为智能体在“边界明确、结构可预测”的环境里效率�
 
 当吞吐量远超人类注意力时，漂移几乎必然发生：重复的 helper、命名发散、文档与代码不一致、坏模式扩散……
 
-他们把偏好与原则（例如更偏好共享工具包、拒绝 YOLO 式探测数据形状等）编码成可执行规则，不是“每周五人工清理 AI 残渣”，并运行后台的 “doc-gardening / refactor agents” 定期扫描偏差、发起小而频繁的修复 PR，像垃圾回收一样持续对抗熵增。
+他们把偏好与原则编码成可执行规则，比如更偏好共享工具包、拒绝 YOLO 式探测数据形状，而不是靠“每周五人工清理 AI 残渣”。后台还跑着 “doc-gardening / refactor agents”，定期扫描偏差、发起小而频繁的修复 PR，像垃圾回收一样持续对抗熵增。
 
 ---
 
 ## 3. LangChain 的“可复现实验”：模型不变，只改 harness
 
-LangChain 在一篇文章里给了一个非常工程化、可复现的论证：他们的 coding agent 在 Terminal Bench 2.0 上从 52.8% 提升到 66.5%，从 Top 30 到 Top 5，**模型不变**（固定 gpt-5.2-codex），只改 harness。
+LangChain 在一篇文章里给了一个非常工程化、可复现的论证。他们的 coding agent 在 Terminal Bench 2.0 上从 52.8% 提升到 66.5%，从 Top 30 到 Top 5，**模型不变**（固定 gpt-5.2-codex），只改 harness。
 
 他们把 harness 的可调旋钮压缩到三类：System Prompt、Tools、Middleware（围绕模型/工具调用的钩子）。并且强调用 Traces（LangSmith）在规模化运行中定位失败模式，然后做针对性改动。
 
@@ -96,7 +96,7 @@ LangChain 的做法包括：
 
 ### 3.2 环境上下文自动注入：减少盲搜与误判
 
-他们在 agent start 阶段用 LocalContextMiddleware 扫描目录结构、可用工具链（例如 Python 安装），把“地形图”注入上下文，降低探索成本与误差面。
+他们在 agent start 阶段用 LocalContextMiddleware 扫描目录结构、可用工具链（例如 Python 安装），把扫出来的“地形图”直接注入上下文——agent 一开工就知道目录长什么样、哪些工具能调，不必自己盲搜、反复试错。
 
 ### 3.3 Doom Loop 检测：识别“同一文件改 10 次还没好”
 

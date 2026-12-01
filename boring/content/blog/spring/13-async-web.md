@@ -25,7 +25,7 @@ Spring 异步 Web 基于 Servlet 3.0 Async 支持，通过 TaskExecutor 释放 s
 传统的 Servlet 是阻塞的：Tomcat 线程 -> Controller -> DB。在 DB 返回前，Tomcat 线程一直被占用。
 异步处理：Tomcat 线程 -> Controller -> 开启新线程处理业务 -> Tomcat 线程释放回池。
 当业务处理完后，再分配一个 Tomcat 线程将结果写回 Response。
-**好处**: 提高了 Tomcat 的吞吐量（不是降低延迟）。
+**好处**: 业务处理期间 Tomcat 线程已归还线程池，同时能接的请求变多了；单个请求的耗时不变。
 
 ## 2. 核心类
 

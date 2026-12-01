@@ -32,7 +32,7 @@ Skill 安全的三笔账？静态扫描到底能覆盖多少、这套「引爆�
 
 **第一个坑：环境缺失。** 第一版的问题是「**the environment was missing most of the time**」——大量 skill 依赖 CLI、依赖特定的服务，甚至依赖项目的存在。例子是 **Notion skill**：这类 skill 必然要求有一个 Notion 服务可以对话，否则它连启动都做不到。修法是加一个 **「世界构建器」（world builder）**：看 skill 的内容，据此构建出合适的环境。
 
-**第二个坑：通用任务提示不够用。** 环境补齐后暴露第二个问题：**通用的 task prompt 不足以满足所有 skill**——「做 presentation 的 skill、做 deployment 的 skill、做 brainstorming 探索想法的 skill，**每一种的运作方式（modus operandi）都完全不同**」。以「发布一个服务」为例：需要先学会怎么配置它才能部署它；需要告诉它**从 snapshot 恢复**、使用 snapshot；**每一个都需要一套不同的 prompt 集合**。还有一个维度比 prompt 更重要：**「you also need to make sure that you cover every route in that skill, because one of them can be malicious」**——必须确保覆盖 skill 里的**每一条路径**。于是他们做了 **「操作员」（the operator）**：它读取 skill 内容，分析出**应该触发哪些不同的行为轨迹（trajectories）**，然后逐条覆盖。
+**第二个坑：通用任务提示不够用。** 环境补齐后暴露第二个问题：**通用的 task prompt 不足以满足所有 skill**。「做 presentation 的 skill、做 deployment 的 skill、做 brainstorming 探索想法的 skill，**每一种的运作方式（modus operandi）都完全不同**」。以「发布一个服务」为例：需要先学会怎么配置它才能部署它；需要告诉它**从 snapshot 恢复**、使用 snapshot；**每一个都需要一套不同的 prompt 集合**。还有一个维度比 prompt 更重要：**「you also need to make sure that you cover every route in that skill, because one of them can be malicious」**。必须确保覆盖 skill 里的**每一条路径**。于是他们做了 **「操作员」（the operator）**：它读取 skill 内容，分析出**应该触发哪些不同的行为轨迹（trajectories）**，然后逐条覆盖。
 
 **收尾：安全研究的自我约束。** 跑通之后 Roey 给了一个「为什么效果不错」的解释，这段反而是全场最值得注意的观察：**如果你在用 agent，尤其是安全领域的 agent，你会看到它有大量 safeguard 与 safeguard trigger**。他们**收到了很多拒绝（refusals）**：agent 不愿意解码；而一旦愿意解码，又不愿意执行。于是他们**必须给出一个它无法拒绝的提议**（官方稿略去可复现的操作细节）。紧接着是免责与定性：「we're doing a security research here. This is a contained environment. Nothing is malicious in here.」——但他也承认，**这是为了让流程能正常运行而不得不做的措施之一**。
 

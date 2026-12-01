@@ -11,7 +11,7 @@ taxonomies:
 
 架构文章讲的是 Super-agent 的「五个模块怎么分工」，原型仓库给出的是「一个具体对象能做什么、不能做什么」。前者能画成图，后者能写成代码。
 
-DeepSeek 在 2026 年 10 月 31 日同步开源了 [dsh-superagent-prototype](https://github.com/deepseek-ai/dsh-superagent-prototype)，MIT 许可，仓库 README 明确写着「Research prototype for reference only, not an official DeepSeek product」——它是为验证技术路线而改造过的研究代码，与内部版本并不完全一致，部分文章中的设计方向在这个原型里也没有实现。
+DeepSeek 在 2026 年 10 月 31 日同步开源了 [dsh-superagent-prototype](https://github.com/deepseek-ai/dsh-superagent-prototype)，MIT 许可。仓库 README 明确写着「Research prototype for reference only, not an official DeepSeek product」。它是为验证技术路线而改造过的研究代码，与内部版本并不完全一致，部分文章中的设计方向在这个原型里也没有实现。
 
 本文按原型仓库 `docs/001-domain.md` 与 `docs/002-authorization.md` 的原文梳理这套领域模型。它的价值在于**每条规则都写清了代价**：一个对象不能做什么，往往比它能做什么更能说明设计取舍。
 

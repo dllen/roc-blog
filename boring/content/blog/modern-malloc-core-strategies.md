@@ -17,7 +17,7 @@ keywords: ["现代", "malloc", "库核心内存管理策略", "jemalloc", "tcmal
 
 在单核时代，内存分配主要关注的是“如何找到一块大小合适的空闲内存”以及“如何减少碎片”。但在多核高并发时代，**锁竞争（Lock Contention）** 成为了性能杀手。
 
-`ptmalloc` 虽然引入了 per-thread arenas 来减少竞争，但在极高并发下，频繁的锁操作和缓存一致性流量（Cache Coherence Traffic）依然会导致显著的性能下降。此外，随着内存容量的增加，内存碎片（Fragmentation）带来的空间浪费成本也越来越高。
+`ptmalloc` 虽然引入了 per-thread arenas 来减少竞争，但在极高并发下，频繁的锁操作和缓存一致性流量（Cache Coherence Traffic）仍会把线程拖在等锁与跨核同步上。此外，随着内存容量的增加，内存碎片（Fragmentation）带来的空间浪费成本也越来越高。
 
 现代分配器（Modern Allocators）通常致力于解决以下三个核心问题：
 1.  **多线程扩展性**：在分配和释放的“快路径”上尽可能做到无锁（Lock-free）。
@@ -75,7 +75,7 @@ keywords: ["现代", "malloc", "库核心内存管理策略", "jemalloc", "tcmal
 
 ### 3.2 jemalloc (FreeBSD, Facebook)
 
-**jemalloc** 最初为 FreeBSD 开发，后被 Firefox、Facebook、Rust（曾用）等广泛采用。它在减少内存碎片方面表现突出。
+**jemalloc** 最初为 FreeBSD 开发，后被 Firefox、Facebook、Rust（曾用）等广泛采用。它把内存切成 Chunk/Run/Region 三层，大小相近的对象落在同一个 Region，不同尺寸的分配不互相穿插。
 
 *   **核心概念**：
     *   **Arena**：为了减少锁竞争，jemalloc 将内存划分为多个 Arena，每个线程绑定一个 Arena。

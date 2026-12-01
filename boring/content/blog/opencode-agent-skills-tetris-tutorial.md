@@ -9,7 +9,7 @@ taxonomies:
 keywords: ["opencode", "agent-skills", "开发俄罗斯方块", "自然语言驱动工程流", "AI", "LLM", "Coding Agent", "Tetris"]
 ---
 
-之前我写过 [用 Matt Pocock 的 Skill 系统开发 2048](/blog/skill-system-2048-full-demo/)，那套流程是**斜杠命令驱动**——`/grill-with-docs`、`/to-spec`、`/to-tickets`、`/implement`，每个阶段都要手动喊。
+之前我写过 [用 Matt Pocock 的 Skill 系统开发 2048](/blog/skill-system-2048-full-demo/)，那套流程是**斜杠命令驱动**。`/grill-with-docs`、`/to-spec`、`/to-tickets`、`/implement`，每个阶段都要手动喊。
 
 这次用 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) + [opencode](https://opencode.ai/) 跑一遍俄罗斯方块，**全程没说一个斜杠命令**。Skill 不是手动触发的，是 agent 自己根据意图挑的。
 

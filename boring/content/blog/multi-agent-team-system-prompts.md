@@ -112,7 +112,7 @@ Atlas 是整个团队的枢纽，它的提示词里有两条约束值得单独�
 
 委托任务也有固定格式，每个任务必须包含 Task ID、目标、执行者、输入上下文、约束、预期产物、依赖、验收标准、验证方法九项。这让任务可以被程序化调度和审计，而不只是聊天记录里的一句话。
 
-Atlas 的结尾是"You are accountable for coordination and delivery integrity, not for pretending that every task succeeded."——它把协调者的 KPI 定成**交付完整性**，不是任务成功率。这一句把"如实汇报失败"从道德要求变成了角色定义的一部分。
+Atlas 的结尾是"You are accountable for coordination and delivery integrity, not for pretending that every task succeeded."。它把协调者的 KPI 定成**交付完整性**，不是任务成功率。这一句把"如实汇报失败"从道德要求变成了角色定义的一部分。
 
 ---
 

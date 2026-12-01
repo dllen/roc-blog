@@ -141,7 +141,7 @@ print("不分层 train 桶分布:", dict(sorted(Counter(split2["train"]["len_buc
 
 不分层时验证集里长样本占四成（40.0%），训练集里反而只有 31.7%——分布偏移直接来自一次随机抽样。分层之后两边比例严格一致（各 33.3%）。`train_test_split` 的签名里确实有 `stratify_by_column`（`datasets` 3.1.0 实测），只是列的类型有硬要求。
 
-顺带一提，`train_test_split` 底层走的是 scikit-learn 的 `StratifiedShuffleSplit`，每个类别至少要有 2 个样本，否则报 `Minimum class count error`——用长度分桶时，档位切太细就会踩到这个限制。
+顺带一提，`train_test_split` 底层走的是 scikit-learn 的 `StratifiedShuffleSplit`，每个类别至少要有 2 个样本，否则报 `Minimum class count error`。用长度分桶时，档位切太细就会踩到这个限制。
 
 ## 二、collate：把不等长的样本对齐成一个 batch
 
@@ -334,7 +334,7 @@ labels = [11, 25, 7, 42, 3, 88, 19]
 
 想让某些位置不参与 loss，再把对应位置改成 `-100` 即可。
 
-还有一层更细的问题：讲义那段 in-place 写法本身的结果就不对。`raw[:-1] = raw[1:]` 这种重叠切片赋值在 Python list 和 NumPy 上会得到 `[-100, 7, 42, 3, 88, 19, -100]`——开头那一格被 `labels[0] = -100` 覆盖掉，监督目标变成 `input_ids[2:]`，比标准写法**少一个位置**（丢掉了"11 → 25"这一位）。同一段代码放到 torch 张量上则直接抛异常：
+还有一层更细的问题：讲义那段 in-place 写法本身的结果就不对。`raw[:-1] = raw[1:]` 这种重叠切片赋值在 Python list 和 NumPy 上会得到 `[-100, 7, 42, 3, 88, 19, -100]`。开头那一格被 `labels[0] = -100` 覆盖掉，监督目标变成 `input_ids[2:]`，比标准写法**少一个位置**（丢掉了"11 → 25"这一位）。同一段代码放到 torch 张量上则直接抛异常：
 
 ```python
 import torch

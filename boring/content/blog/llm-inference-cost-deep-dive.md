@@ -126,7 +126,7 @@ KV_cache = 2 × L_attn × g × d_k × n × B_p
 
 ## 五、CPM：每百万 token 的真实报价
 
-把 FLOPs 换成钱，以 14B 级模型（INT4、32K context、GQA 8 KV heads）为例：权重约 7 GB + KV Cache 约 2.1 GB = 每 decode 步搬运约 9.1 GB；H100 的 3350 GB/s 对应约 2.7 ms/token，理论约 370 tok/s，实际（40–60% 利用率）150–220 tok/s。
+把 FLOPs 换成钱，以 14B 级模型（INT4、32K context、GQA 8 KV heads）为例：权重约 7 GB + KV Cache 约 2.1 GB = 每 decode 步搬运约 9.1 GB。H100 的 3350 GB/s 对应约 2.7 ms/token，理论约 370 tok/s，实际（40–60% 利用率）150–220 tok/s。
 
 | 利用率 | 每百万 token 成本 |
 |--------|-----------------|

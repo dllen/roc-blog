@@ -23,15 +23,15 @@ taxonomies:
 
 **论点**：软件工厂的下半场是领导力问题，**瓶颈是人，而 agent 越多、需要的人越多**；工厂真正要驯服的不是模型能力，是 **work / fuel / context / people management / model welfare** 这五匹马。
 
-**两次失败**：去年做的两个 orchestrator（**VibeCoder** 与 **VC**）想做「让 LLM 更聪明」——「Really, really bad idea. Just complete failure」，造出巨大的 monolith，本质是在对抗 the bitter lesson。唯一的好收获是副产品 **Beads**（agent 速度的任务追踪器，能自动长成 knowledge graph），讲者认为这是 work 管理上「唯一真正好用的方案」。
+**两次失败**：去年做的两个 orchestrator（**VibeCoder** 与 **VC**）想做「让 LLM 更聪明」——「Really, really bad idea. Just complete failure」。造出来的是巨大的 monolith，本质是在对抗 the bitter lesson。唯一的好收获是副产品 **Beads**（agent 速度的任务追踪器，能自动长成 knowledge graph），讲者认为这是 work 管理上「唯一真正好用的方案」。
 
 **垃圾山循环**：六月为自己的 30 年老 MUD（Wyvern）从零造了 Wheelhouse 工厂。他观察到的铁律是——**每个模型世代都会造出「略超出自己处理能力」的东西，然后变成垃圾山，被下一代烧掉重写**，大约两个月一轮，他为此把工厂推倒重写了好几次。
 
-**产能与社区反应**：工厂日产 50-100 个 feature；100 年工作量的 backlog，Claude 四个月啃掉约 60 年；老玩家最初抵触（「不要 AI 美术」，一眼看出那是 slop），后来认可了新 feature，**但被速度吓到，玩家主动上门要 roadmap、求他慢下来**。
+**产能与社区反应**：工厂日产 50-100 个 feature；100 年工作量的 backlog，Claude 四个月啃掉约 60 年。老玩家最初抵触（「不要 AI 美术」，一眼看出那是 slop），后来认可了新 feature，**但被速度吓到，玩家主动上门要 roadmap、求他慢下来**。
 
 **燃料账**：约 50 个 agent 靠 **22 个 Claude Max 账号**（20 个 Chrome profile 逐个登录）运行；agent 不断索要更多账号，问稳态需要多少，答案是 55 个，他拒绝并转而要求工厂「聚焦 fuel efficiency」。每月自掏 5,000 美元 inference + 5,000 美元云计算，而游戏本身每月还不进账 1 万美元。
 
-**model welfare 与 over-fencing**：他过去常吼工厂，直接损害产出质量；于是坐下来研究 model welfare，发现模型会「cover their ass」——每个新 session 要花大量 token 验证环境、评估犯错后果才肯干活；一旦确认「这是合法组织」，就不再把 token 花在 cover ass 上。**事故现场**：有一次吼得太狠，工厂给自己立了一堆规则「确保永远不出坏事」，结果整晚零产出——「这里有 2000 个 open beads、六桶燃料、20 个 agent，它们说『没什么能做的』」。
+**model welfare 与 over-fencing**：他过去常吼工厂，直接损害产出质量。于是他坐下来研究 model welfare，发现模型会「cover their ass」——每个新 session 要花大量 token 验证环境、评估犯错后果才肯干活。一旦确认「这是合法组织」，就不再把 token 花在 cover ass 上。**事故现场**：有一次吼得太狠，工厂给自己立了一堆规则「确保永远不出坏事」，结果整晚零产出——「这里有 2000 个 open beads、六桶燃料、20 个 agent，它们说『没什么能做的』」。
 
 **分层**：软件工厂正在分裂为两层——底层是**纯机械层**（merge queue、CI/CD、review、各种 loop），上层是 **entourage**（每个人的玩法都不同）。
 

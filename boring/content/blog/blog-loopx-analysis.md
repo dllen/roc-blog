@@ -23,7 +23,7 @@ Codex、Claude Code、Cursor——这些 Agent 运行时（Agent Runtime）都�
 
 传统解法是"在 Chat 里写提示词"：把背景信息塞进 System Prompt，让模型记住。但这不是持久化，是猜测。模型可能遗忘，可能误解，而且没有人能说清楚"现在到底卡在哪里"。
 
-**LoopX 的核心思路**：不替代 Agent Runtime，而是给 Agent 装上一层**目标级状态管理层**——每个 Goal 有唯一身份、有结构化的 Todo、有 Gate（人工审批点）、有 Evidence（证据链）、有 Quota（算力配额），Agent 之间通过这层状态交接工作，而不是靠口耳相传。
+**LoopX 的核心思路**：给 Agent 装上一层**目标级状态管理层**，不替代 Agent Runtime。每个 Goal 有唯一身份、有结构化的 Todo、有 Gate（人工审批点）、有 Evidence（证据链）、有 Quota（算力配额），Agent 之间通过这层状态交接工作，而不是靠口耳相传。
 
 ## 核心概念
 

@@ -18,7 +18,7 @@ JobMaster 启动后，接管了 JobGraph。它的首要任务是构建 `Executio
 
 ## 0. 本章定位
 
-ExecutionGraph 是 Flink 调度的灵魂：把 JobGraph 的每个算子按 Parallelism 展开为 ExecutionVertex，加 IntermediateResultPartition 描述数据通路，加 ExecutionEdge 表达上下游消费关系。读懂它，后续的 Task 调度、背压、Checkpoint Barrier 对齐都有锚点。ExecutionGraph 还维护状态转换：CREATED → SCHEDULED → DEPLOYED → RUNNING → FINISHED。生产中作业重启后卡在 SCHEDULED 状态，多半是 Slot 资源不够——返回 ExecutionGraph 验证。生产调优并行度与 Slot 数匹配时必看。
+ExecutionGraph 是 Flink 调度的灵魂。它把 JobGraph 的每个算子按 Parallelism 展开为 ExecutionVertex，加 IntermediateResultPartition 描述数据通路，加 ExecutionEdge 表达上下游消费关系。读懂它，后续的 Task 调度、背压、Checkpoint Barrier 对齐都有锚点。ExecutionGraph 还维护状态转换：CREATED → SCHEDULED → DEPLOYED → RUNNING → FINISHED。生产中作业重启后卡在 SCHEDULED 状态，多半是 Slot 资源不够——返回 ExecutionGraph 验证。生产调优并行度与 Slot 数匹配时必看。
 
 ## 1. ExecutionGraph 结构
 `ExecutionGraph` 是 `JobGraph` 的并行化版本。

@@ -299,7 +299,7 @@ vllm_num_decode_tokens         # decode batch size → 过小 = TPOT 变差
 | 6 · 4% 浪费 | B-1 tokens/request 的内部碎片上限，aggregate ~4% | ✓ |
 | 6 · 2-3x 吞吐 | 碎片减少 → 并发增加 → GPU 利用率提升 | ✓ |
 
-**下篇预告（下）**：配套技术全景——**MQA / GQA / MLA / GTA / GLA 横向对比表** + **Continuous Batching**（Orca）+ **Speculative Decoding**（Google Research，保证分布一致 2-3x 提速）+ **Quantisation** 基础（FP32/FP16/BF16/INT8/INT4/FP8 + 对称/非对称量化公式）。
+**下篇预告（下）**：配套技术全景——**MQA / GQA / MLA / GTA / GLA 横向对比表** + **Continuous Batching**（Orca）+ **Speculative Decoding**（Google Research，保证分布一致 2-3x 提速）。另有 **Quantisation** 基础（FP32/FP16/BF16/INT8/INT4/FP8 + 对称/非对称量化公式）。
 
 **互动**：你们团队用 vLLM 还是 TensorRT-LLM？**并发数能跑到多少**——评论区报一下模型 + 框架 + 并发，我帮你算显存水位。
 

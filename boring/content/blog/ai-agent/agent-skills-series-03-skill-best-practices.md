@@ -46,7 +46,7 @@ skill 的物理形态极其简单：一个文件夹，里面一个 `SKILL.md`。
 description: Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integration tests.
 ```
 
-拆开看，它做了两件事：先用一句 "Test-driven development" 点明这是干什么的，再用 "Use when..." 列出**触发场景**（build features / fix bugs test-first）和**命中关键词**（red-green-refactor、integration tests）。有了这后半句，当用户说「帮我按 TDD 的方式改这个 bug」、或提到 "red-green-refactor" 时，Agent 就能把这条 description 对上号，加载对应的 skill。**「什么时候用 + 关键词」，这两个要素缺一不可**——只有关键词没有场景，会误触发；只有场景没有关键词，会漏触发。
+拆开看，它做了两件事。前半句 "Test-driven development" 点明这是干什么的。后半句的 "Use when..." 列出**触发场景**（build features / fix bugs test-first）和**命中关键词**（red-green-refactor、integration tests）。有了这后半句，当用户说「帮我按 TDD 的方式改这个 bug」、或提到 "red-green-refactor" 时，Agent 就能把这条 description 对上号，加载对应的 skill。**「什么时候用 + 关键词」，这两个要素缺一不可**——只有关键词没有场景，会误触发；只有场景没有关键词，会漏触发。
 
 这一节只是把格式精炼地过一遍，帮你在进入分层架构前先铺一张地图。skill 格式的完整细节与渐进式披露机制，可参见本站专文《[彻底搞懂 Agent Skills：从原理到实践](/blog/deep-dive-into-agent-skills/)》，这里不展开。
 
@@ -102,7 +102,7 @@ description: Test-driven development. Use when the user wants to build features 
 
 作者区分了两种分发方式。**第一种是 npx 安装器**：它把可编辑的文件直接拷进你的项目——skill 的每一个文件都落在你自己的目录里，你能读、能改、能 review。**第二种是 Claude Code 插件**：skill 由插件托管，你只能「用」，不能「改」，文件是只读的，藏在插件内部。
 
-这两种方式的区别，表面上是「文件在哪」，本质上是「控制权在谁」。npx 安装器给你的是一份你能拥有的源码；插件给你的是一套你只能调用的黑盒。对大多数工程团队来说，这个区别是决定性的。
+这两种方式的区别落在「控制权在谁」，不在「文件在哪」。npx 安装器给你的是一份你能拥有的源码；插件给你的是一套你只能调用的黑盒。对大多数工程团队来说，这个区别是决定性的。
 
 作者的立场很明确：**skill 应该被团队拥有、审查、修改，而不是当黑盒来用。** 理由回到第 1 篇：Agent 的行为由它读到的文件决定。如果 skill 是只读黑盒，团队就无法审查「我们的 Agent 到底会怎么做」；如果 skill 是团队仓库里的一份可改文件，那它就是 codebase 的一部分，和代码一样走 review、走版本、走测试。**「工程控制权」这五个字，是这一节的全部**——你愿意把「引导 Agent 干活的那套流程」，交到一个你不能改的黑盒手里吗？
 
@@ -126,6 +126,6 @@ description: Test-driven development. Use when the user wants to build features 
 
 ## 小结：规则讲完，第 4 篇动手写
 
-这一篇把写 skill 的三条规则讲完了。分层架构告诉你 skill 之间怎么组织——主线是脊椎，Shaping/Upkeep 喂养它，Reference 是共享层；命名约定告诉你 skill 怎么被一眼认出来——slash + kebab-case，verb-first 与 noun-phrase 各归其位，`/to-X` 表达转换；「skill 不必长」告诉你克制的边界——在对的时机说对的话，篇幅是成本不是美德。再加上 editable vs read-only 这条「控制权」红线，你已经有了一套完整的、可以照着做的设计规则。
+这一篇把写 skill 的三条规则讲完了。分层架构告诉你 skill 之间怎么组织——主线是脊椎，Shaping/Upkeep 喂养它，Reference 是共享层。命名约定告诉你 skill 怎么被一眼认出来——slash + kebab-case，verb-first 与 noun-phrase 各归其位，`/to-X` 表达转换。「skill 不必长」告诉你克制的边界——在对的时机说对的话，篇幅是成本不是美德。再加上 editable vs read-only 这条「控制权」红线，你已经有了一套完整的、可以照着做的设计规则。
 
 但规则终究要在动手里验证。下一篇，我们就拿这套规则亲手写一个 skill：从分层架构出发，起一个符合约定的名字，写一个克制而精确的 SKILL.md，再看它如何在 Agent 的每一次开工里被真正触发、真正起作用。

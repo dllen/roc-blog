@@ -151,9 +151,9 @@ keywords: ["Guided", "Decoding", "性能实测", "2×2", "Benchmark", "全图", 
 
 ### 关键洞察
 
-**LLGuidance 在动态 schema 下小幅度领先**——因为每个请求的 schema 都不同，XGrammar 的缓存优势被完全抵消，但 XGrammar 的 context-dependent mask 生成仍然有固定开销。
+**LLGuidance 在动态 schema 下小幅度领先**：每个请求的 schema 都不同，XGrammar 的缓存优势被完全抵消。但它的 context-dependent mask 生成仍然有固定开销。
 
-**LLGuidance 的 token 退化率（0.12%）远低于 XGrammar（2.21%）**——这说明 LLGuidance 的动态 mask 生成更精确，XGrammar 在某些 context-dependent 边界情况下会生成包含非法 token 的 mask。
+**LLGuidance 的 token 退化率（0.12%）远低于 XGrammar（2.21%）**。这说明 LLGuidance 的动态 mask 生成更精确，XGrammar 在某些 context-dependent 边界情况下会生成包含非法 token 的 mask。
 
 ---
 

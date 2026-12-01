@@ -46,7 +46,7 @@ flowchart TD
 
 三条主路径：
 
-**少从内存里取数据。** 虚拟内存与地址转换是这一支的起点——页表、TLB、缺页处理决定了「取一个字节」的真实代价。TLB 未命中要走慢路径，缺页风暴能让一个本来算得很快的程序卡死。往上叠缓存与局部性：缓存行、命中率、替换策略。伪共享和颠簸是两个最常见的反模式。想深入这一支，可以从 [一次加法为什么这么慢：内存层级全景](/blog/cpp/slowest-add-memory-hierarchy/) 和 [Linux 内存与 PageCache](/blog/linux-memory-and-pagecache/) 入手。多核机器还要看 [NUMA 非一致性内存访问](/blog/non-uniform-memory-access-numa/)。
+**少从内存里取数据。** 虚拟内存与地址转换是这一支的起点——页表、TLB、缺页处理决定了「取一个字节」的真实代价。TLB 未命中要走慢路径，缺页风暴能让一个本来算得很快的程序卡死。往上叠缓存与局部性：缓存行、命中率、替换策略。伪共享和颠簸是两个最常见的反模式。想深入这一支，可以从 [一次加法为什么这么慢：内存层级全景](/blog/cpp/slowest-add-memory-hierarchy/) 入手。接着看 [Linux 内存与 PageCache](/blog/linux-memory-and-pagecache/)。多核机器还要看 [NUMA 非一致性内存访问](/blog/non-uniform-memory-access-numa/)。
 
 **增加并行与重叠。** 流水线与投机执行把「等」藏在计算后面，代价是预测错误时要能撤销未提交的结果。异步 I/O 与事件循环把等待转成就绪事件与回调，再唤醒任务调度。[I/O 多路复用：select、poll、epoll 与 io_uring](/blog/io-multiplexing-select-poll-epoll-io-uring/) 讲的是这条线上最常被问的一段。
 
@@ -92,7 +92,7 @@ flowchart TD
 
 超时不等于失败——这是分布式系统里最反直觉的一条。请求超时了，对方可能已经执行成功，也可能根本没收到。所以重试必须配幂等键和结果去重，否则一次超时就是一次重复扣款。
 
-共识（Raft 一类）解决的是另一件事：多个副本对「日志顺序」达成一致。但要注意它的边界——**共识只保证日志顺序，不保证读写语义**。Raft 之上还需要一整套读协议才能实现线性一致读，细节可以看 [Kafka KRaft 共识](/blog/kafka/10-kraft-consensus/) 和 [Raft 与线性一致性](/blog/paper-reading/raft-iml-js/)。
+共识（Raft 一类）解决的是另一件事：多个副本对「日志顺序」达成一致。但要注意它的边界——**共识只保证日志顺序，不保证读写语义**。Raft 之上还需要一整套读协议才能实现线性一致读。细节看 [Kafka KRaft 共识](/blog/kafka/10-kraft-consensus/) 与 [Raft 与线性一致性](/blog/paper-reading/raft-iml-js/)。
 
 ### 多副本状态
 

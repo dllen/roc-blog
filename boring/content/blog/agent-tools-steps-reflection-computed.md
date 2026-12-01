@@ -8,7 +8,7 @@ taxonomies:
   tags: ["AI 工程", "Agent", "技术深度", "面试笔记"]
 ---
 
-Agent 的三笔账？工具能放多少个、任务要多少步、反思划不划算。我的面试答案笔记《04 AI Agent》里有 20 道题：什么是 Agent、Harness Engineering、ReAct、Plan-and-Execute、function calling、结构化输出、工具设计、单/多 agent、MCP、SubAgents、记忆、agent loop。还有上下文工程与压缩、评测、agent 安全。答案都写得很完整，但三笔「各是多少」是定性的。这篇把它们算出来。
+Agent 的三笔账？工具能放多少个、任务要多少步、反思划不划算。我的面试答案笔记《04 AI Agent》里有 20 道题：什么是 Agent、Harness Engineering、ReAct、Plan-and-Execute、function calling、结构化输出、工具设计。剩下的是单/多 agent、MCP、SubAgents、记忆、agent loop，还有上下文工程与压缩、评测、agent 安全。答案都写得很完整，但三笔「各是多少」是定性的。这篇把它们算出来。
 
 ## 数据口径与边界
 

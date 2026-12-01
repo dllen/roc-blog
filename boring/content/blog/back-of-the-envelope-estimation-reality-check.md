@@ -11,7 +11,7 @@ taxonomies:
 
 **封底估算**不是面试技巧，是系统设计的第一道算术题。系统设计面试的第一分钟通常在聊需求澄清，但决定一个方案能不能做的是**数量级**——流量有多大、单机扛不扛得住、存储要几个 PB、可用性能不能给。这些数字用不着精确，**用不着精确恰恰是重点**：如果一个方案的估算结果差着三四个数量级，那它就不值得继续设计。
 
-这篇整理自 Alex Xu《System Design Interview — An Insider's Guide》第 2 章「Back-of-the-Envelope Estimation」的中文笔记（[译本仓库](https://github.com/lukeTheNeuromancer/system-design-notes-zh)，英文原笔记见 [liquidslr/system-design-notes](https://github.com/liquidslr/system-design-notes)）。原文的估算方法讲得完整，但有三处口径在今天已经不准或没说清，文章里会逐条指出并给出实测/官方依据。
+这篇整理自 Alex Xu《System Design Interview — An Insider's Guide》第 2 章「Back-of-the-Envelope Estimation」的中文笔记。译文在[译本仓库](https://github.com/lukeTheNeuromancer/system-design-notes-zh)，英文原笔记见 [liquidslr/system-design-notes](https://github.com/liquidslr/system-design-notes)。原文的估算方法讲得完整，但有三处口径在今天已经不准或没说清，文章里会逐条指出并给出实测/官方依据。
 
 ## 一、封底估算在解什么问题
 

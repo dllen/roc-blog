@@ -268,7 +268,7 @@ flowchart LR
 
 > **如果你的场景需要结构化输出——优先选 SGLang，再选 grammar backend。**
 
-Framework 选型比 grammar backend 选型对最终性能的影响更大（SGLang 的 overlap 机制是结构性的，不是微优化）。
+框架选型的影响比 grammar backend 大，差别就出在 SGLang 的 overlap 机制：那是结构性的，不是微优化。
 
 ---
 
@@ -317,7 +317,7 @@ def extract_json(text: str) -> dict:
 | 3 · 两类 grammar backend 哲学 | XGrammar = 预计算缓存（重复 schema 快）/ LLGuidance = 懒编译动态（动态 schema 快） | ✓ |
 | 4 · Serving framework 决定上限 | SGLang overlap 机制结构性优于 vLLM | ✓ |
 
-**下篇预告（中）**：**2×2 Benchmark 全图**——Book-Info（重复 schema）/ GitHub_easy / GitHub_medium（动态 schema）三场景下 XGrammar × LLGuidance × vLLM × SGLang 的具体吞吐、TPOT、correct rate 数据复现。
+**下篇预告（中）**：**2×2 Benchmark 全图**。Book-Info（重复 schema）/ GitHub_easy / GitHub_medium（动态 schema）三场景下，XGrammar × LLGuidance × vLLM × SGLang 的具体吞吐、TPOT、correct rate 数据复现。
 
 **互动**：你的团队现在有做结构化输出的约束吗？是怎么处理的——在 prompt 里加"只输出 JSON"、正则后处理、还是已经在 serving 层做了 guided decoding？
 

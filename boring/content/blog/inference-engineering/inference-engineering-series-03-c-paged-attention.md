@@ -404,7 +404,7 @@ $$
 | 9 · Speculative Decoding | 小模型草稿 + 大模型验证 → 2-3x wall-time，分布一致 | ✓ |
 | 10 · Quantisation | FP32→FP16→INT8→FP8 精度降低，显存减少，正确率可接受 | ✓ |
 
-**系列完结**：Paged Attention 三件套（block table / KV cache manager / kernel）解决了分配问题；GQA / MLA 解决了压缩问题；Continuous Batching / Speculative Decoding / Quantisation 是锦上添花——**这套组合拳是 2026 年 LLM 推理工程的标配**。
+**系列完结**：Paged Attention 三件套（block table / KV cache manager / kernel）解决了分配问题。GQA / MLA 解决了压缩问题。Continuous Batching / Speculative Decoding / Quantisation 是锦上添花——**这套组合拳是 2026 年 LLM 推理工程的标配**。
 
 ---
 

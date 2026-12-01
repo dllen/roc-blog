@@ -19,13 +19,13 @@ TiDB 的三笔账？一笔是延迟预算怎么花，一笔是冲突重试要付
 
 ## 一、笔记的骨架：TiDB 怎么把自己放进 PACELC
 
-**架构与定位矩阵**：PD（Placement Driver，管元数据、调度、全局时钟）、TiKV（存数据、Raft 复制）、TiFlash（列式副本，分析场景、Raft 异步复制）；笔记的结论是 **TiDB 不是纯 CP**——分区时不会像 ZooKeeper 那样完全不可用，Follower 被隔离时仍可写入。
+**架构与定位矩阵**：PD（Placement Driver，管元数据、调度、全局时钟）、TiKV（存数据、Raft 复制）、TiFlash（列式副本，分析场景、Raft 异步复制）。笔记的结论是 **TiDB 不是纯 CP**——分区时不会像 ZooKeeper 那样完全不可用，Follower 被隔离时仍可写入。
 
 **分区时（P）**：Raft 日志复制要求多数派确认（3 副本）；Follower 隔离场景下「继续写入 → P → A，满足多数派即可」。
 
-**平时（E）的一致性保证**：**MVCC + 时间戳**——每行有隐藏列 `start_ts`、`commit_ts`、`is_delete`，读取规则是「读 start_ts < 当前快照时间的所有已提交数据，忽略未提交或 start_ts > 快照时间的数据」；**全局时钟**由 PD Timestamp Oracle 提供（物理 + 逻辑时间戳，全局递增）。
+**平时（E）的一致性保证**：**MVCC + 时间戳**——每行有隐藏列 `start_ts`、`commit_ts`、`is_delete`，读取规则是「读 start_ts < 当前快照时间的所有已提交数据，忽略未提交或 start_ts > 快照时间的数据」。**全局时钟**由 PD Timestamp Oracle 提供（物理 + 逻辑时间戳，全局递增）。
 
-**延迟分解（笔记 3.2）**：总延迟 = T1 SQL 解析优化（0.1~0.5 ms）+ T2 分布式协调/PD（1~3 ms）+ T3 Raft 复制（1~5 ms，跨机架）+ T4 WAL 刷盘（0.5~2 ms），单 Region 同 AZ 合计 3~10 ms；部署表（3.3）另给同 AZ 写 1~2 ms、跨 Region 写 20~50 ms / 读 10~30 ms。
+**延迟分解（笔记 3.2）**：总延迟 = T1 SQL 解析优化（0.1~0.5 ms）+ T2 分布式协调/PD（1~3 ms）+ T3 Raft 复制（1~5 ms，跨机架）+ T4 WAL 刷盘（0.5~2 ms），单 Region 同 AZ 合计 3~10 ms。部署表（3.3）另给同 AZ 写 1~2 ms、跨 Region 写 20~50 ms / 读 10~30 ms。
 
 **可调一致性（笔记 4）**：事务模式（Percolator 两阶段，`SELECT ... FOR UPDATE` 加锁）、读取一致性级别、以及 `SET GLOBAL tidb_enable_async_commit = ON` 这个异步提交开关。
 
@@ -132,7 +132,7 @@ T4 WAL 刷盘               0.5        2.0        19.0%
 
 **第二，跨 Region 是翻几倍，不是「加一点」。** 跨 Region 写 20~50 ms vs 同 AZ 2.6~10.5 ms → 比值区间 **1.9×~19.2×**。**判据：跨 Region 写延迟不该用「+10 ms」来估算**——同 AZ 那 2.6 ms 的下界本身是理想值，真实设计要按上界算。
 
-**第三，事务跨 k 个 Region 的延迟随 k 线性增长，写放大是 2k。** Percolator 的 prewrite 与 commit 各写每个 Region 一次：k=2 → 17.5 ms（1.7×）、k=5 → 38.5 ms（3.7×）、k=10 → **73.5 ms**（7.0×）、k=50 → **353.5 ms**（33.7×），raft 写次数 2k。**判据：「少写跨 Region 事务」不是风格建议，是延迟预算**——单 Region 的预算是 10 ms 级，跨 10 个就超预算 7 倍。
+**第三，事务跨 k 个 Region 的延迟随 k 线性增长，写放大是 2k。** Percolator 的 prewrite 与 commit 各写每个 Region 一次。k=2 → 17.5 ms（1.7×）、k=5 → 38.5 ms（3.7×）、k=10 → **73.5 ms**（7.0×）、k=50 → **353.5 ms**（33.7×），raft 写次数 2k。**判据：「少写跨 Region 事务」不是风格建议，是延迟预算**——单 Region 的预算是 10 ms 级，跨 10 个就超预算 7 倍。
 
 ## 三、增量二：冲突检测在 prewrite，所以冲突是事务级的
 
