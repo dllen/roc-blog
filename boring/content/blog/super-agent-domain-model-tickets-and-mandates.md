@@ -17,7 +17,7 @@ DeepSeek 在 2026 年 10 月 31 日同步开源了 [dsh-superagent-prototype](ht
 
 ## 一、整体流程：Trigger 到 Eval 到执行
 
-工作从 Source 产生 Trigger，Trigger 扇出为上下文给订阅了该 Thread 的 Ticket，其他 Trigger 进入 Eval 决定是否开启新工作；被接纳后创建带 Mandate 的 Ticket，派工给 Executor，结果经 Channel 回到 Source。
+工作从 Source 产生 Trigger，Trigger 扇出为上下文给订阅了该 Thread 的 Ticket，其他 Trigger 进入 Eval 决定是否开启新工作。被接纳后创建带 Mandate 的 Ticket，派工给 Executor，结果经 Channel 回到 Source。
 
 ```mermaid
 flowchart LR
@@ -147,7 +147,7 @@ accept mode 是 Policy 的一部分，它决定了推断出来的候选会怎样
 
 显式请求在所有模式下都有效。文档给出的操作建议是：**先在 `observe` 模式下运行，复盘已记录的 Decision 之后再切到 `auto`**。
 
-`observe` 这一档是整套设计里最实用的一处。主动式 Agent 最难的不是「能不能干活」，而是「在没人盯着的时候敢干多少」。把判断过程先记录下来、只观察不执行，等价于给团队一个观察期：能回看 Agent 在什么情况下会想动手、依据是什么，再决定要不要放手。
+`observe` 这一档是整套设计里最实用的一处。主动式 Agent 最难的是「在没人盯着的时候敢干多少」，不是「能不能干活」。把判断过程先记录下来、只观察不执行，等价于给团队一个观察期：能回看 Agent 在什么情况下会想动手、依据是什么，再决定要不要放手。
 
 推断候选的接纳还有一个硬性要求：**一次主动接纳至少要命中一条启用的规则。** 每条规则描述一类主动工作的形态，工单的 Mandate 会记录命中的规则，Executor 会收到规则名称及其指令。对某个工单而言，规则的流程与沟通要求覆盖默认设置——静默规则可以抑制确认消息，评审规则可以指定必需的评审人与合并前审批。
 

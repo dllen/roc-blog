@@ -82,7 +82,7 @@ chmod 000 /usr/sbin/sudo   # sudo 直接禁用
 chattr +i /etc/agent/system-prompt.txt
 ```
 
-很多 Agent 框架为此设计了"权限作用域"（Permission Scopes）——本质上就是 Unix 权限模型的一个子集封装。理解了这层，再看那些权限配置就觉得格外眼熟：不就是把 `rwx` 粒度从"用户/组/其他"变成了"工具/资源/操作"吗？
+很多 Agent 框架为此设计了"权限作用域"（Permission Scopes）——也就是 Unix 权限模型的一个子集封装。理解了这层，再看那些权限配置就觉得格外眼熟：不就是把 `rwx` 粒度从"用户/组/其他"变成了"工具/资源/操作"吗？
 
 ---
 
@@ -191,7 +191,7 @@ cron 的定时任务也同理：
 
 ## 5. Observability：journalctl 就是分布式追踪
 
-Agent 框架里另一个高大上的词是"Observability"——说白了就是：进程在跑什么、出问题了我怎么看？
+Agent 框架里另一个高大上的词是"Observability"：进程在跑什么、出问题了我怎么看？
 
 Linux 的答案是分层日志：
 

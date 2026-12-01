@@ -266,9 +266,9 @@ print("拼接完整行再 softmax 与整行一致 =", torch.allclose(full, right
 拼接完整行再 softmax 与整行一致 = True
 ```
 
-这里暴露了比"权重不对"更严重的问题：加了 causal mask 之后，第 0 行能访问的 Key 只有 1 个，第二块整块都是 `-inf`，**逐块 softmax 直接产出 NaN**。所以分块不是"归一化方式选错了"，而是**在归一化之前必须先把整行的极值和分母维护起来**——这正是 online softmax 要解决的问题：维护一个运行中的最大值和分母，新块到来时把旧累积量按 `e^(m_old - m_new)` 缩放后再累加。
+这里暴露了比"权重不对"更严重的问题：加了 causal mask 之后，第 0 行能访问的 Key 只有 1 个，第二块整块都是 `-inf`，**逐块 softmax 直接产出 NaN**。所以分块要保证的是**在归一化之前先把整行的极值和分母维护起来**，不是"归一化方式选错了"——这正是 online softmax 要解决的问题：维护一个运行中的最大值和分母，新块到来时把旧累积量按 `e^(m_old - m_new)` 缩放后再累加。
 
-想明白这一层，再读 [FlashAttention：把注意力从显存搬回片上](/blog/flashattention-io-aware-tiling/) 就会顺畅很多——那篇拆的三个机关（分块、在线 softmax、一次遍历），解决的正是这里提出的"不保存整行 score、边读边更新归一化因子与加权和"的问题。
+想明白这一层，再读 [FlashAttention：把注意力从显存搬回片上](/blog/flashattention-io-aware-tiling/) 就会顺畅很多。那篇拆的三个机关（分块、在线 softmax、一次遍历），解决的正是这里提出的"不保存整行 score、边读边更新归一化因子与加权和"的问题。
 
 ## 五、它不解决什么
 
@@ -279,7 +279,7 @@ print("拼接完整行再 softmax 与整行一致 =", torch.allclose(full, right
 ## FAQ（六、常见问题）
 
 **Q：Llama 的 `head_dim` 一定是 64 吗？**
-A：不是。`head_dim` 是配置项，与 `hidden_size` 和 `num_attention_heads` 不一定满足 `H = h · d_h`。LLaMA-3.1-8B 是 `hidden_size=4096`、`num_attention_heads=32`、`head_dim=128`；而 Llama-3.2-1B 是 `hidden_size=2048`、32 头、`head_dim=64`，此时 `q_proj` 输出 2048、`k_proj` 输出 512。判断一个模型是不是 GQA，看 `k_proj` 的输出宽度是不是 `q_proj` 的 `g/h` 倍即可，参见 [RoPE 旋转位置编码：Attention 如何感知顺序](/blog/rope-and-input-embedding-explained/) 里的 config 对照表。
+A：不是。`head_dim` 是配置项，与 `hidden_size` 和 `num_attention_heads` 不一定满足 `H = h · d_h`。LLaMA-3.1-8B 是 `hidden_size=4096`、`num_attention_heads=32`、`head_dim=128`。Llama-3.2-1B 是 `hidden_size=2048`、32 头、`head_dim=64`，此时 `q_proj` 输出 2048、`k_proj` 输出 512。判断一个模型是不是 GQA，看 `k_proj` 的输出宽度是不是 `q_proj` 的 `g/h` 倍即可。参见 [RoPE 旋转位置编码：Attention 如何感知顺序](/blog/rope-and-input-embedding-explained/) 里的 config 对照表。
 
 **Q：为什么不用 `is_causal=True` 就完事？**
 A：因果场景下完全可以，它内部做的是同样的加性掩码。实测它与「把同一个掩码显式传给 `attn_mask`」的结果逐位相同（误差 `0.0`）；与「手写 softmax 再乘 V」相比则有 `2.4e-07` 的浮点差异——两条路径的归一化顺序不同，float32 下本就不该逐位相等。需要手写掩码的场景是 padding——批量推理时不同样本长度不同，需要额外屏蔽补齐位置，而 `is_causal` 只管因果不管 padding。

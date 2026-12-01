@@ -15,7 +15,7 @@ taxonomies:
 
 [Impeccable](https://github.com/pbakaus/impeccable) 就是冲这套「AI 味」来的。作者 Paul Bakaus 是前端元老（Gmail 拖拽、Closure Compiler、Angular 早期作者），仓库 90.7k stars、5,379 fork，Apache-2.0。
 
-它的立论写得很锋利：**「AI 味」不是模型的审美问题，而是「缺少可执行的约束」+「缺少可验证的反馈」这两个工程问题的叠加。** 所以解法是两头同时补：
+它的立论写得很锋利：**「AI 味」是「缺少可执行的约束」+「缺少可验证的反馈」这两个工程问题的叠加，不是模型的审美问题。** 所以解法是两头同时补：
 
 - **约束端（软）**：把设计判断写进 Skill 的「工艺底线」和「拒绝清单」，给 LLM 读的自然语言规约；
 - **验证端（硬）**：62 条**确定性**检测规则，跑在 CLI、浏览器扩展和 CI 里，**不需要 LLM、不需要 API key**，结果可复现。
@@ -56,7 +56,7 @@ flowchart LR
 | **Fix** | `clarify` / `adapt` / `optimize` | 文案澄清、多设备适配、性能 |
 | **Iterate** | `live` / `generate` | 浏览器内点选元素热切换变体 / 批量生成 N 个变体 |
 
-两个小机制：`/impeccable pin <command>` 把常用命令做成独立快捷方式（如 `/audit`）；`/impeccable doctor` 报告并修复项目内产物漂移（`PRODUCT.md`、`DESIGN.md`、config、surface brief、hook 版本不一致）。
+两个小机制：`/impeccable pin <command>` 把常用命令做成独立快捷方式（如 `/audit`）。`/impeccable doctor` 报告并修复项目内产物漂移（`PRODUCT.md`、`DESIGN.md`、config、surface brief、hook 版本不一致）。
 
 ### 支柱二：62 条确定性规则
 

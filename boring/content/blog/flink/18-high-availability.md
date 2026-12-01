@@ -26,7 +26,7 @@ HA 切换时 ZK / K8s ConfigMap 的锁状态一旦错乱会导致切换失败，
 
 ## 0. 本章定位
 
-HA 保证 JobMaster 挂掉后 Job 自动恢复。本章讲 ZK / K8s ConfigMap 两种 Leader 选举方案（Curator LeaderLatch / ConfigMap Annotation）、元数据存储（Blob Server + HA Service）、状态恢复流程（从最近 Checkpoint 重启）。生产环境部署 Flink on K8s 时必读——HA Service 配错会导致 JM 切换时作业重启失败。还要注意 high-availability.storageDir 必须所有节点都能访问（共享文件系统或对象存储）。生产环境强烈建议开 HA 避免单点。
+HA 保证 JobMaster 挂掉后 Job 自动恢复。本章讲 ZK / K8s ConfigMap 两种 Leader 选举方案（Curator LeaderLatch / ConfigMap Annotation）。此外还有元数据存储（Blob Server + HA Service）与状态恢复流程（从最近 Checkpoint 重启）。生产环境部署 Flink on K8s 时必读——HA Service 配错会导致 JM 切换时作业重启失败。还要注意 high-availability.storageDir 必须所有节点都能访问（共享文件系统或对象存储）。生产环境强烈建议开 HA 避免单点。
 
 ## 1. Leader 选举
 *   **ZooKeeper**: 使用 Curator 的 `LeaderLatch`。谁抢到了 ZNode，谁就是 Leader。

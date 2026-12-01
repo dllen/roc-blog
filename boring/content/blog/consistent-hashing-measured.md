@@ -9,9 +9,9 @@ taxonomies:
   tags: ["系统设计", "架构设计", "分布式"]
 ---
 
-扩容时最贵的一句话不是「加机器」，而是「加完机器得搬数据」。搬多少？这一章的答案是「一致性哈希让节点增减时只影响相邻环上的数据，虚拟节点解决负载倾斜」——一句正确但没法验证的话。
+扩容时最贵的一句话是「加完机器得搬数据」，不是「加机器」。搬多少？这一章的答案是「一致性哈希让节点增减时只影响相邻环上的数据，虚拟节点解决负载倾斜」——一句正确但没法验证的话。
 
-这篇整理自 Alex Xu《System Design Interview — An Insider's Guide》第 5 章「Design Consistent Hashing」的中文笔记（[译本仓库](https://github.com/lukeTheNeuromancer/system-design-notes-zh)，英文原笔记见 [liquidslr/system-design-notes](https://github.com/liquidslr/system-design-notes)）。原章的机制讲得完整，但**所有关键结论都是断言**——「只有少部分键被重新映射」「标准差随虚拟节点数变小」，没有给出这两个数字。 articles 里我把它们都测了出来，其中一条和常见理解相反。
+这篇整理自 Alex Xu《System Design Interview — An Insider's Guide》第 5 章「Design Consistent Hashing」。[译本仓库](https://github.com/lukeTheNeuromancer/system-design-notes-zh)有中文笔记，英文原笔记见 [liquidslr/system-design-notes](https://github.com/liquidslr/system-design-notes)。原章的机制讲得完整，但**所有关键结论都是断言**——「只有少部分键被重新映射」「标准差随虚拟节点数变小」，没有给出这两个数字。 articles 里我把它们都测了出来，其中一条和常见理解相反。
 
 ## 一、要解决的问题：取模哈希的「全量搬家」
 
@@ -122,7 +122,7 @@ for vn in (1, 4, 16, 64, 256, 1024):
 - **vnode=1 时那 2.52% 是假的便宜。** 没有虚拟节点时，8 台服务器在环上的位置是 8 个随机点，间距极不均匀。新增的那台 `sX` 恰好落在某个很窄的区间里，所以它只「抢」到那一小段 key。换一台机器、换一批 key 试试，这个比例会剧烈波动——**重分布量不可预测**。
 - **vnode=100 时每台服务器被展开成 100 个均匀分布的虚拟节点**，新机器分到的是期望上 1/9 的 key，重分布比例稳定在 12% 附近。
 
-所以虚拟节点买到的不是「搬得更少」，而是**「搬得可预测」+「负载更均匀」**。看第二张表就清楚了：
+所以虚拟节点买到的是**「搬得可预测」+「负载更均匀」**，不是「搬得更少」。看第二张表就清楚了：
 
 | vnode | 相对标准差 | 最大/最小 |
 |---|---|---|

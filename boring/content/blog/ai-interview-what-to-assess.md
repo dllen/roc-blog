@@ -11,7 +11,7 @@ keywords: ["AI 时代面试", "技术面试考察什么", "AI 熟练度", "招�
 
 AI 时代的技术面试并没有失效，但其中一个核心信号正在贬值：候选人能不能在白板前写出一段代码。
 
-这不是我的判断，是数据。Anthropic 在 2026 年 10 月发布的 [How employment is changing at Anthropic](https://www.anthropic.com/research/employment-at-anthropic) 给出了一组很难忽略的数字：初级技术岗在技术部门的人数占比，从 2025 年初的 21% 降到 14%；初级技术岗的招聘占比从 27% 掉到 9%。同期，到 8 月为止，Agent 的工作时长已经是员工工作时的六倍；工程师人均代码提交速度是六个月前的五倍。
+这不是我的判断，是数据。Anthropic 在 2026 年 10 月发布的 [How employment is changing at Anthropic](https://www.anthropic.com/research/employment-at-anthropic) 给出了一组很难忽略的数字：初级技术岗在技术部门的人数占比，从 2025 年初的 21% 降到 14%。初级技术岗的招聘占比从 27% 掉到 9%。同期，到 8 月为止，Agent 的工作时长已经是员工工作时的六倍；工程师人均代码提交速度是六个月前的五倍。
 
 同一位作者在结论里写得更直接：**招聘负责人越来越看重候选人的自主性与判断力，而不是技术领域的专精与执行能力**（hiring managers increasingly emphasize autonomy and judgment, relative to technical domain expertise and implementation）。
 
@@ -23,13 +23,13 @@ AI 时代的技术面试并没有失效，但其中一个核心信号正在贬�
 
 先说清楚一件事：这是各家在公开材料里能看到的做法，性质差别很大。
 
-**Anthropic** 的 [候选人 AI 使用指南](https://www.anthropic.com/candidate-ai-guidance)（页面标注最后更新于 2025 年 7 月 10 日）按环节分权：申请阶段建议自己先写初稿再用 Claude 打磨；take-home 作业默认**不允许**使用 Claude，除非题目另有说明；准备面试阶段鼓励使用；现场面试则是 all-you, 不借助 AI。
+**Anthropic** 的 [候选人 AI 使用指南](https://www.anthropic.com/candidate-ai-guidance)（页面标注最后更新于 2025 年 7 月 10 日）按环节分权：申请阶段建议自己先写初稿再用 Claude 打磨。take-home 作业默认**不允许**使用 Claude，除非题目另有说明；准备面试阶段鼓励使用；现场面试则是 all-you, 不借助 AI。
 
 **OpenAI** 的 [面试指南](https://openai.com/interview-guide/) 用的是同一套逻辑：不同面试环节对 AI 的期待不同，有些环节有意允许使用，另一些环节专门用来评估不借助 AI 时的独立解题能力，并且会在准备材料里提前写清楚允许什么。
 
 **微软** 的 [候选人行为准则](https://careers.microsoft.com/v2/global/en/hiring-tips) 里那条措辞值得抄下来：准备阶段鼓励负责任地使用 AI 工具，但评估和面试环节，候选人应当展示自己的能力、不依赖外部辅助——除非明确获得许可。
 
-**Google** 的变化是 [Business Insider 2026 年 10 月 20 日的报道](https://www.businessinsider.com/google-interview-process-ai-gemini-coding-comprehension-software-engineer-2026-10)：新的「code comprehension」面试考 AI 熟练度和提示词工程，候选人可以使用 Gemini；招聘副总裁 Brian Ong 的说法是「正在试点，包括评估 AI 熟练度，以更贴近我们团队的实际运作方式」。
+**Google** 的变化是 [Business Insider 2026 年 10 月 20 日的报道](https://www.businessinsider.com/google-interview-process-ai-gemini-coding-comprehension-software-engineer-2026-10)：新的「code comprehension」面试考 AI 熟练度和提示词工程，候选人可以使用 Gemini。招聘副总裁 Brian Ong 的说法是「正在试点，包括评估 AI 熟练度，以更贴近我们团队的实际运作方式」。
 
 **Meta** 更早，2025 年 7 月的 [404 Media 报道](https://www.404media.co/meta-is-going-to-let-job-candidates-use-ai-during-coding-tests/) 称其允许部分编码岗位候选人在面试中使用 AI 助手，并在内部征集员工参加「模拟 AI 面试」，理由是「这更接近未来员工实际工作的开发环境」。
 

@@ -72,7 +72,7 @@ LoopX 的设计中最值得学习的是它严格的**职责分离**。很多 Age
 | **Provider** | 外部调用、有限观察、效果结果 | 领域转换策略 |
 | **Kernel** | Goal、Todo、Claim、Gate、Quota、写回、恢复、调度 | 领域推理 |
 
-这种分离的好处是：**每一层都可以独立演进**。你可以替换 Agent Runtime（从 Codex 切到 Claude Code），无需改动 Capability 和 Kernel；你可以新增一个 `pr-review-queue` Capability，不碰 Agent 和 Provider；你可以调整 Quota 策略，不影响任何业务逻辑。
+这种分离的好处是：**每一层都可以独立演进**。你可以替换 Agent Runtime（从 Codex 切到 Claude Code），无需改动 Capability 和 Kernel。你可以新增一个 `pr-review-queue` Capability，不碰 Agent 和 Provider。你也可以调整 Quota 策略，不影响任何业务逻辑。
 
 在存储层面，LoopX 使用六个本地持久化层（注意：是六类结构化文件，不是六个数据库）：
 
@@ -128,7 +128,7 @@ loopx quota set --goal-id <id> --max-ticks 100  # 手动调整
 loopx quota spend-slot --goal-id <id> --run-id <id>  # 记账
 ```
 
-这种设计让 Agent 的"自主权"有了硬边界。它不是靠"相信 Agent 会自觉"，而是靠**机制保证**。
+这种设计让 Agent 的"自主权"有了硬边界：靠**机制保证**，不靠"相信 Agent 会自觉"。
 
 ## 内置能力域：不是框架，是可复用模块
 

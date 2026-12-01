@@ -340,7 +340,7 @@ calculateDiscount(-1,'vip') = {"error":"Invalid price"}
 
 **两个 `undefined` 会被原样写进数据库。** 负价格不会报错、不会中断，只会在订单表里留下两列 `undefined`——等到对账时才发现。
 
-这个 bug 的根源不是「忘了检查」，而是**领域层的函数签名允许两种形状返回**。修复方式在讲义自己的工具箱里就有——`Either`：
+这个 bug 的根源是**领域层的函数签名允许两种形状返回**，不是「忘了检查」。修复方式在讲义自己的工具箱里就有——`Either`：
 
 ```javascript
 // 用 Either 统一返回形状：错误走 Left，成功走 Right

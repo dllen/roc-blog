@@ -20,7 +20,7 @@ ZK 使用责任链模式处理请求。Leader, Follower, Observer 的链条不�
 
 RequestProcessor 链路是 ZK 处理客户端请求的核心，优化集群要理解 Prep → Proposal → Commit → Final 四阶段。
 
-RequestProcessor 链路是 SyncProcessor / AckProcessor 等的组合，理解后能优化 ZK 的请求处理延迟。
+RequestProcessor 链路是 SyncProcessor / AckProcessor 等的组合；请求在这条链上被逐个加工，要改某个环节的行为，改的就是那个 Processor 的 `processRequest`。
 
 PrepRequestProcessor 是事务性请求的检查站，理解它能避免 ZK 集群写入不一致问题。
 

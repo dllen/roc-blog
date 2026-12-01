@@ -87,7 +87,7 @@ providers:
 
 凭证 Provider 系统的规则是三句话：每个 provider 绑定一个凭证 + 一组允许的端点；凭证只注入到匹配端点的请求中；**Agent 进程环境里根本不存在这些变量**。
 
-另外两点值得留意：沙箱内可以使用 GPU（对需要本地跑推理的 Agent 场景很关键）；遥测是匿名的，只收集操作类别和计数，明确不收集沙箱名、主机名、文件路径、prompt 内容、凭证、模型名，可用 `OPENSHELL_TELEMETRY_ENABLED=false` 关闭。
+另外两点：沙箱内可以使用 GPU（对需要本地跑推理的 Agent 场景很关键）。遥测是匿名的，只收集操作类别和计数，明确不收集沙箱名、主机名、文件路径、prompt 内容、凭证、模型名，可用 `OPENSHELL_TELEMETRY_ENABLED=false` 关闭。
 
 ## 三、快速上手与部署
 

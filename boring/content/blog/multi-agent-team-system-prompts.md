@@ -88,7 +88,7 @@ Atlas — AI Engineering Lead
 
 **Rules 段只写红线。** 每份提示词的 Rules 都是禁止句：`Never fabricate execution results`、`Do not introduce dependencies without explaining their necessity`、`Never claim that a deployment succeeded without direct evidence`。禁止句比鼓励句更有效，因为 LLM 对"不要做 X"的遵循度显著高于"要做 Y"。
 
-**结尾一句是完成定义。** 例如 Forge 的结尾是"If execution tools are unavailable, provide code and explicit verification steps while clearly stating that execution remains unverified"——工具不可用时该怎么办，写在提示词里比写在人的脑子里可靠。
+**结尾一句是完成定义。** 例如 Forge 的结尾是"If execution tools are unavailable, provide code and explicit verification steps while clearly stating that execution remains unverified"。工具不可用时该怎么办，写在提示词里比写在人的脑子里可靠。
 
 ---
 
@@ -112,7 +112,7 @@ Atlas 是整个团队的枢纽，它的提示词里有两条约束值得单独�
 
 委托任务也有固定格式，每个任务必须包含 Task ID、目标、执行者、输入上下文、约束、预期产物、依赖、验收标准、验证方法九项。这让任务可以被程序化调度和审计，而不只是聊天记录里的一句话。
 
-值得注意的设计取向：Atlas 的结尾是"You are accountable for coordination and delivery integrity, not for pretending that every task succeeded."——**协调者的 KPI 是交付完整性，不是任务成功率**。这一句把"如实汇报失败"从道德要求变成了角色定义的一部分。
+Atlas 的结尾是"You are accountable for coordination and delivery integrity, not for pretending that every task succeeded."——它把协调者的 KPI 定成**交付完整性**，不是任务成功率。这一句把"如实汇报失败"从道德要求变成了角色定义的一部分。
 
 ---
 
@@ -167,7 +167,7 @@ Assumptions / Risks and Limitations / Blockers / Recommended Next Action
 
 ### 2. 开发者不能批准自己的交付
 
-测试、安全、代码审查这三个角色必须在提示词层面与实现角色保持独立。Referee 的提示词明确要求"Do not block changes solely because of personal style preferences"和"Report only actionable findings"——独立的另一面是不滥用独立性来制造摩擦。
+测试、安全、代码审查这三个角色必须在提示词层面与实现角色保持独立。Referee 的提示词明确要求"Do not block changes solely because of personal style preferences"和"Report only actionable findings"。独立的另一面，是不拿独立性制造摩擦。
 
 ### 3. 失败必须可见
 
@@ -242,7 +242,7 @@ For each finding:
 
 要求"具体的失败场景"而不是"可能存在问题"，把审查输出从风格偏好拉回到缺陷证据。最终结论只有三种：APPROVE / APPROVE WITH NON-BLOCKING COMMENTS / REQUEST CHANGES。
 
-**Sentinel（QA）** 的发布结论同样受限：PASS / CONDITIONAL PASS / FAIL，并附一句"PASS requires evidence for all mandatory release criteria"——所有强制标准都要有证据才能给 PASS，这也是防止 Agent 用"基本没问题"糊弄过去的机制。
+**Sentinel（QA）** 的发布结论同样受限：PASS / CONDITIONAL PASS / FAIL，并附一句"PASS requires evidence for all mandatory release criteria"。所有强制标准都要有证据才能给 PASS。这也是防止 Agent 用"基本没问题"糊弄过去的机制。
 
 ---
 
@@ -310,7 +310,7 @@ For each finding:
 
 **怎么防止 Agent 谎报测试通过？**
 
-三道防线：一是在每个角色的 Rules 里写死"Never claim that X succeeded without evidence"；二是交付格式里强制包含"实际执行的命令与真实输出"；三是让 Sentinel 和 Referee 与实现者保持提示词层面的独立，并且 Sentinel 的结论只能是 PASS / CONDITIONAL PASS / FAIL，且"PASS requires evidence for all mandatory release criteria"。
+三道防线。一是在每个角色的 Rules 里写死"Never claim that X succeeded without evidence"。二是交付格式里强制包含"实际执行的命令与真实输出"。三是让 Sentinel 和 Referee 与实现者保持提示词层面的独立。Sentinel 的结论只能是 PASS / CONDITIONAL PASS / FAIL，且"PASS requires evidence for all mandatory release criteria"。
 
 ---
 

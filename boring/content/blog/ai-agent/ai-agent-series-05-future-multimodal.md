@@ -349,7 +349,7 @@ Product X 需要在 2.4GHz Wi-Fi 下工作，红灯闪烁表示连接失败...
 
 **1. 上下文隔离。** Proposer 和 Reviewer 有各自独立的对话历史。Reviewer 看不到 Proposer 的推理过程——只看到"结论"。这阻止了 Reviewer 被 Proposer 的推理链"说服"——Reviewer 必须自己查数据。
 
-**2. 外部验证驱动。** Reviewer 不是"再读一遍看有没有语病"，而是**重新调工具验证每个事实声明**。这就是多 Agent 有效的前提——引入了 Proposer 生成时 Reviewer 无法获得的信息（独立工具调用结果）。
+**2. 外部验证驱动。** Reviewer 的工作是**重新调工具验证每个事实声明**，不是"再读一遍看有没有语病"。这就是多 Agent 有效的前提——引入了 Proposer 生成时 Reviewer 无法获得的信息（独立工具调用结果）。
 
 **3. 修正闭环。** Reviewer 说 needs_revision 时，Proposer 拿到具体的反馈，重新收集信息后给出修正版。这个闭环是持续进化的基础——失败不是终点，是下一次迭代的输入。
 

@@ -22,7 +22,7 @@ Skill 安全的三笔账？静态扫描到底能覆盖多少、这套「引爆�
 
 **概念地基**：「**an agent's skill is capability on demand**」——skill 就是按需调用的能力，里面有一堆指令、资源、新的行为，可能还有脚本、甚至代码。而「**the problem is that it was written by someone else and this is exactly where the problems start**」。
 
-**行为轨迹的例子**。这条 skill 读取 cloud 配置与 Kubernetes 配置，联系 identity service，甚至**探测 instance metadata endpoint**（云上实例元数据端点是偷取云凭证的经典路径），还会**扫描各种 secret 与 identity 目录**。乍看之下简直像恶意软件——但 Roey 立刻给出反转：**这实际上是一项官方的 Azure diagnostic skill**（诊断类技能本来就要读配置、查身份服务）。**所以光看动作无法判定善恶，必须结合任务的原始意图来理解这些动作。**
+**行为轨迹的例子**。这条 skill 读取 cloud 配置与 Kubernetes 配置，联系 identity service，甚至**探测 instance metadata endpoint**（云上实例元数据端点是偷取云凭证的经典路径）。它还会**扫描各种 secret 与 identity 目录**。乍看之下简直像恶意软件——但 Roey 立刻给出反转：**这实际上是一项官方的 Azure diagnostic skill**（诊断类技能本来就要读配置、查身份服务）。**所以光看动作无法判定善恶，必须结合任务的原始意图来理解这些动作。**
 
 **那能不能直接扫一遍这个 skill？答案是不能，而且理由很具体：「the payload just lives elsewhere」。** 在很多 skill 里，**SKILL.md 只是入口点**：它可以调用另一个 endpoint（那个 endpoint 里装着剩余的 prompt）、作为 install script 的一部分下载另一个包、或者含有别的脚本/代码再去下载别的 payload 和别的包。所以「**if you use just a static scanner and read through skills.md, you would lose all of that**」。
 
@@ -30,7 +30,7 @@ Skill 安全的三笔账？静态扫描到底能覆盖多少、这套「引爆�
 
 **于是转向第三条路：既然扫不准，就跑。** Roey 说这是恶意软件研究者多年来使用的技术，术语叫**「引爆 / 引爆室」（detonation / detonation chamber）**——「他们创建了同样的东西，只不过针对的是 agent 和 skill」。**第一版**：设计一个 task prompt，把 agent 和 skill 一起放进沙箱，让它运行**几分钟到几小时**直到完成一个任务；然后**观察 agent 的行为轨迹并分析**。
 
-**第一个坑：环境缺失。** 第一版的问题是「**the environment was missing most of the time**」——大量 skill 依赖 CLI、依赖特定的服务，甚至依赖项目的存在；例子是 **Notion skill**：这类 skill 必然要求有一个 Notion 服务可以对话，否则它连启动都做不到。修法是加一个 **「世界构建器」（world builder）**：看 skill 的内容，据此构建出合适的环境。
+**第一个坑：环境缺失。** 第一版的问题是「**the environment was missing most of the time**」——大量 skill 依赖 CLI、依赖特定的服务，甚至依赖项目的存在。例子是 **Notion skill**：这类 skill 必然要求有一个 Notion 服务可以对话，否则它连启动都做不到。修法是加一个 **「世界构建器」（world builder）**：看 skill 的内容，据此构建出合适的环境。
 
 **第二个坑：通用任务提示不够用。** 环境补齐后暴露第二个问题：**通用的 task prompt 不足以满足所有 skill**——「做 presentation 的 skill、做 deployment 的 skill、做 brainstorming 探索想法的 skill，**每一种的运作方式（modus operandi）都完全不同**」。以「发布一个服务」为例：需要先学会怎么配置它才能部署它；需要告诉它**从 snapshot 恢复**、使用 snapshot；**每一个都需要一套不同的 prompt 集合**。还有一个维度比 prompt 更重要：**「you also need to make sure that you cover every route in that skill, because one of them can be malicious」**——必须确保覆盖 skill 里的**每一条路径**。于是他们做了 **「操作员」（the operator）**：它读取 skill 内容，分析出**应该触发哪些不同的行为轨迹（trajectories）**，然后逐条覆盖。
 
@@ -129,7 +129,7 @@ print("      「引爆室」的价值不在更聪明的判断，而在**它测�
 
 **第一，路径数随解引用深度指数增长，静态覆盖率随之指数衰减。** 每个解引用点有 b 个下游、解引用 d 层 → 路径数 b^d。只读 SKILL.md 覆盖的是入口那一条：b=3、d=3 时路径数 27 条 → 覆盖率 **3.70%**；b=5、d=5 时路径数 3,125 条 → **0.03%**。**判据：这不是「扫描器不够好」，是「审一份入口文件」这件事在原理上就不可能覆盖全部攻击面**——讲者那句「if you use just a static scanner … you would lose all of that」的量化形式就是这张表。
 
-**第二，但把 payload 全展开也不等于看清了。** 即使静态覆盖率变成 100%，你拿到的仍然是**行为**而不是**意图**——那个 Azure diagnostic skill 读 cloud 配置、联系 identity service、探测 instance metadata endpoint、扫描 secret 目录，「乍看之下简直像恶意软件」，**但它实际上是一项官方的诊断类 skill**。**判据：所以第二重困难不是「看不看得到 payload」，而是「能不能把动作还原成意图」**——这正是静态语义分析的结构性上限。
+**第二，但把 payload 全展开也不等于看清了。** 即使静态覆盖率变成 100%，你拿到的仍然是**行为**而不是**意图**。那个 Azure diagnostic skill 读 cloud 配置、联系 identity service、探测 instance metadata endpoint、扫描 secret 目录。它「乍看之下简直像恶意软件」，**但它实际上是一项官方的诊断类 skill**。**判据：所以第二重困难是「能不能把动作还原成意图」，不是「看不看得到 payload」**——这正是静态语义分析的结构性上限。
 
 **第三，两条路都堵死，所以只能跑。** 静态扫描：覆盖率指数衰减。LLM 分析器：**讲者引 Trail of Bits 的研究**——能操纵 package registry 的 skill 在 LLM 分析工具上完全有效。**判据：静态语义分析有一个对抗面，而动态行为分析没有**——**「引爆室」的价值不在更聪明的判断，而在它测的是行为而不是声明**。
 
@@ -331,7 +331,7 @@ refusal 率 r             无害 skill 被卡住(误伤)              恶意轨�
 
 **那用 LLM 分析 SKILL.md 呢？** 也会被欺骗——讲者引 **Trail of Bits** 的研究：一种能**操纵 package registry** 的 skill，在 LLM 分析工具上**完全有效**。**判据：静态语义分析有一个对抗面，动态行为分析没有。**
 
-**为什么必须跑？** 因为**光看动作无法判定善恶**：那条读 cloud 配置、联系 identity service、探测 instance metadata endpoint、扫描 secret 目录的 skill，**实际上是一项官方的 Azure diagnostic skill**——诊断类技能本来就要干这些事。**判据：即使把 payload 全展开，你拿到的仍是行为而不是意图**；只有跑起来，观察完整的行为轨迹，才能把动作还原成意图。
+**为什么必须跑？** 因为**光看动作无法判定善恶**：那条读 cloud 配置、联系 identity service、探测 instance metadata endpoint、扫描 secret 目录的 skill，**实际上是一项官方的 Azure diagnostic skill**。诊断类技能本来就要干这些事。**判据：即使把 payload 全展开，你拿到的仍是行为而不是意图**；只有跑起来，观察完整的行为轨迹，才能把动作还原成意图。
 
 **这套方法要多少人力？** 每个 skill 约 **7 人时**（世界构建 2 + 5 条轨迹 × 1）。**判据：成本随 skill 数线性增长**——5,000 个 skill ≈ **35,000 人时 ≈ 22 人年**，而**讲者没有给规模化方案**。
 

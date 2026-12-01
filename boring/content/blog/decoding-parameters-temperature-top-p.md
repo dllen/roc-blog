@@ -17,7 +17,7 @@ LLM 一次前向输出的不是文本，是一组 logits——每个词表 token
 
 本文整理自南京大学《大语言模型基础：从零到一实现之路》第 11 讲（主讲：徐经纬），[原始幻灯片](https://njudeepengine.github.io/llm-course-lecture/2025/lecture11.html)。文中的代码在 CPU 版 PyTorch 2.8.0 下逐行跑过；Hugging Face 的实现细节取自当前 `transformers` 源码，已在文末标注文件与类名。
 
-如果你还没建立「一次推理要分 prefill 和 decode 两个阶段」的直觉，先看 [为什么 ChatGPT 第一个字永远慢（中）：KV Cache 修复方案 + TTFT 的真相](/blog/inference-engineering/inference-engineering-series-02-b-kvcache/)；想了解提示词侧怎么和这些参数配合，看 [Prompt Engineering 从入门到精通](/blog/prompt-engineering-from-entry-to-master/)。
+如果你还没建立「一次推理要分 prefill 和 decode 两个阶段」的直觉，先看 [为什么 ChatGPT 第一个字永远慢（中）：KV Cache 修复方案 + TTFT 的真相](/blog/inference-engineering/inference-engineering-series-02-b-kvcache/)。想了解提示词侧怎么和这些参数配合，看 [Prompt Engineering 从入门到精通](/blog/prompt-engineering-from-entry-to-master/)。
 
 ## 一、三种解码策略：贪心、采样、Beam Search
 
@@ -27,7 +27,7 @@ LLM 一次前向输出的不是文本，是一组 logits——每个词表 token
 
 **Beam Search** 维护 `k` 条候选序列，每步从每条候选各扩展出 top-k 个 token，按累计序列概率保留最高的 `k` 条。它比贪心更接近全局最优，但代价是要同时维护 `k` 条路径——在 LLM 生成这种长序列场景里，`k` 的取值直接乘上了计算量和显存。
 
-有个容易忽略的点：**贪婪解码本质上是 top-k 采样在 `k = 1` 时的特例**。理解了这一点，top-k 就不是一个独立的「算法」，而是采样策略家族里的一个参数。
+有个容易忽略的点：**贪婪解码就是 top-k 采样在 `k = 1` 时的特例**。理解了这一点，top-k 就成了采样策略家族里的一个参数，不是一个独立的「算法」。
 
 ## 二、Temperature：连续旋钮，只改尖锐度
 
@@ -239,7 +239,7 @@ print("正分数被除，负分数被乘 —— 两者都往 0 的方向拉")
 - **presence**：只看「这个 token 出现过没有」，出现过就扣一次固定值；
 - **frequency**：看「这个 token 出现了多少次」，出现越多扣得越多。
 
-vLLM 的 `sampling_params.py` 里对这两个参数的描述是：`presence_penalty` 按 token「是否出现在已生成文本中」惩罚，`frequency_penalty` 按「出现频次」惩罚，**两者取值大于 0 都是鼓励模型使用新 token，小于 0 则鼓励重复**。
+vLLM 的 `sampling_params.py` 里对这两个参数的描述是：`presence_penalty` 按 token「是否出现在已生成文本中」惩罚，`frequency_penalty` 按「出现频次」惩罚。**两者取值大于 0 都是鼓励模型使用新 token，小于 0 则鼓励重复**。
 
 **硬约束**——直接禁止。
 

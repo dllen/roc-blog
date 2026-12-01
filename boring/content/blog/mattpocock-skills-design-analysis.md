@@ -78,7 +78,7 @@ Fact（文件结构、工具行为）由 AI 自己派 sub-agent 去查，Decisio
 
 `tdd` skill 的核心论点是：**没有一条能 red 的命令，什么调试技术都救不了你。**
 
-Phase 1 花最大篇幅讲的不是怎么写测试，而是怎么构造反馈环。列了 10 种构造方式，从"failing test at the seam"到"replay captured trace"，再到"bisection harness"和"HITL bash script"。顺序就是优先级——优先构造确定性强的环，不行再退化。
+Phase 1 花最大篇幅讲的是怎么构造反馈环，不是怎么写测试。列了 10 种构造方式，从"failing test at the seam"到"replay captured trace"，再到"bisection harness"和"HITL bash script"。顺序就是优先级——优先构造确定性强的环，不行再退化。
 
 一旦有了环，才进入 Phase 2–5 的假设→验证循环。每个假设必须是**可证伪**的，格式是"If X is the cause, then Y will happen"——能写出这个句子才算真假设，不是 vibe。
 

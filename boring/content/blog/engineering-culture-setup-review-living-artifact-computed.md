@@ -35,9 +35,9 @@ taxonomies:
 
 **Lesson 2：信任是在公开中建立的。** 「今年采纳 agent-driven coding，对每个工程师来说都是一场大规模的信任建设」。模型变强是一方面，更大的一部分是学会信任 agent 产出的东西。而对工具的信任大多来自向他人学习——但如果只把知识源限于「从公开演讲中获得变态快感的那批人」，画面仍不完整。Zach 提出的方向是 **knowledge sharing 的民主化**：与其围绕少数 leader 聚集，不如构建**天然共享所有人知识的系统**。
 
-Inspect 的做法是让 session 成为 **living artifact**：PR 提上来，reviewer 拿到的是**完整的对话、Inspect 用过的所有工具、前后截图，甚至还有在浏览器里点按操作的应用录屏**，而不是「**翻墙扔过来的 400 行 diff**」，用来证明它的产出确实站得住。**展示的不仅是改了什么，还有「为什么你可以信任它」。**
+Inspect 的做法是让 session 成为 **living artifact**：PR 提上来，reviewer 拿到的是**完整的对话、Inspect 用过的所有工具、前后截图，甚至还有在浏览器里点按操作的应用录屏**，而不是「**翻墙扔过来的 400 行 diff**」。这些材料合起来证明它的产出确实站得住。**展示的不仅是改了什么，还有「为什么你可以信任它」。**
 
-**Andrew 的 bug 案例**：二月，工程师 Andrew 报告了 Inspect 的一个 bug。Zach 让 Inspect 自查（Inspect 当时虽已接入 Datadog 一阵子，但**自身才刚开始被埋点**——主要由前端产品工程师构建，tracing 对他们而言是陌生概念），Inspect 回答「**是 instrumentation 导致了这个错误**」——**用来 debug 错误的埋点本身在制造错误**。Zach 和 Dylan 不信机器人的解释，Andrew 也不信，甩下一句「随便吧，我用 Claude Code」。但因为整个排查**发生在公开 thread 里**，大家持续追问。Dylan 让 Inspect 去读他们用的 telemetry library（OTEL）源码，这次得到具体结论——**该库调用 fetch 却从不读取或 cancel response body**，撞上当时 Cloudflare Workers 的平台限制（「毕竟这个库是 pre-AGI 时代写的」）。Inspect 打 patch，**更新 exporter 显式 cancel response body**，部署后错误清零。
+**Andrew 的 bug 案例**：二月，工程师 Andrew 报告了 Inspect 的一个 bug。Zach 让 Inspect 自查（Inspect 当时虽已接入 Datadog 一阵子，但**自身才刚开始被埋点**——主要由前端产品工程师构建，tracing 对他们而言是陌生概念）。Inspect 回答「**是 instrumentation 导致了这个错误**」——**用来 debug 错误的埋点本身在制造错误**。Zach 和 Dylan 不信机器人的解释，Andrew 也不信，甩下一句「随便吧，我用 Claude Code」。但因为整个排查**发生在公开 thread 里**，大家持续追问。Dylan 让 Inspect 去读他们用的 telemetry library（OTEL）源码。这次得到具体结论：**该库调用 fetch 却从不读取或 cancel response body**，撞上当时 Cloudflare Workers 的平台限制（「毕竟这个库是 pre-AGI 时代写的」）。Inspect 打 patch，**更新 exporter 显式 cancel response body**，部署后错误清零。
 
 修 bug 本身已不稀奇，**更重要的是 thread 里同步发生的社交剧情**：过去这类报告会变成一张 ticket、私下 debug、事后通知，「**有趣的工作都在私下完成**」。现在 Andrew 自然被卷入讨论，进而提出 Inspect 可以赋能的其他工作——**没有任何催促**，只是「这帮人在做很酷的事，我们可以一起做」。**一小时之内，一个体验糟糕的怀疑者变成了想一起建设的同事。**
 
@@ -45,7 +45,7 @@ Inspect 的做法是让 session 成为 **living artifact**：PR 提上来，revi
 
 Inspect 自己就是反例：它成了文化的一部分——全公司都认识它的形象，节日给它换装，埋彩蛋，随 Ramp 一起演化；「**不是每次迭代都完美，但每次迭代都是大家一起做的**」。
 
-**ReviewBuddy 案例**：早期 Ramp 在各种现成 code review 产品间来回轮换。工程师 Daniel 和 Frangel 意识到 Inspect 已有由 PR 打开等事件触发的 **automation triggers**，完全可以自建。**他们没请示任何人**，像 Inspect 当年作为 side project 诞生一样，用 Inspect 加速，很快造出了全公司都喜爱的 review agent「**ReviewBuddy**」。这件事反过来逼 Inspect 团队重新定位产品：原本他们安于 Inspect「只是个 coding agent」，看到别人把它推向别处，才开始思考 Inspect 如何 full circle；「**如果没有这种自下而上的推动，Inspect 团队要花长得多的时间才能走到那一步**」。
+**ReviewBuddy 案例**：早期 Ramp 在各种现成 code review 产品间来回轮换。工程师 Daniel 和 Frangel 意识到 Inspect 已有由 PR 打开等事件触发的 **automation triggers**，完全可以自建。**他们没请示任何人**，像 Inspect 当年作为 side project 诞生一样，用 Inspect 加速，很快造出了全公司都喜爱的 review agent「**ReviewBuddy**」。这件事反过来逼 Inspect 团队重新定位产品：原本他们安于 Inspect「只是个 coding agent」。看到别人把它推向别处，才开始思考 Inspect 如何 full circle；「**如果没有这种自下而上的推动，Inspect 团队要花长得多的时间才能走到那一步**」。
 
 结尾的行动号召：这周去问每个同事「我们一直想做却没做的事是什么」，然后一起把它建出来——「**再也没有不试的借口了，你和其他所有人用的是同样的模型**」。
 
@@ -318,11 +318,11 @@ print("      少任何一环，「公开」就退化成公开的噪声。")
 
 三处结论：
 
-**第一，公开追问把根因找对的概率从 70% 提到 94%。** agent 自查有 30% 的概率给出错误归因（估）→ 私有路径下根因找对 **70%**；公开路径下错误归因有 80%（估）被追问翻成正确根因 → **94%**，差 **24 个百分点**。**判据：公开追问的价值 = 把 agent 的错误归因转成正确根因的通道**——Andrew 那个案例里，agent 的第一次自查给出的是「是 instrumentation 导致了这个错误」，而**用来 debug 错误的埋点本身在制造错误**；**这种二阶错误只有人持续追问才会被拆开**。
+**第一，公开追问把根因找对的概率从 70% 提到 94%。** agent 自查有 30% 的概率给出错误归因（估）→ 私有路径下根因找对 **70%**；公开路径下错误归因有 80%（估）被追问翻成正确根因 → **94%**，差 **24 个百分点**。**判据：公开追问的价值 = 把 agent 的错误归因转成正确根因的通道**。Andrew 那个案例里，agent 的第一次自查给出的是「是 instrumentation 导致了这个错误」，而**用来 debug 错误的埋点本身在制造错误**；**这种二阶错误只有人持续追问才会被拆开**。
 
 **第二，更值钱的副产品是：报告人没有被交出去。** 私有路径（报告 → ticket → 私下 debug → 事后通知）下每次事件丢掉 1 个潜在贡献者；公开路径按讲者说的「一小时之内」把怀疑者变成共同建设者，每月 800 次事件（估）多出约 **800 个点子**（估）。**判据：讲者的原话是「有趣的工作都在私下完成」**——公开真正改变的不是流程，是**人还在不在回路里**。
 
-**第三，这个机制有三条前提，缺一环就退化成公开的噪声。** ① **公开是默认的**（每个 Inspect session 在公司内默认公开），不是选择性公开；② **追问必须有人做**（讲者案例里是 Dylan 让 Inspect 去读 OTEL 源码）；③ **结论要落到 patch**——Inspect 更新 exporter 显式 cancel response body，部署后错误清零。**判据：公开本身不产生信任，公开 + 追问 + 落地这三件事一起才产生信任。**
+**第三，这个机制有三条前提，缺一环就退化成公开的噪声。** ① **公开是默认的**（每个 Inspect session 在公司内默认公开），不是选择性公开。② **追问必须有人做**（讲者案例里是 Dylan 让 Inspect 去读 OTEL 源码）。③ **结论要落到 patch**——Inspect 更新 exporter 显式 cancel response body，部署后错误清零。**判据：公开本身不产生信任，公开 + 追问 + 落地这三件事一起才产生信任。**
 
 ## 五、把三个模型套回本章（判据清单）
 

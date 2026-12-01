@@ -65,7 +65,7 @@ flowchart LR
 
 底层实现用 N 个 CUDA Stream：PyTorch 默认流跑计算，第 i 个 stream 跑第 i 层的 H2D 拷贝，互不阻塞。稳态耗时因此等于 `max(单层计算时间, 下一层 PCIe 拷贝时间)`——拷贝慢时吞吐被 I/O 钉死，计算慢时计算主导。
 
-有个容易踩的细节：卸载层的 `to('cpu')` 必须是**真正的 D2H 拷贝**，不能只改 device 指针，否则 PyTorch 会共享同一份 storage，显存不释放；紧接着还要 `torch.cuda.empty_cache()` 主动把峰值显存归还 driver，否则会跨层累积。
+有个容易踩的细节：卸载层的 `to('cpu')` 必须是**真正的 D2H 拷贝**，不能只改 device 指针，否则 PyTorch 会共享同一份 storage，显存不释放。紧接着还要 `torch.cuda.empty_cache()` 主动把峰值显存归还 driver，否则会跨层累积。
 
 ### 1.3 显存账：为什么 70B 跑得进 4GB
 
@@ -179,7 +179,7 @@ FlexGen（Stanford / UC Berkeley / ETH / Together，ICML 2023）走的也是「o
 | 多请求 | 支持 batch、聚合 I/O | 单请求独占，无 batch |
 | 数学下界 | 证明接近理论 I/O 下界的 2 倍 | 无相应证明 |
 
-**FlexGen 是 research artifact，重吞吐**——它试图在单 GPU 上榨出接近多卡的吞吐，代价是复杂的 LP 调度器和预先知道硬件规格；**AirLLM 是 production-leaning 的 Python 库，重简单**——把调度复杂度全推给「按层顺序加载」，换来极简 API。研究选 FlexGen，工程选 AirLLM。
+**FlexGen 是 research artifact，重吞吐**——它试图在单 GPU 上榨出接近多卡的吞吐，代价是复杂的 LP 调度器和预先知道硬件规格。**AirLLM 是 production-leaning 的 Python 库，重简单**——把调度复杂度全推给「按层顺序加载」，换来极简 API。研究选 FlexGen，工程选 AirLLM。
 
 ## 八、什么时候用、怎么用
 
@@ -200,7 +200,7 @@ model = AutoModel.from_pretrained(
 )
 ```
 
-存储优先顺序：**NVMe SSD + PCIe 4.0+ 是底线**（机械盘和 USB 外接基本不可用）；4bit 与磁盘速度二选一最省事；`layer_shards_saving_path` 显式指向独立盘，不要和系统盘竞争；shard 不要放 NFS/SMB 远程挂载——`to_async` 预取的语义依赖本地文件系统的高效预读。
+存储优先顺序：**NVMe SSD + PCIe 4.0+ 是底线**（机械盘和 USB 外接基本不可用）；4bit 与磁盘速度二选一最省事。`layer_shards_saving_path` 显式指向独立盘，不要和系统盘竞争；shard 不要放 NFS/SMB 远程挂载——`to_async` 预取的语义依赖本地文件系统的高效预读。
 
 还有一条**重要的证据缺口**：README 没有任何与 llama.cpp / vLLM 的基准对比。3 倍加速来自「bf16 → 4bit」自身提速，与 llama.cpp 的 Q4_K_M 同档对比没有数据。要做选型决策，这是必须自己补的工程验证。
 
@@ -212,7 +212,7 @@ AirLLM 不只是「穷人卡工具」，它代表大模型推理栈里被主流�
 2. **MoE 成为主流**——DeepSeek-V3、Kimi K3、Qwen3.8 都把「大参数」分散到少数激活专家，单层 VRAM 反而小，流式架构与 MoE 形态天然咬合。
 3. **消费级 GPU 显存停滞在 8–16GB**——H100/A100 越来越贵，RTX 4090/5090 的 16–24GB 是个人开发者的上限。
 
-三个条件的交叉点，就是这类工具的用武之地：**不是替代 vLLM，而是让「千亿模型跑在个人机器上」成为常态**，把超大模型从「云端 API」和「实验室多机」之间的鸿沟填上。
+三个条件的交叉点，就是这类工具的用武之地：**让「千亿模型跑在个人机器上」成为常态，而不是替代 vLLM**，把超大模型从「云端 API」和「实验室多机」之间的鸿沟填上。
 
 ---
 

@@ -36,10 +36,10 @@ Fowler 敏锐地指出，目前的 SDD 工具其实处于三个不同的**实现
 
 *   **Level 1: Spec-first (规格优先)**
     *   *原文*："A well thought-out spec is written first, and then used in the AI-assisted development workflow for the task at hand."
-    *   **解读**：先写好 Spec，再让 AI 写代码。任务完成后，Spec 可能就被丢在一边了。目前的 Spec Kit 和 Kiro 大多处于这个阶段。
+    *   **解读**：写好 Spec 之后才让 AI 写代码。任务完成后，Spec 可能就被丢在一边了。目前的 Spec Kit 和 Kiro 大多处于这个阶段。
 *   **Level 2: Spec-anchored (规格锚定)**
     *   *原文*："The spec is kept even after the task is complete, to continue using it for evolution and maintenance of the respective feature."
-    *   **解读**：Spec 不仅用于生成代码，还被保留下来。后续维护时，必须先更新 Spec，再更新代码，Spec 是代码的“锚”。
+    *   **解读**：Spec 不仅用于生成代码，还被保留下来。后续维护时，改代码之前先更新 Spec，Spec 是代码的“锚”。
 *   **Level 3: Spec-as-source (规格即源码)**
     *   *原文*："The spec is the main source file over time, and only the spec is edited by the human, the human never touches the code."
     *   **解读**：这是最激进的愿景。人类只写 Spec，代码完全是编译产物（Byproduct）。人类不再触碰代码文件。

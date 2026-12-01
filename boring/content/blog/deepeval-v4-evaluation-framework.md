@@ -74,7 +74,7 @@ flowchart LR
 
 ## 三、指标体系的坑：没有证据时默认满分
 
-官方指标页面有 61 个 metric、14 个 classifier。逐个核完之后，最该警惕的不是「哪个指标不准」，而是一类设计取向。
+官方指标页面有 61 个 metric、14 个 classifier。逐个核完之后，最该警惕的是一类设计取向，不是「哪个指标不准」。
 
 ### 空集通过
 
@@ -268,7 +268,7 @@ star 数不承载论点，列在这里只是为了说明它不是弃坑项目。
 
 如果你需要跨框架比较分数，别做。不同框架的分数互不可比，只能在同一框架内做 A/B。
 
-反过来，这些场景它很合适：RAG 系统要进 CI，挑 `Faithfulness` 加 `ContextualRecall` 再加 `AnswerRelevancy` 里的两三个，配 pytest；Agent 和工具调用系统，先把 trace 埋点做起来，再上 `TaskCompletion`、`ToolCorrectness`、`PlanAdherence`；合规和策略检查，把规则写成 DAG，分数映射自己定。
+反过来，这些场景它很合适：RAG 系统要进 CI，挑 `Faithfulness` 加 `ContextualRecall` 再加 `AnswerRelevancy` 里的两三个，配 pytest。Agent 和工具调用系统，先把 trace 埋点做起来，再上 `TaskCompletion`、`ToolCorrectness`、`PlanAdherence`。合规和策略检查，把规则写成 DAG，分数映射自己定。
 
 ## 参考
 

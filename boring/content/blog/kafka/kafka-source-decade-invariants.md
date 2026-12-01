@@ -157,7 +157,7 @@ if (leaderReplica.highWatermark.messageOffset >= requiredOffset) {
 } else (false, Errors.NONE.code)
 ```
 
-消息写进本地盘了，但因为同步副本不够，**不给确认**。`acks=all` 的语义在这里落地：它不是「等所有副本」，而是「等 ISR 里的副本，且 ISR 本身要满足最小规模」。
+消息写进本地盘了，但因为同步副本不够，**不给确认**。`acks=all` 的语义在这里落地：它等的是 ISR 里的副本，且 ISR 本身要满足最小规模，不是等「所有副本」。
 
 **其二，判定用的是 LEO，不是 HW。** 副本只要把数据写到自己盘上就算数，不必等它成为提交点的一部分。
 
@@ -167,7 +167,7 @@ if (leaderReplica.highWatermark.messageOffset >= requiredOffset) {
 
 延迟账也要算清楚：follower 拉数据意味着**提交点推进要等下一次 fetch 汇报**，一轮往返加上汇报滞后，大约 1.5 个 RTT。Kafka 用这点延迟换来了「写入不被慢副本阻塞」。
 
-延迟应答的实现细节在 [Kafka 源码阅读：08. 延时操作 Purgatory](/blog/kafka/08-purgatory/)，消费侧的取舍在 [Kafka 源码阅读：14. 副本同步机制](/blog/kafka/14-replication/)。
+延迟应答的实现细节在 [Kafka 源码阅读：08. 延时操作 Purgatory](/blog/kafka/08-purgatory/)。消费侧的取舍在 [Kafka 源码阅读：14. 副本同步机制](/blog/kafka/14-replication/)。
 
 ## 五、读源码的三个抓手
 

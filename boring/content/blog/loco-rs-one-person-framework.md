@@ -13,7 +13,7 @@ taxonomies:
 
 Loco 自称 **"The one-person framework for Rust"**——面向独立开发者、副项目和初创团队的「电池全包」Web 框架。仓库 [github.com/loco-rs/loco](https://github.com/loco-rs/loco)（9.4k stars，Apache-2.0），一句话卖点：**一个命令，从 0 到生产部署。**
 
-设计哲学直接致敬 Ruby on Rails：约定优于配置（Convention over Configuration）；ORM、认证、后台任务、邮件、存储、缓存、调度开箱即用；遵循 Rails 概念，但在 Rust 不得不偏离的地方（所有权、生命周期）做了显式处理。
+设计哲学直接致敬 Ruby on Rails：约定优于配置（Convention over Configuration）；ORM、认证、后台任务、邮件、存储、缓存、调度开箱即用。它遵循 Rails 概念，但在 Rust 不得不偏离的地方（所有权、生命周期）做了显式处理。
 
 ## 一、技术栈定位
 
@@ -24,7 +24,7 @@ Loco 自称 **"The one-person framework for Rust"**——面向独立开发者�
 | 模板 | Tera（SSR） / Vite + React（SPA 模式） |
 | Edition | Rust 2024 |
 
-关键认知：**Loco 不是 Axum 的替代品，而是「Axum + 一整套预接线决策」。** Axum 用户有专门的迁移指南（"Coming from Axum"）。
+关键认知：**Loco 是「Axum + 一整套预接线决策」，不是 Axum 的替代品。** Axum 用户有专门的迁移指南（"Coming from Axum"）。
 
 ## 二、核心特性速览
 
@@ -59,7 +59,7 @@ pub fn routes() -> Routes {
 }
 ```
 
-Handler 就是普通 `async fn`，返回 `Result<Response>`；通过 Axum 的 `State` extractor 注入 `AppContext`（db、config、workers、cache、storage）；支持 JSON / YAML / HTML / 重定向等格式协商。
+Handler 就是普通 `async fn`，返回 `Result<Response>`；通过 Axum 的 `State` extractor 注入 `AppContext`（db、config、workers、cache、storage）。它也支持 JSON / YAML / HTML / 重定向等格式协商。
 
 ### 其他内置能力
 
@@ -164,7 +164,7 @@ pub fn routes() -> Routes {
 }
 ```
 
-这段代码集中体现了 Loco 的关键模式：`State(ctx)` 依赖注入、`Path`/`Json` 类型安全提取、`params.validate()` 验证、`?` 传播错误并自动映射 HTTP 状态码、`paginate()` 链式分页、`Routes::new().prefix().add()` 路由聚合。
+这段代码集中体现了 Loco 的关键模式。`State(ctx)` 依赖注入、`Path`/`Json` 类型安全提取、`params.validate()` 验证、`?` 传播错误并自动映射 HTTP 状态码、`paginate()` 链式分页、`Routes::new().prefix().add()` 路由聚合。
 
 ### 4.4 跑起来
 

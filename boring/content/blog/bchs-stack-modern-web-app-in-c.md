@@ -18,7 +18,7 @@ keywords: ["写现代", "Web", "应用", "BCHS", "栈与", "CGI", "复兴", "C�
 
 1994 年，如果你想做一个动态网站，写一个 C 程序，丢进 `cgi-bin` 目录，让 Apache 每次请求 `fork` 一下它。
 
-**三十二年后的 2026 年，prophitt 用本质上完全相同的技术栈，上线了一个商业产品**——[marketyour.games](https://marketyour.games/) 什么都有：用户账户、面向内容创作者的搜索面板、内容文件夹分类、Stripe 支付、Postmark 事务邮件，而且遵循渐进增强（progressive enhancement），**完全不需要 JavaScript**。
+**三十二年后的 2026 年，prophitt 用本质上完全相同的技术栈，上线了一个商业产品**：[marketyour.games](https://marketyour.games/) 什么都有——用户账户、面向内容创作者的搜索面板、内容文件夹分类、Stripe 支付、Postmark 事务邮件。它遵循渐进增强（progressive enhancement），**完全不需要 JavaScript**。
 
 一切都是现代的——除了「它怎么被做出来」和「它怎么被服务」。
 
@@ -93,7 +93,7 @@ prophitt 用经典 Vim、零插件：没 LSP、没自动补全、没格式化、
 
 ### 5. 在 C 里写 HTML/CSS，没那么糟
 
-这是意料之外的反直觉点。prophitt 列举了自己「为模板语言高亮而战的血泪史」：跟 Vim 死磕 Go `html/template` 高亮、跟 Helix 死磕 Go template、跟 RustRover 死磕 askama 里的 Jinja……**用 C 意味着根本没有「第二种语言」让你的编辑器半识别**——没有混合语法让高亮崩盘，没有「插件舞蹈」。
+这是意料之外的反直觉点。**用 C 意味着根本没有「第二种语言」让你的编辑器半识别**——没有混合语法让高亮崩盘，没有「插件舞蹈」。prophitt 列举了自己「为模板语言高亮而战的血泪史」：跟 Vim 死磕 Go `html/template` 高亮、跟 Helix 死磕 Go template、跟 RustRover 死磕 askama 里的 Jinja……
 
 > It was refreshing to just write C. It isn't pretty, but neither is Tailwind.
 
@@ -117,7 +117,7 @@ prophitt 在结尾给出清醒的判断：
 
 prophitt 写的是 BCHS（OpenBSD 生态），但有几条对国内工程师格外有共鸣：
 
-1. **「少即是多」在 AI 时代更值钱。** 一个项目有 200 个 npm 依赖、每个 `package.json` 都能被 typo-squat 攻击时，「一个 C 编译器 + 三个库」的供应链几乎不可能被攻破。国内做政企/金融/医疗的工程师都知道等保/密评对供应链审查有多严——**少依赖不是政治正确，而是合规要求**。
+1. **「少即是多」在 AI 时代更值钱。** 一个项目有 200 个 npm 依赖、每个 `package.json` 都能被 typo-squat 攻击时，「一个 C 编译器 + 三个库」的供应链几乎不可能被攻破。国内做政企/金融/医疗的工程师都知道等保/密评对供应链审查有多严——**少依赖是合规要求，不是政治正确**。
 2. **SQLite 在国内被严重低估。** 国内默认「Postgres + Redis + 一堆中间件」，但 SQLite 的 WAL 模式、JSON1 扩展、生成列、窗口函数早就是个「小 Postgres」，只是大家还在用过时的眼光看它。
 3. **「CGI 像 serverless」的洞察非常中国。** 做云原生的工程师会对这个比喻会心一笑——prophitt 在写这段话时可能没意识到自己在用云原生的语言描述 1994 年的技术。
 4. **渐进增强是真正的「反 AI 生成 UI」立场。** 大多数新项目默认 SPA、关掉 JS 就是白屏；在 AI 生成的 UI 越来越「看起来漂亮但行为诡异」的当下，**能用 HTML 表单完成的事就不要用 React**，反而成了对抗过度工程的最后堡垒。

@@ -23,7 +23,7 @@ LLM 数据管线的三笔账？token 账单、padding 浪费、mask 污染。课
 
 **批处理的必然问题**：变长序列不能直接 `stack`，必须补齐；于是出现三件套——`padding=True` / `padding="max_length"` 补齐、`attention_mask` 标记哪些是真实 token、`truncation=True` 截断超长。讲义的演示直接把形状变化和 mask 的生成打印出来：三条长度 3/4/2 的序列补齐成 `(3, 4)`，mask 里 1 的个数正好等于真实 token 总数。
 
-**数据与模型的装载**：HF datasets 的套路是 `load_dataset` 拿数据集字典，写 `tokenize_function` 交给 `ds.map(batched=True)` 批量预处理；模型侧 `Parameter()` 会自动注册进 `model.parameters()`，`nn.Linear` 的 weight 形状是 `(out_features, in_features)`，存取靠 `state_dict`；safetensors 之于 pickle 是「安全 + zero-copy」，HF 的 `from_pretrained`/`save_pretrained` 是其上封装；LoRA 用 PEFT 先加载 base model、再注入 `lora_A`/`lora_B` 低秩分支，不是独立模型。
+**数据与模型的装载**：HF datasets 的套路是 `load_dataset` 拿数据集字典，写 `tokenize_function` 交给 `ds.map(batched=True)` 批量预处理。模型侧 `Parameter()` 会自动注册进 `model.parameters()`，`nn.Linear` 的 weight 形状是 `(out_features, in_features)`，存取靠 `state_dict`。safetensors 之于 pickle 是「安全 + zero-copy」，HF 的 `from_pretrained`/`save_pretrained` 是其上封装。LoRA 用 PEFT 先加载 base model、再注入 `lora_A`/`lora_B` 低秩分支，不是独立模型。
 
 ## 二、增量一：token 账单按语言差 5 倍
 
@@ -480,7 +480,7 @@ pad 占比              pad 权重和           输出被缩小的比例        
 
 三处结论：
 
-**第一，不加 mask，真实位置的输出被整体缩小。** 6 个位置里 2 个是 pad（key/value 全 0）：masked 时 pad 的注意力权重是 **0.0000**；不加 mask 时 pad 抢走 **0.1614 + 0.1614 = 0.3228** 的权重，于是真实位置的输出从 1.0000 变成 **0.6772**——**正好等于 1 − 0.3228**。**判据：误差是「缩放」而不是「噪声」**（因为 pad 的 value 是 0），这比「pad 位置输出乱码」的描述更准确，也更危险：输出看起来正常，只是整体偏小。
+**第一，不加 mask，真实位置的输出被整体缩小。** 6 个位置里 2 个是 pad（key/value 全 0）：masked 时 pad 的注意力权重是 **0.0000**。不加 mask 时 pad 抢走 **0.1614 + 0.1614 = 0.3228** 的权重，于是真实位置的输出从 1.0000 变成 **0.6772**——**正好等于 1 − 0.3228**。**判据：误差是「缩放」而不是「噪声」**（因为 pad 的 value 是 0），这比「pad 位置输出乱码」的描述更准确，也更危险：输出看起来正常，只是整体偏小。
 
 **第二，pad 占比越高，缩小越厉害。** 4/6 个 pad → 缩小 **62.0%**；2/6 → **32.3%**；0/6 → 无影响。**判据：批内长度差异越大，不加 mask 的代价越大**——这与上一笔 padding 浪费是同一个成因：**长度不齐既是算力问题，也是正确性问题**。
 

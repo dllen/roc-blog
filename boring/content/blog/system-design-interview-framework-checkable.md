@@ -15,7 +15,7 @@ taxonomies:
 
 这篇做两件事：**把时间分配算穷举**（发现一处讲义自己算不过来的地方），**把行为断言写成规则跑一遍**（同一段对话，两种答法的检查结果差 6 条）。
 
-这篇整理自 Alex Xu《System Design Interview — An Insider's Guide》第 3 章「A Framework for System Design Interviews」的中文笔记（[译本仓库](https://github.com/lukeTheNeuromancer/system-design-notes-zh)，英文原笔记见 [liquidslr/system-design-notes](https://github.com/liquidslr/system-design-notes)）。框架本身讲得完整，**但所有时间数字都没有被验算过，所有行为断言都没有判据**——文章里我把它们逐条变成可执行的东西。
+这篇整理自 Alex Xu《System Design Interview — An Insider's Guide》第 3 章「A Framework for System Design Interviews」的中文笔记。中文译本在 [译本仓库](https://github.com/lukeTheNeuromancer/system-design-notes-zh)，英文原笔记见 [liquidslr/system-design-notes](https://github.com/liquidslr/system-design-notes)。框架本身讲得完整，**但所有时间数字都没有被验算过，所有行为断言都没有判据**——文章里我把它们逐条变成可执行的东西。
 
 ## 一、45 分钟到底怎么分：穷举 125 种可行方案
 
@@ -330,7 +330,7 @@ print(f"  差的答法耗时 {b['total_minutes']} 分钟里，候选人只在 {b
   差的答法耗时 17 分钟里，候选人只在 0 号回合就抛了方案
 ```
 
-同样的框架，两种答法，检查结果差 6 条。**这个检查器的价值不在于「打分」，而在于把「我以为我做到了」变成「规则说我没做到」。**
+同样的框架，两种答法，检查结果差 6 条。**这个检查器的价值是把「我以为我做到了」变成「规则说我没做到」，不是「打分」。**
 
 规则 A 抓到的细节值得看：差的答法在 **第 2 分钟**就抛出「Kafka + Redis + MySQL」，讲义说这是典型的「过早给方案」。但判断「过早」不能只看时间早晚——如果候选人先问了三个澄清问题，第 10 分钟给方案是合理的。所以判据是**方案之前的问题数**，不是绝对时刻。
 

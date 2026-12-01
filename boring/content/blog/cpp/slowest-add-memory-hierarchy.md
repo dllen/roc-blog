@@ -91,7 +91,7 @@ for (uint32_t i = 0; i < ELEMENT_COUNT; ++i) {
 
 这不是单纯的 cache miss——这是**组相联冲突（set-associativity conflict）**。L1d 的 12 个 way 只能容纳 12 个不同的 cache line。当访问流在同一个 set 内塞入超过 12 个不同的 line 时，必然发生 eviction。实际有效 L1d 容量从理论上的 48KB 塌陷成了 **768 字节**（12 × 64）。
 
-这才是"最慢"访问模式的真正原因：不是没有局部性，而是**局部性太好把所有访问挤进了同一个 set**，让 12-way 的 L1d 退化成了"直接映射缓存"。
+这才是"最慢"访问模式的真正原因：**局部性太好，把所有访问挤进了同一个 set**，让 12-way 的 L1d 退化成了"直接映射缓存"。直觉上会以为它缺局部性，实际相反。
 
 ## 第四层对抗：TLB 抖动
 
@@ -160,7 +160,7 @@ for (uint32_t i = 0; i < ELEMENT_COUNT; ++i) {
 
 ### Kafka PageCache 抖动
 
-Kafka 写入日志时，如果生产者发送的日志批次（batch）跨越多个 4KB 页，且消费端采用低延迟顺序消费，page cache 的换入换出（page-in/page-out）会形成一种"跨页步进"访问模式——每次消费都触发 page fault，数据不在内存必须从磁盘重新读取。当系统内存压力较大时，page cache 命中率骤降，消费延迟会出现类似"2.06B 周期 vs 133M 周期"的崩塌式增长。
+Kafka 写入日志时，如果生产者发送的日志批次（batch）跨越多个 4KB 页，且消费端采用低延迟顺序消费，page cache 的换入换出（page-in/page-out）会形成一种"跨页步进"访问模式。每次消费都触发 page fault，数据不在内存必须从磁盘重新读取。当系统内存压力较大时，page cache 命中率骤降，消费延迟会出现类似"2.06B 周期 vs 133M 周期"的崩塌式增长。
 
 **应对**：调整 `log.segment.bytes`（默认 1GB）使日志段对齐页边界，在高并发消费时确保 page cache 预热充足。
 
@@ -178,7 +178,7 @@ InnoDB buffer pool 以 16KB 为默认页大小（4 个 OS 4KB 页）。当执行
 
 ### JVM GC pause 与内存局部性
 
-JVM 的 G1GC 在处理 Humongous objects（超过 region 一半大小的对象，通常 > 512KB）时，会将这类对象分配在独立的 Humongous regions 中。如果应用代码频繁访问 humongous object 的不同页（stride 跨页），每次访问都会触发 L1d miss 和可能的 TLB miss，而 G1GC 的并发标记阶段（Concurrent Marking）本身就会导致 TLB  flushed，进一步放大局部性失效。
+JVM 的 G1GC 在处理 Humongous objects（超过 region 一半大小的对象，通常 > 512KB）时，会将这类对象分配在独立的 Humongous regions 中。如果应用代码频繁访问 humongous object 的不同页（stride 跨页），每次访问都会触发 L1d miss 和可能的 TLB miss。G1GC 的并发标记阶段（Concurrent Marking）本身就会导致 TLB flushed，进一步放大局部性失效。
 
 **应对**：避免单对象过大（单个对象控制在 1MB 以内），对大对象使用堆外内存（off-heap）并自行管理局部性。
 
@@ -196,7 +196,7 @@ JVM 的 G1GC 在处理 Humongous objects（超过 region 一半大小的对象�
 
 CPU 从来不会真的"愤怒"——它只是诚实地执行你告诉它做的事。当你的数据访问模式恰好踩在 memory hierarchy 的每一个失效点上，L1d miss、TLB miss、set 冲突会像多米诺骨牌一样依次倒下，最终呈现出一个"比随机还慢"的反直觉结果。
 
-理解 memory hierarchy 不是为了刻意跑出最慢的代码，而是为了**理解为什么某些代码"莫名其妙地快"**，以及如何在关键时刻——Kafka 消费者延迟飙高、Redis 大 key 删除卡顿、JVM GC pause 超出预期——找到那个被忽视的内存局部性问题。
+理解 memory hierarchy 的价值在于**搞清为什么某些代码"莫名其妙地快"**，并在关键时刻——Kafka 消费者延迟飙高、Redis 大 key 删除卡顿、JVM GC pause 超出预期——找到那个被忽视的内存局部性问题。刻意跑出最慢的代码只是手段。
 
 下次当你抱怨"这个接口怎么这么慢"的时候，不妨先问一句：**你的 CPU 是不是在无声地抗议？**
 

@@ -8,7 +8,7 @@ taxonomies:
   tags: ["AI工程", "软件工厂", "技术深度", "大会笔记"]
 ---
 
-反 Slop 的三笔账？纠正该下沉到哪一层、覆盖率要到多少才敢自主 merge、回退率涨到多少就得停手。我读完 AIE Code Summit 2026 主舞台那场《All Code Is Slop (Except Mine)》之后，最想验证的不是它的口号，而是它背后那套「把纠正沉淀成确定性检查」的机制在算术上成不成立。这篇把它算出来。
+反 Slop 的三笔账？纠正该下沉到哪一层、覆盖率要到多少才敢自主 merge、回退率涨到多少就得停手。我读完 AIE Code Summit 2026 主舞台那场《All Code Is Slop (Except Mine)》之后，最想验证的是它背后那套「把纠正沉淀成确定性检查」的机制在算术上成不成立，而不是它的口号。这篇把它算出来。
 
 ## 数据口径与边界
 
@@ -20,7 +20,7 @@ taxonomies:
 
 ## 一、讲者的骨架：约束的三层与一次纠正的去向
 
-**核心命题**：软件工程师的 meta 是在产量暴涨的同时维持甚至提升代码质量。这场演讲给了它一个可操作的回答——**约束分层**：
+**核心命题**：软件工程师的 meta 是在产量暴涨的同时维持甚至往上抬代码质量。这场演讲给了它一个可操作的回答——**约束分层**：
 
 1. **底层是 deterministic 的**：好的 API design、architecture、refactoring，加上 lint rules、type systems、compilers、各类 testing；
 2. **中间是 verification**（runtime 与 formal）：用来找 bug、检查应当恒成立的 properties 与 invariants，同时检验 agent 是否真的理解了目标；
@@ -28,9 +28,9 @@ taxonomies:
 
 **关键操作原则**：每次纠正 agent 时，先想能不能把它变成一个 deterministic check，而不是往 rules / AGENTS.md 里再加一行。讲者给的三条判断是：「凡是需要 nuance 才能用好的 API，往往导致 slop」；注释这类 prose **不可强制**（not enforceable）；comment 的坏处还在于它给 agent 留了逃避困难的 hatch。
 
-**三个实战案例（都是「类别性消灭」而不是逐个修）**：一是把 React 的 `useEffect` 在产品代码里直接 ban 掉（只在自家框架 API 内部少数位置允许）——「需要博士才能用对的 API」是 slop 的来源；二是目录结构即上下文，两个顶层目录字面上就叫 `electron-renderer` 和 `electron-main`，跨目录 import 被依赖图分析器和 lint 禁止；三是 **ban 掉 99% 的注释**，换成给出优质错误信息的 lint rules，让 agent 去修 root cause 而不是打补丁。
+**三个实战案例（都是「类别性消灭」而不是逐个修）**。一是把 React 的 `useEffect` 在产品代码里直接 ban 掉（只在自家框架 API 内部少数位置允许）——「需要博士才能用对的 API」是 slop 的来源。二是目录结构即上下文，两个顶层目录字面上就叫 `electron-renderer` 和 `electron-main`，跨目录 import 被依赖图分析器和 lint 禁止。三是 **ban 掉 99% 的注释**，换成给出优质错误信息的 lint rules，让 agent 去修 root cause 而不是打补丁。
 
-**verification 的四件套**：runtime verification（让 agent 用人类同款调试工具跑代码，配一个「功能地图」共享词汇与可复用的 custom CLI）、formal verification（TLA+ 做 model checking、Lean 证明特定算法）、property-based testing、状态机可视化。review 因此萎缩成「看 verification artifacts」（视频、截图、图表、形式化验证结果）。
+**verification 的四件套**：runtime verification、formal verification、property-based testing、状态机可视化。runtime verification 让 agent 用人类同款调试工具跑代码，配一个「功能地图」共享词汇与可复用的 custom CLI；formal verification 用 TLA+ 做 model checking、Lean 证明特定算法。review 因此萎缩成「看 verification artifacts」（视频、截图、图表、形式化验证结果）。
 
 **质量数据**：上个月团队 ship 了 **11,000 个 PR**，stable 版本约每天一个；10 月有 **227 人**至少贡献一个 PR；**回退率约 0.5%**，在这样的 shipping 节奏下反而没有变差。还有一个更狠的对照——半年前有人说「没法信任 agent 的 PR 被合并」，半年后同一个人说自己**每天 70% 的 token 花在 verification 上**。
 

@@ -45,13 +45,13 @@ Schmid 给了一个具体的对照。同一个代码仓库改动，两条路径�
 
 原因在评测图里看得很清楚：专用工具路径在**读**文件的阶段还能并行，但一进入**改代码**阶段就退化成一轮一个 edit——每改一处就要回一次模型。bash 路径不需要，因为一次调用可以把多处改动合成一个脚本。
 
-这解释了一件反直觉的事：**专用工具不是"更精确的抽象"，而是"更慢的封装"**。每封装一层，就把一次往返固化进接口里。
+这解释了一件反直觉的事：**专用工具是"更慢的封装"，不是"更精确的抽象"**。每封装一层，就把一次往返固化进接口里。
 
 这与[「为智能体设计工作环境」](/blog/agent-native-development-practices/)里那条"好 harness 不是让 Agent 跑更多轮，而是让每一轮失败后留下的证据更可读"是互补的两面：那一篇讲证据怎么留得可读，这一篇讲接口怎么少到不需要额外证据来补救。
 
 ## 删掉了什么，留下了什么
 
-Schmid 描述的 harness 演化链是完整的：2024 年 2 月还是 workflow（planner → search → reflect → answer，没有真正的 agent），然后是多工具 agent，再然后是 10–20 个工具的 coding agent，最后一次实验只剩一个工具。
+Schmid 描述的 harness 演化链是完整的。2024 年 2 月还是 workflow（planner → search → reflect → answer，没有真正的 agent）；然后是多工具 agent；再然后是 10–20 个工具的 coding agent。最后一次实验只剩一个工具。
 
 删掉的是：专用文件读写工具、搜索/grep 工具、planning 工具、todo 工具、subagent 工具，以及绝大部分 system prompt 规则。
 
@@ -115,7 +115,7 @@ Schmid 不是在鼓吹无脑删工具。他给出了相反方向的三个趋势�
 
 **bash 的可审计性问题。** 自由形式的 shell 命令比结构化 API 更难审计——这一点他承认是自己方案的真实短板。
 
-所以最终的判断不是"工具越少越好"，而是他那句：
+所以他的最终判断是那句话本身，不是"工具越少越好"：
 
 > "Build to delete your code before the model does. Give your model a computer, not a toolbox."
 

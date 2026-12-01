@@ -258,7 +258,7 @@ flowchart TD
 | 3 · KV cache 必要性 | O(n²) 重算 → O(n) 缓存，~100× 减少计算量 | ✓ |
 | 4 · naive KV cache 碎片 | 内部碎片（预分配）+ 外部碎片（allocator）= 60-80% 浪费 | ✓ |
 
-**下篇预告（中）**：Paged Attention 三件套——**block table**（逻辑→物理映射）+ **KV cache manager**（free pool）+ **paged attention kernel**；vLLM 实现细节；2-3x 吞吐复现；4% 浪费怎么算出来的。
+**下篇预告（中）**：Paged Attention 三件套——**block table**（逻辑→物理映射）+ **KV cache manager**（free pool）+ **paged attention kernel**。还有 vLLM 实现细节、2-3x 吞吐复现、4% 浪费怎么算出来的。
 
 **互动**：你生产环境的 H100 每卡能跑多少并发 LLaMA-2-13B？**评论区报一下模型 + context + 并发数**——我帮你算显存瓶颈在哪。
 

@@ -158,7 +158,7 @@ def execute_tool(tool_name, args):
     return call_tool(tool_name, args)
 ```
 
-seccomp 的教训是：**只依赖"Agent 不应该调用这个"是不够的——必须从内核层面强制阻断，而不是依赖 Agent 的自我约束。** 工具白名单也一样——不是"告诉 Agent 不要调"，而是"让 Agent 无法调"。
+seccomp 的教训是：**必须从内核层面强制阻断——只靠"Agent 不应该调用这个"这句约定、靠 Agent 的自我约束，都不够。** 工具白名单也一样——**要让 Agent 无法调，而不是告诉它不要调**。
 
 ---
 
@@ -376,7 +376,7 @@ def check_capabilities(tool_name, agent_caps):
 
 **最小权限原则**：把权限拆成 capabilities，Agent 只获得完成任务所需的最小权限集合。不需要读 shadow 文件的 Agent，就不应该有读取 shadow 文件的能力。
 
-**工具调用白名单**：seccomp 的系统调用白名单思路，适用于工具调用——不是"告诉 Agent 不要调"，而是"让 Agent 无法调"。
+**工具调用白名单**：seccomp 的系统调用白名单思路，适用于工具调用——**要让 Agent 无法调，而不是告诉它不要调**。
 
 **审计日志是安全的最后防线**：完整记录所有访问操作，审计日志本身要被隔离保护。Agent 不能删除或修改自己的审计记录。
 
@@ -403,4 +403,4 @@ Agent 安全不需要重新发明这些轮子——只需要理解 SELinux 为�
 
 安全没有银弹。但经过 20 年实战检验的 SELinux，比任何一个 Agent 安全框架都更值得信任。
 
-理解这一点，你就既懂了 SELinux 的设计哲学，也懂了 Agent 安全的本质：不是"让 Agent 不做坏事"，而是"让 Agent 做不了坏事"。
+理解这一点，你就既懂了 SELinux 的设计哲学，也懂了 Agent 安全的本质：**让 Agent 做不了坏事**，而不是"让 Agent 不做坏事"。
