@@ -10,7 +10,7 @@ keywords: ["深入解析时间轮", "Timing", "Wheel", "Kafka", "Purgatory", "�
 
 在构建高性能分布式系统时，定时任务调度是一个极其常见但又充满挑战的需求。Apache Kafka 作为一个高吞吐量的消息系统，在其内部有一个被称为 "Purgatory"（炼狱）的组件，专门用于管理那些无法立即完成、需要等待特定条件满足或超时的异步请求。
 
-早期的 Kafka 使用 Java 的 `DelayQueue` 来管理这些请求，但随着集群规模和负载的增加，这种设计逐渐成为了性能瓶颈。本文将基于 Kafka Purgatory 的重构历程，深入剖析 **分层时间轮（Hierarchical Timing Wheel）** 的设计思想，并探讨它是如何解决 O(log n) 复杂度问题并实现 O(1) 高效调度的。
+早期的 Kafka 使用 Java 的 `DelayQueue` 来管理这些请求，但随着集群规模和负载的增加，这种设计逐渐成为了性能瓶颈。基于 Kafka Purgatory 的重构历程，深入剖析 **分层时间轮（Hierarchical Timing Wheel）** 的设计思想，并探讨它是如何解决 O(log n) 复杂度问题并实现 O(1) 高效调度的。
 
 ## 1. 问题的起源：Kafka Purgatory 与 DelayQueue
 

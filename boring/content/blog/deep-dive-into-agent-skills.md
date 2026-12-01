@@ -10,7 +10,7 @@ keywords: ["彻底搞懂", "Agent", "Skills", "从原理到实践", "LLM", "Clau
 
 随着 AI Agent 生态的演进，Anthropic 最近推出了 **Agent Skills**（智能体技能）。这不仅仅是一个新功能，更是一种让 AI 更加专业化、标准化的新范式。
 
-很多开发者容易将 Skills 与 MCP（Model Context Protocol）混淆。本文将结合官方文档与实战经验，带你彻底搞懂 Agent Skill 的本质、使用方法、背后的设计哲学以及它与 MCP 的根本区别。
+很多开发者容易将 Skills 与 MCP（Model Context Protocol）混淆。结合官方文档与实战经验，彻底搞懂 Agent Skill 的本质、使用方法、背后的设计哲学以及它与 MCP 的根本区别。
 
 ## 1. Agent Skill 的本质是什么？
 

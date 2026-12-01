@@ -11,7 +11,7 @@ keywords: ["HBase", "源码阅读", "11.", "Flush", "机制", "Source Code", "Me
 
 在 HBase 的 LSM-Tree 架构中，数据首先写入内存中的 MemStore。当 MemStore 达到一定大小时，需要将数据刷写（Flush）到磁盘生成 HFile。Flush 机制是连接内存与磁盘的关键桥梁，它直接影响写入性能、内存使用率以及后续的 Compaction 压力。
 
-本文将基于 HBase 2.x 源码，深入分析 Flush 的触发时机、核心流程以及相关策略。
+基于 HBase 2.x 源码，深入分析 Flush 的触发时机、核心流程以及相关策略。
 
 ## 1. Flush 的触发时机 (Trigger)
 

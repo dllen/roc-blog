@@ -11,7 +11,7 @@ keywords: ["现代", "malloc", "库核心内存管理策略", "jemalloc", "tcmal
 
 内存分配器（Memory Allocator）是所有非托管语言（如 C/C++、Rust）程序的基石，也是许多托管语言（如 Java、Go）运行时的底层依赖。随着多核处理器的普及和云计算场景下对高并发、低延迟的极致追求，传统的 glibc `ptmalloc` 在某些场景下逐渐显露出扩展性不足和碎片化的问题。
 
-本文将深入探讨现代主流 malloc 库（如 jemalloc、tcmalloc、mimalloc）背后的核心内存管理策略，看看它们是如何在速度、空间利用率和多线程扩展性之间找到平衡的。
+深入探讨现代主流 malloc 库（如 jemalloc、tcmalloc、mimalloc）背后的核心内存管理策略，看看它们是如何在速度、空间利用率和多线程扩展性之间找到平衡的。
 
 ## 1. 为什么我们需要现代分配器？
 
@@ -75,7 +75,7 @@ keywords: ["现代", "malloc", "库核心内存管理策略", "jemalloc", "tcmal
 
 ### 3.2 jemalloc (FreeBSD, Facebook)
 
-**jemalloc** 最初为 FreeBSD 开发，后被 Firefox、Facebook、Rust（曾用）等广泛采用。它在减少内存碎片方面表现优异。
+**jemalloc** 最初为 FreeBSD 开发，后被 Firefox、Facebook、Rust（曾用）等广泛采用。它在减少内存碎片方面表现突出。
 
 *   **核心概念**：
     *   **Arena**：为了减少锁竞争，jemalloc 将内存划分为多个 Arena，每个线程绑定一个 Arena。

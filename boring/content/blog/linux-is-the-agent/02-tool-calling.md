@@ -294,7 +294,7 @@ ssh agent-bot@host "tmux capture-pane -t build -p | tail -20"  # 实时查看进
 ssh agent-bot@host "tmux detach -t build"  # 断开连接，任务继续
 ```
 
-MCP 的 SSE 流式输出和 SSH pty 的实时终端，本质上是同一个问题的两种解法——怎么把远程产生的输出尽快传回调用方。区别只是：SSE 是 HTTP 上的文本流，pty 是 SSH 协议上的字节流。
+MCP 的 SSE 流式输出和 SSH pty 的实时终端，是同一个问题的两种解法——怎么把远程产生的输出尽快传回调用方。区别只是：SSE 是 HTTP 上的文本流，pty 是 SSH 协议上的字节流。
 
 ---
 

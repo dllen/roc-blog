@@ -20,7 +20,7 @@ Flink SQL 引擎基于 Apache Calcite。
 
 ## 实战建议
 
-用 EXPLAIN 看 RelNode 树是定位 SQL 性能问题的高效手段：Calcite 优化前后的差异一目了然。
+用 EXPLAIN 看 RelNode 树是定位 SQL 性能问题的高效手段：Calcite 优化前后的差异直接可比。
 
 ## 0. 本章定位
 

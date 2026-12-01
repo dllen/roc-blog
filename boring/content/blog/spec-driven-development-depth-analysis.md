@@ -16,7 +16,7 @@ keywords: ["拒绝", "'Vibe", "Coding'", "的虚幻快感", "深度解析", "Spe
 
 然而，ThoughtWorks 的技术专家 Liu Shangqi 指出："Vibe Coding 虽然快，但往往导致不可维护、充满缺陷的一次性代码。"
 
-为了解决这个问题，SDD 应运而生。它要让 AI 编程从“凭感觉”走向“有纪律”，不是回到繁琐的瀑布流。本文将结合 **Martin Fowler** 的最新观察、**ThoughtWorks** 的深度思考，以及 **GitHub Spec Kit** 的实战案例，带你深入理解这一编程范式。
+为了解决这个问题，SDD 应运而生。它要让 AI 编程从“凭感觉”走向“有纪律”，不是回到繁琐的瀑布流。结合 **Martin Fowler** 的最新观察、**ThoughtWorks** 的深度思考，以及 **GitHub Spec Kit** 的实战案例，深入理解这一编程范式。
 
 ---
 

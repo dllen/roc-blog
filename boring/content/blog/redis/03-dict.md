@@ -13,7 +13,7 @@ keywords: ["Redis", "源码阅读", "03.", "Dict", "字典与渐进式", "Rehash
 
 Redis 本身就是一个巨大的 KV 数据库，这个 "KV" 的底层实现就是 Dict。此外，Redis 的 Hash 类型、Set 类型（当元素多时）、ZSet 的一部分（查找成员 Score）都严重依赖 Dict。
 
-本文将带你深入 `dict.h` 和 `dict.c`，理解 Redis 字典的设计哲学，重点解析它是如何通过 **渐进式 Rehash** 解决大规模数据扩容时的卡顿问题的。
+深入 `dict.h` 和 `dict.c`，理解 Redis 字典的设计哲学，重点解析它是如何通过 **渐进式 Rehash** 解决大规模数据扩容时的卡顿问题的。
 
 ## 1. 核心结构体
 

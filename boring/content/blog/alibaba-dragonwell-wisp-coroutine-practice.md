@@ -14,7 +14,7 @@ keywords: ["Java", "插上翅膀", "Alibaba", "Dragonwell", "Wisp", "协程深�
 
 Go 语言凭借 Goroutine 协程机制在并发领域异军突起，让 Java 开发者羡慕不已。虽然 OpenJDK 的 Project Loom（Virtual Threads）已经正式发布，但在它到来之前，阿里巴巴 Dragonwell JDK 的 **Wisp 协程**技术早已在电商核心生产环境经历了数次双十一的考验。
 
-本文将深入解析 Wisp 协程的原理，提供实战案例，并重点揭示那些官方文档中鲜少提及的“深坑”。
+深入解析 Wisp 协程的原理，提供实战案例，并重点揭示那些官方文档中鲜少提及的“深坑”。
 
 ## 一、 为什么我们需要 Wisp？
 

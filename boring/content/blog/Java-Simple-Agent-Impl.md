@@ -9,7 +9,7 @@ keywords: ["How", "to", "Write", "Javaagent"]
 
 ## 什么是Java Agent技术
 
-Java Agent 本质上是一个插件：一个精心提供的 Jar 包。这个 Jar 包通过 JVMTI（JVM Tool Interface）加载，最终借助 [JPLISAgent](https://github.com/openjdk/jdk/blob/master/src/java.instrument/share/native/libinstrument/JPLISAgent.c)（Java Programming Language Instrumentation Services Agent）完成对目标代码的修改。
+Java Agent 是一个插件：一个精心提供的 Jar 包。这个 Jar 包通过 JVMTI（JVM Tool Interface）加载，最终借助 [JPLISAgent](https://github.com/openjdk/jdk/blob/master/src/java.instrument/share/native/libinstrument/JPLISAgent.c)（Java Programming Language Instrumentation Services Agent）完成对目标代码的修改。
 
 **Java agent的功能**
 

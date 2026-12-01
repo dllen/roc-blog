@@ -11,7 +11,7 @@ keywords: ["Redis", "源码阅读", "02.", "SDS", "Simple", "Dynamic", "String",
 
 在 Redis 中，字符串是最基础的数据类型。但 Redis 并没有直接使用 C 语言传统的字符串（以 `\0` 结尾的字符数组），而是自己构建了一种名为 **SDS (Simple Dynamic String，简单动态字符串)** 的抽象类型。
 
-为什么 Redis 要重新造轮子？SDS 到底长什么样？本文将带你深入 `sds.h` 和 `sds.c` 一探究竟。
+为什么 Redis 要重新造轮子？SDS 到底长什么样？深入 `sds.h` 和 `sds.c` 一探究竟。
 
 ## 1. C 字符串的痛点
 

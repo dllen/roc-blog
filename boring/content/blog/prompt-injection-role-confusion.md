@@ -9,7 +9,7 @@ taxonomies:
   tags: ["LLM安全", "提示注入", "Agent", "LangChain"]
 ---
 
-# 提示注入不是谎言，而是角色混淆
+# 提示注入是角色混淆，不是谎言
 
 > 从 ICML 2026 论文 *Prompt Injection as Role Confusion* 看 LLM 安全的另一层抽象
 

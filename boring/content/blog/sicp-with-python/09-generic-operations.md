@@ -120,4 +120,4 @@ def add_complex_and_rational(c, r):
 这是《SICP》第二部分“数据抽象”的最高潮：我们不仅抽象了数据，还抽象了**操作数据的操作**。
 
 ---
-*注：Composing Programs 2.8 (Efficiency) 和 2.9 (Recursive Objects) 将作为本部分的补充阅读，接下来我们将进入激动人心的第三部分。*
+*注：Composing Programs 2.8 (Efficiency) 和 2.9 (Recursive Objects) 将作为本部分的补充阅读，接下来进入激动人心的第三部分。*
