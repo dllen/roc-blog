@@ -46,4 +46,4 @@ Slave 启动时，发送 `PSYNC` 命令给 Master。
 同步完成后，Master 每次执行写命令，都会异步发送给所有 Slave，保持数据一致。
 
 ---
-官方文档对 PSYNC、Backlog 与故障切换的说明见 [Redis replication](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/)；相关：[Redis vs. Valkey：技术选型深度指南](/blog/valkey-vs-redis-technical-comparison/) · [键值存储的三笔账：法定人数、LSM 放大与再平衡](/blog/sanbizhang/kvstore-quorum-lsm-rebalance-computed/)
+官方文档对 PSYNC、Backlog 与故障切换的说明见 [Redis replication](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/)；相关：[Redis vs. Valkey：技术选型深度指南](/blog/valkey-vs-redis-technical-comparison/) · [键值存储的三笔账：法定人数、LSM 放大与再平衡](/blog/talks/kvstore-quorum-lsm-rebalance-computed/)

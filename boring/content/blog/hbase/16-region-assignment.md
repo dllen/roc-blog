@@ -42,7 +42,7 @@ Master 有一个后台线程，定期检查集群负载。默认实现是 `Stoch
 算法会随机尝试交换两个 Server 的 Region，计算总 Cost 是否降低。如果降低，就生成 Balance Plan。
 
 ## 3. 执行 Balance
-Master 根据 Plan，生成 `UnassignProcedure` 和 `AssignProcedure`，通知 RS 移动 Region。搬迁 Region 的代价在存储层同样存在，Compaction 带来的读放大与写放大见 [HBase Compaction 与读写放大](/blog/sanbizhang/hbase-compaction-read-write-amplification-gc-computed/)。
+Master 根据 Plan，生成 `UnassignProcedure` 和 `AssignProcedure`，通知 RS 移动 Region。搬迁 Region 的代价在存储层同样存在，Compaction 带来的读放大与写放大见 [HBase Compaction 与读写放大](/blog/talks/hbase-compaction-read-write-amplification-gc-computed/)。
 
 ---
 **Next**: [HBase 源码阅读：17. 复制机制 (Replication)](../17-replication/)

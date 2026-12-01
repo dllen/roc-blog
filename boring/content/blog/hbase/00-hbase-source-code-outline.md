@@ -27,7 +27,7 @@ Apache HBase 是基于 Hadoop 的分布式、可扩展的大数据存储系统�
 *   **11. Flush 机制**: MemStore 刷写到磁盘的触发条件与流程。
 
 ## Phase 3: 存储引擎与文件格式 (Storage Engine)
-*   **12. Compaction 原理**: Minor 与 Major Compaction 的策略与执行流程。压缩比、读写放大与 GC 的实战账见 [Compaction 与读写放大](/blog/sanbizhang/hbase-compaction-read-write-amplification-gc-computed/)。
+*   **12. Compaction 原理**: Minor 与 Major Compaction 的策略与执行流程。压缩比、读写放大与 GC 的实战账见 [Compaction 与读写放大](/blog/talks/hbase-compaction-read-write-amplification-gc-computed/)。
 *   **13. HFile 格式解析**: HFile V2/V3 的数据结构 (DataBlock, IndexBlock, BloomFilter)。
 *   **14. BlockCache 缓存**: LruBlockCache 与 BucketCache 的实现与内存管理。
 

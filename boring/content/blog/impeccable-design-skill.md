@@ -185,4 +185,4 @@ Impeccable 证明了一件对 AI 工作流普遍成立的事：**能用规则判
 - npm：<https://www.npmjs.com/package/impeccable>
 - 关键文档：`skill/reference/craft-floor.md`（工艺底线与拒绝清单）、`docs/ENGINE.md`（引擎架构与规则打包）、`docs/CLI-CONTRACT.md`（行为契约）、`docs/adr-live-variant-mode.md`（Live mode ADR）
 
-站内延伸：[反 AI 味的三层约束](/blog/sanbizhang/anti-slop-constraint-layering-coverage-revert-computed/) 讲了「软约束 + 硬验证」在写作侧的同类做法；Skill 本身的组织方式见 [Agent Skills 深入解析](/blog/deep-dive-into-agent-skills/)。
+站内延伸：[反 AI 味的三层约束](/blog/talks/anti-slop-constraint-layering-coverage-revert-computed/) 讲了「软约束 + 硬验证」在写作侧的同类做法；Skill 本身的组织方式见 [Agent Skills 深入解析](/blog/deep-dive-into-agent-skills/)。

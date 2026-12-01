@@ -259,7 +259,7 @@ test('top-level nav groups collapse the previous flat list into 5 group triggers
     const dropdownItems = [...document.querySelectorAll('[data-site-navigation] [data-site-nav] a.site-dropdown__item')];
 
     assert.equal(flatItems.length, 2, '分类 与 三笔账 是仅有的两个平级单向链接');
-    assert.deepEqual(flatItems.map((el) => el.getAttribute('href')), ['/blog/sections/', '/blog/sanbizhang/']);
+    assert.deepEqual(flatItems.map((el) => el.getAttribute('href')), ['/blog/sections/', '/blog/talks/']);
     assert.equal(groupTriggers.length, 4, 'four group triggers must be present (后端/AI/翻译/其他)');
     assert.equal(dropdownPanels.length, 4, 'each group must render a dropdown panel');
     assert.equal(dropdownItems.length, 19, 'all 19 grouped sections must be reachable as dropdown children');

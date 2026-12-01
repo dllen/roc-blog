@@ -58,7 +58,7 @@ homepage_latest_limit = 10
 
 nav_sections = [
   { name = "分类", url = "/blog/sections/" },
-  { name = "三笔账", url = "/blog/sanbizhang/" },
+  { name = "公开演讲", url = "/blog/talks/" },
   {
     name = "后端与基础设施",
     children = [

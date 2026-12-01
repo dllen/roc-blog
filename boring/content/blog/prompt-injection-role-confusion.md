@@ -262,4 +262,4 @@ def detect_role_confusion(text: str) -> bool:
 - 项目代码：[GitHub 仓库](https://github.com/role-confusion/prompt-injection-as-role-confusion)
 - 项目主页：<https://role-confusion.github.io/>
 
-**相关阅读：** [大模型提示词工程：从入门到精通](/blog/prompt-engineering-from-entry-to-master/)、[AI 安全的三笔账：ε、误伤与投毒](/blog/sanbizhang/ai-safety-dp-guardrails-poisoning-computed/)。
+**相关阅读：** [大模型提示词工程：从入门到精通](/blog/prompt-engineering-from-entry-to-master/)、[AI 安全的三笔账：ε、误伤与投毒](/blog/talks/ai-safety-dp-guardrails-poisoning-computed/)。
