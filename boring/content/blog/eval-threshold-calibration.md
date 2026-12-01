@@ -19,7 +19,7 @@ RAG 系统跑了三个月，它变好了还是变差了？这个问题之所以�
 | 成本 | 中（LLM 判断） | 中 | 高（多次 LLM 调用） |
 | 主要用例 | RAG 质量监控 | CI 回归测试 | 开放式生成质量 |
 
-常见用法是三者互补：RAGAS 做持续监控，DeepEval 做 CI 回归门，G-Eval 做人工审核校准。这张表和这套分工在本站已经写透，不再重复——[DeepEval v4 深度解析](/blog/deepeval-v4-evaluation-framework/)、[三层 AI 评估指标](/blog/three-layer-ai-evaluation-metrics/)、[Eval 设计与自动爬坡](/blog/eval-design-and-hillclimbing/) 分别覆盖了框架内部、指标分层与实验闭环。
+常见用法是三者互补：RAGAS 做持续监控，DeepEval 做 CI 回归门，G-Eval 做人工审核校准。这张表和这套分工在本站已经写透，不再重复。框架内部见 [DeepEval v4 深度解析](/blog/deepeval-v4-evaluation-framework/)。指标分层与实验闭环另有 [三层 AI 评估指标](/blog/three-layer-ai-evaluation-metrics/)、[Eval 设计与自动爬坡](/blog/eval-design-and-hillclimbing/)。
 
 剩下一个没人愿意细说、却直接决定门禁是否可信的问题：**`threshold=0.7` 这个 0.7 是谁定的？**
 

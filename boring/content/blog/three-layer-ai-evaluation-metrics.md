@@ -15,7 +15,7 @@ taxonomies:
 
 这不是团队水平问题，是评测体系的问题。**没有统一的评测标准，每次优化都像在黑暗中扔飞镖——听着很响，却不知道中没中靶。**
 
-本文整理自《工程化 AI 应用实战：8 个核心技术栈解析》第 05 篇「AI 系统评测方法」。评测设计的通用原则（采样、评分器选择、留出集与过拟合两层）另有专门文章讨论：[Eval 设计与自动爬坡](/blog/eval-design-and-hillclimbing/)，评测框架的源码级剖析见 [DeepEval v4](/blog/deepeval-v4-evaluation-framework/)。本文只讲它们没覆盖的那一层：**指标该分几层，以及这套分层怎么落到一个具体系统上。**
+本文整理自《工程化 AI 应用实战：8 个核心技术栈解析》第 05 篇「AI 系统评测方法」。评测设计的通用原则（采样、评分器选择、留出集与过拟合两层）另有专门文章讨论：[Eval 设计与自动爬坡](/blog/eval-design-and-hillclimbing/)。评测框架的源码级剖析见 [DeepEval v4](/blog/deepeval-v4-evaluation-framework/)。本文只讲它们没覆盖的那一层：**指标该分几层，以及这套分层怎么落到一个具体系统上。**
 
 文中 RAGAS 的 API 以 [官方文档](https://docs.ragas.io/) 为准，版本相关的差异已在第五节标注。
 

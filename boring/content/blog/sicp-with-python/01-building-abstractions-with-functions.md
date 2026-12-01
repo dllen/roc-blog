@@ -133,7 +133,7 @@ SyntaxError: unexpected EOF while parsing
 -2
 ```
 
-这里的逻辑是：先计算内部的 `min`，再将结果传给外部的 `max`。
+求值顺序是先算内部的 `min`，结果再传给外部的 `max`。
 
 ### 1.2.3 导入库函数 (Importing Library Functions)
 

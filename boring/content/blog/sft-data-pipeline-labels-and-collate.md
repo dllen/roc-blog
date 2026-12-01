@@ -512,7 +512,7 @@ allclose(累积平均, 真正 batch=8) = True
 
 具体说，有三件事这条链路管不了：基座模型的能力上限、训练数据的知识覆盖、以及生成时该采样什么。这三件事分别属于预训练、语料构建和推理阶段。数据流水线能做的是保证你**测出来的差异来自数据本身**，而不是来自一个 off-by-one 的监督目标。
 
-如果想看损失函数本身的数学，以及梯度是怎么从输出回传到每一层参数的，[反向传播与 Autograd](/blog/backprop-and-autograd-explained/)那篇从链式法则讲起；SFT 相对 base model 的定位和数据质量评估，则在 [Post-Training 101 上篇](/blog/inference-engineering/inference-engineering-series-06-a-post-training/)里。
+如果想看损失函数本身的数学，以及梯度是怎么从输出回传到每一层参数的，[反向传播与 Autograd](/blog/backprop-and-autograd-explained/)那篇从链式法则讲起。SFT 相对 base model 的定位和数据质量评估，则在 [Post-Training 101 上篇](/blog/inference-engineering/inference-engineering-series-06-a-post-training/)里。
 
 ## 参考
 

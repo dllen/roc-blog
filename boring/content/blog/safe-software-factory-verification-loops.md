@@ -95,7 +95,7 @@ Finch 说 knowledge loop 对越来越多公司变得关键。每家公司都有�
 
 但这一层有个前提常被跳过：知识必须先 **curated**，再喂给其余所有回路的 agent。是先把有用的部分筛出来，不是把历史文本一股脑塞进上下文。
 
-它对 coding agent 尤其有效，因为收益落在最前面：知识到位，agent 不必自己在代码里摸索规则，第一次提交就少犯 issue，**进而减少 review 阶段的来回轮次**。Finch 的原话是 "fewer review laps at the review stage"——review 轮次是成本项，知识是杠杆。
+它对 coding agent 尤其有效，因为好处落在最前面：知识到位，agent 不必自己在代码里摸索规则，第一次提交就少犯 issue，**review 阶段的来回轮次跟着少**。Finch 的原话是 "fewer review laps at the review stage"——review 轮次是成本项，知识是杠杆。
 
 这一点与[多 Agent 团队那篇](/blog/multi-agent-team-system-prompts/)讲的「证据优先」是同一个约束的两端：那边要求每个角色交付可被下游验证的产物，这边要求验证所用的知识本身经过筛选。两者都在解决同一件事——**让「已经过了」这个判断有东西可查**。
 

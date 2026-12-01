@@ -3,7 +3,7 @@ title: "i-have-adhd：让 AI 编码助手先说再做"
 date: 2026-10-27
 update_date: 2026-10-27
 description: "一个 51.9k stars 的编码助手插件，用 10 条输出规则强制 AI 给出 ADHD 友好型回答：开头就是动作、步骤编号、结尾给下一步，没有铺垫和客套。附 Before/After 对比、多平台安装方式和自定义调优方法。"
-tldr: "LLM 回答的最大问题不是错，而是把答案埋在铺垫里——i-have-adhd 用 10 条规则把「下一步做什么」提到回答的第一句。"
+tldr: "LLM 回答的最大问题是把答案埋在铺垫里，不是错——i-have-adhd 用 10 条规则把「下一步做什么」提到回答的第一句。"
 keywords: ["i-have-adhd", "Claude 插件", "ADHD 友好输出", "AI 编码助手", "prompt 工程", "输出风格约束"]
 taxonomies:
   tags: ["AI与编程", "Claude插件", "效率工具", "prompt工程"]

@@ -3,7 +3,7 @@ title: "DeepEval v4：把 LLM 评测变成断言"
 date: 2026-11-02
 update_date: 2026-11-02
 description: "DeepEval 已经到 v4.3.2，定位从 RAG 指标库变成 Agent 评测 harness：三种 Eval Mode 把 LLM-as-Judge 拆成抽取、判定、打分、解释四段，DAG 让你自己定义分数映射。本文也记录了源码核查发现的一条缺陷——判决格式非法时会被移出分母，分数反而虚高。"
-tldr: "DeepEval 最值钱的是把评测放进了 pytest 的位置；最危险的不是 judge 不准，而是指标拿不到证据时默认给满分。"
+tldr: "DeepEval 最值钱的是把评测放进了 pytest 的位置；最危险的是指标拿不到证据时默认给满分，不是 judge 不准。"
 keywords: ["DeepEval", "LLM 评测框架", "LLM-as-Judge", "Eval Mode", "DAG 评测", "pytest 断言"]
 taxonomies:
   tags: ["LLM评测", "AI Agent", "测试工程", "开源项目"]
@@ -210,7 +210,14 @@ Metric 输出 0 到 1 的分数，Classifier 输出一个你定义的标签。�
 
 理由很实在：分类判官给的是「拒绝 / 升级 / 越权 / 泄漏」这样的标签加原因，比一个 0.73 的分数更可解释、更可行动。
 
-内置的 14 个 classifier 分六类：Custom、Behavioral（Refusal / Escalation / ScopeAdherence / Clarification / Resolution）、Grounding（Abstention）、Security（PromptInjection / DataLeakage）、Policy & Brand（ForbiddenCommitments / ToneAdherence / RequiredDisclosure）、Format & Completion（ResponseLanguage / InstructionCompleteness）。
+内置的 14 个 classifier 分六类：
+
+- **Custom**
+- **Behavioral**：Refusal / Escalation / ScopeAdherence / Clarification / Resolution
+- **Grounding**：Abstention
+- **Security**：PromptInjection / DataLeakage
+- **Policy & Brand**：ForbiddenCommitments / ToneAdherence / RequiredDisclosure
+- **Format & Completion**：ResponseLanguage / InstructionCompleteness
 
 有个默认值要注意：`allow_none` 默认 `False`，会强制系统必须落到某个标签上。做「拒答」这类场景时通常要显式设成 `True`，否则会拿到一个错误的最近邻标签。
 
@@ -249,7 +256,7 @@ CI 和生产环境一律设 `DEEPEVAL_TELEMETRY_OPT_OUT=1`。trace 数据默认�
 | 历史发布数 | 531 |
 | License | Apache-2.0 |
 
-star 数不承载论点，列在这里只是为了说明它不是弃坑项目。真正值得看的是包结构：51 个 metric 子目录、52 个 Jinja2 模板、16 家 LLM provider、19 个 benchmark、9 个框架集成——这个体量说明它确实在做 harness，而不是指标库。
+star 数不承载论点，列在这里只是为了说明它不是弃坑项目。包结构更能说明问题：51 个 metric 子目录、52 个 Jinja2 模板、16 家 LLM provider、19 个 benchmark、9 个框架集成——这个体量说明它确实在做 harness，而不是指标库。
 
 护城河在三个地方：pytest 语义、Agent 轨迹评测（trace/span/trajectory）、本地优先且结果能被 coding agent 读取。前两个是工程取向，第三个是 2026 年的新形态。
 

@@ -20,11 +20,11 @@ Flink SQL 引擎基于 Apache Calcite。
 
 ## 实战建议
 
-定位 SQL 性能问题，先看 EXPLAIN 打印出来的 RelNode 树：Calcite 优化前后的差异可以直接对比。
+定位慢 SQL 时，先看 EXPLAIN 打印出来的 RelNode 树：Calcite 优化前后的差异可以直接对比。
 
 ## 0. 本章定位
 
-Flink SQL 基于 Apache Calcite：Parser（SQL → SqlNode）→ Validator（结合 Catalog 校验）→ Logical Plan（RelNode / 关系代数）→ 优化（RBO/CBO + 自定义 FlinkRule）→ Physical Plan（DataStreamRel / DataSetRel）。本章讲前两步，理解后续 CodeGen 的基础。SQL 报错（如 Column not found）大多在 Validator 阶段抛：表存不存在、字段类型对不对，这一步才第一次查。性能差则多在 RBO/CBO 优化不足，需看 RelNode 树调优。建议结合 Table Runtime 章一起读。
+Flink SQL 基于 Apache Calcite：Parser（SQL → SqlNode）→ Validator（结合 Catalog 校验）→ Logical Plan（RelNode / 关系代数）。再往后两步是优化（RBO/CBO + 自定义 FlinkRule）→ Physical Plan（DataStreamRel / DataSetRel）。本章讲前两步，理解后续 CodeGen 的基础。SQL 报错（如 Column not found）大多在 Validator 阶段抛：表存不存在、字段类型对不对，这一步才第一次查。慢查询大多出在 RBO/CBO 优化不足，需看 RelNode 树调优。建议结合 Table Runtime 章一起读。
 
 ## 1. Parser (解析)
 使用 Calcite Parser 将 SQL 字符串解析为 AST (抽象语法树)，即 `SqlNode`。

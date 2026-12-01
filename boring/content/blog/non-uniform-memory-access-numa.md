@@ -487,7 +487,7 @@ numactl --hardware && numastat -p $(pgrep mysqld)
 - 核心矛盾始终是一句话：**本地访问快，远端访问慢**，优化目标就是让 CPU 和内存「住在一起」；
 - Linux 通过 `mempolicy`（default/bind/interleave/preferred）控制内存放置，`numactl` 和 `libnuma` 是最顺手的工具；
 - 数据库缓冲池是 NUMA 的重灾区，`interleave` 和 `bind` 是两种主流的应对姿势；
-- 别忘了用 `numastat` 和 `numa_maps` 做「事前的测量」和「事后的验证」——**先测量，再优化**。
+- 别忘了用 `numastat` 和 `numa_maps` 做「事前的测量」和「事后的验证」。
 
 下次再看到 `numactl --interleave=all`，你应该能一眼看出它在解决什么了：把内存均匀撒到所有节点，让多节点的 CPU 都尽量命中本地内存。
 

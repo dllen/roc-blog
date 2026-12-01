@@ -8,7 +8,7 @@ taxonomies:
   tags: ["AI 工程", "模型适配", "技术深度", "面试笔记"]
 ---
 
-微调与对齐的三笔账？显存省在哪、人工标哪段最贵、PPO 到底多花多少钱。我的面试答案笔记《05 微调与模型适配》里有 11 道题（LoRA、QLoRA、Prefix/Prompt Tuning、adapter、预训练-SFT-偏好优化三阶段、RLHF、Deep RL from Human Preferences、DPO 取代 PPO……）。答案都写得很完整，但三笔「各是多少」是定性的。这篇把它们算出来。
+微调与对齐的三笔账？显存省在哪、人工标哪段最贵、PPO 到底多花多少钱。我的面试答案笔记《05 微调与模型适配》里有 11 道题：LoRA、QLoRA、Prefix/Prompt Tuning、adapter、预训练-SFT-偏好优化三阶段、RLHF、Deep RL from Human Preferences、DPO 取代 PPO 等等。答案都写得很完整，但三笔「各是多少」是定性的。这篇把它们算出来。
 
 ## 数据口径与边界
 
