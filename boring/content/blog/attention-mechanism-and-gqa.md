@@ -140,7 +140,7 @@ print("改变末位后，前三行输出是否不变 =", torch.equal(out1[:3], o
 
 ### 整行 -inf 会产生 NaN
 
-把 causal mask 和 padding mask 合并时（任一规则禁止访问就把分数设为 `-inf`），可能出现某一行的所有 Key 都被屏蔽的情况。此时普通 softmax 的分母是 `sum(exp(-inf - (-inf)))`，结果不是 0，而是 **NaN**：
+把 causal mask 和 padding mask 合并时（任一规则禁止访问就把分数设为 `-inf`），可能出现某一行的所有 Key 都被屏蔽的情况。此时普通 softmax 的分母是 `sum(exp(-inf - (-inf)))`，结果算出来是 **NaN**（不是 0）：
 
 ```python
 import torch

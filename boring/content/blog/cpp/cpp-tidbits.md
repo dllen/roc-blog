@@ -265,7 +265,7 @@ static_assert(getoffset<B, C>() == 12);
 
 通过 union 的内存重叠特性，将 `Child` 对象放入 union 的 `char` 数组段，逐字节比较基类子对象的地址，找到基类在派生类中的字节偏移量。`consteval` 保证编译期求值。
 
-**工程踩坑**：现代 C++20 提供 `std::derived_to_base_cast`（P0840R2）和 `std::baseloc` 可以直接替代这一 hack。在不支持 C++20 的代码库中，这个技巧常用于实现自己的 RTTI 系统或反射框架。需要注意的是：union 中同时活跃多个成员（除最后写入的外）是**未定义行为**，但这里的 union 实际上只激活 `Child c`，`char b[]` 只是用于内存寻址，不存在 UB——这是一个合法的实现技巧。
+**工程踩坑**：现代 C++20 提供 `std::derived_to_base_cast`（P0840R2）和 `std::baseloc` 可以直接替代这一 hack。在不支持 C++20 的代码库中，这个技巧常用于实现自己的 RTTI 系统或反射框架。注意：union 中同时活跃多个成员（除最后写入的外）是**未定义行为**，但这里的 union 实际上只激活 `Child c`，`char b[]` 只是用于内存寻址，不存在 UB——这是一个合法的实现技巧。
 
 ---
 
