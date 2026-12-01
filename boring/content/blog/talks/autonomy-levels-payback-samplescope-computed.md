@@ -1,5 +1,5 @@
 ---
-title: "自治等级的三笔账：回本、样本量与 scope 放大"
+title: "自治等级：回本、样本量与范围放大"
 date: "2026-11-27"
 description: "Luke Alvoeiro 在 AIE 2026 的《Earning Autonomy》里提出「自治是挣来的」；本文补三个可跑的模型：自治升级的回本期、「AI 不比人差」所需的样本量、以及验证成本随 scope 的平方级放大。"
 tldr: "自治等级是可以算的：L1 三处人工介入（每 PR 70 分钟）→ L4 零介入，每升一级的人工按介入点线性下降；升级的一次性投入 8 小时让 L1→L2、L2→L3 回本 0.1 天，而 L3→L4 要 0.4 天（一次性投入不变、能省的人工在减少）。L4 的前提是「AI 不比人差」这个判断站得住：基线 88% 无需修复率时，要证明 2 个百分点优势每侧需 **3,026 个 PR**（800 PR/周 是 27 天，40 PR/周 是 76 周）；50 个 PR 连 10 个百分点都测不出。而 regret-free 口径的样本量需求是无回退口径的 **41.6 倍**。验证成本随 scope **平方级**放大：scope 3.3 倍 → 成本 11.1 倍。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/autonomy-levels-payback-samplescope-computed/"
 ---
 
-自治等级的三笔账，是给「能不能再放开一级」找三个数：一次性投入多久回本、要证明「AI 不比人差」得多少样本、验证成本随改动范围怎么涨。
+自治等级要给「能不能再放开一级」找答案，得先有三个数：一次性投入多久回本、要证明「AI 不比人差」得多少样本、验证成本随改动范围怎么涨。
 
 L1 到 L4 每升一级，人工投入按介入点线性下降，但能省下的量在变小；要证明一个两个百分点的提升，样本量是三位数起步；验证成本随 scope 平方级放大。下面把这三笔算成可对照的表。
 
@@ -375,9 +375,9 @@ print("    审查把 scope 从 60 推到 200，再让审查成本翻三倍。")
 
 ## 六、相关阅读
 
-- [反 Slop 的三笔账](/blog/talks/anti-slop-constraint-layering-coverage-revert-computed/) — 约束下沉、覆盖率门槛与回退止损线
+- [反 Slop ](/blog/talks/anti-slop-constraint-layering-coverage-revert-computed/) — 约束下沉、覆盖率门槛与回退止损线
 - [删掉 90% 的 harness 之后](/blog/deleting-90-percent-of-your-harness/)
-- [Agent 的三笔账](/blog/talks/agent-tools-steps-reflection-computed/)
+- [Agent ](/blog/talks/agent-tools-steps-reflection-computed/)
 - [软件工厂的安全验证闭环](/blog/safe-software-factory-verification-loops/) — 验证闭环的设计
 
 ## 七、这些数算不了什么

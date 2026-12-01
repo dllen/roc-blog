@@ -1,5 +1,5 @@
 ---
-title: "一致性的三笔账：时间权重、读放大与陈旧读"
+title: "一致性取舍：时间权重、读放大与陈旧读"
 date: "2026-11-27"
 description: "从我的专题笔记《CAP 到 PACELC：分布式一致性理论的演进》里取决策框架、一致性光谱与延迟关系，补三个可跑的模型：P/A 与 E/C 的时间权重、一致性级别的读写放大与集群规模、陈旧读概率与延迟代价的交换。"
 tldr: "PACELC 的两个决策触发概率差三个数量级：分区发生率 0.1% 时，**每 1000 次决策里 999 次是 E/C**——所以架构重点是常态下的延迟。一致性级别买的是「每次操作多碰几个副本」：N=3 时线性一致每次读碰 2 个副本，10 万读 QPS、单副本 5 万 QPS 需要 **>=4 个副本**，最终一致 2 个就够。陈旧读概率 = 更新率 × 复制延迟（0.1 次/秒 × 200 ms = **2%**），而强一致的代价在延迟预算：RTT 50 ms 时 SLA 低于它就直接不可用。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/consistency-time-weight-read-amplification-computed/"
 ---
 
-一致性的三笔账，是把 CAP 到 PACELC 的取舍落到三个数上：架构时间该按哪个分支分配、一个一致性级别每次操作要碰几个副本、陈旧读的概率能换回多少延迟。
+一致性取舍落到地上只有三个数：架构时间该按哪个分支分配、一个一致性级别每次操作要碰几个副本、陈旧读的概率能换回多少延迟。
 
 分区发生时每 1000 次决策只有 1 次落在 C/A 分支，其余 999 次都在常态延迟上；N=3 时线性一致每次读要碰 2 个副本；follower read 省下的十几毫秒，代价是十秒级的陈旧窗口。
 
@@ -335,8 +335,8 @@ print("    这比陈旧读的期望损失（本模型 $%s/天）更难估计，�
 ## 六、相关阅读
 
 - [线性一致性与 Raft 读路径](/blog/linearizability-and-raft-read-paths/) — quorum 读的机制与副本状态机
-- [键值存储的三笔账](/blog/talks/kvstore-quorum-lsm-rebalance-computed/) — W+R>N 的穷举验证与法定人数
-- [全局顺序的三笔账](/blog/talks/global-order-commitwait-geography-drift-computed/) — 全局顺序与时间戳机制
+- [键值存储](/blog/talks/kvstore-quorum-lsm-rebalance-computed/) — W+R>N 的穷举验证与法定人数
+- [全局顺序](/blog/talks/global-order-commitwait-geography-drift-computed/) — 全局顺序与时间戳机制
 
 ## 七、这些数算不了什么
 

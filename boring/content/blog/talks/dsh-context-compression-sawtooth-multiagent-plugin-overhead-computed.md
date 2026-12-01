@@ -1,5 +1,5 @@
 ---
-title: "上下文三笔账：压缩锯齿波、多 Agent 与插件开销"
+title: "上下文治理：压缩锯齿波、多 Agent 与插件开销"
 date: "2026-11-28"
 description: "《DeepSeek Harness 发布 100 天》那组实测数字背后的算术，本文补三个可跑的模型：压缩比 3.7% 意味着压完要再涨 27 倍才回到原高度，所以滞回带是必需的；10 个子 Agent 同时在场 = 80 万 token；13 个插件乘 353 轮 = 229 万，是上下文峰值的 6.6 倍。"
 tldr: "《DeepSeek Harness 发布 100 天》记录了 13 个插件与上下文压缩的实测数字，本文补三个可跑的模型：压缩把上下文从直线变成**锯齿波**——每 **44 次请求**锯一次、平均占用 8 万（不压缩会涨到 16 万）；压缩比 **3.7%** 意味着压完要再涨 **27 倍**才回到原高度，所以**滞回带**（压回触发线的 40%~80%）是必需的；10 个子 Agent 同时在场 = **80 万 token**；13 个插件每轮塞 6,500 token、乘 353 轮 = **229 万**，是上下文峰值的 **6.6 倍**。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/dsh-context-compression-sawtooth-multiagent-plugin-overhead-computed/"
 ---
 
-上下文三笔账，是长任务跑起来之后才看得见的三个数：压缩把上下文压成什么形状、多派几个子 Agent 贵在哪、插件每轮常驻多少 token。
+上下文治理要看的三个数，长任务跑起来之后才出现：压缩把上下文压成什么形状、多派几个子 Agent 贵在哪、插件每轮常驻多少 token。
 
 压缩不是让上下文变小，是让它变成锯齿波——每 44 次请求锯一次，压完要再涨 27 倍才回到原高度；子 Agent 的成本摊在校对与合并上；插件是每轮都付的固定开销，乘上几百轮就不小。素材来自《DeepSeek Harness 发布 100 天》里 13 个插件的实测数字。
 
@@ -305,9 +305,9 @@ print("      稳妥做法仍是：只装能读到源码的，并在隔离环境�
 
 ## 六、相关阅读
 
-- [运行时三笔账](/blog/talks/agent-runtime-deploy-checkpoint-cow-trajectory-compaction-computed/) — compaction 的收益结构
-- [递归改进的三笔账](/blog/talks/recursive-self-improvement-cadence-buckets-verifiable-loop-computed/) — 循环节奏与失败分桶
-- [子 Agent 的三笔账](/blog/talks/subagent-consistency-freshness-fanout-budget-computed/) — 一致性、新鲜度与扇出预算
+- [运行时](/blog/talks/agent-runtime-deploy-checkpoint-cow-trajectory-compaction-computed/) — compaction 的收益结构
+- [递归改进](/blog/talks/recursive-self-improvement-cadence-buckets-verifiable-loop-computed/) — 循环节奏与失败分桶
+- [子 Agent ](/blog/talks/subagent-consistency-freshness-fanout-budget-computed/) — 一致性、新鲜度与扇出预算
 
 ## 七、这些数算不了什么
 

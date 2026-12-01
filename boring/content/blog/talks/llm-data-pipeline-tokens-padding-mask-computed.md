@@ -1,5 +1,5 @@
 ---
-title: "数据管线的三笔账：token、padding 与 mask"
+title: "数据管线：token、padding 与 mask"
 date: "2026-11-27"
 description: "从《大语言模型基础》第 9 讲「LLM 解析 VI」的讲义取 tokenizer、批处理与 attention_mask 的机制，补三个可跑的模型：中英文的 token 账单、padding 的浪费与排序的收益、不加 mask 时真实输出被缩小的幅度。"
 tldr: "上下文预算是按 token 算的：中文 token/字符 = 1.000、英文 0.186，同样 32,768 窗口中文能装 32,768 字符、英文 176,443（5.4 倍），token 账单也是 5.4 倍。padding 浪费：静态补到 max_length 浪费 83.2%，动态补到批内最长 74.5%，全局按长度排序后组 batch 只剩 2.1%——但排序收益与 batch 大小反向（batch=512 时回升到 18.1%）。attention_mask 保护的是真实位置：pad 抢走 32.3% 的注意力权重，真实 token 的输出被整体缩小 32.3%（它并不让 pad 位置输出 0）。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/llm-data-pipeline-tokens-padding-mask-computed/"
 ---
 
-数据管线的三笔账，是训练和推理之前就要付的三项成本：token 账单、padding 浪费、mask 保护了什么。
+数据管线在训练和推理之前就要付三项成本：token 账单、padding 浪费、mask 保护了什么。
 
 同样 32,768 的窗口，中文装 32,768 字符、英文装 176,443 字符，token 账单差 5.4 倍；静态补到 max_length 浪费 83.2%，按长度排序分组能压到一成多；attention_mask 保护的是真实位置，不是让 pad 输出 0。
 
@@ -505,7 +505,7 @@ pad 占比              pad 权重和           输出被缩小的比例        
 - [微调与适配](/blog/talks/finetune-lora-rlhf-dpo-costs-computed/) — LoRA 的秩、缩放与合并数学
 - [从 FLOPS 到美元](/blog/llm-inference-cost-deep-dive/) — 推理侧的算力与账单
 - [上下文工程](/blog/context-engineering-instruction-and-material/) — 上下文里该放什么
-- [RAG 的三笔账](/blog/talks/rag-chunk-budget-candidate-set-freshness-computed/) — RAG 的分块与注入预算
+- [RAG ](/blog/talks/rag-chunk-budget-candidate-set-freshness-computed/) — RAG 的分块与注入预算
 
 ## 七、这些数算不了什么
 
@@ -515,7 +515,7 @@ pad 占比              pad 权重和           输出被缩小的比例        
 - **长度分布用对数正态近似**（中位数 63、σ=0.8），真实数据的尾部更厚或更薄都不会变结论方向，但会改变「动态 padding 的浪费曲线」的具体数值。
 - **mask 模型只算了单层单头的 attention**。多层堆叠时，pad 造成的权重分流会被逐层放大还是衰减，取决于 pad 的表示与残差结构——本文没建模。
 - **没算真实 pad embedding 的影响**。本模型 pad 的 value 是 0，所以误差是纯缩放；真实 tokenizer 的 `<pad>` 有自己的向量，误差形态不同（混入了「pad 的语义」），量级也会不同。
-- **三个模型都没碰数据管线的上游**（去重、质量过滤、标注一致性）——那些是「语料够不够好」，本讲的三笔账是「语料进来之后怎么被计量与浪费」。
+- **三个模型都没碰数据管线的上游**（去重、质量过滤、标注一致性）——那些是「语料够不够好」，本讲算的是「语料进来之后怎么被计量与浪费」。
 
 ## 八、常见问题
 

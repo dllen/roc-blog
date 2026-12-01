@@ -1,5 +1,5 @@
 ---
-title: "工程文化的三笔账：setup、review 与公开追问"
+title: "工程文化：setup、review 与公开追问"
 date: "2026-11-27"
 description: "Zach Bruggeman 在 AIE 2026 提出：问题已从「怎么造 agent」变成「怎么围绕 agent 重建工程文化」。本文补三个可跑的模型：统一 baseline 的组织级账、agent 接管产出后 review 负载怎么变、公开追问的机制账。"
 tldr: "AIE 2026 演讲《How to build an agent that builds the culture》论证：问题已从「怎么造 agent」变成「怎么围绕 agent 重建工程文化」。本文补三个可跑的模型：全公司共用一个 baseline 把 setup 成本从**个人资产变成组织资产**（一次改进的受益面差 800 倍）；**75% 的代码由 agent 写，却吃掉 78.3% 的 review 时间**（living artifact 能把它压回 64.3%、省下 9 人/月）；以及公开追问把根因找对的概率从 **70% 提到 94%**，同时把报告人留在回路里。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/engineering-culture-setup-review-living-artifact-computed/"
 ---
 
-工程文化的三笔账，是 agent 写掉大部分代码之后才需要算的三件事：统一环境省了多少 setup、review 时间花在哪、以及「公开」为什么不是口号。
+agent 写掉大部分代码之后，工程文化才需要算三件事：统一环境省了多少 setup、review 时间花在哪、以及「公开」为什么不是口号。
 
 全公司共用一个 baseline，让一次改进的受益面差 800 倍；75% 的代码吃掉 78.3% 的 review 时间，瓶颈就搬到了人这一侧；公开追问把「谁写坏的」换成「哪一步坏的」。线索来自 AIE 2026《How to build an agent that builds the culture》。
 
@@ -342,10 +342,10 @@ print("      少任何一环，「公开」就退化成公开的噪声。")
 
 ## 六、相关阅读
 
-- [反 Slop 的三笔账](/blog/talks/anti-slop-constraint-layering-coverage-revert-computed/) — prose 规则为何不生效、约束下沉与回退止损
-- [软件工厂的三笔账](/blog/talks/software-factory-fuel-trash-fencing-computed/) — 燃料、垃圾山与围栏
-- [自治等级的三笔账](/blog/talks/autonomy-levels-payback-samplescope-computed/) — 自治分级的回本与样本量
-- [换掉 LLM 的三笔账](/blog/talks/uipath-replace-llm-50x-tournament-distillation-computed/) — 编排层的分级升级与蒸馏
+- [反 Slop ](/blog/talks/anti-slop-constraint-layering-coverage-revert-computed/) — prose 规则为何不生效、约束下沉与回退止损
+- [软件工厂](/blog/talks/software-factory-fuel-trash-fencing-computed/) — 燃料、垃圾山与围栏
+- [自治等级](/blog/talks/autonomy-levels-payback-samplescope-computed/) — 自治分级的回本与样本量
+- [换掉 LLM ](/blog/talks/uipath-replace-llm-50x-tournament-distillation-computed/) — 编排层的分级升级与蒸馏
 
 ## 七、这些数算不了什么
 

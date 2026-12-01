@@ -1,5 +1,5 @@
 ---
-title: "监控系统的三笔账：降采样、告警预算与拉取放大"
+title: "监控系统：降采样、告警预算与拉取放大"
 date: "2026-11-27"
 description: "《系统设计面试内幕指南》第 20 章讲指标监控与告警：降采样保留、拉取与推送采集、告警过滤合并去重。本文给三个可跑的模型：降采样的存储与查询代价、告警页数与值班预算、以及拉与推的请求数放大。"
 tldr: "降采样省的不只是磁盘：一年历史按原始 15 秒粒度要扫 2.1×10¹³ 个样本，按 1 小时只要 8.76×10¹⁰（省 240 倍）。告警是预算问题：1000 条规则 × 10% 误报 = 每天 100 页，超过 7 人值班组每天 35 页的预算 3 倍。拉与推的样本量相同，请求数差 100 倍。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/monitoring-retention-alerting-budget-computed/"
 ---
 
-监控系统的三笔账，是三个年年涨的账单：降采样省多少、告警预算是多少、拉和推的请求数差多少。
+监控系统有三张年年涨的账单：降采样省多少、告警预算是多少、拉和推的请求数差多少。
 
 一年历史按 15 秒原始粒度要扫 2.1×10¹³ 个样本，按 1 小时只要 8.76×10¹⁰；1000 条规则乘 10% 误报就是每天 100 页，超过七人值班组每天 35 页的预算；同样的样本量，拉和推的请求数差 100 倍。
 
@@ -265,7 +265,7 @@ print("     重叠率直接乘在采集带宽上，所以哈希环的收益 = 1 
 - [扩展的每一步都在换瓶颈](/blog/scaling-bottleneck-transfer/) — 缓存与扩展
 - [一致性哈希实测](/blog/consistent-hashing-measured/)
 - [限流算法实测](/blog/rate-limiter-algorithms-measured/)
-- [消息队列的三笔账](/blog/talks/message-queue-partitions-and-idempotency-computed/)
+- [消息队列](/blog/talks/message-queue-partitions-and-idempotency-computed/)
 
 ## 七、这些数算不了什么
 

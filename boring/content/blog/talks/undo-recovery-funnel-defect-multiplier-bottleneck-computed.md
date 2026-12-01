@@ -1,5 +1,5 @@
 ---
-title: "撤销按钮的三笔账：恢复漏斗、缺陷乘数与瓶颈"
+title: "撤销按钮：恢复漏斗、缺陷乘数与瓶颈"
 date: "2026-11-27"
 description: "AIE 2026《The Missing Undo Button for Coding Agents》给的 84%、47%、54%、42% 能不能外推？本文补三个可跑的模型：恢复漏斗还原成绝对数、恢复缺陷作为能力侧投入的乘数、以及两个瓶颈的互补结构。"
 tldr: "恢复漏斗比百分比刺眼：2,880 次配对试验里正常成功 2,419 次，注入故障后只恢复成功 1,137 次——**每 100 次本来会成功的执行，故障毁掉 44 次**；朴素重试与恢复的失败率接近（54% vs 53%），但前者留下不可逆的重复副作用（折算 1,555 次）。恢复缺陷是能力侧的乘数：600 个自我进化任务里 478 个提升能力、197 个带恢复缺陷（41.2%，讲者取整 42%），可接受改进只剩 281；补齐恢复表达力后 461——**能力侧原本要多做 64%**。两个瓶颈是互补的：只补状态接地修好 38/197、只补恢复表达力 142/197，两个都补才 180/197。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/undo-recovery-funnel-defect-multiplier-bottleneck-computed/"
 ---
 
-撤销按钮的三笔账，是把「失败的响应」这个百分比还原成绝对数之后的三件事：恢复漏斗漏了多少、缺陷怎么乘上能力侧的投入、两个瓶颈为什么必须一起补。
+把「失败的响应」这个百分比还原成绝对数之后，撤销按钮还有三件事要算：恢复漏斗漏了多少、缺陷怎么乘上能力侧的投入、两个瓶颈为什么必须一起补。
 
 2880 次配对试验里，故障让每 100 次本来会成功的执行毁掉 44 次；朴素重试的失败率和恢复接近，但留下不可逆的重复副作用；恢复缺陷是能力侧的乘数，两个瓶颈互补，只补一个等于没补。
 
@@ -347,9 +347,9 @@ for a_fixed, b_fixed, total in ((1, 1, 2), (9, 1, 10), (19, 1, 20)):
 
 ## 六、相关阅读
 
-- [反 Slop 的三笔账](/blog/talks/anti-slop-constraint-layering-coverage-revert-computed/) — 约束下沉、覆盖率门槛与回退止损线
-- [自治等级的三笔账](/blog/talks/autonomy-levels-payback-samplescope-computed/) — 自治升级的回本与样本量
-- [软件工厂的三笔账](/blog/talks/software-factory-fuel-trash-fencing-computed/) — 软件工厂的燃料、垃圾山与围栏
+- [反 Slop ](/blog/talks/anti-slop-constraint-layering-coverage-revert-computed/) — 约束下沉、覆盖率门槛与回退止损线
+- [自治等级](/blog/talks/autonomy-levels-payback-samplescope-computed/) — 自治升级的回本与样本量
+- [软件工厂](/blog/talks/software-factory-fuel-trash-fencing-computed/) — 软件工厂的燃料、垃圾山与围栏
 
 ## 七、这些数算不了什么
 

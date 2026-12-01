@@ -1,5 +1,5 @@
 ---
-title: "云盘的三笔账：块放大、版本增量与通知扇出"
+title: "云盘：块放大、版本增量与通知扇出"
 date: "2026-11-27"
 description: "《系统设计面试内幕指南》第 15 章讲类 Google Drive 云盘：4 MB 分块、增量同步、账号级去重、长轮询通知与版本历史。本文给三个可跑的模型：块大小同时决定的三件事、版本历史的块级增量、通知扇出与长轮询重连风暴。"
 tldr: "块大小同时定三件事：平均 500 KB 的文件占进 4 MB 块 = 存储放大 8.2 倍；改动 1% 也要重传整块 4 MB（放大 40 倍）；块表行数每天 2000 万。版本历史靠块级内容寻址：10 MB 文件改 1% 重写 1 块，20 个版本共 80 MB，比整版本省 2.5 倍。通知扇出：1000 万 DAU x 2 设备 = 2000 万条长轮询常驻连接，30 秒超时 = 每秒 66.7 万次重连。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/google-drive-blocks-versions-notifications-computed/"
 ---
 
-云盘的三笔账，藏在三个看起来无关的默认值里：块大小定为多少、版本历史怎么存、通知怎么推。
+云盘的成本藏在三个看起来无关的默认值里：块大小定为多少、版本历史怎么存、通知怎么推。
 
 4 MB 的块装 500 KB 的文件，存储放大 8.2 倍；版本历史要靠块级内容寻址才省得下来，20 个版本比整份拷贝省 2.5 倍；通知的成本在连接数不在带宽，1000 万 DAU 乘两台设备就是两千万条长连接。
 
@@ -283,7 +283,7 @@ print("    能产生几十条通知——原书把「通知服务」单列一节
 ## 六、相关阅读
 
 - [对象存储的两笔账](/blog/object-storage-iops-and-versioning-computed/) — 对象存储的版本存储放大
-- [消息队列的三笔账](/blog/talks/message-queue-partitions-and-idempotency-computed/) — 消息队列的扇出与幂等
+- [消息队列](/blog/talks/message-queue-partitions-and-idempotency-computed/) — 消息队列的扇出与幂等
 - [通知系统的投递率怎么算](/blog/notification-system-delivery-computed/) — 通知系统的投递率与死 token
 
 ## 七、这些数算不了什么

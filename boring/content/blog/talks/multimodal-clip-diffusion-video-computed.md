@@ -1,5 +1,5 @@
 ---
-title: "多模态的三笔账：负样本、采样步数与帧率"
+title: "多模态：负样本、采样步数与帧率"
 date: "2026-11-27"
 description: "从我的面试答案笔记《11 多模态 AI》里取 CLIP、扩散生成、视频理解三题，补三个可跑的模型：对比学习的负样本数与双塔算力分配、扩散采样步数的对数收益与线性代价、视频 token 预算与帧采样漏检率。"
 tldr: "CLIP：InfoNCE 的负样本数 = batch-1，召回率随 log(batch) 涨（batch 翻 10 倍只涨 8 个点，算力却翻 10 倍），而图像塔占双塔前向 FLOPs 的 86% —— 双塔的价值是把图像塔离线化。扩散：延迟随步数线性涨、质量随 log 涨，1000 步带 CFG 要 80 秒，蒸馏到 4 步是 250 倍加速。视频：token 与成本随帧率线性涨（1 分钟视频在 4 帧/秒下吃掉 48% 上下文窗口），漏检率 = 1 − f×d，0.2 秒的瞬时事件在 1 帧/秒下漏 80%。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/multimodal-clip-diffusion-video-computed/"
 ---
 
-多模态的三笔账，落在三处「参数一调就全变」的地方：负样本数、采样步数、帧率。
+多模态有三处「参数一调就全变」的地方：负样本数、采样步数、帧率。
 
 InfoNCE 的负样本数等于 batch 减一，batch 翻 10 倍召回只涨 8 个点，算力却翻 10 倍；扩散的延迟随步数线性涨、质量随 log 涨；帧率由最短要看清的事件决定，成本按帧率线性付。题目来自《11 多模态 AI》那 20 道题。
 
@@ -345,7 +345,7 @@ print("    却覆盖了镜头切换与运动峰值这类高信息量时刻。")
 ## 六、相关阅读
 
 - [注意力机制与 GQA](/blog/attention-mechanism-and-gqa/) — 推理引擎与注意力机制
-- [AI 系统设计的三笔账](/blog/talks/ai-system-design-permission-latency-degradation-computed/) — 语音链路的延迟预算与降级
+- [AI 系统设计](/blog/talks/ai-system-design-permission-latency-degradation-computed/) — 语音链路的延迟预算与降级
 - [检索质量实测](/blog/retrieval-quality-bm25-rerank/) — 检索与 rerank 的质量实测
 
 ## 七、这些数算不了什么

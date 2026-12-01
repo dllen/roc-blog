@@ -1,7 +1,7 @@
 ---
-title: "HBase 的三笔账：读放大、GC 与 compaction"
+title: "HBase compaction：读放大、GC 与限流"
 date: "2026-11-27"
-description: "《HBase 原理与实践》第 4 讲把 compaction 从机制讲到调参，但三笔账是定性的。本文补三个可跑的模型：读放大随不 compaction 天数的增长、写放大与删除比例的关系、以及 GC 频率与 throttle 的取舍。"
+description: "《HBase 原理与实践》第 4 讲把 compaction 从机制讲到调参，但这些量都是定性的。本文补三个可跑的模型：读放大随不 compaction 天数的增长、写放大与删除比例的关系、以及 GC 频率与 throttle 的取舍。"
 tldr: "HBase 的读放大随「不 compaction 的天数」线性增长：单 region 每天 flush 出 160 个 HFile（flush.size=128MB、每日写 20GB），7 天不 compact 就有 1,120 个文件/读。写放大 = 2.00 倍（读一遍写一遍），但有删除时更高：删除比例 50%、周期 7 天 -> 3.00x，90%、30 天 -> **11.00x**——因为 minor 不回收空间。GC 频率 = 分配率 / Eden 容量，STW 随 QPS 线性增长，而加内存与降分配效果相同（都是线性项）。throttle 2.5GB 是阈值不是上限：compaction 追不上写入就堆 HFile。"
 keywords: ["HBase", "compaction", "读放大", "写放大", "IHOP"]
 taxonomies:
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/hbase-compaction-read-write-amplification-gc-computed/"
 ---
 
-HBase 的三笔账，是 compaction 这个动作背后的三个量：读放大、GC 频率、以及 throttle 该按什么定。
+HBase compaction 这个动作背后有三个量：读放大、GC 频率、以及 throttle 该按什么定。
 
 单 region 一天 flush 出 160 个 HFile，七天不 compact 就有 1120 个文件挡在每次读前面；GC 的频率由分配率和 Eden 容量之比决定；throttle 的唯一正确依据是「追不追得上写入」，不是「负载高不高」。
 
@@ -359,7 +359,7 @@ print("    调小的直接后果是 HFile 堆积 -> 读放大上升。")
 
 ## 六、相关阅读
 
-- [键值存储的三笔账](/blog/talks/kvstore-quorum-lsm-rebalance-computed/) — 通用 LSM 的压实与写放大玩具模型
+- [键值存储](/blog/talks/kvstore-quorum-lsm-rebalance-computed/) — 通用 LSM 的压实与写放大玩具模型
 - [HBase 读写顺序](/blog/hbase-read-write-order-in-2-5/) — HBase 2.5 版的读写顺序
 - [日志系统](/blog/log-system-filebeat-kafka-flink-es-clickhouse-hbase/) — 日志系统里用 HBase 的角色
 

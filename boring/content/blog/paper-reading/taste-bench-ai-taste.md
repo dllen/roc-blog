@@ -138,5 +138,5 @@ Taste-Bench 的意义远超一个评测基准。
 - 作者：Microsoft 及合作机构
 
 - 站内相关
-  - [递归改进的三笔账：循环节奏、失败分桶与可验证性](/blog/talks/recursive-self-improvement-cadence-buckets-verifiable-loop-computed/)
+  - [递归改进：循环节奏、失败分桶与可验证性](/blog/talks/recursive-self-improvement-cadence-buckets-verifiable-loop-computed/)
   - [SIFT 详解：让 LLM 当裁判，跑树搜索做自我改进](/blog/paper-reading/sift-fast-tree-search-self-improvement/)

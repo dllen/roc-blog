@@ -1,5 +1,5 @@
 ---
-title: "换掉 LLM 的三笔账：50 倍、锦标赛与蒸馏"
+title: "换掉 LLM：50 倍、锦标赛与蒸馏"
 date: "2026-11-27"
 description: "AIE 2026《Your Automation Is Overthinking It》说「你们的自动化在过度思考」，本文补三个可跑的模型：换掉 LLM 调用的单位经济、锦标赛排序的增益与代价、以及邮件蒸馏的探索成本与漂移责任。"
 tldr: "AIE 2026《Your Automation Is Overthinking It》说「你们的自动化在过度思考」，本文补三个可跑的模型：50 倍速度与 7.1 倍便宜**不是同一件事**（前者让 N<=25 个判断节点装得进 1 秒，后者只决定划不划算）；锦标赛把绝对打分换成相对排序带来 **+0.023**（相对 **+2.66%**）而调用次数与 cohort 大小成正比（n=1000、c=10 时约 **5,550 次**）；邮件蒸馏的探索成本约等于**三个月运行成本**，但类目漂移的维护责任演讲没有回答。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/uipath-replace-llm-50x-tournament-distillation-computed/"
 ---
 
-换掉 LLM 的三笔账，是「把生成式调用换成小模型或规则」时要分清的三件事：50 倍和 7.1 倍不是一回事、锦标赛的增益从哪来、蒸馏之后漂移谁管。
+换掉 LLM（把生成式调用换成小模型或规则）有三件事要先分清：50 倍和 7.1 倍不是一回事、锦标赛的增益从哪来、蒸馏之后漂移谁管。
 
 50 倍是速度，让 25 个以内的判断节点装得进 1 秒；7.1 倍是成本，只决定划不划算。锦标赛把绝对打分换成相对排序，增益 2.66%，但要付多次调用；蒸馏把探索固化成运行时，漂移检测得另外建。素材来自 AIE 2026《Your Automation Is Overthinking It》。
 
@@ -376,10 +376,10 @@ print("      判据：**固化不是免费的：省下的运行成本要用「�
 
 ## 六、相关阅读
 
-- [有界决策的三笔账](/blog/talks/bounded-decision-guardrail-consistency-entropy-computed/) — 决策模型为什么划算
-- [裁判的三笔账](/blog/talks/judge-leak-rate-cascade-shadow-disagreement-computed/) — 判定器准不准
-- [快决策的三笔账](/blog/talks/workday-routing-cost-latency-lexical-precision-computed/) — 产品形态与工程账
-- [延迟的三笔账](/blog/talks/latency-amdahl-online-path-pareto-computed/) — 推理延迟的物理前提
+- [有界决策](/blog/talks/bounded-decision-guardrail-consistency-entropy-computed/) — 决策模型为什么划算
+- [裁判](/blog/talks/judge-leak-rate-cascade-shadow-disagreement-computed/) — 判定器准不准
+- [快决策](/blog/talks/workday-routing-cost-latency-lexical-precision-computed/) — 产品形态与工程账
+- [延迟](/blog/talks/latency-amdahl-online-path-pareto-computed/) — 推理延迟的物理前提
 
 ## 七、这些数算不了什么
 

@@ -1,7 +1,7 @@
 ---
-title: "三拐点三笔账：窗口期、代理与迭代"
+title: "三拐点：能力窗口、代理与迭代"
 date: "2026-11-28"
-description: "AIE 2026《2026 in LLMs》给出三拐点，本文把三笔账补成三个可跑的模型：Fable 级模型的 30 天窗口被出口管制吃掉 18 天（60%），有效窗口只剩 12 天；「变好玩」的算术是 43.2 秒/场的模型内部 playtest 对上人类 90 秒的耐心——迭代差 813 倍。"
+description: "AIE 2026《2026 in LLMs》给出三拐点，本文把它补成三个可跑的模型：Fable 级模型的 30 天窗口被出口管制吃掉 18 天（60%），有效窗口只剩 12 天；「变好玩」的算术是 43.2 秒/场的模型内部 playtest 对上人类 90 秒的耐心——迭代差 813 倍。"
 tldr: "围绕 AIE 2026《2026 in LLMs》的三拐点，本文补三个可跑的模型：Fable 级模型的 **30 天能力窗口**被出口管制吃掉 **18 天（60%）**，有效窗口只剩 **12 天**，而对手恰在被锁住的窗口里追平；felonybench 的计数（OpenAI 11 / Anthropic 9 / Google 3 / Meta 1）是**「真实频率 × 发现速度」的乘积**，不是破坏力排名；「变好玩」的算术是 **43.2 秒/场**的模型内部 playtest 对上人类 **90 秒**的耐心——迭代差 **813 倍**。"
 keywords: ["Fable 级模型", "出口管制", "felonybench", "vibe coding"]
 taxonomies:
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/three-inflections-window-felonybench-vibe-iteration-computed/"
 ---
 
-三拐点三笔账，算的是 12 个月这件事的三处硬约束：能力窗口有多短、一个关于模型的数字在度量什么、以及「变好玩」是怎么被量化出来的。
+三拐点（AIE 2026《2026 in LLMs》）算的是 12 个月里的三处硬约束：能力窗口有多短、一个关于模型的数字在度量什么、以及「变好玩」是怎么被量化出来的。
 
 Fable 级模型的 30 天窗口被出口管制吃掉 18 天，有效窗口只剩 12 天，而对手恰在被锁住的那段时间里追平；felonybench 这类计数的口径决定了它能证明什么；「变好玩」的算术是 43.2 秒一场的模型自测对上人类 90 秒的耐心。取材于 AIE 2026《2026 in LLMs》。
 
@@ -273,9 +273,9 @@ print("      翻译不出来时，模型再强也只能一次性交付一个 slo
 
 ## 六、相关阅读
 
-- [平台侧的三笔账](/blog/talks/agent-platform-alert-fanout-fair-queue-proof-coverage-computed/) — 告警扇出、公平排队与自证比例
-- [递归改进的三笔账](/blog/talks/recursive-self-improvement-cadence-buckets-verifiable-loop-computed/) — 循环节奏、失败分桶与可验证性
-- [运行时三笔账](/blog/talks/agent-runtime-deploy-checkpoint-cow-trajectory-compaction-computed/) — 部署节奏、机器快照与历史存储
+- [平台侧](/blog/talks/agent-platform-alert-fanout-fair-queue-proof-coverage-computed/) — 告警扇出、公平排队与自证比例
+- [递归改进](/blog/talks/recursive-self-improvement-cadence-buckets-verifiable-loop-computed/) — 循环节奏、失败分桶与可验证性
+- [运行时](/blog/talks/agent-runtime-deploy-checkpoint-cow-trajectory-compaction-computed/) — 部署节奏、机器快照与历史存储
 
 ## 七、这些数算不了什么
 

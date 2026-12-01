@@ -1,5 +1,5 @@
 ---
-title: "软件工厂的三笔账：燃料、垃圾山与围栏"
+title: "软件工厂：燃料、垃圾山与围栏"
 date: "2026-11-27"
 description: "AIE 2026《Software Factories: Escape from Trash Mountain》说「每个问题本质都是燃料问题」，本文补三个可跑的模型：燃料账的两个口径与账号上限、垃圾山循环下的有效产能与限速点、过度围栏的临界规则数。"
 tldr: "燃料账有两个口径：22 个 $200/月订阅 = **$4,400/月**（确定），而「每天 50 亿 token + 150 万美元/年」反推的隐含单价是 **$0.822/百万**——只对得上便宜模型档，换成 Claude 类年账单要乘 3.6~18 倍。垃圾山循环让「日产 50-100」里 **17% 注定被下一代烧掉**（有效日产 41.7~83.3），而产能是消化能力的 **50~100 倍**——玩家主动求慢是对的，正确动作是限速到 **2.4%** 而不是加产能。过度围栏的临界规则数是 **120 条**：超过它每个任务的前置成本就超过价值，「没什么能做的」是算术结论；而围栏的 token 成本只是零头，真正损失在产出侧。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/software-factory-fuel-trash-fencing-computed/"
 ---
 
-软件工厂的三笔账，是工厂真跑起来之后才会有人问的三个问题：燃料多少钱、产能里有多少注定被扔掉、围栏加到多少会变成零产出。
+软件工厂真跑起来之后，才会有人问三个问题：燃料多少钱、产能里有多少注定被扔掉、围栏加到多少会变成零产出。
 
 22 个 200 美元的订阅是每月 4,400 美元，而「每天 50 亿 token」反推的单价只对得上便宜模型档；垃圾山循环让「日产 50–100」里 17% 注定被下一代烧掉；规则加到 120 条附近，新增一条的边际产出转负。内容来自 AIE 2026《Software Factories: Escape from Trash Mountain》。
 
@@ -367,8 +367,8 @@ print("    判据：**过度围栏同时损失产出与 token**，所以它连�
 
 ## 六、相关阅读
 
-- [反 Slop 的三笔账](/blog/talks/anti-slop-constraint-layering-coverage-revert-computed/) — 约束下沉、覆盖率门槛与回退止损线
-- [自治等级的三笔账](/blog/talks/autonomy-levels-payback-samplescope-computed/) — 自治升级的回本与样本量
+- [反 Slop ](/blog/talks/anti-slop-constraint-layering-coverage-revert-computed/) — 约束下沉、覆盖率门槛与回退止损线
+- [自治等级](/blog/talks/autonomy-levels-payback-samplescope-computed/) — 自治升级的回本与样本量
 - [删掉 90% 的 harness 之后](/blog/deleting-90-percent-of-your-harness/) — harness 瘦身与工具数量
 - [Loop Engineering：Agent 循环工程化](/blog/loop-engineering-agent-loops/) — 循环工程化与观测
 

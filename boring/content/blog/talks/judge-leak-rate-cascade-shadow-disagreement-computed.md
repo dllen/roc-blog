@@ -1,5 +1,5 @@
 ---
-title: "裁判的三笔账：漏放、级联与影子模式"
+title: "LLM 裁判：漏放、级联与影子模式"
 date: "2026-11-27"
 description: "ZoomInfo 在 AIE 2026《Your Judge Is Hallucinating Too》给出 LLM-as-judge 的实测数据，本文补三个可跑的模型：judge 的漏放与错杀结构、级联裁决的成本与延迟、以及影子模式里分歧数的下界。"
 tldr: "500 步评测里，judge 判对 325、漏放 118 -> **错杀恒为 57 个**，accept 总数只能落在 118~443 -> **漏放至少占它自己接受的 26.6%**。级联（jev 分流 + LLM 兜底）让每步成本只要 **32%**、延迟 **0.89 秒 vs 2.5 秒**，而 judge 在关键路径上时延迟被步数乘一遍。影子模式的 37,000 次决策里，jev 至少独抓了 **329 个** LLM 没抓到的失败——**分歧数就是产出的下界**；同一个失败模式跑 1,081 次，LLM judge 只抓到 **1 次（0.09%）**。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/judge-leak-rate-cascade-shadow-disagreement-computed/"
 ---
 
-裁判的三笔账，把「judge 到底靠不靠谱」拆成三个能测的数：漏放多少、级联省多少、影子模式下分歧数意味着什么。
+LLM 裁判靠不靠谱，能拆成三个可测的数：漏放多少、级联省多少、影子模式下分歧数意味着什么。
 
 500 步评测里判对 325、漏放 118，错杀就被钉死在 57 个；级联把每步成本压到 32%、延迟压到 0.89 秒；影子模式里两家分歧的数量，就是产出的下界。素材来自 AIE 2026《Your Judge Is Hallucinating Too》。
 
@@ -343,9 +343,9 @@ print("      而讲者给的三步里第三步正是「先以 shadow mode 并行
 
 ## 六、相关阅读
 
-- [补测流水线的三笔账](/blog/talks/agent-test-pipeline-gate-lint-coverage-computed/) — PR 闸门的误杀率下界
-- [自治等级的三笔账](/blog/talks/autonomy-levels-payback-samplescope-computed/) — 样本量与「AI 不比人差」的判定
-- [撤销按钮的三笔账](/blog/talks/undo-recovery-funnel-defect-multiplier-bottleneck-computed/) — 撤销与可恢复性
+- [补测流水线](/blog/talks/agent-test-pipeline-gate-lint-coverage-computed/) — PR 闸门的误杀率下界
+- [自治等级](/blog/talks/autonomy-levels-payback-samplescope-computed/) — 样本量与「AI 不比人差」的判定
+- [撤销按钮](/blog/talks/undo-recovery-funnel-defect-multiplier-bottleneck-computed/) — 撤销与可恢复性
 
 ## 七、这些数算不了什么
 

@@ -1,5 +1,5 @@
 ---
-title: "AI 安全的三笔账：ε、误伤与投毒"
+title: "AI 安全：ε、误伤与投毒"
 date: "2026-11-27"
 description: "从我的面试答案笔记《10 AI 安全与伦理》里取差分隐私、提示注入护栏、数据投毒三题，补三个可跑的模型：ε 与训练成本的换算、多层护栏的漏过与误伤乘积、投毒检出的抽样量与清洗成本。"
 tldr: "差分隐私：σ 从 1 到 10，隐私强 10 倍而等效训练量差 **100 倍**（噪声方差 ∝ σ²），且步数 T 也在消耗预算（训练量 ×10 → ε ×3.2），所以 ε=3 而非 0.1 是成本决定。护栏：三层 95%/1% → 漏过 0.0125%、**误伤 2.97%**（每天 29,700 个正常请求、185 FTE 复核）；三层 99%/0.1% → 漏过 0.0001%、误伤 0.30%。投毒：检出 95% 所需抽样按 log(1/p) 涨，p=0.1% 要抽 **2,995** 条、p=10% 只要 29 条。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/ai-safety-dp-guardrails-poisoning-computed/"
 ---
 
-AI 安全的三笔账，把三个常被当成「开关」的参数算成成本：ε 定多小、护栏拦几层、投毒检测抽多少样本。
+AI 安全里三个常被当成「开关」的参数，其实都是成本：ε 定多小、护栏拦几层、投毒检测抽多少样本。
 
 差分隐私里 σ 从 1 到 10，隐私强 10 倍，等效训练量差 100 倍；护栏的漏过率是各层相乘，误伤率也是；投毒的抽样量直接决定检出率能不能撑住。三个模型的假设都写在代码里。
 
@@ -361,7 +361,7 @@ print("    而 clean-label 两者都查不出来 —— 只能靠特征层面的
 
 - [Agent token 优化评审清单](/blog/agent-token-optimization-review-checklist/)
 - [Agent 的 token 成本](/blog/agent-token-cost-per-task/)
-- [评测与测试的三笔账](/blog/talks/ai-eval-regression-contamination-annotation-computed/) — 评测与回归套件
+- [评测与测试](/blog/talks/ai-eval-regression-contamination-annotation-computed/) — 评测与回归套件
 - [AgentOps 生产可观测性](/blog/agentops-production-observability/) — 可观测性与审计日志
 
 ## 七、这些数算不了什么

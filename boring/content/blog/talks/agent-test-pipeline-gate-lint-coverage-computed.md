@@ -1,5 +1,5 @@
 ---
-title: "补测流水线的三笔账：闸门、lint 与覆盖率"
+title: "补测流水线：闸门、lint 与覆盖率"
 date: "2026-11-27"
 description: "Duolingo 在 AIE 2026《How AI Agents Shipped over 200k Lines of Tests》晒出 agent 补测的成绩单，本文补三个可跑的模型：闸门拒绝数推出的误杀率下界、lint 环境不一致烧掉的工时、以及覆盖率的选择器偏差。"
 tldr: "无闸门时 agent PR 的端到端可用率只有 **47.4%**（57 个 PR 合并 27 个）；三层闸门后审查通过率 93.9%、拒绝率 6.1%——**但拒绝数比作恶数还多**，所以误杀率有下界：max(0, 拒绝率 − 作恶率)，每 1000 个 PR 至少 41 个冤枉；规则量翻倍，下界涨到 102。lint 侧：**13.6% 的 PR 因 lint 失败，其中 62% 只来自两条规则**——修掉它们失败率降到 5.17%，迁到 Mac runner 期望接近 0；700+ PR 规模上白烧 **40 小时 CI + 71 小时 agent 会话**，而这是纯工程问题。覆盖率侧：整体 11%→24% 反推出**被选中的代码只占约 42%**，剩下 58% 流水线一次都没碰。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/agent-test-pipeline-gate-lint-coverage-computed/"
 ---
 
-补测流水线的三笔账，来自 Duolingo 那份 20 万行测试的成绩单：闸门拦下的 PR 里有多少是冤枉的、lint 失败烧掉多少 CI 工时、覆盖率从 11% 涨到 24% 到底覆盖了谁。
+补测流水线在 Duolingo 那份 20 万行测试的成绩单里留下三个数值得单独算：闸门拦下的 PR 里有多少是冤枉的、lint 失败烧掉多少 CI 工时、覆盖率从 11% 涨到 24% 到底覆盖了谁。
 
 AIE 2026《How AI Agents Shipped over 200k Lines of Tests on a 1.8M Line Codebase》把成绩单摊开了，但没算这三笔。下面的模型只用它给的分母：57 个 PR、13.6% 的 lint 失败率、700+ PR 的规模。
 
@@ -343,10 +343,10 @@ print("      要么承认「这层代码要靠别的手段验证」（快照测�
 
 ## 六、相关阅读
 
-- [反 Slop 的三笔账](/blog/talks/anti-slop-constraint-layering-coverage-revert-computed/) — 约束下沉、覆盖率门槛与回退止损线
-- [自治等级的三笔账](/blog/talks/autonomy-levels-payback-samplescope-computed/) — 自治升级的回本与样本量
-- [软件工厂的三笔账](/blog/talks/software-factory-fuel-trash-fencing-computed/) — 软件工厂的燃料、垃圾山与围栏
-- [撤销按钮的三笔账](/blog/talks/undo-recovery-funnel-defect-multiplier-bottleneck-computed/) — 撤销与可恢复性
+- [反 Slop ](/blog/talks/anti-slop-constraint-layering-coverage-revert-computed/) — 约束下沉、覆盖率门槛与回退止损线
+- [自治等级](/blog/talks/autonomy-levels-payback-samplescope-computed/) — 自治升级的回本与样本量
+- [软件工厂](/blog/talks/software-factory-fuel-trash-fencing-computed/) — 软件工厂的燃料、垃圾山与围栏
+- [撤销按钮](/blog/talks/undo-recovery-funnel-defect-multiplier-bottleneck-computed/) — 撤销与可恢复性
 
 ## 七、这些数算不了什么
 

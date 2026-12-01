@@ -1,5 +1,5 @@
 ---
-title: "有界决策的三笔账：召回、可复现与信息量"
+title: "有界决策：召回、可复现与信息量"
 date: "2026-11-27"
 description: "Glean 在 AIE 2026 的《Beyond Generation》演讲给出「输出能否被提前列举」这条选型规则；本文补三个可跑的模型：护栏召回 31.5%→90.2% 的漏放账、judge 不一致率 q 决定评测要跑几次、以及有界决策的信息量账。"
 tldr: "AIE 2026 演讲《Beyond Generation》（Glean · Jev）给出「输出能否被提前列举」这条选型规则，本文补三个可跑的模型：安全护栏第一阶段召回 **31.5% → 90.2%**（漏放降 **7.0 倍**，但乘上 100 QPS 就是每天少漏 507 万次）、两阶段串联的漏放下降倍数**恒为 6.99 倍**（第二阶段再强也替不了第一阶段）、judge 的不一致率 q 决定**评测要跑几次**（通用 LLM q=15% 估时跑 10 次重测差异率已到 80.3%）。再加信息量账：K 个选项的信息量只比生成式输出小 2~3 个数量级，而实际成本差只有约 8 倍——**成本的主导项是输入与推理开销，不是输出长度**。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/bounded-decision-guardrail-consistency-entropy-computed/"
 ---
 
-有界决策的三笔账，来自一条朴素的选型规则：输出能不能被提前列举出来。能列举的，就不该交给生成式模型。
+有界决策来自一条朴素的选型规则：输出能不能被提前列举出来。能列举的，就不该交给生成式模型。
 
 Glean 的 Jev 在 AIE 2026《Beyond Generation》里把这条规则讲成了工程动作。这里算三个数：护栏召回从 31.5% 提到 90.2% 之后每天少漏多少次、两阶段串联的漏放倍数为什么是常数、以及「可复现」为什么比「更准」更省钱。
 
@@ -385,9 +385,9 @@ print("      但这种情况已经很少」—— **判据：taxonomy 变更越�
 
 ## 六、相关阅读
 
-- [裁判的三笔账](/blog/talks/judge-leak-rate-cascade-shadow-disagreement-computed/) — 单个 judge 的漏放率、级联灰区与影子模式
-- [评测与测试的三笔账](/blog/talks/ai-eval-regression-contamination-annotation-computed/) — 回归阈值、评测集污染与评测集构造
-- [AI 安全的三笔账](/blog/talks/ai-safety-dp-guardrails-poisoning-computed/) — 差分隐私、护栏与投毒
+- [裁判](/blog/talks/judge-leak-rate-cascade-shadow-disagreement-computed/) — 单个 judge 的漏放率、级联灰区与影子模式
+- [评测与测试](/blog/talks/ai-eval-regression-contamination-annotation-computed/) — 回归阈值、评测集污染与评测集构造
+- [AI 安全](/blog/talks/ai-safety-dp-guardrails-poisoning-computed/) — 差分隐私、护栏与投毒
 
 ## 七、这些数算不了什么
 

@@ -49,4 +49,4 @@ Meta 表的数据由 Master 的 `AssignmentManager` 维护。
 ---
 **Next**: [HBase 源码阅读：08. 读流程详解 (Read Path)](../08-read-path/)
 
-相关章节：[HBase 的三笔账：读放大、GC 与 compaction](/blog/talks/hbase-compaction-read-write-amplification-gc-computed/) · [日志系统里的 HBase：Filebeat + Kafka + Flink 那条链路](/blog/log-system-filebeat-kafka-flink-es-clickhouse-hbase/)
+相关章节：[HBase compaction：读放大、GC 与限流](/blog/talks/hbase-compaction-read-write-amplification-gc-computed/) · [日志系统里的 HBase：Filebeat + Kafka + Flink 那条链路](/blog/log-system-filebeat-kafka-flink-es-clickhouse-hbase/)

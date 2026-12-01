@@ -1,5 +1,5 @@
 ---
-title: "递归改进的三笔账：循环节奏、失败分桶与可验证性"
+title: "递归改进：循环节奏、失败分桶与可验证性"
 date: "2026-11-27"
 description: "AIE 2026《Recursively Self-Improvement for Coding Agents》提出「任何拥有可验证循环的问题都可以被优化」，本文补三个可跑的模型：递归改进的迭代节奏、失败分桶的排序价值、可验证循环的收益上限。"
 tldr: "围绕 AIE 2026《Recursively Self-Improvement for Coding Agents》，本文补三个可跑的模型：递归改进的迭代次数 = 时间预算 / 每轮成本，而每轮成本被评测主导（1 小时评测 + 30 分钟修改 -> 17 小时只能跑 **11.3 轮**，评测占 **67%**）；失败分桶的价值是**排序**而不是分类（修 6 个任务的类别是修 3 个的两倍，而「其余」这个残余项有 **7.9 个百分点**却不可修）；可验证循环的收益上限 = 该环节的成本占比（20% 的 serving 成本降到自己账单上是 **$10,000/月**）。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/recursive-self-improvement-cadence-buckets-verifiable-loop-computed/"
 ---
 
-递归改进的三笔账，是「让 agent 改自己的 harness」这个循环的三项成本：一轮多久、失败怎么分桶、可验证循环的收益上限。
+递归改进（让 agent 改自己的 harness）这个循环有三项成本：一轮多久、失败怎么分桶、可验证循环的收益上限。
 
 每轮成本被评测主导——一小时评测加半小时修改，17 小时只够跑 11.3 轮，评测占 67%；失败分桶的价值是排序而不是分类；可验证循环能拿回的收益，上限就是被验证覆盖的那部分成本占比。数字取自 AIE 2026《Recursively Self-Improvement for Coding Agents》。
 
@@ -340,10 +340,10 @@ print("      这与「综合分数的真正用途不是排名，而是暴露失�
 
 ## 六、相关阅读
 
-- [评测与测试的三笔账](/blog/talks/ai-eval-regression-contamination-annotation-computed/) — 评测集怎么造、回归阈值与污染
-- [反 Slop 的三笔账](/blog/talks/anti-slop-constraint-layering-coverage-revert-computed/) — 把 prose 规则变成确定性检查
-- [换掉 LLM 的三笔账](/blog/talks/uipath-replace-llm-50x-tournament-distillation-computed/) — 编排层的分级升级与蒸馏
-- [自治等级的三笔账](/blog/talks/autonomy-levels-payback-samplescope-computed/) — 自治分级的回本与样本量
+- [评测与测试](/blog/talks/ai-eval-regression-contamination-annotation-computed/) — 评测集怎么造、回归阈值与污染
+- [反 Slop ](/blog/talks/anti-slop-constraint-layering-coverage-revert-computed/) — 把 prose 规则变成确定性检查
+- [换掉 LLM ](/blog/talks/uipath-replace-llm-50x-tournament-distillation-computed/) — 编排层的分级升级与蒸馏
+- [自治等级](/blog/talks/autonomy-levels-payback-samplescope-computed/) — 自治分级的回本与样本量
 
 ## 七、这些数算不了什么
 

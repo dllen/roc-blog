@@ -1,5 +1,5 @@
 ---
-title: "Skill 安全的三笔账：路径覆盖、运营成本与拒绝率"
+title: "Skill 安全：路径覆盖、运营成本与拒绝率"
 date: "2026-11-27"
 description: "AIE 2026《What Happens When You Detonate Thousands of Agent Skills》提出用「引爆室」判定 agent skill 善恶，本文补三个可跑的模型：静态扫描的路径覆盖率、这套方法论的规模化成本、refusal 率如何放大试验成本。"
 tldr: "Roey Ben Chaim 在 AIE Code Summit 2026 的《What Happens When You Detonate Thousands of Agent Skills》提出用「引爆室」判定 skill 善恶，本文补三个可跑的模型：静态扫描的覆盖率是**路径数的倒数**（解引用 3 层、下游 3 个时只有 **3.70%**，5 层 5 个时 **0.03%**）；这套方法论的边际成本随 skill 数线性增长（5,000 个 skill ≈ **35,000 人时 ≈ 22 人年**）且**抽样这条路被方法论本身堵死**；而 agent 自身的 refusal 率把试验次数乘上 **1/(1−r)**（30% 时每个 skill 要 7.1 次带诱导的任务设计）。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/agent-skill-detonation-path-coverage-refusal-cost-computed/"
 ---
 
-Skill 安全的三笔账，是从「这份 skill 有没有恶意」这个判断里挤出来的三个量：静态扫描能覆盖多少条执行路径、几千份 skill 全检要多少人年、agent 自己的拒绝率让每次试验要多花几倍。
+Skill 安全要回答「这份 skill 有没有恶意」，这个判断会挤出来三个量：静态扫描能覆盖多少条执行路径、几千份 skill 全检要多少人年、agent 自己的拒绝率让每次试验要多花几倍。
 
 Roey Ben Chaim 在 AIE 2026《What Happens When You Detonate Thousands of Agent Skills》里主张把 skill 放进「引爆室」真跑一遍再判，理由是静态看动作分不出善恶。下面按这个方法论算它的覆盖率、成本和拒绝率的影响。
 
@@ -313,9 +313,9 @@ refusal 率 r             无害 skill 被卡住(误伤)              恶意轨�
 
 ## 六、相关阅读
 
-- [Skill 的三笔账](/blog/talks/skill-atom-audit-two-layer-pruning-harmful-computed/) — 原子体检、两层裁剪与有害原子
-- [KV 层安全的三笔账](/blog/talks/kv-first-security-alert-precision-bandwidth-baseline-drift-computed/) — 换证据来源、告警精度与带宽
-- [AI 安全的三笔账](/blog/talks/ai-safety-dp-guardrails-poisoning-computed/) — 差分隐私、护栏与投毒
+- [Skill ](/blog/talks/skill-atom-audit-two-layer-pruning-harmful-computed/) — 原子体检、两层裁剪与有害原子
+- [KV 层安全](/blog/talks/kv-first-security-alert-precision-bandwidth-baseline-drift-computed/) — 换证据来源、告警精度与带宽
+- [AI 安全](/blog/talks/ai-safety-dp-guardrails-poisoning-computed/) — 差分隐私、护栏与投毒
 
 ## 七、这些数算不了什么
 

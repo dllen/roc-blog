@@ -1,8 +1,8 @@
 ---
-title: "Neolab 三笔账：剪枝、一次前向与 pivot"
+title: "Neolab：工具剪枝、一次前向与 pivot"
 date: "2026-11-28"
-description: "AIE 2026《cloudflare is a neolab》给出 Neolab 三笔账，本文补三个可跑的模型：一次 forward pass 在 N=500 时省 500 倍调用、250 倍注意力，代价是只适合答案空间小的任务；pivot 的账是信号到启动 3 天、启动到上线 16 天。"
-tldr: "围绕 AIE 2026《cloudflare is a neolab》的三笔账，本文补三个可跑的模型：CI triage 里把工具 **40 -> 10**、轮次 **6 -> 1** 后 token 从 40k 降到 1.8k（22 倍），但按输入长度平方算计算量差 **137 倍**——端到端却只快 **1.87 倍**，反推出 **LLM 只占总时延 47%**；「一次 forward pass」相对自回归在 N=500 时省 **500 倍**调用、**250 倍**注意力，代价是它只适合**答案空间小**的任务；pivot 的账是 **信号到启动 3 天 + 启动到上线 16 天**，deliberation 占掉 **44%**。"
+description: "AIE 2026《cloudflare is a neolab》给出三个可判断的量，本文补三个可跑的模型：一次 forward pass 在 N=500 时省 500 倍调用、250 倍注意力，代价是只适合答案空间小的任务；pivot 的账是信号到启动 3 天、启动到上线 16 天。"
+tldr: "围绕 AIE 2026《cloudflare is a neolab》，本文补三个可跑的模型：CI triage 里把工具 **40 -> 10**、轮次 **6 -> 1** 后 token 从 40k 降到 1.8k（22 倍），但按输入长度平方算计算量差 **137 倍**——端到端却只快 **1.87 倍**，反推出 **LLM 只占总时延 47%**；「一次 forward pass」相对自回归在 N=500 时省 **500 倍**调用、**250 倍**注意力，代价是它只适合**答案空间小**的任务；pivot 的账是 **信号到启动 3 天 + 启动到上线 16 天**，deliberation 占掉 **44%**。"
 keywords: ["neolab", "System One", "工具剪枝", "clef", "clairic"]
 taxonomies:
   tags: ["AI工程", "平台工程", "技术深度", "大会笔记"]
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/neolab-tool-pruning-single-forward-pivot-clock-computed/"
 ---
 
-Neolab 三笔账，是 Cloudflare 那场演讲留下的三个可算的判断：工具剪枝省了多少、一次前向能省多少、pivot 的时机。
+Cloudflare 那场 Neolab 演讲留下三个可算的判断：工具剪枝省了多少、一次前向能省多少、pivot 的时机。
 
 CI triage 里工具从 40 砍到 10、轮次从 6 压到 1，token 降 22 倍，按输入长度平方算计算量差 137 倍，端到端却只快 1.87 倍——差出来的部分就是排队与调度；pivot 的成本是时间，早半年和晚半年不是一回事。
 
@@ -336,9 +336,9 @@ print("      **瓶颈在「要不要做」的 7 天和「从决定到动手」�
 
 ## 六、相关阅读
 
-- [平台侧的三笔账](/blog/talks/agent-platform-alert-fanout-fair-queue-proof-coverage-computed/) — 告警扇出、公平排队与自证比例
-- [运行时三笔账](/blog/talks/agent-runtime-deploy-checkpoint-cow-trajectory-compaction-computed/) — 部署节奏、机器快照与历史存储
-- [三拐点三笔账](/blog/talks/three-inflections-window-felonybench-vibe-iteration-computed/) — 能力窗口、能力代理与迭代算术
+- [平台侧](/blog/talks/agent-platform-alert-fanout-fair-queue-proof-coverage-computed/) — 告警扇出、公平排队与自证比例
+- [运行时](/blog/talks/agent-runtime-deploy-checkpoint-cow-trajectory-compaction-computed/) — 部署节奏、机器快照与历史存储
+- [三拐点](/blog/talks/three-inflections-window-felonybench-vibe-iteration-computed/) — 能力窗口、能力代理与迭代算术
 
 ## 七、这些数算不了什么
 

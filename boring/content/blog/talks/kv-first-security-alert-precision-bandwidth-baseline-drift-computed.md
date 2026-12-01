@@ -1,5 +1,5 @@
 ---
-title: "KV 层安全的三笔账：告警精度、带宽与基线漂移"
+title: "KV 层安全：告警精度、带宽与基线漂移"
 date: "2026-11-27"
 description: "AIE 2026《KV-first Security》主张不做更强的守门人，而是把 KV 层当证据来源；本文补三个可跑的模型：KV 层告警的精度与预算、实时检测的带宽账、以及模型换代带来的基线漂移。"
 tldr: "Ari Azarafrooz 在 AIE Code Summit 2026 的《KV-first Security》主张把 KV 层当安全证据来源，本文补三个可跑的模型：top-10 告警里 7–8 个为真（精确率 **70%**）意味着**每 3 条真告警配 1 条误报**，基率 1% 时误报要吃掉 **357 人时/天**；40 MB / 256 token 的 KV 让实时检测在 100 并发下要 **781 MB/s**（需 **8~78 倍**压缩）；而「每个模型一套坐标系」让检测质量的下限由最差的模型决定（精确率 60% 时误报比 0.67）。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/kv-first-security-alert-precision-bandwidth-baseline-drift-computed/"
 ---
 
-KV 层安全的三笔账，是「换证据来源」这个主张背后的三个数：告警精确率、检测带宽、模型之间的一致性。
+KV 层安全的「换证据来源」这个主张背后有三个数：告警精确率、检测带宽、模型之间的一致性。
 
 top-10 告警里 7–8 条为真，意味着每 3 条真告警配 1 条误报，基率 1% 时误报要吃掉 357 人时/天；40 MB 的 KV page 让实时检测要 781 MB/s；每个模型一套坐标系，检测质量的下限由最差的那个模型决定。观点来自 AIE 2026《KV-first Security》。
 
@@ -351,9 +351,9 @@ print("      「有损映射 + 精确率」这两个量必须一起被测量，�
 
 ## 六、相关阅读
 
-- [AI 安全的三笔账](/blog/talks/ai-safety-dp-guardrails-poisoning-computed/) — 差分隐私、护栏与投毒
-- [规格的三笔账](/blog/talks/spec-ambiguity-sampling-loss-combinatorics-computed/) — 歧义、验证与「人做决定」
-- [工程文化的三笔账](/blog/talks/engineering-culture-setup-review-living-artifact-computed/) — setup 成本与 review 负载
+- [AI 安全](/blog/talks/ai-safety-dp-guardrails-poisoning-computed/) — 差分隐私、护栏与投毒
+- [规格](/blog/talks/spec-ambiguity-sampling-loss-combinatorics-computed/) — 歧义、验证与「人做决定」
+- [工程文化](/blog/talks/engineering-culture-setup-review-living-artifact-computed/) — setup 成本与 review 负载
 
 ## 七、这些数算不了什么
 

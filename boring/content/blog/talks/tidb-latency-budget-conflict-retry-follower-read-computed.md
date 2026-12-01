@@ -1,5 +1,5 @@
 ---
-title: "TiDB 的三笔账：延迟、冲突与陈旧读"
+title: "TiDB：延迟预算、冲突与陈旧读"
 date: "2026-11-27"
 description: "从我的专题笔记《TiDB PACELC 深度分析》里取延迟分解、跨 Region 表与读取一致性级别，补三个可跑的模型：写入延迟预算与跨 region 放大、Percolator 冲突重试放大、follower read 省掉的延迟值不值那份陈旧度。"
 tldr: "单 Region 事务的延迟预算只有 10.5 ms，其中 Raft 复制占 47.6%；跨 Region 是同 AZ 的 1.9~19.2 倍，事务跨 k 个 region 的延迟随 k 线性增长（k=10 → 73.5 ms）且写放大 2k 次 raft 写。冲突检测在 prewrite，所以冲突是事务级：p = 1-(1-c)^k，c=1%、k=20 已到 18.21%，重试放大 1.01~1.25x 但尾延迟同步恶化。follower read 省下的只是读路径上的 raft/跨区等待（同 AZ 省不到 1 ms、跨 Region 省 20 ms），换来 10 秒陈旧度——差 3~4 个数量级。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/tidb-latency-budget-conflict-retry-follower-read-computed/"
 ---
 
-TiDB 的三笔账，是把 PACELC 放进具体拓扑之后要算的三个数：单 Region 的延迟预算、冲突检测发生在哪一步、follower read 值不值。
+把 PACELC 放进具体拓扑，TiDB 要算三个数：单 Region 的延迟预算、冲突检测发生在哪一步、follower read 值不值。
 
 单 Region 事务只有 10.5 ms，其中 Raft 复制占 47.6%；冲突检测在 prewrite，所以冲突是事务级的，随跨 region 数线性放大；follower read 省下十几毫秒，代价是十秒级陈旧窗口。
 
@@ -358,9 +358,9 @@ print("    陈旧度是 0，代价是失去读扩展。")
 
 ## 六、相关阅读
 
-- [一致性的三笔账](/blog/talks/consistency-time-weight-read-amplification-computed/) — PACELC 理论、时间权重、读放大与集群规模、陈旧读概率
+- [一致性](/blog/talks/consistency-time-weight-read-amplification-computed/) — PACELC 理论、时间权重、读放大与集群规模、陈旧读概率
 - [线性一致性与 Raft 读路径](/blog/linearizability-and-raft-read-paths/) — quorum 读路径与副本状态机
-- [键值存储的三笔账](/blog/talks/kvstore-quorum-lsm-rebalance-computed/) — 键值存储的法定人数与 LSM
+- [键值存储](/blog/talks/kvstore-quorum-lsm-rebalance-computed/) — 键值存储的法定人数与 LSM
 
 ## 七、这些数算不了什么
 

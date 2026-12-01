@@ -1,5 +1,5 @@
 ---
-title: "平台侧的三笔账：告警扇出、公平排队与自证比例"
+title: "Agent 平台：告警扇出、公平排队与自证比例"
 date: "2026-11-27"
 description: "Joey Wang 在 AIE 2026 复盘《10,000 agent PRs later, what broke wasn't the agents》；本文补三个可跑的模型：告警风暴的扇出账、公平排队队列的份额账、自证证明覆盖率与失败关闭阈值。"
 tldr: "Joey Wang 在 AIE 2026 的演讲《10,000 agent PRs later, what broke wasn’t the agents》复盘 agent 基建的坑，本文补三个可跑的模型：一个 bug 在 4 小时内把任务量放大 **108 倍**（正常 8.3 个 vs 实际 900 个）、去重后省掉 **78%** 的重复工作；公平队列把「一个人占满集群」变成「每人 0.22 个槽」，突发完成时间 **2 秒 → 70 毫秒**（**28.6 倍**）；以及「连续失败五次就关闭」是一条**赌失败是相关的**的规则（独立失败下连败 5 次只有 0.03%）。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/agent-platform-alert-fanout-fair-queue-proof-coverage-computed/"
 ---
 
-平台侧的三笔账，是 agent 数量上来之后才浮出来的：一个 bug 能在四小时内把任务量放大百倍、配额按人分之后谁先跑完、以及「把证明贴到 PR 上」这类规则实际覆盖了多少变更。
+Agent 平台上会浮出三个数，都是规模上来之后才有的：一个 bug 能在四小时内把任务量放大百倍、配额按人分之后谁先跑完、以及「把证明贴到 PR 上」这类规则实际覆盖了多少变更。
 
 Joey Wang 在 AIE 2026 的《10,000 agent PRs later, what broke wasn't the agents》复盘了一万多个 agent PR 踩过的坑，结论不在模型侧，而在调度、配额和合并队列。下面按他给的数字算三个模型。
 
@@ -337,10 +337,10 @@ print("      这与讲者收尾的第三条完全一致：**cap what an agent, h
 
 ## 六、相关阅读
 
-- [可分支的三笔账](/blog/talks/branchable-infra-cow-parallel-tail-latency-computed/) — 分支、隔离与尾部时间
-- [工程文化的三笔账](/blog/talks/engineering-culture-setup-review-living-artifact-computed/) — setup 成本、review 负载与公开追问
-- [反 Slop 的三笔账](/blog/talks/anti-slop-constraint-layering-coverage-revert-computed/) — 把 prose 规则下沉为确定性检查
-- [递归改进的三笔账](/blog/talks/recursive-self-improvement-cadence-buckets-verifiable-loop-computed/) — 循环节奏、失败分桶与可验证性
+- [可分支](/blog/talks/branchable-infra-cow-parallel-tail-latency-computed/) — 分支、隔离与尾部时间
+- [工程文化](/blog/talks/engineering-culture-setup-review-living-artifact-computed/) — setup 成本、review 负载与公开追问
+- [反 Slop ](/blog/talks/anti-slop-constraint-layering-coverage-revert-computed/) — 把 prose 规则下沉为确定性检查
+- [递归改进](/blog/talks/recursive-self-improvement-cadence-buckets-verifiable-loop-computed/) — 循环节奏、失败分桶与可验证性
 
 ## 七、这些数算不了什么
 

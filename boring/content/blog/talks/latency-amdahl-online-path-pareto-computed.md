@@ -1,5 +1,5 @@
 ---
-title: "延迟的三笔账：加速上限、关键路径与 Pareto"
+title: "延迟优化：加速上限、关键路径与 Pareto"
 date: "2026-11-27"
 description: "AIE 2026 开场 keynote《What Will You Build When AI Is 10x Faster》提出「inference 已经够快了吗是个错误的问题」；本文补三个可跑的模型：提速 10 倍的端到端上限、延迟如何决定 agent 能不能进关键路径、快慢 token 的混合配比账。"
 tldr: "AIE 2026 开场 keynote《What Will You Build When AI Is 10x Faster》抛出「inference 已经够快了吗是个错误的问题」，本文用三个可跑的模型把它算成账：inference 占 80% 时**提速 10 倍端到端只快 3.57 倍、上限 5 倍**（讲者说的 67% 落在 64%~69%，取决于口径）；**63 秒的 agent 放在关键路径上等于没有**（每 50 毫秒来一个请求，告警时已放过约 1260 个）；以及快慢 token 的 Pareto——**SLA 覆盖每降 10 个百分点总产出涨 5%~8%**，所以 SLA 模式的最优解必然是混合配比而不是纯快或纯慢。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/latency-amdahl-online-path-pareto-computed/"
 ---
 
-延迟的三笔账，问的是「推理快 10 倍，产品能快多少」：端到端的上限在哪、延迟该不该进关键路径、快 token 和多 token 怎么配。
+延迟优化要回答「推理快 10 倍，产品能快多少」，答案得分成三段算：端到端的上限在哪、延迟该不该进关键路径、快 token 和多 token 怎么配。
 
 inference 占 80% 时提速 10 倍，端到端只快 3.57 倍，上限是 5 倍；延迟一旦进架构就变成硬约束，而不只是体验指标；至于「快」和「多」，SLA 越紧配比越偏向前者。AIE 2026 开场 keynote 提的正是这个反直觉的问题。
 
@@ -349,11 +349,11 @@ print("      所以它的最优解必然是**混合**而不是纯快或纯慢。
 
 ## 六、相关阅读
 
-- [有界决策的三笔账](/blog/talks/bounded-decision-guardrail-consistency-entropy-computed/) — 决策模型替代生成模型的账
-- [可分支的三笔账](/blog/talks/branchable-infra-cow-parallel-tail-latency-computed/) — 分支、隔离与并行
-- [Agent 的三笔账](/blog/talks/agent-tools-steps-reflection-computed/) — 工具定义、步数与反思
-- [子 Agent 的三笔账](/blog/talks/subagent-consistency-freshness-fanout-budget-computed/) — agent 间的一致性与扇出
-- [AI 安全的三笔账](/blog/talks/ai-safety-dp-guardrails-poisoning-computed/) — 差分隐私、护栏与投毒
+- [有界决策](/blog/talks/bounded-decision-guardrail-consistency-entropy-computed/) — 决策模型替代生成模型的账
+- [可分支](/blog/talks/branchable-infra-cow-parallel-tail-latency-computed/) — 分支、隔离与并行
+- [Agent ](/blog/talks/agent-tools-steps-reflection-computed/) — 工具定义、步数与反思
+- [子 Agent ](/blog/talks/subagent-consistency-freshness-fanout-budget-computed/) — agent 间的一致性与扇出
+- [AI 安全](/blog/talks/ai-safety-dp-guardrails-poisoning-computed/) — 差分隐私、护栏与投毒
 
 ## 七、这些数算不了什么
 

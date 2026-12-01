@@ -1,5 +1,5 @@
 ---
-title: "交易所的三笔账：核数、行情扇出与恢复"
+title: "交易所：撮合核数、行情扇出与恢复"
 date: "2026-11-27"
 description: "《系统设计面试内幕指南》第 28 章讲电子证券交易所：10 亿订单/天、峰值 21.4 万 QPS、100 个标的、L1/L2/L3 行情与组播、事件溯源与定序器。本文给三个可跑的模型：关键路径的核数账、行情扇出与组播、恢复时间与快照间隔的冲突。"
 tldr: "关键路径：峰值 213,675 QPS x 单笔预算 50 us = **10.7 个核**，10 us 就要 2.1 个核；撮合可按标的并行（每标的峰值 2,137 QPS），但风控与钱包校验是全局的、摊不薄；开盘 10 分钟吃掉 10% 的订单就是日均的 3.9 倍。行情：L3 每标的每 tick 3,200 B，1 万订阅者单播要 32 GB/s，组播只要 3.2 MB/s（**差 1 万倍**）。恢复：10 亿订单/天 = 100 GB/天日志，单核重放 20 万事件/秒 -> 快照间隔 <= 17.3 分钟（一天 83 次），按标的并行到 100 路则整个交易时段都不用快照。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/stock-exchange-matching-marketdata-recovery-computed/"
 ---
 
-交易所的三笔账，是把「数十微秒」翻译成机器数：关键路径要几个核、行情扇出怎么省、恢复时间和快照间隔怎么冲突。
+把「数十微秒」翻译成机器数，交易所要算三件事：关键路径要几个核、行情扇出怎么省、恢复时间和快照间隔怎么冲突。
 
 峰值 213,675 QPS 乘单笔 50 微秒是 10.7 个核；行情单播给一万个订阅者，组播能省四个数量级；快照间隔越短恢复越快，但对撮合的打扰越频繁。
 
@@ -313,9 +313,9 @@ print("    判据：这笔交易的对手是「持久化」——恢复时间与
 
 ## 六、相关阅读
 
-- [数字钱包的三笔账](/blog/talks/digital-wallet-balance-and-ledger-computed/) — 事件溯源与重放
-- [消息队列的三笔账](/blog/talks/message-queue-partitions-and-idempotency-computed/) — 消息队列的分区与幂等
-- [监控系统的三笔账](/blog/talks/monitoring-retention-alerting-budget-computed/) — 监控系统的降采样与存储账
+- [数字钱包](/blog/talks/digital-wallet-balance-and-ledger-computed/) — 事件溯源与重放
+- [消息队列](/blog/talks/message-queue-partitions-and-idempotency-computed/) — 消息队列的分区与幂等
+- [监控系统](/blog/talks/monitoring-retention-alerting-budget-computed/) — 监控系统的降采样与存储账
 
 ## 七、这些数算不了什么
 

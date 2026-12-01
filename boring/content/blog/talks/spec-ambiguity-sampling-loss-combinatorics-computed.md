@@ -1,5 +1,5 @@
 ---
-title: "规格的三笔账：采样、损失与组合"
+title: "规格歧义：采样、损失与组合"
 date: "2026-11-27"
 description: "Rajath Kotyal 在 AIE 2026 的《Specs Have Bugs Too》里给出「LLM 翻译，求解器验证，人类决定」的分工；本文补三个可跑的模型：翻译 N 次的检出概率 1−p^N、歧义损失为何无法在下游修复、以及歧义组合爆炸的量级。"
 tldr: "AIE 2026 演讲《Specs Have Bugs Too》给出「LLM 翻译，求解器验证，人类决定」的分工，本文补三个可跑的模型：翻译 N 次的**检出概率 = 1−p^N**（**N=7 只在「单次翻译的主流概率 ≤ 0.72」时才够 90% 检出**，p=0.85 时要 N=15）、歧义造成的损失**无法在下游修复**（每千任务 200~400 个错误理解，验证器假阴性率 5% 也只能缩到 10~20）、以及歧义是**乘性**的（m 条约束句 → 2^m 种联合读法，m=10 时采样 10 次只覆盖 0.98%）。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/spec-ambiguity-sampling-loss-combinatorics-computed/"
 ---
 
-规格的三笔账，是「让验证不依赖人做第一审阅」这件事的三个参数：翻译几遍够、歧义在下游怎么放大、为什么逐句检查会漏掉组合。
+规格歧义要在动笔之前定三个参数：翻译几遍够、歧义在下游怎么放大、为什么逐句检查会漏掉组合。
 
 翻译 N 次的检出概率是 1−p^N，N=7 只在单次主流概率不超过 0.72 时才够 90%；歧义造成的损失无法在下游修复；歧义是乘性的，逐句检查看不到组合那一层。参考的是 AIE 2026《Specs Have Bugs Too》。
 
@@ -387,9 +387,9 @@ m             联合读法 2^m        覆盖 90% 需采样       最坏情况 7-
 
 ## 六、相关阅读
 
-- [评测与测试的三笔账](/blog/talks/ai-eval-regression-contamination-annotation-computed/) — 评测集构造、回归阈值与污染
-- [反 Slop 的三笔账](/blog/talks/anti-slop-constraint-layering-coverage-revert-computed/) — 把纠错沉淀为确定性检查而非 prose
-- [裁判的三笔账](/blog/talks/judge-leak-rate-cascade-shadow-disagreement-computed/) — 别让 LLM 同时当裁判和选手
+- [评测与测试](/blog/talks/ai-eval-regression-contamination-annotation-computed/) — 评测集构造、回归阈值与污染
+- [反 Slop ](/blog/talks/anti-slop-constraint-layering-coverage-revert-computed/) — 把纠错沉淀为确定性检查而非 prose
+- [裁判](/blog/talks/judge-leak-rate-cascade-shadow-disagreement-computed/) — 别让 LLM 同时当裁判和选手
 
 ## 七、这些数算不了什么
 

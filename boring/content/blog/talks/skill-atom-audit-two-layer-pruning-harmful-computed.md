@@ -1,5 +1,5 @@
 ---
-title: "Skill 的三笔账：原子体检、两层裁剪与有害原子"
+title: "Skill 维护：原子体检、两层裁剪与有害原子"
 date: "2026-11-27"
 description: "AIE 2026《Your SKILL.md is 70% of Things the Model Already Knows》提出「删掉已知部分再评测」，本文补三个可跑的模型：原子体检的单位成本、「已知 70%」只在概念层的裁剪账、有害原子的检出与代际风险。"
 tldr: "围绕 AIE 2026《Your SKILL.md is 70% of Things the Model Already Knows》，本文补三个可跑的模型：原子体检的单位成本是 **$14/29 = $0.48/skill**（讲者那三个数不是同一批、不能相除）；「模型已知 70%」只在概念层——**一刀切裁剪会连带砍掉 41.2% 的有效信息且密度不变**，分两层裁剪是零损耗（58.8% → 65.0%）；有害原子在热门 skill 里只有 **1/400**，抽 5 个原子只有 **1.2%** 概率碰到，所以必须全检，且裁剪决策**绑定模型代际**（同一刀在小模型上损失 1.50 倍）。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/skill-atom-audit-two-layer-pruning-harmful-computed/"
 ---
 
-Skill 的三笔账，是给「skill 该怎么保养」找三个数：一次原子体检多少钱、两层裁剪会砍掉什么、有害原子为什么必须全检。
+Skill 维护最后要落成三个数：一次原子体检多少钱、两层裁剪会砍掉什么、有害原子为什么必须全检。
 
 体检的单位成本是 0.48 美元一个 skill，钱不是瓶颈、纪律才是；「模型已知 70%」只在概念层成立，一刀切会连带砍掉四成有效信息；有害原子不能抽样，而且裁剪结论要绑定模型代际。场景来自 AIE 2026《Your SKILL.md is 70% of Things the Model Already Knows》。
 
@@ -353,10 +353,10 @@ skill 原子数              热门期望有害数       小 skill 期望有害�
 
 ## 六、相关阅读
 
-- [反 Slop 的三笔账](/blog/talks/anti-slop-constraint-layering-coverage-revert-computed/) — prose 层规则为何不生效、约束下沉与回退止损
-- [评测与测试的三笔账](/blog/talks/ai-eval-regression-contamination-annotation-computed/) — 评测集构造、回归阈值与污染
-- [Agent 的三笔账](/blog/talks/agent-tools-steps-reflection-computed/) — 工具、步数与反思的账
-- [规格的三笔账](/blog/talks/spec-ambiguity-sampling-loss-combinatorics-computed/) — 写保留判断力的规格
+- [反 Slop ](/blog/talks/anti-slop-constraint-layering-coverage-revert-computed/) — prose 层规则为何不生效、约束下沉与回退止损
+- [评测与测试](/blog/talks/ai-eval-regression-contamination-annotation-computed/) — 评测集构造、回归阈值与污染
+- [Agent ](/blog/talks/agent-tools-steps-reflection-computed/) — 工具、步数与反思的账
+- [规格](/blog/talks/spec-ambiguity-sampling-loss-combinatorics-computed/) — 写保留判断力的规格
 
 ## 七、这些数算不了什么
 

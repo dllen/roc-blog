@@ -1,5 +1,5 @@
 ---
-title: "运行时三笔账：部署、fork 与历史"
+title: "Agent 运行时：部署、fork 与历史"
 date: "2026-11-28"
 description: "Lovable 在 AIE 2026 讲了 agent runtime 的三条硬约束，本文算成账：每天 700 次部署让 10 小时任务被打断 292 次；CoW 加 Rust 重写让 100 个并行环境省 130 倍内存；「存 log 不存 prompt」渲染只要 12 毫秒。"
 tldr: "Fabian Hedin 在 AIE Code Summit 2026 的《What it takes to set intelligence free》给了机制骨架，本文补三个可跑的模型：每天 **700 次部署**（约每 2 分钟一次）意味着 10 小时的任务要被打断 **292 次**，而 checkpoint 的时间成本只有 **0.38%**；CoW + Rust 重写让 100 个并行环境的内存从 **50 GB 降到 0.38 GB（130 倍）**、preview 14 秒→3 秒乘上每任务轮数后是**每任务省 18 分钟**；以及「存 log 不存 prompt」——渲染只要 **12 毫秒**（比首 token 快 42 倍），但 compaction 会把历史**压掉 93.6%**。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/agent-runtime-deploy-checkpoint-cow-trajectory-compaction-computed/"
 ---
 
-运行时三笔账，问的是 agent 跑长任务时三笔躲不掉的开销：部署会打断多少次、并行环境要多少内存、历史换了模型还能不能重放。
+Agent 运行时有三项躲不掉的开销：部署会打断多少次、并行环境要多少内存、历史换了模型还能不能重放。
 
 Lovable 的 Fabian Hedin 在 AIE 2026《What it takes to set intelligence free》里讲了这三件事的机制。这里的数很直白：每天 700 次部署对 10 小时的任务是 292 次打断，而 checkpoint 只吃掉 0.38% 的时间；CoW 加 Rust 重写让 100 个并行环境的内存从 50 GB 降到 0.38 GB。
 
@@ -319,9 +319,9 @@ print("      而不是让日志结构去承担它承担不了的语义。")
 
 ## 六、相关阅读
 
-- [可分支的三笔账](/blog/talks/branchable-infra-cow-parallel-tail-latency-computed/) — 分支、隔离与尾部时间
-- [平台侧的三笔账](/blog/talks/agent-platform-alert-fanout-fair-queue-proof-coverage-computed/) — 告警扇出、公平排队与自证比例
-- [递归改进的三笔账](/blog/talks/recursive-self-improvement-cadence-buckets-verifiable-loop-computed/) — 循环节奏、失败分桶与可验证性
+- [可分支](/blog/talks/branchable-infra-cow-parallel-tail-latency-computed/) — 分支、隔离与尾部时间
+- [平台侧](/blog/talks/agent-platform-alert-fanout-fair-queue-proof-coverage-computed/) — 告警扇出、公平排队与自证比例
+- [递归改进](/blog/talks/recursive-self-improvement-cadence-buckets-verifiable-loop-computed/) — 循环节奏、失败分桶与可验证性
 
 ## 七、这些数算不了什么
 

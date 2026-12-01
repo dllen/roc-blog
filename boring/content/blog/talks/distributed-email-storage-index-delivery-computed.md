@@ -1,5 +1,5 @@
 ---
-title: "邮件系统的三笔账：存储、索引与投递"
+title: "邮件系统：存储、索引与投递"
 date: "2026-11-27"
 description: "《系统设计面试内幕指南》第 23 章讲分布式邮件服务：10 亿用户、10 万封/秒、730 PB 元数据与1,460 PB 附件、IP 预热与送达率、邮件全文搜索。本文给三个可跑的模型：存储构成与保留期、索引的写读比与 LSM 代价、投递重试与 IP 冷启动。"
 tldr: "存储：元数据 748 PB/年 + 附件 1,495 PB/年，附件占 67%，保留 90 天比 365 天省 1,690 PB；base64 膨胀 33% 让 25 MB 上限的真实可用原始容量只剩 18.75 MB。索引：写:读 = 40,000:1，LSM 写放大 10x 时每天落盘 4.1 PB = 每秒 47 GB 顺序写（284 块盘）。投递：单次成功率 95% 时，送达率从 99% 提到 99.9% 要多 50% 的队列吞吐；支撑 86.4 亿封/天需 17,280 个 IP，而预热要 2-6 周。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/distributed-email-storage-index-delivery-computed/"
 ---
 
-邮件系统的三笔账是三个决定成本的乘数：存多少、索引怎么写、投递要靠多少次重试换多少送达率。
+邮件系统的成本由三个乘数决定：存多少、索引怎么写、投递要靠多少次重试换多少送达率。
 
 附件加 base64 膨胀让 25 MB 的上限只剩 18.75 MB 可用；索引的写读比到 40,000:1，LSM 写放大直接决定落盘带宽；重试能提送达率，但会把队列吞吐换成 IP 的周级冷启动。下面按 10 亿用户、10 万封/秒的口径算。
 
@@ -324,7 +324,7 @@ IP 预热的冷启动成本：
 
 ## 六、相关阅读
 
-- [消息队列的三笔账](/blog/talks/message-queue-partitions-and-idempotency-computed/) — 消息队列的分区、幂等与存储乘数
+- [消息队列](/blog/talks/message-queue-partitions-and-idempotency-computed/) — 消息队列的分区、幂等与存储乘数
 - [通知系统的投递率怎么算](/blog/notification-system-delivery-computed/) — 通知系统的投递率与死 token
 - [对象存储的两笔账](/blog/object-storage-iops-and-versioning-computed/) — 对象存储的容量与 IOPS 账
 

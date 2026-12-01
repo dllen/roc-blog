@@ -1,5 +1,5 @@
 ---
-title: "快决策的三笔账：路由代价、每次判断与排序键"
+title: "快决策：路由代价、判断成本与排序键"
 date: "2026-11-27"
 description: "AIE 2026《Autocomplete for Actions》说大多数步骤根本不该是 LLM，本文补三个可跑的模型：路由准确率怎么定价、每次判断的成本与延迟、以及对抗样本为什么能打穿词法检索。"
 tldr: "AIE 2026《Autocomplete for Actions》说大多数步骤根本不该是 LLM，本文补三个可跑的模型：96% 的路由准确率够不够只取决于「错一次代价 x 频率」（错一次 30 秒 -> 每千次交互损失 20 分钟）、**每百万次判断 20 美元**意味着一次 type-ahead 查询只花 $0.0004 而 117 条批量过滤 $0.0023、纯词法检索的精确率只有 **2/40 = 5.0%**——词法没输 recall，输在「人要看多少条」。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/workday-routing-cost-latency-lexical-precision-computed/"
 ---
 
-快决策的三笔账，是「大多数步骤不该交给 LLM」这句话背后的三个数：96% 的路由准确率够不够、每次判断多少钱、词法检索输在哪。
+快决策的三个数，来自「大多数步骤不该交给 LLM」这句话：96% 的路由准确率够不够、每次判断多少钱、词法检索输在哪。
 
 准确率够不够只取决于「错一次的代价乘频率」；每百万次判断 20 美元，意味着一次 type-ahead 查询 0.0004 美元；对抗样本打穿词法检索时，真正被卡住的是「人要看多少条」这一环，召回率并不是瓶颈。数字取自 AIE 2026《Autocomplete for Actions》。
 
@@ -303,10 +303,10 @@ print("      所以本讲给的 96% 是**路由**任务的数字，与**简历�
 
 ## 六、相关阅读
 
-- [有界决策的三笔账](/blog/talks/bounded-decision-guardrail-consistency-entropy-computed/) — 决策模型为什么划算
-- [裁判的三笔账](/blog/talks/judge-leak-rate-cascade-shadow-disagreement-computed/) — 判定器准不准
-- [延迟的三笔账](/blog/talks/latency-amdahl-online-path-pareto-computed/) — 推理延迟的物理前提
-- [Agent 的三笔账](/blog/talks/agent-tools-steps-reflection-computed/) — 工具、步数与反思的 token 账
+- [有界决策](/blog/talks/bounded-decision-guardrail-consistency-entropy-computed/) — 决策模型为什么划算
+- [裁判](/blog/talks/judge-leak-rate-cascade-shadow-disagreement-computed/) — 判定器准不准
+- [延迟](/blog/talks/latency-amdahl-online-path-pareto-computed/) — 推理延迟的物理前提
+- [Agent ](/blog/talks/agent-tools-steps-reflection-computed/) — 工具、步数与反思的 token 账
 
 ## 七、这些数算不了什么
 

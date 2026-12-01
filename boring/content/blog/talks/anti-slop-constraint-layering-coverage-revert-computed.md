@@ -1,5 +1,5 @@
 ---
-title: "反 Slop 的三笔账：约束下沉、覆盖率与回退止损"
+title: "反 Slop：约束下沉、覆盖率与回退止损"
 date: "2026-11-27"
 description: "Lauren Tan 在 AIE 2026 主舞台喊出《All Code Is Slop (Except Mine)》，主张把纠正沉淀成确定性检查；本文补三个可跑的模型：一次纠正该下沉到哪一层的经济账、自主 merge 需要的约束覆盖率阈值、以及回退率作为交换的止损线。"
 tldr: "把纠正「下沉」到哪一层有明确的经济学：同层问题的月度人工纠正量 4,400 分钟，prose 层（rules/AGENTS.md）只剩 20% 生效、持续成本最贵；deterministic check 全量跑（5,500 分钟/月）比人工纠正还贵，**增量跑才划算**（1,100 分钟/月，回本 1.1 天）；架构级约束一次性 480 分钟、持续成本为 0、回本 3.3 天。自主 merge 的前提是**约束覆盖率 > 50.9%**（= 1 − review 产能/产量），而规则集的**上限由维护成本决定**（本模型最优约 60 条）。回退率是交换的止损线：覆盖率 85% 时止损回退率 1.88%，当前 0.5% 只剩 3.8 倍余量。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/anti-slop-constraint-layering-coverage-revert-computed/"
 ---
 
-反 Slop 的三笔账，回答的是同一个纠正该放在哪一层：写进 prose 规则、做成确定性检查、还是改架构。
+同一个纠正该放在哪一层，是反 Slop 的核心问题：写进 prose 规则、做成确定性检查、还是改架构。
 
 三层的生效率与持续成本差得很远——prose 层只有两成能长期生效，确定性检查全量跑比人工纠正还贵，只有增量跑才划算；回退率是这笔交换的止损线。参数取自 AIE 2026 那场讲「约束该下沉到哪一层」的演讲。
 
@@ -378,7 +378,7 @@ print("         k=85%% 时只要回退率涨到 %.2f%%（约 %.1f 倍），自�
 
 - [删掉 90% 的 harness 之后](/blog/deleting-90-percent-of-your-harness/) — harness 该瘦身多少、工具该删到几个
 - [软件工厂的安全验证闭环](/blog/safe-software-factory-verification-loops/) — 验证流程怎么闭环
-- [Agent 的三笔账](/blog/talks/agent-tools-steps-reflection-computed/) — Agent 循环与工具设计
+- [Agent ](/blog/talks/agent-tools-steps-reflection-computed/) — Agent 循环与工具设计
 
 ## 七、这些数算不了什么
 

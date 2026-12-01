@@ -1,5 +1,5 @@
 ---
-title: "可分支的三笔账：隔离、并行与尾部时间"
+title: "可分支基础设施：隔离、并行与尾部时间"
 date: "2026-11-27"
 description: "AIE 2026《The Rise of the Agent Workforce》的落点是「基础设施必须可分支」，本文补三个可跑的模型：copy-on-write 的分支成本、并行探索的临界条件、并行追线索的尾部延迟。"
 tldr: "AIE 2026《The Rise of the Agent Workforce》的落点是「基础设施必须可分支」，本文补三个可跑的模型：copy-on-write 让分支的新增存储从 O(数据量×分支数) 降到 O(改动量×分支数)（1 TB 平台上差 **100 倍**）、并行验证买到的是**时间**不是成本效率（临界条件 **1/p > n**；p=5% 时一轮命中 95% 需要 **59 个分支**）、以及并行追线索的尾部按 **exp(−n·λ·T)** 衰减（n=1 时 30 分钟还没找到的概率 **36.79%**，n=10 降到 **0.00454%**）——但**线索完全相关时并行度收益为 0**。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/branchable-infra-cow-parallel-tail-latency-computed/"
 ---
 
-可分支的三笔账，是「基础设施能不能像 git 分支一样分出去」的三项代价：隔离一次要复制多少数据、并行能省多少时间、尾部延迟压不压得下来。
+可分支基础设施要先认下三项代价：隔离一次要复制多少数据、并行能省多少时间、尾部延迟压不压得下来。
 
 copy-on-write 把分支的存储从数据量降到改动量，1 TB 平台上差 100 倍；并行买到的是时间而不是成本效率，只有单次成功概率足够低时才划算；真正受益的是长尾请求而不是均值。场景取自 AIE 2026《The Rise of the Agent Workforce》。
 
@@ -362,9 +362,9 @@ print("      「我们总把自己塞进流程当审批层」被基础设施替�
 
 ## 六、相关阅读
 
-- [软件工厂的三笔账](/blog/talks/software-factory-fuel-trash-fencing-computed/) — 燃料、垃圾山、围栏
-- [子 Agent 的三笔账](/blog/talks/subagent-consistency-freshness-fanout-budget-computed/) — agent 间的一致性模型、新鲜度窗口与扇出预算
-- [AI 安全的三笔账](/blog/talks/ai-safety-dp-guardrails-poisoning-computed/) — 差分隐私、护栏与投毒
+- [软件工厂](/blog/talks/software-factory-fuel-trash-fencing-computed/) — 燃料、垃圾山、围栏
+- [子 Agent ](/blog/talks/subagent-consistency-freshness-fanout-budget-computed/) — agent 间的一致性模型、新鲜度窗口与扇出预算
+- [AI 安全](/blog/talks/ai-safety-dp-guardrails-poisoning-computed/) — 差分隐私、护栏与投毒
 
 ## 七、这些数算不了什么
 

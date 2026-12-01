@@ -1,5 +1,5 @@
 ---
-title: "全局顺序的三笔账：等待、距离与漂移"
+title: "全局顺序：等待、距离与时钟漂移"
 date: "2026-11-27"
 description: "分布式数据库全局顺序的四条路线：TrueTime 的真钟、commit wait、HLC、中心化 TSO、向量时钟。本文给三个可跑的模型：commit wait 是固定成本、地理距离决定写延迟下界、时钟漂移下 HLC 买到的是什么保证。"
 tldr: "commit wait 的 2ε 是**固定成本**：ε=5ms 时单事务恒为 11ms（并发 1000 仍是 11ms），而串行化方案随并发线性涨到 10,990ms。跨区写的延迟下界是复制 RTT 不是 commit wait：跨大西洋 RTT 90ms → 写延迟 ~92ms（笔记的 90-110ms 同量级），所以 ε 必须区域级。漂移 500ppm 时物理钟 1 小时偏 1,800ms——HLC 买到的是**单调**不是准确；20ppm 校准良好时是 72ms/小时。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/global-order-commitwait-geography-drift-computed/"
 ---
 
-全局顺序的三笔账，是四条技术路线（TrueTime、逻辑时钟、HLC、中心化时间戳）都要付的三项代价：每次提交多等多久、跨区多等多久、时钟漂移怎么办。
+全局顺序有四条技术路线（TrueTime、逻辑时钟、HLC、中心化时间戳），都要付同样的三项代价：每次提交多等多久、跨区多等多久、时钟漂移怎么办。
 
 commit wait 的 2ε 是固定成本，并发再高也不涨；跨区写的下界是复制 RTT 而不是 commit wait；漂移之下 HLC 买到的是一段有界的误差包络，不是一个准确的时刻。下面把这三笔算成数。
 
@@ -294,7 +294,7 @@ TSO（中心化发号）                                    无漂移问题     
 - [线性一致性与 Raft 读路径](/blog/linearizability-and-raft-read-paths/)
 - [线性一致性与 Raft 读路径](/blog/linearizability-and-raft-read-paths/)
 - [分布式锁](/blog/distributed-locks/)
-- [一致性的三笔账：时间权重、读放大与陈旧读](/blog/talks/consistency-time-weight-read-amplification-computed/) — PACELC 本身
+- [一致性取舍：时间权重、读放大与陈旧读](/blog/talks/consistency-time-weight-read-amplification-computed/) — PACELC 本身
 - [分布式锁](/blog/distributed-locks/) — 分布式锁与并发控制
 
 ## 七、这些数算不了什么

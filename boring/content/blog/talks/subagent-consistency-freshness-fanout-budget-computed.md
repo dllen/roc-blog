@@ -1,5 +1,5 @@
 ---
-title: "子 Agent 的三笔账：quorum 失效与扇出预算"
+title: "子 Agent：quorum 失效与扇出预算"
 date: "2026-11-27"
 description: "AIE 2026《Sub-Agents Are a Distributed System》把多 agent 编排点破成「没有一致性模型的分布式系统」，本文补三个可跑的模型：多 agent 交叉验证在共享上下文里为何失效、新鲜度窗口的延迟正反馈、扇出预算的 Little's law 账。"
 tldr: "「三个 agent 一致」在共享上下文里是幻觉：单点准确率 70%、三票多数——各自取证时准确率 **0.784**（+8.4 个百分点），读同一份共享上下文时是 **0.700（零收益）**，因为它们只是**同一个来源被数了三遍**。新鲜度窗口 5 分钟时读延迟中位 20 秒几乎不触发拒绝，但窗口收紧到 1 分钟后同样做法把被拒比例从 **25.1% 推到 68.3%**——每一次新鲜度检查都是另一次读。扇出预算可用 Little's law 直接算：到达率 20/秒 x 允许等 10 秒 = **在途上限 200**；而拒绝若计入健康度会自我强化。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/subagent-consistency-freshness-fanout-budget-computed/"
 ---
 
-子 Agent 的三笔账，是并行派活之后才发现的三个反直觉结论：三票一致可能零收益、新鲜度窗口会自己喂自己、扇出预算可以用利特尔法则直接算。
+子 Agent 并行派活之后会撞上三个反直觉结论：三票一致可能零收益、新鲜度窗口会自己喂自己、扇出预算可以用利特尔法则直接算。
 
 三个 agent 各自取证时准确率 0.784，读同一份共享上下文时是 0.700——它们只是把同一个来源数了三遍；延迟中位 20 秒时五分钟窗口几乎不拒绝，窗口收到一分钟就开始自我放大；扇出上限由预算和停留时间直接决定。
 
@@ -409,9 +409,9 @@ print("      否则它会在健康度里把自己的成因放大成结果。")
 
 ## 六、相关阅读
 
-- [一致性的三笔账](/blog/talks/consistency-time-weight-read-amplification-computed/) — CAP/PACELC 理论、时间权重、读放大与陈旧读概率
-- [键值存储的三笔账](/blog/talks/kvstore-quorum-lsm-rebalance-computed/) — quorum 的机制与 W+R>N
-- [全局顺序的三笔账](/blog/talks/global-order-commitwait-geography-drift-computed/) — 时间戳、commit wait 与时钟漂移
+- [一致性](/blog/talks/consistency-time-weight-read-amplification-computed/) — CAP/PACELC 理论、时间权重、读放大与陈旧读概率
+- [键值存储](/blog/talks/kvstore-quorum-lsm-rebalance-computed/) — quorum 的机制与 W+R>N
+- [全局顺序](/blog/talks/global-order-commitwait-geography-drift-computed/) — 时间戳、commit wait 与时钟漂移
 
 ## 七、这些数算不了什么
 

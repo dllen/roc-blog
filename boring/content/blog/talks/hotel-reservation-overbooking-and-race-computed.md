@@ -1,5 +1,5 @@
 ---
-title: "酒店预订的三笔账：超售、漏斗与库存行"
+title: "酒店预订：超售、漏斗与库存行"
 date: "2026-11-27"
 description: "《系统设计面试内幕指南》第 22 章讲酒店预订：5000 家酒店、100 万间客房、10% 超售、幂等键与库存行并发控制。本文给三个可跑的模型：超售比例与取消率的关系、转化口径决定的写峰值、检查-写入窗口与热点行锁。"
 tldr: "超售 10% 的成立条件是取消率 ≥ 9.09%——只有 0.91 个百分点缓冲，取消率预测偏 1 个点就是每天 233 间超卖。转化位置决定写峰值：同样 1% 总转化，逐步转化与直接转化下预订写 QPS 是 67 对 133（2 倍）。检查-写入窗口 1 ms 时超卖期望 0.1 间（10% 概率），10 ms 时必然超卖；改成原子更新后单行预订 TPS 上限只有 200，而按 hotel_id 分片打不散这行热点。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/hotel-reservation-overbooking-and-race-computed/"
 ---
 
-酒店预订的三笔账，是三个会在凌晨出事的数：超售敢定多少、漏斗把写放大多少、库存行能扛多少并发。
+酒店预订有三个会在凌晨出事的数：超售敢定多少、漏斗把写放大多少、库存行能扛多少并发。
 
 超售 10% 的成立条件是取消率不低于 9.09%，缓冲只有 0.91 个百分点；同样 1% 的总转化，逐步转化和直接转化下预订写 QPS 差 2 倍；检查-写入窗口 1 ms 时超卖期望 0.1 间，10 ms 就必然超卖。
 
@@ -295,7 +295,7 @@ print("    或者把库存拆到多行让并发真正并行——这属于业务
 ## 六、相关阅读
 
 - [支付系统的幂等与账本](/blog/talks/payment-system-idempotency-and-ledger-computed/) — 幂等键与账本
-- [消息队列的三笔账](/blog/talks/message-queue-partitions-and-idempotency-computed/) — 消息队列的幂等与重试
+- [消息队列](/blog/talks/message-queue-partitions-and-idempotency-computed/) — 消息队列的幂等与重试
 - [扩展的每一步都在换瓶颈](/blog/scaling-bottleneck-transfer/)
 - [邻近服务的陈旧窗口](/blog/proximity-service-grid-and-geohash-computed/)
 

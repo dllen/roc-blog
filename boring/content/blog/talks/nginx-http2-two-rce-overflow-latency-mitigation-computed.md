@@ -1,5 +1,5 @@
 ---
-title: "NGINX 双 RCE 三笔账：溢出、潜伏与止血代价"
+title: "NGINX 双 RCE：溢出、潜伏与止血代价"
 date: "2026-11-28"
 description: "NGINX HTTP/2 的两个 RCE 已回一手核对，本文补三个可跑的模型：1 个字节的额度溢出就能击穿 2 GiB 的窗口上限，防溢出写法回绕成 4,294,967,295 而失效；潜伏 11.9 年的成本单位是站点-年（2.25 亿站点下 5.4~13.4 亿站点-年）；"
 tldr: "NGINX HTTP/2 的两个 RCE（CVE-2026-123007 / CVE-2026-123633）已回一手核对，本文补三个可跑的模型：**1 个字节**的额度溢出就能击穿 **2 GiB** 的窗口上限（防溢出写法 `MAX - b` 回绕成 4,294,967,295，校验直接失效）；潜伏 **11.9 年**的成本单位不是「天」而是**站点-年**（2.25 亿站点量级下是 5.4~13.4 亿站点-年）；关掉 HTTP/2 的主要代价不是握手而是**队头阻塞**——尾延迟差 **3 倍**。"
@@ -11,7 +11,7 @@ aliases:
   - "/blog/sanbizhang/nginx-http2-two-rce-overflow-latency-mitigation-computed/"
 ---
 
-NGINX 双 RCE 三笔账，是一个内存破坏链的三个数：1 个字节怎么击穿 2 GiB、11.9 年为什么没人发现、关掉 HTTP/2 要付多少。
+NGINX 双 RCE 是一个内存破坏链，其中三个数值得算：1 个字节怎么击穿 2 GiB、11.9 年为什么没人发现、关掉 HTTP/2 要付多少。
 
 防溢出写法 `MAX - b` 在无符号回绕下变成 4,294,967,295，校验直接失效；潜伏期的成本单位是「站点-年」；止血动作把 HTTP/2 关掉之后，连接复用和首字节延迟立刻换了个样。
 
@@ -348,9 +348,9 @@ print("      否则配置已改、内存里跑的还是老代码，等于没关�
 
 ## 六、相关阅读
 
-- [KV 层安全的三笔账](/blog/talks/kv-first-security-alert-precision-bandwidth-baseline-drift-computed/) — 告警精确率、带宽与基线漂移
-- [AI 安全的三笔账](/blog/talks/ai-safety-dp-guardrails-poisoning-computed/) — 隐私、护栏与投毒
-- [运行时三笔账](/blog/talks/agent-runtime-deploy-checkpoint-cow-trajectory-compaction-computed/) — 「复杂性不再是护城河」这个判断的另一半
+- [KV 层安全](/blog/talks/kv-first-security-alert-precision-bandwidth-baseline-drift-computed/) — 告警精确率、带宽与基线漂移
+- [AI 安全](/blog/talks/ai-safety-dp-guardrails-poisoning-computed/) — 隐私、护栏与投毒
+- [运行时](/blog/talks/agent-runtime-deploy-checkpoint-cow-trajectory-compaction-computed/) — 「复杂性不再是护城河」这个判断的另一半
 
 ## 七、这些数算不了什么
 
