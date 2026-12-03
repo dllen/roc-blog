@@ -5,8 +5,8 @@ description: "把《如何阅读一本书》的主动阅读方法整理成可直
 taxonomies:
   tags: [Prompt, 阅读, 学习方法, 主动阅读]
 extra:
+  update_date: "2025-11-13"
   reading_time: 12
-update_date: "2025-11-13"
 categories: [阅读方法]
 slug: "yuedu-banyou-ruhe-yuedu-yiben-shu"
 tldr: "基于《如何阅读一本书》的主动阅读方法，提供结构化Prompt，帮助理解、记忆与应用。"

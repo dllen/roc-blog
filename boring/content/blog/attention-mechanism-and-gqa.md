@@ -1,12 +1,13 @@
 ---
 title: "Attention 机制：为什么 K/V 比 Q 窄"
 date: 2026-11-12
-update_date: 2026-11-12
 description: "从 hidden states 到注意力输出，把 MHA 与 GQA 的张量路径逐行走一遍：加性 causal mask 为什么会改变 softmax 的分母、整行 -inf 如何变成 NaN、GQA 到底省了哪笔账，以及分块归一化为什么不能逐块做 softmax。"
 tldr: "GQA 省的是 KV cache 和 K/V 投影，不是注意力计算量；因果掩码不是把上三角清零，而是改写 softmax 的分母——这两点搞错，实现就会静默地算错。"
 keywords: ["Attention 机制", "GQA 分组查询注意力", "causal mask 因果掩码", "repeat_kv", "KV cache 显存", "online softmax 分块归一化"]
 taxonomies:
   tags: ["LLM原理", "Attention", "推理优化", "PyTorch"]
+extra:
+  update_date: 2026-11-12
 ---
 
 Attention 是 Transformer 里最容易被当成黑箱的部分：公式只有一行，但从 hidden states 到输出之间夹着投影、掩码、归一化、聚合四步，每一步都可能悄悄改变结果。这篇把每一步的张量形状和实际数值都摆出来，重点在两个最常被误解的地方——**因果掩码到底做了什么**，以及 **GQA 到底省了什么**。

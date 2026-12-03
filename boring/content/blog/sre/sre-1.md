@@ -1,12 +1,13 @@
 ---
 title: "读《SRE：Google运维解密》一点思考"
 date: 2020-04-01T02:01:58+05:30
-update_date: 2020-04-01T02:01:58+05:30
 description: "读《SRE：Google 运维解密》的笔记：从 SRE 为什么诞生讲起，到 SLO 与四个黄金信号、场景化演练与可观测性，再谈自愈能力和专职 SRE 团队该往哪里投入精力。"
 taxonomies:
   tags: [sre]
 tldr: "转载， 原文地址 读《SRE：Google 运维解密》一点思考 0、为什么诞生 SRE？"
 keywords: ["读《SRE", "Google运维解密》一点思考", "sre"]
+extra:
+  update_date: 2020-04-01T02:01:58+05:30
 ---
 
 > 转载， 原文地址 [读《SRE：Google 运维解密》一点思考](https://zhuanlan.zhihu.com/p/97600369)

@@ -1,12 +1,13 @@
 ---
 title: "Apache DolphinScheduler 二次开发技术手册"
 date: "2025-10-25"
-update_date: "2025-10-25"
 description: "面向工程实践的 Apache DolphinScheduler 二次开发指南：环境搭建、Task 与 Alert 插件的扩展点、示例代码、测试部署与生产环境的最佳实践。"
 taxonomies:
   tags: [DolphinScheduler, 二次开发]
 tldr: "面向工程实践的 DolphinScheduler 二次开发指南：环境搭建、扩展点、示例、测试部署与最佳实践。"
 keywords: ["Apache", "DolphinScheduler", "二次开发技术手册", "二次开发"]
+extra:
+  update_date: "2025-10-25"
 ---
 ## 1. 项目介绍
 

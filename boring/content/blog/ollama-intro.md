@@ -1,12 +1,13 @@
 ---
 title: "ollama 教程"
 date: 2024-02-20T02:01:58+05:30
-update_date: 2024-02-20T02:01:58+05:30
 description: "Ollama 入门：在本地跑 Llama / Mistral / Qwen 等模型，提供 CLI、REST API 与 OpenAI 兼容接口；用 codellama 实测写代码、Code Review、单元测试与代码补齐，并附 Python / JS 客户端与可视化工具。"
 taxonomies:
   tags: [ollama, ai]
 tldr: "使用 在本地运行大模型，并完成几个辅助编程的示例。 安装 ollama 官网地址 GitHub 地址：GitHub ollama/ollama 开源模型列表：Models 可以根据官网介绍安装 ollama 到本地 <img title=\"\" src=\"https://scp net cn."
 keywords: ["ollama", "教程", "ai"]
+extra:
+  update_date: 2024-02-20T02:01:58+05:30
 ---
 
 这是一份 ollama 教程：在本地运行大模型，并完成几个辅助编程的示例。

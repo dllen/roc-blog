@@ -2,9 +2,10 @@
 title: "HikariCP: Down the Rabbit Hole"
 date: 2023-12-18T12:13:38+05:30
 description: "HikariCP 译文（Why HikariCP）：作者 Brett Wooldridge 详解设计哲学、FastList 与 ConcurrentBag 的数据结构取舍、字节码级微优化，以及「简单」为什么是可靠性的前提。"
-update_date: 2023-12-18T12:13:38+05:30
 tldr: "原文连接 Simplicity is prerequisite for reliability."
 keywords: ["HikariCP", "Down", "the", "Rabbit", "Hole"]
+extra:
+  update_date: 2023-12-18T12:13:38+05:30
 ---
 
 [原文连接](https://github.com/brettwooldridge/HikariCP/wiki/Down-the-Rabbit-Hole)

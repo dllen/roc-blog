@@ -1,12 +1,13 @@
 ---
 title: "Linux TC 进阶：一行命令实现特定流量延迟"
 date: 2025-12-04T12:13:32+05:30
-update_date: 2025-12-04T12:13:32+05:30
 description: "一行 tc 命令配合 iptables 的 fwmark，就能只给特定流量加延迟。本文拆解 prio 调度器、netem 延迟队列与 filter 三段的配合，并说明替换默认 qdisc 后对非标记流量的副作用与清理方法。"
 taxonomies:
   tags: [Linux, Network, Chaos Engineering]
 tldr: "用 fwmark 把标记过的包导入 netem 延迟队列，非标记流量照常转发；代价是默认 qdisc 被替换成 prio，公平性保障随之消失。"
 keywords: ["Linux", "TC", "进阶", "一行命令实现特定流量延迟", "Network", "Chaos Engineering"]
+extra:
+  update_date: 2025-12-04T12:13:32+05:30
 ---
 
 这是 Linux TC (Traffic Control) 中一行复杂的 `tc` 命令。这行命令通常用于混沌工程（Chaos Engineering）或网络模拟测试中，目的是**在不影响其他流量的情况下，精准地对特定数据包施加延迟**。

@@ -1,12 +1,13 @@
 ---
 title: "删掉 90% 的 harness 之后"
 date: 2026-11-17
-update_date: 2026-11-17
 description: "Google DeepMind 的 Philipp Schmid 每半年重建一次 coding agent harness，把 10–20 个专用工具删到只剩一个 bash。四个 harness 在 350 条任务上分数几乎相同，token 成本却差近一倍——选 harness 该看 token/task。"
 tldr: "复杂 harness 不会让你的分数变低，只会悄悄让你更贵。真正该被当作一等指标的，是解决一个任务要花多少 token。"
 keywords: ["Harness 瘦身", "工具精简", "token 效率", "bash 工具", "Bitter Lesson", "工具箱"]
 taxonomies:
   tags: ["AI Agent", "软件工程", "工程实践", "Harness"]
+extra:
+  update_date: 2026-11-17
 ---
 
 删掉 90% 的 harness 之后，剩下的东西反而更值钱了——但这要看你用什么指标来判断。

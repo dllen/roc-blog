@@ -1,12 +1,13 @@
 ---
 title: "团队级多 Agent 工作流：怎么选，怎么验"
 date: 2026-10-29
-update_date: 2026-10-29
 description: "选多 Agent 平台最容易犯的错，是拿 Agent 数量、架构复杂度和演示效果当标准。本文给一套可抄的选型框架：两个现成工作台先比、三个统一测试任务、八个验收门槛、四步决策规则，以及「单个被接受交付物成本」的算法。"
 tldr: "先用两周 PoC 验证真实交付能力，再决定是否自建平台——只有当真实任务暴露出明确编排缺口时，才值得引入自定义工作流层。"
 keywords: ["多 Agent 选型", "OpenHands", "ThinkRail", "LangGraph", "Agent 平台 PoC", "交付物成本"]
 taxonomies:
   tags: ["多Agent", "技术选型", "工程管理", "AI Agent"]
+extra:
+  update_date: 2026-10-29
 ---
 
 # 团队级多 Agent 工作流：怎么选，怎么验

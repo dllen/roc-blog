@@ -1,12 +1,13 @@
 ---
 title: "算力与 Token 经济学：用生活类比讲透 AI 的真实成本"
 date: 2026-10-27
-update_date: 2026-10-27
 description: "用快递纸箱、超跑、图书馆、餐厅四个类比讲透 AI 推理成本：为什么每生成一个 token 要付 2N 次运算的税，为什么 3 万美元的 H100 在 decode 阶段空转 99%，为什么 128K 上下文的成本是 4K 的 35 倍，以及省钱最有效的三个杠杆。"
 tldr: "AI 推理的成本结构像一家餐厅：食材（算力）不贵，房租（显存）和人工（利用率）才贵——Token 是菜单价，KV Cache 是座位数，Decode 是上菜速度。"
 keywords: ["Token 经济学", "GPU 算力", "LLM 推理成本", "KV Cache", "Roofline 模型", "vLLM", "端侧推理"]
 taxonomies:
   tags: ["AI基础设施", "GPU", "Token经济学", "推理成本"]
+extra:
+  update_date: 2026-10-27
 ---
 
 # 算力与 Token 经济学：用生活类比讲透 AI 的真实成本

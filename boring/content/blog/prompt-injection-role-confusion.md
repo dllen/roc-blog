@@ -1,12 +1,13 @@
 ---
 title: "提示注入不是谎言，而是角色混淆"
 date: 2026-10-27
-update_date: 2026-10-27
 description: "ICML 2026 论文《Prompt Injection as Role Confusion》重新定义了提示注入：攻击奏效不是因为模型被骗，而是它搞错了「这段话是谁说的」。解读 role probe 实验、CoT 伪造攻击、三个生产环境案例，并给出含 LangChain/LangGraph 代码的防御清单。"
 tldr: "模型靠「写作风格」而非「角色标签」判断一段话是谁说的——所以防御提示注入的关键不在 system prompt，而在角色隔离和外部校验。"
 keywords: ["提示注入", "prompt injection", "角色混淆", "LLM 安全", "LangChain 安全", "LangGraph", "RAG 安全"]
 taxonomies:
   tags: ["LLM安全", "提示注入", "Agent", "LangChain"]
+extra:
+  update_date: 2026-10-27
 ---
 # 提示注入是角色混淆，不是谎言
 

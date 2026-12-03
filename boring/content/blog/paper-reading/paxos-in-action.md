@@ -1,12 +1,13 @@
 ---
 title: "Paxos 协议"
 date: 2023-08-04T15:00:00+20:30
-update_date: 2023-08-04T15:00:00+20:30
 description: "Paxos 实践精读：从理论到工业实现的距离，谈 Proposer/Acceptor/Learner 三角色的两阶段流程、脑裂与网络分区的处理，以及 Multi-Paxos / Raft 的工程权衡。"
 taxonomies:
   tags: [分布式系统, Paxos]
 tldr: "Paxos 协议是一种分布式一致性算法，用于在多个节点上达成一致性，确保分布式系统的可靠性和高可用性。"
 keywords: ["Paxos", "协议", "分布式系统"]
+extra:
+  update_date: 2023-08-04T15:00:00+20:30
 ---
 
 Paxos 协议是一种分布式一致性算法，用于在多个节点上达成一致性，确保分布式系统的可靠性和高可用性。Paxos 协议的核心思想是将分布式系统中的节点划分为 Proposer、Acceptor 和 Learner 三类节点，Proposer 节点提出提案，Acceptor 节点接受或拒绝提案，Learner 节点学习已经达成一致的提案结果。算法的原始描述见 Lamport 的 [Paxos Made Simple](https://lamport.azurewebsites.net/pubs/paxos-simple.pdf)。

@@ -1,12 +1,13 @@
 ---
 title: "Super-agent 执行层：槽位、后台作业与故障恢复"
 date: 2026-11-01
-update_date: 2026-11-01
 description: "dsh-superagent 原型如何让一个工单真正跑起来：Executor Session 与目录、5 秒转后台的 shell 作业、30 分钟后台时限、worker 槽位的并发配额、prepare 命令建 worktree，以及失败后的重试、重启与存储式投递。"
 tldr: "执行层的核心命题是「人的消息永远优先于机器的节奏」——槽位满了人的消息也能插队，后台作业有硬时限，失败要能被重启后重建而不是从头再来。"
 keywords: ["dsh-superagent 执行层", "Executor Session", "worker 槽位并发", "后台作业超时", "Agent 故障恢复"]
 taxonomies:
   tags: ["Agent", "并发控制", "故障恢复", "多智能体"]
+extra:
+  update_date: 2026-11-01
 ---
 
 架构文章说 Super-agent 的 Worker 层「上下文隔离、挂完整执行工具、专注完成单一任务」。原型仓库的 `docs/003-execution.md` 回答的是更具体的问题：一个工单被接纳之后，谁来跑、用什么跑、跑到一半断了怎么办。

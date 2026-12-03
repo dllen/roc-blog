@@ -1,12 +1,13 @@
 ---
 title: 基于 Filebeat、Kafka、Flink、ES、ClickHouse、HBase 的日志系统建设
 date: 2025-10-25
-update_date: 2025-10-25
 description: "日志系统全链路实战：Filebeat → Kafka → Flink → Elasticsearch / ClickHouse / HBase 多存储后端对比与架构。"
 taxonomies:
   tags: [日志, Filebeat, Kafka, Flink, Elasticsearch, ClickHouse, HBase, 大数据, 实时, 运维]
 tldr: "概览 目标：构建可扩展、低延迟、可检索与可分析的日志平台，支持实时处理与历史归档。"
 keywords: ["基于", "的日志系统建设", "日志", "Filebeat", "Kafka", "Flink", "Elasticsearch", "ClickHouse"]
+extra:
+  update_date: 2025-10-25
 ---
 ## 概览
 

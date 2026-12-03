@@ -1,12 +1,13 @@
 ---
 title: "AI Native SDLC 重构开发：四份报告深度解读"
 date: 2026-09-02
-update_date: 2026-09-02
 description: "交叉比较 Google、OpenAI、Anthropic、LangChain 四份 AI 原生 SDLC 报告：当代码生成从稀缺能力变成基础能力，瓶颈迁移到意图、验证、治理与判断。附四份材料的共同结论与各自盲区。"
 tldr: "AI 带来的真正变化是企业必须重新设计从意图、实现、验证到生产反馈的整个软件生产系统。代码生成不再稀缺，判断才是。"
 taxonomies:
   tags: ["AI", "LLM", "Agent", "SDLC", "Vibe Coding", "软件工程"]
 keywords: ["AI", "Native", "SDLC", "如何重构软件开发", "LangChain", "四份报告深度解读", "LLM", "Agent"]
+extra:
+  update_date: 2026-09-02
 ---
 
 讨论 AI Native SDLC 时最容易犯的错，是把「AI 写代码更快」当成终点。这篇解读把四份报告放进同一张坐标系，逐段看它们各自补上了哪一块。

@@ -1,12 +1,13 @@
 ---
 title: "Super-agent 设计：Session 是实现细节"
 date: 2026-11-01
-update_date: 2026-11-01
 description: "DeepSeek Harness 团队提出 Super-agent 形态：常驻 Router 层承接交互与分派、隔离的 Worker 层并发执行，再用事件驱动、异步 ReAct、存算分离与外部 Watchdog 支撑四个特征。原文附合成负载下的完成时间与 Router 批处理实测，也留了四个未解问题。"
 tldr: "单任务的上限取决于模型能力，多任务的上限取决于人的注意力。Super-agent 用分层、事件驱动与存算分离，把多任务调度从人的注意力里挪回系统。"
 keywords: ["Super-agent", "Router Worker 双层架构", "事件驱动 Agent", "存算分离", "Agent 架构设计"]
 taxonomies:
   tags: ["Agent", "系统设计", "多智能体", "DeepSeek"]
+extra:
+  update_date: 2026-11-01
 ---
 
 Super-agent 是 DeepSeek Harness 团队给一种新 Agent 形态起的名字。过去一年，Coding Agent 证明了模型能自己用工具解决复杂问题，人需要持续盯着敲命令的场景越来越少。个人助手这类新形态随之出现：接进 IM、日程、邮件、代码平台，持续看着信息流，顺手处理事务。

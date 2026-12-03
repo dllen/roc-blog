@@ -1,12 +1,13 @@
 ---
 title: "OpenClaw：开启 AI Agent 时代的超级个体与变现思考"
 date: 2026-02-27T10:00:00+08:00
-update_date: 2026-02-27T10:00:00+08:00
 description: "OpenClaw 是开源、支持 MCP 的本地 AI Agent 框架：解析它的 Agentic Workflow 与本地优先设计，以及技能包、代运营、定制 Agent 几条变现路径。"
 taxonomies:
   tags: [OpenClaw, AI Agent, MCP, Monetization, Super Individual]
 tldr: "深入解析 OpenClaw 的核心技术特性，探讨其在 AI Agent 时代的变现模式与超级个体的崛起。"
 keywords: ["OpenClaw", "开启", "AI", "Agent", "时代的超级个体与变现思考", "AI Agent", "MCP", "Monetization"]
+extra:
+  update_date: 2026-02-27T10:00:00+08:00
 ---
 
 **OpenClaw**（原 Clawdbot）作为一款强大的本地 AI Agent 工具，近期在技术圈引发了热烈讨论。它不仅代表了 AI 助理从简单的对话交互向深度任务执行的转变，更为开发者和自由职业者提供了全新的变现思路。基于最新的技术动态，深入剖析 OpenClaw 的核心功能及其背后的商业价值。

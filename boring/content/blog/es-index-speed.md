@@ -1,12 +1,13 @@
 ---
 title: "Elasticsearch 索引性能优化实践"
 date: 2025-10-19T12:20:00+08:00
-update_date: 2025-10-19T12:20:00+08:00
 description: "从 Elastic 官方建议出发整理一份可执行的索引提速清单：bulk 批次与并发、refresh_interval 与副本开关、自动 _id、index buffer、FS cache 与 SSD 选型，附风险与回滚。"
 taxonomies:
   tags: [Elasticsearch, 性能优化, 索引]
 tldr: "系统梳理索引速度优化的策略与权衡，覆盖批量写入、刷新、并发、存储与缓存设置。"
 keywords: ["Elasticsearch", "索引性能优化实践", "性能优化", "索引"]
+extra:
+  update_date: 2025-10-19T12:20:00+08:00
 ---
 
 ## 背景与目标

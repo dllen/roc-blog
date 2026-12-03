@@ -1,12 +1,13 @@
 ---
 title: "解码参数手册：温度、Top-k、Top-p 与惩罚项"
 date: 2026-11-10
-update_date: 2026-11-10
 description: "temperature、top-k、top-p、penalty 这几个参数到底各自改了什么、彼此怎么耦合、HF 源码里按什么顺序执行。这篇用可复跑的代码说明：温度是连续旋钮，top-k 按个数截断、top-p 按累积概率截断，惩罚项分软硬两类，顺序错了结论就错。"
 tldr: "temperature 改分布的「尖锐度」，top-k 和 top-p 改候选集的「大小」，penalty 改已经出现过的词的「待遇」。三组参数各管一件事，先固定一组再调下一组，否则你分不清是哪一步起了作用。"
 keywords: ["temperature 温度参数", "top-p 核采样", "top-k 采样", "repetition penalty 重复惩罚", "解码策略 decoding strategy", "Hugging Face logits processor"]
 taxonomies:
   tags: ["LLM原理", "推理优化", "解码策略"]
+extra:
+  update_date: 2026-11-10
 ---
 
 # 解码参数手册：温度、Top-k、Top-p 与惩罚项

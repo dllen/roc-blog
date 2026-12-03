@@ -5,8 +5,8 @@ description: "从核心功能到实战案例，全面掌握在 macOS 上用 Wire
 taxonomies:
   tags: [网络, Wireshark, macOS, 抓包, 分析]
 extra:
+  update_date: "2025-11-13"
   reading_time: 16
-update_date: "2025-11-13"
 tldr: "抓包只是第一步：先用 BPF 捕获过滤器把量降下来，再用显示过滤器与会话统计定位问题流，最后用 I/O 图表确认带宽与重传。"
 keywords: ["Wireshark", "深度解析", "macOS", "网络抓包与分析实战指南", "含案例与过滤器", "网络", "抓包", "分析"]
 ---

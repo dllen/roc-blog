@@ -1,7 +1,6 @@
 ---
 title: "Pi 的能力外置：为什么\"不内建\"比\"内建\"更强大"
 date: "2026-08-06"
-update_date: "2026-08-06"
 description: "Pi 不做内建子 Agent、不做内建 MCP、不做内建权限弹窗、不做内建 Plan Mode。这不是偷懒——这是极简内核哲学。本文拆解 Extension 系统和三个回调如何组合出无限产品形态。"
 tldr: "Pi 的核心只有三个回调：execute（控制做什么）、beforeToolCall（控制能做什么）、transformContext（控制看到什么）。其余一切都是这三个回调的组合。这不是功能缺失——这是一种更强的设计。"
 taxonomies:
@@ -9,6 +8,8 @@ taxonomies:
 series: "Pi Agent 系列教程"
 series_order: 3
 keywords: ["Pi", "的能力外置", "为什么", "\"不内建", "\"比", "\"内建", "\"更强大", "AI"]
+extra:
+  update_date: "2026-08-06"
 ---
 
 **Pi 的能力外置**：一个只有三个回调的内核，怎么做到不内建任何东西、却什么都能做。

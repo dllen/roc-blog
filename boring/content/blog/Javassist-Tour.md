@@ -2,9 +2,10 @@
 title: "Javassist tutorial"
 date: 2019-12-01T12:13:38+05:30
 description: "Javassist 教程：Java 字节码工程入门，从 ClassPool / CtClass / CtMethod 的 API 讲起，用 javap 反编译逐段对照，演示动态修改已有类的实战与调试方式。"
-update_date: 2019-12-01T12:13:38+05:30
 tldr: "GitHub jboss javassist/javassist: Java bytecode engineering toolkit tutorial tutorial2 tutorial3 示例代码地址 Java Bytecode Java字节码指令列表 示例： 编译java文件并查看字节码 J"
 keywords: ["Javassist", "tutorial"]
+extra:
+  update_date: 2019-12-01T12:13:38+05:30
 ---
 
 Javassist tutorial 的原始资料入口：[GitHub - jboss-javassist/javassist: Java bytecode engineering toolkit](https://github.com/jboss-javassist/javassist)

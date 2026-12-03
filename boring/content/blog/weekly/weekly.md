@@ -1,10 +1,11 @@
 ---
 title: programmer weekly
 date: "2020-04-01"
-update_date: "2020-04-01"
 description: "GitHub ruanyf/weekly 的镜像与配套站点合集：科技爱好者周刊每周五发布，精选技术、产品与设计文章，按周归档便于回溯历史内容，另有一批独立博客与 RSS 榜单可订阅。"
 tldr: 大佬们的周刊
 keywords: ["programmer", "weekly"]
+extra:
+  update_date: "2020-04-01"
 ---
 ## 0. 本章定位
 

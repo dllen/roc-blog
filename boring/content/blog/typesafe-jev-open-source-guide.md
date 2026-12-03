@@ -1,12 +1,13 @@
 ---
 title: "Jev 开源生态调研与复现手册"
 date: 2026-10-27
-update_date: 2026-10-27
 description: "System One / Jev 的核心思想是让模型「做选择」而不是「生成文本」。本文梳理 JevLike、OpenJev、Laya、TypeSafe Snake、Jev Ultrafast 等 10 个开源项目的分层定位，给出三方模型对比、4 天复现路线和自建 Decision Runtime 的架构建议。"
 tldr: "LLM 负责理解和规划，Decision Model 负责选择，Policy 负责控制，Runtime 负责执行——这是 Jev 开源生态最值得抽象出来的技术路线。"
 keywords: ["Jev", "System One", "TypeSafe", "Decision Model", "OpenJev", "Laya", "JevLike", "Browser Agent"]
 taxonomies:
   tags: ["AI Agent", "Decision Model", "开源调研", "LLM"]
+extra:
+  update_date: 2026-10-27
 ---
 
 # Jev 开源生态调研与复现手册

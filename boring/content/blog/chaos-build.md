@@ -1,12 +1,13 @@
 ---
 title: "ChaosBlade 二次开发实践"
 date: 2024-08-18T12:13:32+05:30
-update_date: 2024-08-18T12:13:32+05:30
 description: "ChaosBlade 二次开发的完整路径：从 chaosblade-spec-go 定义场景规范，到 exec-os 写 Executor、注册进 CLI/HTTP 入口，再到 chaosblade-box 平台集成与大规模演练的熔断降速。"
 taxonomies:
   tags: [混沌工程]
 tldr: "混沌工程是一门在系统上进行实验的学科，目的是建立对系统抵御生产环境中失控条件的能力以及信心。"
 keywords: ["ChaosBlade", "二次开发实践", "混沌工程"]
+extra:
+  update_date: 2024-08-18T12:13:32+05:30
 ---
 
 - 背景与目标

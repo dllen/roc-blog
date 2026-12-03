@@ -1,12 +1,13 @@
 ---
 title: "AirLLM：把显存占用和模型规模解耦"
 date: 2026-10-29
-update_date: 2026-10-29
 description: "AirLLM 用「按层拆盘 + 单层流式」把 70B 模型的显存占用从 80GB 压到 4GB。本文拆开它的核心机制、显存账、4bit 量化的真实含义、与 llama.cpp/vLLM/GPTQ 的横向对照，以及它为什么不是 serving 框架。"
 tldr: "AirLLM 的命题不是「显存小」，而是「显存占用 = 单层大小 + KV cache」——层数×每层大小被拆到磁盘，代价是延迟和并发。"
 keywords: ["AirLLM", "单层流式推理", "显存优化", "消费级GPU跑大模型", "模型 offloading", "KV Cache 显存"]
 taxonomies:
   tags: ["LLM推理", "显存优化", "边缘计算", "开源项目"]
+extra:
+  update_date: 2026-10-29
 ---
 
 # AirLLM：把显存占用和模型规模解耦

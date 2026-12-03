@@ -1,12 +1,13 @@
 ---
 title: 大模型提示词工程：从入门到精通
 date: "2025-11-13"
-update_date: "2025-11-13"
 description: "Prompt Engineering 从入门到精通：从结构化骨架、CoT 与 Few-Shot 的用法，到 RAG、工具调用与自动化评估，再到微调的取舍，覆盖基础技巧、高级模式与工程落地。"
 tldr: 全流程提示词工程方法论与案例，含入门、进阶与精通指南
 taxonomies:
   tags: ["LLM", "Prompt Engineering", "AI"]
 keywords: ["大模型提示词工程", "从入门到精通", "LLM", "Prompt Engineering", "AI"]
+extra:
+  update_date: "2025-11-13"
 ---
 
 大模型提示词工程要解决的问题很具体：大语言模型（LLM）已成为通用智能应用的核心能力。从软件开发到知识管理、从教育到企业流程自动化，LLM 的价值往往取决于人与模型的“对话界面”质量——**提示词（Prompt）**。

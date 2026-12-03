@@ -1,12 +1,13 @@
 ---
 title: "NVIDIA OpenShell：Agent 的安全运行时"
 date: 2026-10-29
-update_date: 2026-10-29
 description: "OpenShell 给自主 AI Agent 装了一层安全运行时：内核级隔离管文件/系统调用/网络，凭证只注入不暴露，权限变更还要过形式化验证。本文拆解它的架构、策略模型、部署形态，以及它在 Agent 安全版图里的位置。"
 tldr: "Agent 不应该拥有「默认自由」——OpenShell 把权限变成策略授予的产物，连策略变更都要过形式化验证。"
 keywords: ["NVIDIA OpenShell", "Agent 安全运行时", "Agent 沙箱", "内核级隔离", "凭证注入", "策略形式化验证"]
 taxonomies:
   tags: ["AI Agent", "安全", "沙箱", "NVIDIA"]
+extra:
+  update_date: 2026-10-29
 ---
 
 # NVIDIA OpenShell：Agent 的安全运行时

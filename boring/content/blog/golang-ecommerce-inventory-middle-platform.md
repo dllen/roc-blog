@@ -1,12 +1,13 @@
 ---
 title: 基于Golang的电商库存中台系统设计与实现
 date: 2025-10-25
-update_date: 2025-10-25
 description: 电商库存中台的完整设计与实现：微服务拆分与 gRPC 契约、数据库建模与乐观并发、下单锁定扣减的核心流程、秒杀场景下的削峰与对账，以及性能监控与压测数据，附配套时序图与注释代码。
 taxonomies:
   tags: [Golang, Inventory, Microservices, Redis, Kafka, MySQL, gRPC, Seckill]
 tldr: "电商库存中台的架构与实现，涵盖微服务设计、数据库建模、核心业务流程、秒杀优化、性能与监控，含配套时序/流程图与注释代码。"
 keywords: ["Golang", "Inventory", "Microservices", "Redis", "Kafka", "MySQL", "gRPC", "Seckill"]
+extra:
+  update_date: 2025-10-25
 ---
 
 ## 概览

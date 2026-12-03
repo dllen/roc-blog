@@ -1,12 +1,13 @@
 ---
 title: "从 FLOPS 到美元：LLM 推理成本的数学推导"
 date: 2026-10-27
-update_date: 2026-10-27
 description: "把「Token 很贵」拆到可计算的层面：Self-Attention 单层成本 24nd²+4n²d 怎么来的、为什么 4K 曾是标准上下文、H100 的 295 FLOPs/byte 分界线怎么划、训练 6N 与推理 2N 的差异，以及 CPM、Spot 与 Prefill-Decode 分离的实际账。"
 tldr: "一个架构如果不改变「每 token KV Cache 字节数」或「每 decode 步加载权重字节数」，无论论文怎么声称，底层经济学都没变。"
 keywords: ["Roofline 模型", "Self-Attention FLOPs", "LLM 推理成本", "算术强度", "Prefill Decode 分离", "CPM", "Spot 实例"]
 taxonomies:
   tags: ["AI基础设施", "GPU", "推理成本", "Roofline"]
+extra:
+  update_date: 2026-10-27
 ---
 
 # 从 FLOPS 到美元：LLM 推理成本的数学推导

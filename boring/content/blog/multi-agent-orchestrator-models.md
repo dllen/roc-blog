@@ -1,12 +1,13 @@
 ---
 title: "编排器的四个层：RPC 树与邮箱队列的代价"
 date: 2026-12-03
-update_date: 2026-12-03
 description: "把 Claude Code、Codex 这类互不知情的 harness 拼成团队，难点不在提示词，在四层系统工程。用计数器模型把两种消息模型的账算清：两次跨 worker 提问让 RPC 的协调者多背 8 条消息，邮箱一条不多背，但编排层多出 6 次路由/排队/唤醒操作。"
 tldr: "邮箱模型没有让成本消失，只是把每次运行的负担从协调者的上下文挪到编排层。另：只加 Outbox 不加 Dispatch ID，陈旧写入会覆盖新输出；而「邮箱能扛崩溃」只对消息成立（原文只把 Orca 的 SQLite 关联到 durability），worker 已完成的工作要不要重做是另一件事。"
 keywords: ["多 agent 编排 通信模型", "RPC 执行树 邮箱队列", "事务性 Outbox 重复派发", "多 agent 容错", "上下文交接 增量同步"]
 taxonomies:
   tags: ["AI Agent", "架构设计", "分布式", "工程实践"]
+extra:
+  update_date: 2026-12-03
 ---
 
 编排器的四个层，来自 Erwin 的长帖《How to Build a Multi-Agent Orchestrator from Scratch》。他给的顺序是固定的：**能力注入 → 互相通信 → 状态与容错 → 上下文交接**。

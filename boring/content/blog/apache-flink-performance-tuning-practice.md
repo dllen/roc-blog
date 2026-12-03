@@ -1,11 +1,11 @@
 ---
 title: "Apache Flink 任务性能调优实践手册"
 date: "2025-10-25"
-update_date: "2025-10-25"
 description: "面向生产的 Flink 性能调优手册：从指标定位瓶颈，到并行度与内存、网络缓冲、Checkpoint、状态后端、反压与数据倾斜的具体参数区间，附优化前后的对比数据。"
 taxonomies:
   tags: [Flink, 性能调优]
 extra:
+  update_date: "2025-10-25"
   reading_time: 15
 tldr: "面向生产的 Flink 性能调优：资源配置、Checkpoint、状态后端、反压与数据倾斜。"
 keywords: ["Apache", "Flink", "任务性能调优实践手册", "性能调优"]

@@ -1,12 +1,13 @@
 ---
 title: "AgentOps 实战：让 Agent 从能跑变成能管"
 date: 2026-11-04
-update_date: 2026-11-04
 description: "Agent 上线后真正的难题才开始：可观测性、交互追踪、反馈闭环、人工接管这四件事怎么搭。给出一套最小 AgentOps 栈的四层结构与可直接抄的 Langfuse 代码，并纠正一个常见误解——成本随调用链增长是线性的，不是指数的。"
 tldr: "没有行动的观测，只是昂贵的日志存储。AgentOps 的产出不是漂亮面板，而是「下次出问题时，你能在一分钟内说清它错在哪一步」。"
 keywords: ["AgentOps", "Agent 可观测性", "Trace 追踪", "Langfuse", "人工接管", "成本可见性"]
 taxonomies:
   tags: ["AI Agent", "可观测性", "工程实践", "LLMOps"]
+extra:
+  update_date: 2026-11-04
 ---
 
 AgentOps 要解决的就是这么一件事：客服 Agent 上线三天就开始被投诉，「它乱回答」「明明订单已发货，它却说没发货」，而团队查不出原因。

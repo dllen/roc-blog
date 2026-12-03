@@ -1,12 +1,13 @@
 ---
 title: "Reasonix 缓存优先架构解读"
 date: 2026-11-03
-update_date: 2026-11-03
 description: "拆解 Reasonix 的缓存优先架构：不可变前缀、只追加日志、易失草稿三段式上下文如何把前缀缓存命中做到 99.82%，工具调用修复的四道 pass，以及 flash-first 成本控制策略，附真实账单数据与迁移到自己 Agent 的做法。"
 tldr: "Reasonix 的架构文档按「缓存命中价约是未命中价 10%」来设计，而 2026-11 的现行价目表里这个比例已经低到 2%——缓存命中率不再是省钱技巧，而是 Agent 成本的第一性变量。"
 keywords: ["Reasonix", "前缀缓存", "缓存命中率", "DeepSeek 定价", "工具调用修复", "Agent 成本控制"]
 taxonomies:
   tags: ["AI Agent", "缓存优化", "源码解读", "DeepSeek", "成本控制"]
+extra:
+  update_date: 2026-11-03
 ---
 
 Reasonix 这个项目值得单独拆解，原因很直接：大多数「Agent 很贵」的根因不在模型，而在上下文——每轮都重新发送的内容没被缓存，于是每一轮都在按未命中价付费。

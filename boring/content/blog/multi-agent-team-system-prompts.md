@@ -1,11 +1,11 @@
 ---
 title: "13 个 AI Agent 组成一支研发团队：System Prompt 配置与协作设计"
 date: 2026-10-21
-update_date: 2026-10-21
 description: "把需求分析、架构、后端、前端、数据、测试、安全、代码审查、DevOps、AI 工程、文档和技术调研拆成 13 个专职 Agent，本文给出可直接复用的英文 System Prompt 配置，并剖析契约驱动、证据优先、有限自治三条设计原则。"
 tldr: "多 Agent 的价值不在数量，而在契约：每个角色交付格式固定、可被下游验证的产物，Reviewer 不与开发者共享身份，任务状态由确定性程序而非 LLM 决定。"
 keywords: ["AI Agent 团队", "多智能体协作", "System Prompt 设计", "Agent 编排", "软件工程 AI 化", "多 Agent 系统提示词"]
 extra:
+  update_date: 2026-10-21
   author: "roc"
 taxonomies:
   tags: ["AI Agent", "Multi-Agent", "软件工程", "Prompt 工程"]

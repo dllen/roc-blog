@@ -1,12 +1,13 @@
 ---
 title: "RMSNorm 与 SwiGLU：Llama 的两块拼图"
 date: 2026-11-08
-update_date: 2026-11-08
 description: "拆开 Llama 的 Decoder Layer：RMSNorm 只沿 hidden 维统计，比 LayerNorm 少一步减均值；SwiGLU 用 SiLU 门控按当前输入调节中间特征。三段可复现的 PyTorch 代码验证了缩放不变与平移敏感的差别，也说明 3HF 与 2HF 的参数账必须连中间维度一起看。"
 tldr: "RMSNorm 是 LayerNorm 去掉中心化，SwiGLU 是给 FFN 加一条按输入调节的门控分支。两者都不增加输入的信息量，只改变特征的组合方式。"
 keywords: ["RMSNorm", "SwiGLU 门控 FFN", "Llama MLP", "归一化统计范围", "FFN 参数量"]
 taxonomies:
   tags: ["LLM原理", "RMSNorm", "FFN", "Llama"]
+extra:
+  update_date: 2026-11-08
 ---
 
 RMSNorm 与 SwiGLU 是 Llama Decoder Layer 里最容易被跳过、又最能改变你对「模型在算什么」理解的两个组件。一个决定激活值的尺度往哪走，一个决定每个 token 在前馈网络里被加工成什么样。

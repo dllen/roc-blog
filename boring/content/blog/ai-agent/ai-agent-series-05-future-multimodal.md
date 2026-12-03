@@ -1,7 +1,6 @@
 ---
 title: "Agent 的未来：多模态、实时交互与多 Agent 协作"
 date: "2026-08-06"
-update_date: "2026-08-06"
 description: "Agent 不只活在对话框里。本文拆解语音 Agent、GUI 操作、多 Agent 协作架构，并动手实现两个 Agent 对话协作完成一个任务，附完整可跑代码与运行输出。"
 tldr: "Agent 的未来不在打字框里——它在听你说话、在操作你的桌面、在和其他 Agent 组队干活。这篇既是技术展望，也是一个可跑的协作 Demo。"
 taxonomies:
@@ -9,6 +8,8 @@ taxonomies:
 series: "AI Agent 系列教程"
 series_order: 5
 keywords: ["Agent", "的未来", "多模态、实时交互与多", "协作", "AI", "LLM", "Multimodal", "Multi-Agent"]
+extra:
+  update_date: "2026-08-06"
 ---
 
 语音、GUI 操作、多 Agent 协作——三条战线正在同时把 Agent 的未来推出对话框。

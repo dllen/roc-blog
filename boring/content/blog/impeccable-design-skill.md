@@ -1,12 +1,13 @@
 ---
 title: "Impeccable：给 AI 编码助手装上设计品味"
 date: 2026-10-27
-update_date: 2026-10-27
 description: "90k stars 的开源项目，用一个 Skill + 24 条命令 + 62 条确定性检测规则 + 浏览器内变体迭代，专治 AI 生成界面的「AI 味」。讲清它怎么用、62 条规则抓什么、以及哪几条局限必须提前知道。"
 tldr: "「AI 味」不是模型的审美问题，而是「缺少可执行约束」+「缺少可验证反馈」——Impeccable 的做法是软约束写进 Skill、硬验证跑成确定性规则，再把结果通过钩子甩回 agent 循环。"
 keywords: ["Impeccable", "AI slop", "AI 生成界面", "前端设计规范", "Claude 设计 skill", "设计检测规则"]
 taxonomies:
   tags: ["AI编码", "前端", "设计系统", "开源项目"]
+extra:
+  update_date: 2026-10-27
 ---
 
 # Impeccable：给 AI 编码助手装上设计品味

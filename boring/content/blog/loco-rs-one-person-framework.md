@@ -1,12 +1,13 @@
 ---
 title: "Loco.rs：Rust 的一人框架"
 date: 2026-10-27
-update_date: 2026-10-27
 description: "Loco 是 Rust 生态里的 Rails：Axum 0.8 + SeaORM 2.0 之上预接线好 ORM、认证、后台任务、邮件、存储、缓存和调度，一个命令从 0 到生产部署。附完整的 Todo List API 实战流程和与 Axum/Actix/Rocket 的对比。"
 tldr: "Loco 填补了 Rust 生态的空白：在 Axum 之上提供 Rails 级的开箱即用体验，代价是接受它的选型绑定——适合不想在组件选型上花时间的独立开发者。"
 keywords: ["Loco.rs", "Rust Web 框架", "Rust Rails", "一人框架", "Axum", "SeaORM", "独立开发者"]
 taxonomies:
   tags: ["Rust", "Web框架", "Loco", "独立开发"]
+extra:
+  update_date: 2026-10-27
 ---
 
 # Loco.rs：Rust 的一人框架

@@ -1,12 +1,13 @@
 ---
 title: "编程并不特殊——程序员也是艺术家"
 date: 2026-10-27
-update_date: 2026-10-27
 description: "Glyph 博文《Programming Isn't Special》的中文解读：所有创意行业都在抵抗 AI，唯独程序员一边抱怨一边大规模使用。挡箭牌是「编程不是艺术」——这篇文章拆掉这块挡箭牌：编程就是艺术，而「捍卫平庸」是 AI 时代最被低估的危机。"
 tldr: "用 AI 消灭所有「无聊的」代码工作，会同时消灭伟大软件诞生所需要的练习和沉思——垃圾就是垃圾，无论以什么形式呈现。"
 keywords: ["编程是艺术", "AI 写代码", "Programming Isn't Special", "Glyph", "软件美学", "程序员职业"]
 taxonomies:
   tags: ["AI", "编程哲学", "创造力", "行业思考"]
+extra:
+  update_date: 2026-10-27
 ---
 
 # 编程并不特殊——程序员也是艺术家

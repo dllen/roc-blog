@@ -1,12 +1,13 @@
 ---
 title: "prompt linter：哪些失败模式能机械判出来"
 date: 2026-11-20
-update_date: 2026-11-20
 description: "提示工程的失败模式大多要靠评估集才能发现，但其中一部分其实是形式问题：模糊词、格式缺失、动态输入没隔离、指令互相冲突。本文把这几条写成可跑的 linter，对一好一坏两个 prompt 实跑，并把 lost-in-the-middle 的重排策略做成可断言的函数。"
 tldr: "linter 能判的只是「形式层」——它不告诉你好不好，只告诉你哪些常识没写下来。幻觉、CoT 不收敛、模型遵从度，一律要评估集实跑。"
 keywords: ["prompt linter", "提示工程失败模式", "lost in the middle 重排", "模糊词 检测", "prompt 形式检查"]
 taxonomies:
   tags: ["AI Agent", "提示工程", "工程实践"]
+extra:
+  update_date: 2026-11-20
 ---
 
 把提示工程的面试题整理成 20 道之后，一个自然的想法是做个 prompt linter：「失败模式」那一栏其实混着两种完全不同的东西：

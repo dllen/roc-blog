@@ -1,12 +1,13 @@
 ---
 title: "从 intent.md 到闭环：AI 原生软件开发的六个阶段、一条制品链、几道审批门"
 date: 2026-09-02
-update_date: 2026-09-02
 description: "解读 Anthropic《AI 原生 SDLC 手册》：从 intent.md 到闭环的六个阶段、一条制品链、几道审批门，重新定义受监管企业如何在 agent 时代落地 Claude Code。"
 tldr: "AI 原生 SDLC 是把旧的控制目标翻译成新的执行机制——制品链、门、hook、eval、闭环。"
 taxonomies:
   tags: ["AI", "LLM", "Agent", "Claude Code", "SDLC", "软件工程"]
 keywords: ["intent.md", "到闭环", "AI", "LLM", "Agent", "Claude Code", "SDLC", "软件工程"]
+extra:
+  update_date: 2026-09-02
 ---
 
 Anthropic 这份手册回答的是同一个问题：从 intent 到闭环，一条制品链怎么把六个阶段串起来，人和 agent 各自站在哪道门口。下面按原文顺序梳理它的做法与隐含假设。

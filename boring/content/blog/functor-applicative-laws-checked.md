@@ -1,12 +1,13 @@
 ---
 title: "函子与应用函子：讲义的示例有四处跑不起来"
 date: 2026-11-19
-update_date: 2026-11-19
 description: "Functor、Applicative、Monad 的层次关系讲义讲得清楚，但所有示例只验证了「能跑」。这篇把函子定律写成检查器逐个容器跑，发现讲义的定律用 === 写会让所有容器都不合格；更关键的是 Applicative 与 Maybe 的示例有四处缺陷，链式 ap 直接抛 TypeError。"
 tldr: "讲义写的「functor.map(x => x) === functor」用引用相等判定，会让所有容器都不合格——正确的判据是值相等。另外讲义的 Applicative 链式调用第二次 ap 就抛 TypeError，ap 其实不是柯里化应用。"
 keywords: ["函子定律 检查器", "Applicative ap 语义", "Monad flatMap 展平", "值相等 引用相等", "验证链 错误累积", "函子 层次"]
 taxonomies:
   tags: ["编程语言", "函数式编程", "系统设计"]
+extra:
+  update_date: 2026-11-19
 ---
 
 函子与应用函子、单子（Monad）——这三个词在函数式编程里常被并列念出来，但真正要记住的不是名词，是**它们各自多给了容器一个什么方法**：

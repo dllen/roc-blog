@@ -1,12 +1,13 @@
 ---
 title: "HBase 读写流程：讲义的两处顺序在 2.5 上已经变了"
 date: 2026-11-24
-update_date: 2026-11-24
 description: "《HBase 原理与实践》讲义把读取路径画成「BlockCache → MemStore → HFile」三级阶梯，把取行锁排在 WAL 之后。核对 2.5.5 源码：get 走合并 Scanner，写入顺序是取锁 → WAL append+sync → MemStore → 完成 MVCC → 解锁。"
 tldr: "讲义印的顺序是某个版本的事实，不是 HBase 的恒定性质。而且「先查 BlockCache」不只是慢——它会读出旧值：BlockCache 里根本没有 MemStore 的最新写。"
 keywords: ["HBase 读路径", "HBase 写入顺序", "MVCC 可见性", "讲义核对源码"]
 taxonomies:
   tags: ["HBase", "源码核对", "存储", "课程笔记"]
+extra:
+  update_date: 2026-11-24
 ---
 
 《HBase 原理与实践》第三章里，HBase 读写路径被画成一张三级阶梯：**BlockCache 没有 → MemStore 没有 → 才去读 HFile**。而同一章的面试问答里，写法却是「先检查 MemStore（最新数据）→ 再看 BlockCache → 最后扫 HFile」。同一份材料里，读取顺序出现了两个版本。

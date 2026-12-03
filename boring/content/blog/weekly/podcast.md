@@ -1,10 +1,11 @@
 ---
 title: podcasts weekly
 date: "2022-04-01"
-update_date: "2022-04-01"
 description: "技术播客推荐清单：从中文播客榜、IT 技术播客到技术播客节与 Chinese-Podcasts 仓库，覆盖分布式系统、AI、产品与创业访谈，并给出收听节奏与做笔记的建议。"
 tldr: 榜单只是一种维度，愿你找到喜欢的节目的周刊
 keywords: ["podcasts", "weekly"]
+extra:
+  update_date: "2022-04-01"
 ---
 ## 0. 本章定位
 

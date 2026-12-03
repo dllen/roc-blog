@@ -1,12 +1,13 @@
 ---
 title: "版本管理该把什么当作基本对象"
 date: 2026-11-08
-update_date: 2026-11-08
 description: "如果今天重新设计一套版本管理系统，什么该是基本对象：当使用者从人变成能并行复制的 Agent，Git 原本的设计前提要重想。jj 的 change ID、first-class conflicts，以及锁、分支、MVCC 三种协作协调方式的取舍。"
 tldr: "commit ID 回答「这个快照是什么」，change ID 回答「这项演化的东西是谁」。把两个身份拆开，冲突才能变成可以保存的状态，而不是卡在流程中间。"
 keywords: ["change ID", "Jujutsu jj", "first-class conflicts", "版本管理设计", "Agent 并行协作"]
 taxonomies:
   tags: ["版本管理", "Git", "软件工程", "Agent 协作"]
+extra:
+  update_date: 2026-11-08
 ---
 
 版本管理的教程都在教命令，很少讲它的设计前提：**如果今天重新设计一套版本管理系统，你会把什么当作基本对象？如果主要使用者变成了能快速工作、还能并行复制的 Agent，原来的设计有哪些前提需要重想？** 「版本管理该把什么当作基本对象」这个问题背后还有一层：**当执行者从人变成可以并行复制的 Agent，哪些原本靠人顺手协调的细节会变成显著成本。**

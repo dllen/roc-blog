@@ -1,12 +1,13 @@
 ---
 title: "MoE、LoRA 与数值精度：从零实现一遍"
 date: 2026-10-29
-update_date: 2026-10-29
 description: "把 MoE 稀疏激活、LoRA 低秩适配和 FP32/FP16/BF16/FP8 三件事放在一起看——它们其实是同一条工业主线：模型如何变大、如何便宜地改、如何便宜地跑。附可复现的 PyTorch 代码与实跑校验过的输出。"
 tldr: "MoE 用体积换计算，LoRA 用低秩换参数量，量化用整数换带宽——三件事都在回答同一个问题：怎么让模型更便宜。"
 keywords: ["MoE 稀疏激活", "Top-k Gating", "load balancing", "LoRA 低秩适配", "FP16 BF16 FP8 区别", "数值精度", "量化 scale zero_point"]
 taxonomies:
   tags: ["LLM原理", "MoE", "LoRA", "数值精度"]
+extra:
+  update_date: 2026-10-29
 ---
 
 # MoE、LoRA 与数值精度：从零实现一遍

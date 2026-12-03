@@ -1,12 +1,13 @@
 ---
 title: "Super-agent 原型源码：工单、授权与订阅的领域模型"
 date: 2026-11-01
-update_date: 2026-11-01
 description: "DeepSeek 官方 dsh-superagent 原型把架构文章里的概念落成可读的领域模型：Source、Trigger、Thread、Eval、Mandate、Ticket、Assignment、Subscription、Correlation 九个概念及其约束，另有一份「被否决的概念」清单解释设计取舍的代价。"
 tldr: "架构文章讲的是「五个模块怎么分工」，原型源码给出的是「一个具体对象能做什么、不能做什么」。后者才是判断这套设计能不能落地的关键。"
 keywords: ["dsh-superagent", "Agent 领域模型", "Ticket 工单", "Mandate 授权", "Subscription 订阅扇出"]
 taxonomies:
   tags: ["Agent", "多智能体", "领域建模", "TypeScript"]
+extra:
+  update_date: 2026-11-01
 ---
 
 架构文章讲的是 Super-agent 的「五个模块怎么分工」，原型仓库给出的是「一个具体对象能做什么、不能做什么」。前者能画成图，后者能写成代码。

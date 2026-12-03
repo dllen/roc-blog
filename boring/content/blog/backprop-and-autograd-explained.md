@@ -1,12 +1,13 @@
 ---
 title: "反向传播与 Autograd：梯度是怎么算出来的"
 date: 2026-11-09
-update_date: 2026-11-09
 description: "从链式法则到 PyTorch 的 autograd：讲清计算图、.grad 与 .grad_fn 的区别、线性层梯度公式 dX=GW^T 与 dW=X^TG 的逐元素推导，以及零_grad 写错时训练如何偏离真值。附三段可运行且已实测的 PyTorch 代码。"
 tldr: "反向传播没有魔法，它就是链式法则按拓扑序逐层回退。autograd 只是替你决定先求哪个变量的导数，剩下的全是你自己在纸上写过的那几行公式。"
 keywords: ["反向传播", "PyTorch autograd", "计算图", "链式法则", "线性层梯度", "梯度累积"]
 taxonomies:
   tags: ["LLM原理", "PyTorch", "反向传播", "工程实践"]
+extra:
+  update_date: 2026-11-09
 ---
 
 反向传播与 Autograd 如何用链式法则高效算出所有参数的梯度？PyTorch 的 autograd 又是如何以计算图的方式无感知地完成这一切？最后落到线性层梯度推导（`dX = GW^T`、`dW = X^T G`）这个贯穿全课程的工程基本功上。

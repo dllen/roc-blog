@@ -1,12 +1,13 @@
 ---
 title: "SFT 数据流水线：从 Alpaca 到可训练的 batch"
 date: 2026-11-11
-update_date: 2026-11-11
 description: "一条 SFT 流水线要串起五步数据准备、collate 打包和目标函数三件事。本文逐行走完 Alpaca 到 Trainer 的链路，并实测两处会在今天直接报错或静默少监督一位的细节。"
 tldr: "预处理负责「每条样本长什么样」，collate 负责「这一批怎么对齐」。labels 的右移由框架内部完成，外部再右移一次就会静默丢掉一个监督位置。"
 keywords: ["SFT 数据流水线", "collate 函数", "label shifting", "stratify_by_column", "ignore_index"]
 taxonomies:
   tags: ["LLM", "SFT", "PyTorch", "工程实践"]
+extra:
+  update_date: 2026-11-11
 ---
 
 **SFT 数据流水线**的代码往往只有几十行，真正难的地方藏在数据从原始文本走到一个 batch 的那段路上：怎么切分验证集、怎么把不等长样本对齐、labels 到底要不要自己右移。这篇把南京大学《大语言模型基础》第 10 讲的 SFT 链路完整走一遍，途中实测出两处问题——一处会直接抛异常，一处不报错但会静默少监督一个位置。

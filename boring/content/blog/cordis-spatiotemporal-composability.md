@@ -1,12 +1,13 @@
 ---
 title: "Cordis：时空可组合性——动态组合的形式化"
 date: 2026-10-27
-update_date: 2026-10-27
 description: "把「插件系统为什么总得重启」当成一个可形式化的问题：Revertible Effects 给出时间可组合性，Reactive Coeffects 给出空间可组合性，Context 统一两者，Fiber 的惯性状态机保证终止与静默。附论文定理与 Cordis 源码的对应关系。"
 tldr: "动态组合的正确性不该依赖作者的个人 diligence——把 effect 变成可逆、把依赖变成可响应，正确性就能从「我们相信」变成「数学证明」。"
 keywords: ["Cordis", "Effect 系统", "Coeffect", "可逆 effect", "动态组合", "时空可组合性", "插件系统架构", "DeepSeek Harness"]
 taxonomies:
   tags: ["编程语言理论", "架构设计", "TypeScript", "Agent"]
+extra:
+  update_date: 2026-10-27
 ---
 
 # Cordis：时空可组合性——动态组合的形式化

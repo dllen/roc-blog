@@ -1,12 +1,13 @@
 ---
 title: "JVM 问题定位与性能调优实战经验"
 date: "2025-10-25T10:00:00+08:00"
-update_date: "2025-10-25T10:00:00+08:00"
 description: "面向生产的 JVM 调优：从内存泄漏、GC 停顿到线程阻塞，三个真实案例给出可复制的命令、参数与验证路径，并覆盖 JDK8/11 差异与 Spring 单例缓存的坑。"
 taxonomies:
   tags: [JVM, 性能调优, GC, 诊断, Spring]
 tldr: "面向生产的 JVM 调优：内存泄漏、GC 停顿、线程阻塞，覆盖 JDK8/11 差异与 Spring 特例。"
 keywords: ["JVM", "问题定位与性能调优实战经验", "性能调优", "GC", "诊断", "Spring"]
+extra:
+  update_date: "2025-10-25T10:00:00+08:00"
 ---
 ## 引言
 

@@ -1,12 +1,13 @@
 ---
 title: "从CSS盒模型理解能力圈"
 date: 2024-01-15T12:13:32+05:30
-update_date: 2025-12-14T12:13:32+05:30
 description: "用 CSS 盒模型四要素（content / padding / border / margin）类比个人能力圈：核心能力是 content、缓冲空间是 padding、边界认知是 border、对外影响是 margin。少用 margin、多充实 content。"
 taxonomies:
   tags: [随笔]
 tldr: "用 CSS 盒模型四要素（content / padding / border / margin）类比个人能力圈：核心能力是 content、缓冲空间是 padding、边界认知是 border、对外影响是 margin。少用 margin、多充实 content。"
 keywords: ["从CSS盒模型理解能力圈", "随笔"]
+extra:
+  update_date: 2025-12-14T12:13:32+05:30
 ---
 
 从CSS盒模型理解能力圈，起点是一个看似前端常识的四层结构（content / padding / border / margin）——它恰好对应个人能力圈的四个关键维度：内核能力、缓冲空间、边界认知、对外影响。把这个映射固定下来，日常决策就有了可复用的视觉锚点。

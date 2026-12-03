@@ -1,12 +1,13 @@
 ---
 title: "线性一致性：共识给不了，得自己配"
 date: 2026-11-08
-update_date: 2026-11-08
 description: "共识只保证日志顺序一致，不保证读到最新值。要拿到线性一致，得在共识之上再配一套读写协议：ReadIndex 用一次心跳确认领导权，Lease Read 用租期换往返，follower read 换扩展性但要求 leader 退掉 wait-free。"
 tldr: "Raft 的写天然线性一致，读不是。ReadIndex 用一次心跳往返换正确性，Lease Read 省掉这轮往返但押注时钟，follower read 让读性能能横向扩——代价是 leader 不再能直接读状态机。"
 keywords: ["线性一致性", "顺序一致性", "ReadIndex", "Lease Read", "follower read", "ZooKeeper 一致性"]
 taxonomies:
   tags: ["分布式系统", "一致性", "Raft", "共识算法"]
+extra:
+  update_date: 2026-11-08
 ---
 
 上一篇文章讨论[跨机器协作](/blog/cross-machine-coordination-layer/)时留了一个坑：Raft 保证了日志顺序一致，但客户端「刚写完立刻读」可能读到旧值。很多资料一句话带过，说「线性一致性读需要额外的读写协议」——这句话没错，但没告诉你那个协议长什么样、要付什么代价、哪些组合会互相打架。线性一致性是分布式系统里最常被引用、也最常被误解的一个词，它和顺序一致性的差别只有一条真实时间约束，但落到 Raft 上，就变成了 ReadIndex、Lease Read、follower read 三种读路径之间的取舍。这篇文章把那套协议拆开。

@@ -1,12 +1,13 @@
 ---
 title: "智能体工程模式：代码免费时代的软件工程实践"
 date: 2026-09-02
-update_date: 2026-09-02
 description: "解读 Simon Willison《Agentic Engineering Patterns》：当写代码的边际成本趋零，软件工程的重心从'写'转向'定义问题、验证结果、偿还认知债'，以及这套个人方法论的组织盲区。"
 tldr: "代码免费了，好代码没有。当 AI 能把任何想法变成能跑的代码，一个工程师的不可替代性在于：定义正确的问题、囤积验证过的方案、用证据而不是声称来收尾。"
 taxonomies:
   tags: ["AI", "LLM", "Agent", "Claude Code", "Simon Willison", "软件工程"]
 keywords: ["智能体工程模式", "代码免费时代的软件工程实践", "AI", "LLM", "Agent", "Claude Code", "Simon Willison", "软件工程"]
+extra:
+  update_date: 2026-09-02
 ---
 
 《Agentic Engineering Patterns》讲的是「智能体工程模式」——当写代码的边际成本趋零，工程师的职责该往哪里挪。

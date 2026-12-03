@@ -1,7 +1,6 @@
 ---
 title: "支付系统：未知结果、账本与对账"
 date: "2026-11-27"
-update_date: "2026-11-27"
 description: "《系统设计面试内幕指南》第 26 章讲支付系统：收款付款流程、PSP 集成、复式记账账本、幂等与精确一次投递。本文给三个可跑的模型：PSP 超时与 webhook 丢失让约 4800 笔支付悬空等对账；账本每天 800 万条分录、3 副本 0.76 TB/年；对账只比 id 会漏掉全部金额不一致。"
 tldr: "支付系统真正的难点不是吞吐（日均 100 万笔只有 10 笔/秒量级），而是「不知道结果」和「对不上账」。PSP 超时 0.2% + webhook 丢失 0.1% 会让约 4800 笔支付悬在未知态等对账收敛；每个支付订单在账本上是 4 条分录，每天 800 万条、3 副本 0.76 TB/年；对账键只到 id 会漏掉全部金额不一致，必须到「id + 金额」；差异率是人力乘数：0.01% 约 6.33 个 FTE。"
 keywords: ["支付系统", "幂等键", "复式记账", "对账差异", "webhook 丢失", "未知结果"]
@@ -10,6 +9,8 @@ taxonomies:
 aliases:
   - "/blog/payment-system-idempotency-and-ledger-computed/"
   - "/blog/sanbizhang/payment-system-idempotency-and-ledger-computed/"
+extra:
+  update_date: "2026-11-27"
 ---
 
 支付系统有三个跟吞吐无关、但跟事故有关的问题：未知结果留多少、账本写放大多大、对账差异要多少人。

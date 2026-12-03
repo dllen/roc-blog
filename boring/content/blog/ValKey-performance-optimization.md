@@ -1,12 +1,13 @@
 ---
 title: "关于Valkey高性能优化的博客文章总结"
 date: 2025-05-27T12:13:32+05:30
-update_date: 2025-05-27T12:13:32+05:30
 description: "梳理两篇关于 Valkey 高性能优化的博客，用中文总结 I/O 多线程架构与内存访问优化（预取、交错执行）两条主线，并编写 C 语言实验程序验证这些结论与量化收益。"
 taxonomies:
   tags: [ValKey]
 tldr: "分析这两篇关于Valkey高性能优化的博客文章，并用中文总结内容，然后编写C语言实验程序验证结论"
 keywords: ["关于Valkey高性能优化的博客文章总结", "ValKey"]
+extra:
+  update_date: 2025-05-27T12:13:32+05:30
 ---
 
 关于Valkey 高性能优化的两篇博客（unlock one million rps 系列）读完后，这里做一份中文总结，并用 C 语言实验程序验证文中提到的优化结论。

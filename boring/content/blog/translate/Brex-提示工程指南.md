@@ -1,10 +1,11 @@
 ---
 title: "Brex 提示工程指南（双语对照）"
 date: "2025-11-13"
-update_date: "2025-11-13"
 description: "Brex 内部提示工程指南的完整中文译稿：从 LLM 简史、token 与上下文窗口，讲到隐藏提示词、命令语法、ReAct、思维链与微调的取舍，保留原文结构与代码。"
 tldr: "完整保留原文结构与格式，逐段英中对照翻译，术语统一"
 keywords: ["Brex", "提示工程指南", "双语对照"]
+extra:
+  update_date: "2025-11-13"
 ---
 # [Brex's](https://brex.com) Prompt Engineering Guide
 

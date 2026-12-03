@@ -1,12 +1,13 @@
 ---
 title: "Agent Token 优化十层检查清单"
 date: 2026-11-03
-update_date: 2026-11-03
 description: "把 Token 优化从原则变成可勾选的架构评审表：上下文、提示词、工具、编排、路由、输出、循环、可观测、缓存、失败修复十层，每层给出可验证的问法、常见反模式与判据，附六问审查与记忆分层实现。"
 tldr: "原则讲一百遍不如在评审时问六句：这段信息真需要进上下文吗、这次任务真需要大模型吗、工具返回能不能只留两成、这轮输出能不能再短一半、这个循环能不能只跑一次、这一步能不能不用模型。"
 keywords: ["Agent 架构评审", "Token 优化清单", "上下文分层", "工具结果裁剪", "模型路由", "可观测性"]
 taxonomies:
   tags: ["AI Agent", "架构评审", "工程实践", "Token 优化", "可观测性"]
+extra:
+  update_date: 2026-11-03
 ---
 
 基础篇讲的是「该优化什么、怎么衡量」。这篇是它的执行版：一份 Agent Token 优化十层检查清单，可以在架构评审会上逐条勾。清单里的分层思路与 [Anthropic 的上下文工程指南](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) 一致：先管住进入上下文的东西，再谈压缩它。

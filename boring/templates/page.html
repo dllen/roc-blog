@@ -31,7 +31,7 @@
       "@type": "BlogPosting",
       "headline": "{{ page.title }}",
       "datePublished": "{{ page.date }}",
-      "dateModified": "{{ page.update_date | default(value=page.date) }}",
+      "dateModified": "{{ page.extra.update_date | default(value=page.date) }}",
       "description": "{{ page.description | default(value='') }}",
       "keywords": "{{ page.taxonomies.tags | default(value=[]) | join(sep=', ') }}",
       "image": "{{ page.extra.og_image | default(value='/og/' ~ page.slug ~ '.png') }}",

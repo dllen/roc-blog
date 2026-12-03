@@ -1,12 +1,13 @@
 ---
 title: "Kafka & Nic Buffer"
 date: 2025-08-19T12:13:32+05:30
-update_date: 2025-08-19T12:13:32+05:30
 description: "从网卡 RX/TX ring buffer 到 socket 缓冲区、Record Accumulator 与 Broker Page Cache，把 Kafka 写入与读取路径上的每一层缓存拆开，附 ethtool 和 sysctl 调优参数。"
 taxonomies:
   tags: [kafka]
 tldr: "NIC buffer（网卡缓冲区）是网络接口卡（Network Interface Card）中用于临时存储数据的内存区域。"
 keywords: ["Kafka", "Nic", "Buffer", "kafka"]
+extra:
+  update_date: 2025-08-19T12:13:32+05:30
 ---
 
 

@@ -1,12 +1,13 @@
 ---
 title: "软件工程的来龙去脉：为什么流程长这样"
 date: 2026-11-08
-update_date: 2026-11-08
 description: "从 1968 年的软件危机到今天的 AI 辅助开发，软件工程每一步方法与工具的发明都在回答同一个问题：关键反馈什么时候到来，在它到来之前有多少工作建立在未经检验的假设上。"
 tldr: "读经典是为了区分哪些做法依赖当年的工具条件、哪些洞见至今成立。Royce 的阶段图之所以常被读反，是因为紧跟其后的批评被丢掉了。"
 keywords: ["软件危机", "Royce 瀑布模型", "软件工程史", "Apollo 1201 警报", "性质测试"]
 taxonomies:
   tags: ["软件工程", "软件历史", "工程方法", "技术管理"]
+extra:
+  update_date: 2026-11-08
 ---
 
 「软件工程」这个词听起来像营销词。1968 年 10 月，在德国 Garmisch 召开的 NATO 大会上，一群人把它当作正式学科的名字提了出来——[报告的标题页](https://www.cs.uni.edu/~wallingf/teaching/172/resources/nato1968.pdf)写得很直白：「SOFTWARE ENGINEERING，Report on a conference sponsored by the NATO Science Committee，Garmisch, Germany, 7th to 11th October 1968」。软件工程的来龙去脉讲的就是这个学科如何长成今天的样子：为什么会有需求分析、契约、建模语言这一整套东西，它们各自解决的是哪个具体的困境。

@@ -1,7 +1,6 @@
 ---
 title: "Pi Agent 是什么？——极简内核、四层洋葱与一个能跑的 Agent Loop"
 date: "2026-08-06"
-update_date: "2026-08-06"
 description: "Pi 不是又一个 LLM 包装器——它是一个 Agent 运行时。本文拆解 pi 的四层洋葱架构、无状态的 Agent Loop 引擎，并写一个最小可跑的'思考-行动'循环。"
 tldr: "Pi 的核心洞察：Agent 运行时是关于'调完 LLM 之后发生什么'。循环引擎应该知道得越少越好，所有产品能力都应该外置。"
 taxonomies:
@@ -9,6 +8,8 @@ taxonomies:
 series: "Pi Agent 系列教程"
 series_order: 1
 keywords: ["Pi", "Agent", "Loop", "AI", "LLM", "Agent Runtime", "TypeScript", "系列教程"]
+extra:
+  update_date: "2026-08-06"
 ---
 
 > 本文是 **Pi Agent 系列教程**第 1 篇。基于张汉东《[pi 的设计艺术](https://zhanghandong.github.io/pi-book/)》（CC BY-NC-SA 4.0）改编，用费曼学习法（概念 → 类比 → 动手）带你从零理解 Pi 的架构设计。

@@ -1,12 +1,13 @@
 ---
 title: "DeepEval v4：把 LLM 评测变成断言"
 date: 2026-11-02
-update_date: 2026-11-02
 description: "DeepEval 已经到 v4.3.2，定位从 RAG 指标库变成 Agent 评测 harness：三种 Eval Mode 把 LLM-as-Judge 拆成抽取、判定、打分、解释四段，DAG 让你自己定义分数映射。本文也记录了源码核查发现的一条缺陷——判决格式非法时会被移出分母，分数反而虚高。"
 tldr: "DeepEval 最值钱的是把评测放进了 pytest 的位置；最危险的是指标拿不到证据时默认给满分，不是 judge 不准。"
 keywords: ["DeepEval", "LLM 评测框架", "LLM-as-Judge", "Eval Mode", "DAG 评测", "pytest 断言"]
 taxonomies:
   tags: ["LLM评测", "AI Agent", "测试工程", "开源项目"]
+extra:
+  update_date: 2026-11-02
 ---
 
 如果你按中文教程装过 DeepEval，大概率会踩同一个坑：教程里的写法跑不起来。

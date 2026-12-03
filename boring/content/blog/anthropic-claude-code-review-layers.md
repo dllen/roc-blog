@@ -1,12 +1,13 @@
 ---
 title: "代码评审：Anthropic 的七层关卡与收敛"
 date: 2026-12-02
-update_date: 2026-12-02
 description: "Anthropic 把代码评审拆成七道关卡，目标定成「一个人就能合并，且回滚率不升」。但他们踩到一个坑：agent 写、agent 审会互相喂，有个 PR 一夜来回改了 50 多轮。我用合成仓库复现这个机制：在该组参数下，整文件复审结束时被标记的行 80% 是循环前的旧材料；diff-only 降到 0%。"
 tldr: "评审的瓶颈不是读不完，是复审的输入里旧材料占多数。合成演示里（该组参数下），整文件复审结束时被标记行 80% 是循环前的旧材料；diff-only 为 0%。另附真实仓库的同构测量：我这边 0/54 落在返工自己的产出上。"
 keywords: ["代码评审 收敛", "agent 互相审自己", "diff-only 复审", "git blame 旧代码", "七层关卡 评审"]
 taxonomies:
   tags: ["AI Agent", "代码质量", "工程实践", "Anthropic"]
+extra:
+  update_date: 2026-12-02
 ---
 
 代码评审在 agent 时代撞上了一个算术问题：Claude 写了 Claude Code 自身约 90% 的代码。同一时期，Anthropic 主仓（Claude Code 另有独立仓库）每天落地的改动，从今年 5 月的约 2,500 个涨到 9 月的 30,000 个以上。逐行读 diff 这件事，在这个量级上已经不可能完成。

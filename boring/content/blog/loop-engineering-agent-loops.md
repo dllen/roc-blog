@@ -1,12 +1,13 @@
 ---
 title: "Loop Engineering：Agent 循环工程化"
 date: 2026-10-27
-update_date: 2026-10-27
 description: "演示时惊艳、自动化时崩溃，问题不在模型而在你还在手工 prompt。综合 Addy Osmani、LangChain 和开源项目 loop-engineering 的框架，拆解四大循环层次、六大基础设施、七个生产模式、安全红线与十大失败模式。"
 tldr: "Agent 的价值不在 Agent 本身，而在你围绕它构建的循环——设计循环是解药，前提是你带着判断力去做。"
 keywords: ["Loop Engineering", "AI Agent 循环", "Goal Engineering", "AI 编码助手自动化", "Agent 可观测性", "Agent 失败模式"]
 taxonomies:
   tags: ["AI Agent", "工程化", "AI编码", "自动化"]
+extra:
+  update_date: 2026-10-27
 ---
 
 # Loop Engineering：Agent 循环工程化

@@ -1,12 +1,13 @@
 ---
 title: "Harness Engineering：让 AI 编码智能体“能用、可控、可维护”的工程体系"
 date: "2026-03-11"
-update_date: "2026-03-11"
 description: "从 OpenAI Codex 与 LangChain 的实践出发，拆解 Harness Engineering 的四根支柱：上下文、架构约束、熵管理与验证，并给出一份从零搭最小可用 harness 的清单。"
 tldr: "Harness engineering 用文档、工具、约束、测试与反馈回路，把智能体的能力稳定地“落到工程系统里”，而不只是“更会写提示词”。"
 taxonomies:
   tags: ["AI", "LLM", "Agent", "Harness Engineering", "Codex", "LangChain"]
 keywords: ["Harness", "Engineering", "AI", "LLM", "Agent", "Harness Engineering", "Codex", "LangChain"]
+extra:
+  update_date: "2026-03-11"
 ---
 
 近两年，大家对“AI 写代码”的讨论经常停留在两个层面：要么是模型能力的跃迁（更强的推理、更好的代码），要么是提示词技巧（Prompt Engineering）——都还没落到 Harness Engineering 这一层。但当你真的想把智能体放进一个持续演进的代码库里，让它能在几个月、几年尺度上持续贡献、持续修复、持续维护时，决定成败的往往是模型周围那套**可操作、可验证、可演进**的工程系统。

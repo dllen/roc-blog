@@ -1,7 +1,6 @@
 ---
 title: "Agent 的记忆：RAG、知识库与一个能记住你的问答 Agent"
 date: "2026-08-06"
-update_date: "2026-08-06"
 description: "Agent 的记忆系统——从进程内的临时便签到跨会话的向量检索。本文拆解 RAG 原理、三种记忆分层、知识组织方法，并动手搭一个能记住你偏好的问答 Agent。"
 tldr: "没有记忆的 Agent 每次对话都是初次见面，有了记忆它才是真正的助手。记忆的难点不在存储，而在检索——在正确的时机，召回正确的上下文。"
 taxonomies:
@@ -9,6 +8,8 @@ taxonomies:
 series: "AI Agent 系列教程"
 series_order: 3
 keywords: ["Agent", "的记忆", "RAG、知识库与一个能记住你的问答", "AI", "LLM", "RAG", "Memory", "Vector Database"]
+extra:
+  update_date: "2026-08-06"
 ---
 
 这一篇专讲 Agent 的记忆：RAG 怎么把文档切成块再检索回来，记忆该分几层，以及怎么用 ChromaDB 搭一个能记住你偏好的问答 Agent。

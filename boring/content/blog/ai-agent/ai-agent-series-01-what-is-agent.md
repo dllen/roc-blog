@@ -1,7 +1,6 @@
 ---
 title: "Agent 是什么？—— 一个公式、一个类比、一个能跑的 Demo"
 date: "2026-08-06"
-update_date: "2026-08-06"
 description: "从 Agent = LLM + 上下文 + 工具 这个核心公式出发，用实习生类比和一个 50 行 Python Demo，讲清 AI Agent 是什么、为什么会跑偏，以及 Harness 为什么决定它稳不稳。"
 tldr: "Agent 不是魔法——它是有大脑（LLM）、有眼睛（上下文）、有双手（工具），再套上一副缰绳（Harness）的系统。读完这篇，你会理解 Agent 为什么能干活，以及它为什么会跑偏。"
 taxonomies:
@@ -9,6 +8,8 @@ taxonomies:
 series: "AI Agent 系列教程"
 series_order: 1
 keywords: ["Agent", "是什么？——", "一个公式、一个类比、一个能跑的", "Demo", "AI", "LLM", "Harness Engineering", "Python"]
+extra:
+  update_date: "2026-08-06"
 ---
 
 Agent 是什么？答案可以压缩成一个公式，也可以展开成一整套工程。这篇先给公式，再把公式真的跑起来。

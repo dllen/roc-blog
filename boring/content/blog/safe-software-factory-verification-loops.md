@@ -1,12 +1,13 @@
 ---
 title: "软件工厂的四个验证回路"
 date: 2026-11-17
-update_date: 2026-11-17
 description: "Coding agent 让写代码变便宜之后，瓶颈转移到了 review。Sonar 的 Andrew Finch 用 defense in depth 拆出四个验证回路：PR 检查、部署后验证、维护扫描、知识沉淀，并指出真正决定自动化边界的是风险分级而非检查项数量。"
 tldr: "把 review 做宽、用证据而不是「测试跑过了」来把关，并按 blast radius 把 PR 分级——这是人能从逐行审查转向审高风险变更的前提。"
 keywords: ["软件工厂", "验证回路", "AI code review", "merge gate", "风险分级", "Sonar Gitar"]
 taxonomies:
   tags: ["软件工程", "AI Agent", "代码质量", "工程实践"]
+extra:
+  update_date: 2026-11-17
 ---
 
 写代码变便宜之后，瓶颈消失了吗？Sonar 的 staff software engineer Andrew Finch 在 2026 年 11 月的 AI Engineer CODE 峰会上给出的答案是一套「软件工厂的四个验证回路」，以及一句更尖锐的判断：写代码已经不稀缺了，稀缺的是**信心**。

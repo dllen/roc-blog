@@ -1,12 +1,13 @@
 ---
 title: "FlashAttention：把注意力从显存搬回片上"
 date: 2026-11-10
-update_date: 2026-11-10
 description: "FlashAttention 不改注意力的数学，只改它搬运数据的方式。这篇拆开它的三个机关——分块、在线 softmax、一次遍历——说清每一步省下了哪一次 HBM 往返，并解释为什么三代内核（FA-1/2/3）改的全是访存调度而不是算术。"
 tldr: "注意力慢在搬数据不在算公式。分块让中间矩阵不落盘，在线 softmax 消除了「必须先看完整行」的依赖，一次遍历把重算也省掉——FLOPs 一个没少，HBM 往返少了一个量级。"
 keywords: ["FlashAttention 原理", "online softmax 在线softmax", "IO 感知 attention", "HBM SRAM 分块 tiling", "FlashAttention-2 加速", "FlashAttention-3 Hopper"]
 taxonomies:
   tags: ["LLM原理", "Attention", "GPU", "推理优化"]
+extra:
+  update_date: 2026-11-10
 ---
 
 # FlashAttention：把注意力从显存搬回片上

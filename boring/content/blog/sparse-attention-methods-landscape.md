@@ -1,12 +1,13 @@
 ---
 title: "Sparse Attention 方法谱系：三条路线"
 date: 2026-11-06T15:30:00+08:00
-update_date: 2026-11-06T15:30:00+08:00
 description: "长上下文推理的算力瓶颈在 O(s²)。把稀疏注意力的方法谱系摊开：静态模式、动态模式、训练时原生稀疏三类路线各自的机制、收益与代价，并说清「保留 1/4 计算量降到 1/16」为什么在 decode 阶段要打折。"
 tldr: "稀疏注意力不是一种技术，是一条技术路线图。滑窗便宜但粗暴，动态选择准但有开销，训练时原生稀疏最彻底但最贵——三者都在回答同一个问题：哪些 KV 可以不算。"
 keywords: ["Sparse Attention 稀疏注意力", "StreamingLLM attention sinks", "MInference", "Quest 稀疏注意力", "NSA 原生稀疏注意力", "DSA Lightning Indexer"]
 taxonomies:
   tags: ["LLM原理", "Attention", "长上下文", "推理优化"]
+extra:
+  update_date: 2026-11-06T15:30:00+08:00
 ---
 
 Sparse Attention 的出发点是一个观察：**注意力矩阵里大部分权重接近 0**。既然如此，那就只算那些重要的连接。

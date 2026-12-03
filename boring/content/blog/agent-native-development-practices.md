@@ -1,12 +1,13 @@
 ---
 title: "Agent Native 开发：为智能体设计工作环境"
 date: 2026-11-09
-update_date: 2026-11-09
 description: "Ralph Loop 为什么有用又为什么危险，工作区即状态如何支撑长程任务，CI 门禁如何形成「阻止—修正—验证」闭环，以及为什么验证器的修改权不能交给被验证的一方。附 Stripe、Anthropic、StrongDM 三个一线案例。"
 tldr: "好 Harness 是让它每一轮失败后留下的证据更可读。删掉失败断言得到的绿色，和修复程序得到的绿色，颜色相同，含义完全不同。"
 keywords: ["Agent Native", "Harness", "Ralph Loop", "CI 门禁", "长程任务", "任务可分性"]
 taxonomies:
   tags: ["AI Agent", "软件工程", "工程实践", "Harness"]
+extra:
+  update_date: 2026-11-09
 ---
 
 前几讲一直在讨论软件工程里的几道缝隙：人的意图怎样变成规格说明，规格又怎样变成实现。道理不能让人永远停留在讨论道理的阶段——**总得从「能运行的原型」开始**，让它跑起来，看看究竟造出了什么。Agent Native 开发要接着处理的就是这一步之后的事。

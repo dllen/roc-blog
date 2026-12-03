@@ -1,12 +1,13 @@
 ---
 title: "分布式锁实践与对比：Redis、ZooKeeper、etcd、数据库"
 date: 2025-10-19T12:35:00+08:00
-update_date: 2025-10-19T12:35:00+08:00
 description: "分布式锁的正确性不只是「拿到锁」：Redis 的 SET NX PX、ZooKeeper 的顺序临时节点、etcd 的租约与事务、数据库行锁，各种方案在一致性、公平性与故障行为上逐项对比，最后落到锁 + fencing token + 幂等的组合。"
 taxonomies:
   tags: ["分布式系统", "锁", "一致性", "Redis", "ZooKeeper", "etcd", "数据库"]
 tldr: "系统梳理分布式锁的实现方案与取舍，结合《数据密集型应用》与高评分博客（如左耳朵耗子）给出不同场景的最佳实践与示例。"
 keywords: ["分布式锁实践与对比", "分布式系统", "锁", "一致性", "Redis", "ZooKeeper", "etcd", "数据库"]
+extra:
+  update_date: 2025-10-19T12:35:00+08:00
 ---
 
 ## 背景与目标
