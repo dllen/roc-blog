@@ -29,7 +29,7 @@ taxonomies:
 
 | 倍数 | 实际在做 | 要换什么 | 瓶颈移到 | 该问的问题 |
 |---|---|---|---|---|
-| 2x | 同一件事做快点；agent 干你本来会干的活 | 你的工具 | 打字 → 审阅 | 「我能委派什么？」 |
+| 2x | 同一件事做快点；agent 干你本来会干的活 | 你的工具（做法不变，审阅方式变了） | 打字 → 审阅 | 「我能委派什么？」 |
 | 5x | 换个做法：几路并行，不等交接 | 你的流程 | 审阅 → 协调 | 「我在等什么？」 |
 | 10x | 做不同的事：下十个功能而不是下三个；一个季度的路线图压到几周 | 你的验证 | 协调 → 检查 | 「如果构建只要十分之一成本，我们会造什么？」 |
 | 100x | 问不同的问题：二十次实验而不是一次争论；你拿不准的产品；下一个产品 | 你的决定 | 检查 → 判断与品味 | 「如果尝试几乎免费，我们会试什么？」 |
@@ -46,7 +46,7 @@ taxonomies:
 
 ## 把阶梯做成检查器
 
-读者看完表仍要自己判断「我在第几级」。我把它写成规则：输入计划声称的倍数，加四个是/否事实——有真原型吗、说得出要换哪一环吗、有机器检查吗、有决定规则与止损规则吗——输出这份计划**实际能撑到第几级**，以及第一个缺的检查。
+读者看完表仍要自己判断「我在第几级」——原文的阶梯表是描述性的，没有给出判定程序。我把它写成规则：输入计划声称的倍数，加四个是/否事实——有真原型吗、说得出要换哪一环吗、有机器检查吗、有决定规则与止损规则吗——输出这份计划**实际能撑到第几级**，以及第一个缺的检查。
 
 非阶梯的声称（比如 20x、200x）按相邻档判，并在输出里标星。
 
@@ -59,6 +59,9 @@ The rungs, as the essay's own table puts them (2x / 5x / 10x / 100x):
   5x    things differently      change your process;    reviewing -> coordinating
   10x   different things        change your verification; coordinating -> checking
   100x  different questions     change your decisions;  checking -> judgment
+
+  At 2x no new process or check is required; the tool and the way you
+  review change.
 
 Additional operational gates, synthesized from elsewhere in the essay rather
 than from the ladder table:
@@ -81,6 +84,13 @@ def snap(claim):
         if claim <= r:
             return r, claim not in RUNGS
     return RUNGS[-1], True          # beyond the top rung: capped, not snapped up
+
+
+def bar_label(claim, bar):
+    """Name the bar, and flag a claim that sits above the top rung."""
+    if claim > RUNGS[-1]:
+        return f"{bar}x^"
+    return f"{bar}x"
 
 
 def audit(plan):
@@ -136,12 +146,13 @@ def main():
             capped += 1
         claim_txt = f"{claim}x" + ("*" if off_ladder else "")
         flag = "" if holds == bar else "  <-- capped"
-        print(f"{p['name']:32} {claim_txt:>8} {str(bar) + 'x':>5}  "
+        print(f"{p['name']:32} {claim_txt:>8} {bar_label(claim, bar):>5}  "
               f"{str(holds) + 'x':>5}  {missing or '-'}{flag}")
     print()
     print(f"plans capped below their bar: {capped}/{len(plans)}")
-    print("bar = smallest rung at or above the claim; * = claim is off-ladder,")
-    print("so it is judged by the neighbouring rung (above 100x this means capped).")
+    print("bar = the rung the claim is judged against; ^ = claim above 100x, so")
+    print("the bar is capped to the top rung rather than snapped up to it;")
+    print("* = claim is off-ladder, so it is judged by the neighbouring rung.")
 
 
 if __name__ == "__main__":
@@ -158,11 +169,12 @@ D. 100x, no decision/kill rule       100x  100x    10x  a decision rule (metric 
 E. 100x with decision + kill         100x  100x   100x  -
 F. taste-bound design work, 10x       10x   10x     5x  an automated check  <-- capped
 G. calls itself 20x                  20x*  100x   100x  -
-H. calls itself 200x                200x*  100x   100x  -
+H. calls itself 200x                200x* 100x^   100x  -
 
 plans capped below their bar: 3/8
-bar = smallest rung at or above the claim; * = claim is off-ladder,
-so it is judged by the neighbouring rung (above 100x this means capped).
+bar = the rung the claim is judged against; ^ = claim above 100x, so
+the bar is capped to the top rung rather than snapped up to it;
+* = claim is off-ladder, so it is judged by the neighbouring rung.
 ```
 
 八份里三份被压回低一级。B 是原文点名的那个高频失败：**自称 10x，但没有任何机器检查**——产出翻十倍，审阅也跟着翻十倍，结果是一个更长的队列。D 更隐蔽：检查齐了，但没写「什么指标达标才算成」和「什么时候默认杀掉」，于是做出来的东西全堆在仓库里。
@@ -188,6 +200,16 @@ F 这一行是我特意加进去的。设计品味、文案语气、产品取舍
 只有第三类是硬约束。前两类都可以今天就动。原文举的例子是给企业客户加 SSO：项目排了一个季度，除以 30 后会发现开发不是瓶颈——真实约束是安全评审和客户 IT 管理员的协调，而这两件事今天就能开始。
 
 配套的是「20 次实验，别争论 1 次」：当构建时间短于会议时间，就不要开会。没有足够流量做 20 个 A/B 时，用漏斗式的便宜测试——十个真原型、自用一天、每个跑五个用户测试、假门测试，最后才真 A/B。
+
+## 四个野心：零加在哪
+
+原文把「加零」拆成四个产品野心：清掉积压、二十次实验、建你不知道的东西、下一个产品。第二个在前面已经讲过，这里补另外三个。
+
+第一个是**清掉积压**：问「一个月内把积压前五十项发出去需要什么」，而不是「下周做哪三个」。挡路的是五十次 code review、写得含糊的需求、互相冲突的要求、还有客户吞不下五十个变更——写代码反倒不是瓶颈。
+
+第三个是**建你不知道的东西**。发现成本现在几乎为零：不用再靠类比和争论来决定做不做，先搭个像样的版本给人看，一周后就知道。原文在这里给了整篇最锋利的一句：**「代码便宜，承诺不便宜。」** 便宜的只是搭出来；每多一个功能，就多一份支持工单、多一份文档、多一批边界情况、多一块安全暴露面。所以实验性功能要事先写清指标和阈值、写清 kill date、默认到期就杀——原文说得很直接，把「杀」当成值得庆祝的事，因为如果杀掉一个功能是掉绩效，就没人会真去跑实验了。
+
+第四个是**下一个产品、下一门生意**。1985 年 Intel 陷在存储芯片的价格战里，Andy Grove 问 Gordon Moore 一个后来成了管理学传说的问题：如果我们被开除，董事会换一个新 CEO，他会怎么办？Moore 立刻答：退出存储业务。这就是 100x 问的样子——「如果今天有个新团队进到你这个市场，他会做什么产品」，而不是给现在的产品再加一个功能。
 
 ## 三条要盯的信号
 

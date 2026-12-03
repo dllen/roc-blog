@@ -3,7 +3,7 @@ title: "编排器的四个层：RPC 树与邮箱队列的代价"
 date: 2026-12-03
 update_date: 2026-12-03
 description: "把 Claude Code、Codex 这类互不知情的 harness 拼成团队，难点不在提示词，在四层系统工程。用计数器模型把两种消息模型的账算清：两次跨 worker 提问让 RPC 的协调者多背 8 条消息，邮箱一条不多背，但编排层多出 6 次路由/排队/唤醒操作。"
-tldr: "邮箱模型没有让成本消失，只是把每次运行的负担从协调者的上下文挪到编排层。另：只加 Outbox 不加 Dispatch ID，陈旧写入会覆盖新输出；而「邮箱能扛崩溃」只对消息与任务状态成立，worker 已完成的工作要不要重做是另一件事。"
+tldr: "邮箱模型没有让成本消失，只是把每次运行的负担从协调者的上下文挪到编排层。另：只加 Outbox 不加 Dispatch ID，陈旧写入会覆盖新输出；而「邮箱能扛崩溃」只对消息成立（原文只把 Orca 的 SQLite 关联到 durability），worker 已完成的工作要不要重做是另一件事。"
 keywords: ["多 agent 编排 通信模型", "RPC 执行树 邮箱队列", "事务性 Outbox 重复派发", "多 agent 容错", "上下文交接 增量同步"]
 taxonomies:
   tags: ["AI Agent", "架构设计", "分布式", "工程实践"]
@@ -55,7 +55,7 @@ Claude Code、Codex 是原生 harness——模型针对那套循环和工具格�
 
 **先说清楚这是哪种证据**：这是计数器模型，不是真实系统测量。每个数字都由写明的假设直接推出，作用是**把账算清**——成本由谁承担、随什么增长；它不测延迟、不测真实 token 花费。
 
-假设四条：一次 RPC 提问 = 协调者 4 次往返（交部分结果、转问题、回答案、恢复任务）；一次邮箱提问 = 0 次协调者往返、2 条直连消息、3 次编排层操作（路由、排队、唤醒）；崩溃会毁掉 RPC 的线程句柄；**一次性的实现成本（把路由/排队/唤醒写成代码）不在本模型里计数**。
+假设四条。一次 RPC 提问 = 协调者 4 次往返（交部分结果、转问题、回答案、恢复任务）；一次邮箱提问 = 0 次协调者往返、2 条直连消息、3 次编排层操作（路由、排队、唤醒）。另外两条：崩溃会毁掉 RPC 的线程句柄；**一次性的实现成本（把路由/排队/唤醒写成代码）不在本模型里计数**。
 
 ```python
 """What each message model charges, and to whom.
@@ -74,10 +74,10 @@ Assumptions
   - one mailbox question costs 0 coordinator round-trips, 2 direct messages,
     and 3 orchestration-layer operations (route, queue, wake)
   - a crash loses the RPC thread handle; the worker's units must be redone
-  - the mailbox keeps messages and task state across a crash (the essay ties
-    this to a durable store such as SQLite); whether the worker's finished
-    units survive is a SEPARATE question the essay never discusses, so it is
-    modelled as an explicit switch: work_checkpoint
+  - the mailbox's message survives a crash (the essay ties durability to a
+    store such as SQLite); whether the worker's finished units survive is a
+    SEPARATE question the essay never discusses, so it is modelled as an
+    explicit switch: work_checkpoint
 """
 
 UNITS = 4          # work a worker had finished before it crashed
@@ -123,7 +123,7 @@ def run(model, peer_questions, crash=None, work_checkpoint=False):
             t.redo = UNITS
         else:
             t.orchestrate(2)           # detect, resume the suspended task
-            # messages/task state survive; finished-work survival needs a
+            # the message survives; finished-work survival needs a
             # checkpoint, which the essay does not describe
             t.redo = 0 if work_checkpoint else UNITS
 
@@ -226,9 +226,9 @@ with fencing: final output owner = B
 
 **但「消息活着」不等于「worker 已做完的工作还活着」。** 后者取决于有没有单独的工作检查点，而这一点原文从未讨论——它说的「把挂起的 worker 原地唤醒」讲的是等队友回复，不是进程崩溃恢复。
 
-所以模型把它做成一个显式开关：只有消息与任务状态存活时重做 4 个单位；额外假设存在工作检查点时重做 0。**这个 0 是我的假设，不是原文的结论**，表里那一行写的是「+ work checkpoint」而不是「durable」。
+所以模型把它做成一个显式开关：只有消息存活时重做 4 个单位；额外假设存在工作检查点时重做 0。**这个 0 是我的假设，不是原文的结论**，表里那一行写的是「+ work checkpoint」而不是「durable」。
 
-**踩坑记录**：初稿写的是「邮箱侧收件箱与检查点还在，原地醒来，协调者甚至不知道发生过崩溃」——把「挂起等回复」误读成「崩溃恢复」，还把消息持久化直接等同于工作持久化。两处都超出原文，已改。
+容易混的是这两个词的差别。原文的「wakes the suspended worker right where it left off」讲的是**等队友回复时的挂起与唤醒**，不是进程崩溃后的恢复；「durability」说的是存下来的东西不会因为重启消失。把它读成崩溃后原地醒来，就等于替原文加了一句它没说的话。
 
 ## 四、算账：只加 Outbox，陈旧写入会赢
 
