@@ -22,7 +22,6 @@ const iconCodepoints = new Map([
     ['la-level-up-alt', 'f3bf'],
     ['la-moon', 'f186'],
     ['la-rss', 'f09e'],
-    ['la-rss-square', 'f143'],
     ['la-search', 'f002'],
     ['la-sun', 'f185'],
     ['la-tools', 'f7d9'],
@@ -57,7 +56,6 @@ test('every Line Awesome class used by templates and config has a CSS mapping', 
     const usedClasses = new Set(source.match(/\bla-[a-z0-9-]+\b/g) ?? []);
 
     assert.ok(usedClasses.has('la-home'));
-    assert.ok(usedClasses.has('la-rss-square'));
     assert.ok(usedClasses.has('la-tools'));
 
     for (const className of usedClasses) {
@@ -94,8 +92,8 @@ test('JetBrains Mono declares and bundles a real normal subset', async () => {
     await access(new URL('static/fonts/JetBrainsMono-subset.woff2', projectRoot));
 });
 
-test('la-solid-900-subset-v2.woff2 contains exactly the required icon codepoints', async () => {
-    const woff2Path = new URL('static/fonts/la-solid-900-subset-v2.woff2', projectRoot).pathname;
+test('la-solid-900-subset-v3.woff2 contains exactly the required icon codepoints', async () => {
+    const woff2Path = new URL('static/fonts/la-solid-900-subset-v3.woff2', projectRoot).pathname;
     const cmap = await getWoff2Cmap(woff2Path);
     for (const cp of SOLID_CODEPOINTS) {
         assert.ok(cmap.has(cp.toUpperCase()), `solid font missing codepoint ${cp}`);
@@ -122,7 +120,7 @@ test('subset WOFF2 files are parseable and non-empty', async () => {
         'static/fonts/WorkSans-subset.woff2',
         'static/fonts/CrimsonPro-subset.woff2',
         'static/fonts/JetBrainsMono-subset.woff2',
-        'static/fonts/la-solid-900-subset-v2.woff2'
+        'static/fonts/la-solid-900-subset-v3.woff2'
     ];
     for (const f of files) {
         const path = new URL(f, projectRoot).pathname;

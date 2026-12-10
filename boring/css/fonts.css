@@ -18,7 +18,7 @@
         font-family: 'Line Awesome';
         font-style: normal;
         /* 文件名带版本号：/fonts/* 是 immutable 长缓存，增删字形必须换文件名 */
-        src: url('/fonts/la-solid-900-subset-v2.woff2') format('woff2');
+        src: url('/fonts/la-solid-900-subset-v3.woff2') format('woff2');
     }
     @font-face {
         font-family: 'Line Awesome Brands';
@@ -52,7 +52,6 @@
 .la-level-up-alt::before { content: "\f3bf"; }
 .la-moon::before { content: "\f186"; }
 .la-rss::before { content: "\f09e"; }
-.la-rss-square::before { content: "\f143"; }
 .la-sun::before { content: "\f185"; }
 .la-tools::before { content: "\f7d9"; }
 .la-search::before { content: "\f002"; }

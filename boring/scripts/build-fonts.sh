@@ -53,7 +53,6 @@ LA_SOLID_CODEPOINTS=(
   '0xf185' # sun
   '0xf186' # moon
   '0xf09e' # rss
-  '0xf143' # rss-square
   '0xf7d9' # tools
   '0xf0f4' # coffee
 )
@@ -67,7 +66,7 @@ codepoints_to_text() {
 
 pyftsubset "${SOURCE}/la-solid-900.ttf" \
   --text="$(codepoints_to_text "${LA_SOLID_CODEPOINTS[@]}")" \
-  --output-file="${OUTPUT}/la-solid-900-subset-v2.woff2" \
+  --output-file="${OUTPUT}/la-solid-900-subset-v3.woff2" \
   --flavor=woff2 \
   --no-hinting \
   --ignore-missing-glyphs \
