@@ -4,34 +4,19 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import test from 'node:test';
 
-const execFileAsync = promisify(execFile);
+const execFilePromise = promisify(execFile);
 const projectRoot = new URL('../../', import.meta.url);
-const iconSources = [
-    'templates/base.html',
-    'templates/index.html',
-    'templates/components.html',
-    'templates/404.html',
-    'config.toml'
-];
 
-const iconCodepoints = new Map([
-    ['la-arrow-left', 'f060'],
-    ['la-chevron-down', 'f078'],
-    ['la-github', 'f09b'],
-    ['la-home', 'f015'],
-    ['la-level-up-alt', 'f3bf'],
-    ['la-moon', 'f186'],
-    ['la-rss', 'f09e'],
-    ['la-search', 'f002'],
-    ['la-sun', 'f185'],
-    ['la-tools', 'f7d9'],
-    ['la-coffee', 'f0f4']
-]);
+// The icon contract lives in scripts/icon-font.json; scripts/lib/icon-font.test.mjs
+// asserts that css/fonts.css, tailwind.config.js and build-fonts.sh agree with it.
+const manifest = JSON.parse(
+    await readFile(new URL('scripts/icon-font.json', projectRoot), 'utf8')
+);
 
-const SOLID_CODEPOINTS = [...iconCodepoints.entries()]
-    .filter(([, cp]) => cp !== 'f09b')
-    .map(([, cp]) => cp);
-const BRANDS_CODEPOINTS = ['f09b'];
+const solidFile = manifest.solid._file;
+const brandsFile = manifest.brands._file;
+const SOLID_CODEPOINTS = Object.values(manifest.solid.icons);
+const BRANDS_CODEPOINTS = Object.values(manifest.brands.icons);
 
 async function readProjectFile(path) {
     return readFile(new URL(path, projectRoot), 'utf8');
@@ -46,40 +31,27 @@ cmap = font.getBestCmap()
 print(','.join(f'{c:04X}' for c in sorted(cmap.keys())))
 font.close()
 `;
-    const { stdout } = await execFileAsync('python3', ['-c', script, woff2Path]);
+    const { stdout } = await execFilePromise('python3', ['-c', script, woff2Path]);
     return new Set(stdout.trim().split(',').filter(Boolean));
 }
 
-test('every Line Awesome class used by templates and config has a CSS mapping', async () => {
-    const source = (await Promise.all(iconSources.map(readProjectFile))).join('\n');
-    const stylesheet = await readProjectFile('static/css/style.css');
-    const usedClasses = new Set(source.match(/\bla-[a-z0-9-]+\b/g) ?? []);
-
-    assert.ok(usedClasses.has('la-home'));
-    assert.ok(usedClasses.has('la-tools'));
-
-    for (const className of usedClasses) {
-        const codepoint = iconCodepoints.get(className);
-        assert.ok(codepoint, `${className} is missing from the icon source contract`);
-        assert.match(
-            stylesheet,
-            new RegExp(`\\.${className}::?before\\s*\\{\\s*content:\\s*["']\\\\${codepoint}["'];?\\s*\\}`),
-            `${className} is missing its ::before mapping`
-        );
-    }
-});
-
-test('font build script subsets every mapped icon codepoint', async () => {
-    const script = await readProjectFile('scripts/build-fonts.sh');
-
-    for (const [className, codepoint] of iconCodepoints) {
-        assert.match(
-            script,
-            new RegExp(`["']0x${codepoint}["']`),
-            `${className} (${codepoint}) is missing from build-fonts.sh`
-        );
-    }
-});
+/** GSUB feature tags in table order. */
+async function getWoff2GsubFeatures(woff2Path) {
+    const script = `
+import sys
+from fontTools.ttLib import TTFont
+font = TTFont(sys.argv[1])
+if 'GSUB' not in font:
+    print('')
+else:
+    table = font['GSUB'].table
+    records = table.FeatureList.FeatureRecord if table.FeatureList else []
+    print(','.join(record.FeatureTag for record in records))
+font.close()
+`;
+    const { stdout } = await execFilePromise('python3', ['-c', script, woff2Path]);
+    return stdout.trim() ? stdout.trim().split(',') : [];
+}
 
 test('JetBrains Mono declares and bundles a real normal subset', async () => {
     const stylesheet = await readProjectFile('css/fonts.css');
@@ -92,16 +64,21 @@ test('JetBrains Mono declares and bundles a real normal subset', async () => {
     await access(new URL('static/fonts/JetBrainsMono-subset.woff2', projectRoot));
 });
 
-test('la-solid-900-subset-v3.woff2 contains exactly the required icon codepoints', async () => {
-    const woff2Path = new URL('static/fonts/la-solid-900-subset-v3.woff2', projectRoot).pathname;
+test(`${solidFile} contains exactly the required icon codepoints`, async () => {
+    const woff2Path = new URL(`static/fonts/${solidFile}`, projectRoot).pathname;
     const cmap = await getWoff2Cmap(woff2Path);
     for (const cp of SOLID_CODEPOINTS) {
         assert.ok(cmap.has(cp.toUpperCase()), `solid font missing codepoint ${cp}`);
     }
+    assert.equal(
+        cmap.size,
+        SOLID_CODEPOINTS.length,
+        `${solidFile} carries ${cmap.size} codepoints but the manifest declares ${SOLID_CODEPOINTS.length}`
+    );
 });
 
-test('la-brands-400-subset.woff2 contains exactly the required icon codepoints', async () => {
-    const woff2Path = new URL('static/fonts/la-brands-400-subset.woff2', projectRoot).pathname;
+test(`${brandsFile} contains exactly the required icon codepoints`, async () => {
+    const woff2Path = new URL(`static/fonts/${brandsFile}`, projectRoot).pathname;
     let cmap;
     try {
         cmap = await getWoff2Cmap(woff2Path);
@@ -120,12 +97,53 @@ test('subset WOFF2 files are parseable and non-empty', async () => {
         'static/fonts/WorkSans-subset.woff2',
         'static/fonts/CrimsonPro-subset.woff2',
         'static/fonts/JetBrainsMono-subset.woff2',
-        'static/fonts/la-solid-900-subset-v3.woff2'
+        `static/fonts/${solidFile}`
     ];
     for (const f of files) {
         const path = new URL(f, projectRoot).pathname;
         const cmap = await getWoff2Cmap(path);
         assert.ok(cmap.size > 0, `${f} has empty cmap`);
+    }
+});
+
+test('text subsets carry no duplicated GSUB features', async () => {
+    // Different fonttools versions emit a different GSUB feature list for the
+    // same source font (fonttools 4.47.0 duplicates `ccmp` on JetBrains Mono).
+    // The duplicate is harmless at render time, but it means the checked-in
+    // binary and a local rebuild differ, which is painful to debug later. Pin
+    // the feature set so a version skew fails loudly here instead of silently
+    // producing a different artifact on every machine.
+    const expected = {
+        'static/fonts/JetBrainsMono-subset.woff2': ['calt', 'ccmp', 'frac', 'locl', 'locl'],
+        'static/fonts/CrimsonPro-subset.woff2': [
+            'dnom', 'frac', 'liga', 'locl', 'locl', 'locl', 'locl', 'locl', 'locl', 'locl', 'numr', 'rvrn'
+        ],
+        'static/fonts/WorkSans-subset.woff2': [
+            'calt', 'cswh', 'dnom', 'frac', 'liga', 'locl', 'locl', 'locl', 'locl', 'locl', 'locl', 'numr', 'rvrn'
+        ]
+    };
+
+    for (const [file, features] of Object.entries(expected)) {
+        const path = new URL(file, projectRoot).pathname;
+        const actual = await getWoff2GsubFeatures(path);
+
+        // `locl` legitimately appears once per language system, so a repeated
+        // tag is only an anomaly when the expected list repeats it too.
+        for (const [index, tag] of features.entries()) {
+            const expectedOccurrences = features.filter((t) => t === tag).length;
+            const actualOccurrences = actual.filter((t) => t === tag).length;
+            assert.equal(
+                actualOccurrences,
+                expectedOccurrences,
+                `${file} carries ${actualOccurrences} '${tag}' GSUB features (expected ${expectedOccurrences}); ` +
+                'the checked-in binary was built with a different fonttools version'
+            );
+        }
+        assert.deepEqual(
+            actual,
+            features,
+            `${file} GSUB features changed; the checked-in binary was built with a different fonttools version`
+        );
     }
 });
 

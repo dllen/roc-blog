@@ -4,7 +4,8 @@ module.exports = {
   safelist: [
     'lab',
     'las',
-    'la-arrow-left',
+    'la-chevron-down',
+    'la-coffee',
     'la-github',
     'la-home',
     'la-level-up-alt',

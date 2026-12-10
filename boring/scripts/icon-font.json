@@ -1,0 +1,24 @@
+{
+  "_comment": "Line Awesome icon contract. Single source of truth for css/fonts.css ::before mappings, scripts/build-fonts.sh subsets, and tailwind.config.js safelist.",
+  "_comment_version": "The solid subset filename carries a version because /fonts/* is immutable-cached for a year: adding or removing a glyph REQUIRES bumping the filename (v3 -> v4) in both build-fonts.sh and css/fonts.css, otherwise returning visitors keep the stale subset.",
+  "solid": {
+    "_file": "la-solid-900-subset-v4.woff2",
+    "icons": {
+      "la-chevron-down": "f078",
+      "la-coffee": "f0f4",
+      "la-home": "f015",
+      "la-level-up-alt": "f3bf",
+      "la-moon": "f186",
+      "la-rss": "f09e",
+      "la-search": "f002",
+      "la-sun": "f185",
+      "la-tools": "f7d9"
+    }
+  },
+  "brands": {
+    "_file": "la-brands-400-subset.woff2",
+    "icons": {
+      "la-github": "f09b"
+    }
+  }
+}
