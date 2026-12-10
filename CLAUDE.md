@@ -108,7 +108,9 @@ All JS is vanilla ES5/ES6, loaded via `<script defer>`:
 | `build-related-index.mjs` | Precomputes a related-posts index (`related-index.json`) for the client-side related-reading widget |
 | `encrypt-posts.mjs` | Post-build step: AES-256-CBC encrypts articles with `password` frontmatter using StaticShield |
 | `og-generator.mjs` | Generates Open Graph images from SVG templates via `@resvg/resvg-js` |
-| `build-fonts.sh` | Subsets Chinese fonts (Crimson Pro, Work Sans, JetBrains Mono) using `fonttools pyftsubset` to reduce payload |
+| `build-fonts.sh` | Subsets Chinese fonts (Crimson Pro, Work Sans, JetBrains Mono) using `fonttools pyftsubset` to reduce payload. Icon subsets are driven by `icon-font.json`; falls back to `python3 -m fontTools.subset` when `pyftsubset` is not on PATH |
+| `icon-font.json` | Single source of truth for the Line Awesome icon set (class → codepoint, subset filenames) |
+| `sync-icon-font.mjs` | Generates `css/fonts.css` icon mappings + the `tailwind.config.js` safelist from `icon-font.json`; run by `yarn build` |
 | `audit-frontmatter.mjs` | Validates article frontmatter completeness, outputs markdown report |
 | `inject-jsonld.mjs` | Injects structured data (JSON-LD) into built HTML |
 | `migrate-tags.mjs` | Batch tag migration/cleanup tool |

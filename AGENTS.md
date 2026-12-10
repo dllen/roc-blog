@@ -12,7 +12,7 @@ Zola (v0.23+) static site for a Chinese tech blog, themed with a custom `boring/
 
 ```bash
 yarn install                 # one-time
-yarn build                   # build-related-index.mjs + build-home-index.mjs + postcss (css/style.css → static/css/style.css)
+yarn build                   # sync-icon-font.mjs + build-related-index.mjs + build-home-index.mjs + postcss (css/style.css → static/css/style.css)
 yarn watch                   # postcss --watch only
 bash scripts/build-fonts.sh # needs pip: fonttools==4.47.0, brotli==1.1.0
 yarn og                      # generate OG images via @resvg/resvg-js
@@ -43,7 +43,7 @@ Local build mock (mirrors `.github/workflows/build.yml` build steps including `c
 
 - **Don't run yarn / zola from repo root** — every script assumes `boring/` as cwd; the site URL and relative paths break otherwise.
 - **`yarn test:site` requires a fresh `zola build -o roc-blog --force`** — the integration test reads from `boring/roc-blog/`. If output dir is missing the test fails immediately.
-- **`yarn build` does three things in order**: precomputes `related-index.json` and `home-index.json` BEFORE postcss. If postcss changes fail, the indexes may be stale for that run — re-run `yarn build:index` (or full `yarn build`). `home-index.json` feeds the homepage (the template reads it via `load_data`), so a bare `zola build` relies on the last `yarn build`'s copy.
+- **`yarn build` does four things in order**: syncs the icon manifest, then precomputes `related-index.json` and `home-index.json` BEFORE postcss. If postcss changes fail, the indexes may be stale for that run — re-run `yarn build:index` (or full `yarn build`). `home-index.json` feeds the homepage (the template reads it via `load_data`), so a bare `zola build` relies on the last `yarn build`'s copy.
 - **`boring/roc-blog/` vs `boring/public/`**: `zola build` alone writes to `public/`; the project convention uses `-o roc-blog` so the output name matches the deploy dir. CI deploys from `boring/roc-blog`; raw `zola` (e.g. `zola serve`) writes to `public/`. The two dirs can drift — always run the full `zola build -o roc-blog --force` before `yarn test:site`.
 - **Generated artifacts not to hand-edit**: `static/css/style.css`, `static/og/*.png`, `static/related-index.json`, `roc-blog/**`. Source-of-truth files live one level up or in `scripts/`.
 - **Leftover files in `boring/`** (all gitignored, but visible): `.hugo_build.lock` (pre-Zola), `yarn-error.log`, `startup.log` — never treat as source.
@@ -52,7 +52,9 @@ Local build mock (mirrors `.github/workflows/build.yml` build steps including `c
 - **Adding a section without updating `nav_sections`** silently hides it from the nav bar — easy to miss in review; `yarn audit` does NOT check this.
 - **Don't pull new dependencies into `package.json` without checking CSS scan paths** — Tailwind only scans templates matching its config, so any template referencing new utility classes must live under `templates/`.
 - **Zola's `cachebust=true` on `css/style.css` hashes the *source* `css/style.css`, not the built `static/css/style.css`** — edits to imported partials (`fonts.css`, `base.css`, `tokens.css`) leave the URL unchanged, so returning visitors keep the old stylesheet. The stylesheet link therefore uses a build timestamp (`?v={{ asset_version }}` in `base.html`) instead. JS files still use `cachebust=true` (their hash is content-based and correct).
-- **`/fonts/*` is `immutable` for a year** — adding/removing icon glyphs requires a new subset filename (`la-solid-900-subset-v2.woff2`, then v3…), updated in both `scripts/build-fonts.sh` and `css/fonts.css`; otherwise cached fonts render the new icon blank.
+- **`/fonts/*` is `immutable` for a year** — adding/removing icon glyphs requires a new subset filename (`la-solid-900-subset-v2.woff2`, then v3…), updated in `scripts/icon-font.json` (`solid._file`) and `css/fonts.css`; otherwise cached fonts render the new icon blank.
+- **Icon list lives in ONE place**: `scripts/icon-font.json` is the single source of truth. `scripts/sync-icon-font.mjs` generates `css/fonts.css` mappings + the `tailwind.config.js` safelist from it, and `yarn build` runs the sync automatically. Edit the manifest, then `yarn build` — never hand-edit the generated parts. `scripts/lib/icon-font.test.mjs` fails CI if the four copies drift.
+- **fonttools version skew changes the font binaries**: fonttools 4.47.0 emits a duplicate `ccmp` GSUB feature for JetBrains Mono, so a local `build-fonts.sh` produces a different binary than the committed one (harmless at render time). `scripts/lib/font-assets.test.mjs` asserts the GSUB feature list so the skew fails loudly instead of silently — if it fires, `git checkout -- boring/static/fonts/` unless you intend to re-pin the fonts.
 
 ## Pointers
 
