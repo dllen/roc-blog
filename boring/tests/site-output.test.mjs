@@ -682,9 +682,20 @@ test('the built site never links to a draft article', async () => {
 
 test('every index permalink resolves to a built page', async () => {
     // Zola names the output directory after the `slug` frontmatter field when
-    // it is present, not after the filename. The index builders must follow the
-    // same rule -- deriving permalinks from the filename alone produces links to
-    // pages that were never built, which render as 404s on the homepage.
+    // it is present, and otherwise slugifies the filename (lowercasing it and
+    // turning separators into hyphens). The index builders must follow the same
+    // rule -- deriving permalinks from the raw filename alone produces links to
+    // pages that were never built, which render as 404s.
+    //
+    // Compare path strings against a directory listing instead of calling stat:
+    // macOS is case-insensitive, so a stat would happily resolve
+    // /blog/Javassist-Tour/ against a directory named javassist-tour and hide the
+    // mismatch that a case-sensitive Linux runner (and every web server) sees.
+    const builtPaths = new Set();
+    for (const outputPath of await findOutputHtmlPaths()) {
+        builtPaths.add(outputPath.replace(/index\.html$/, '').replace(/\/+$/, ''));
+    }
+
     for (const indexFile of ['home-index.json', 'related-index.json']) {
         const entries = JSON.parse(await readOutput(indexFile));
         assert.ok(entries.length > 0, `${indexFile} should not be empty`);
@@ -693,10 +704,8 @@ test('every index permalink resolves to a built page', async () => {
         for (const entry of entries) {
             const permalink = entry.permalink;
             assert.match(permalink, /^\/blog\//, `${indexFile} permalink should live under /blog/: ${permalink}`);
-            const pagePath = new URL(`${permalink.replace(/^\/+/, '')}index.html`, outputDirectory);
-            try {
-                await stat(pagePath);
-            } catch {
+            const expected = permalink.replace(/^\/+/, '').replace(/\/+$/, '');
+            if (!builtPaths.has(expected)) {
                 unresolved.push(permalink);
             }
         }

@@ -1,5 +1,6 @@
 ---
 title: "Linux CGroups and Namespaces"
+slug: "cgroups-and-namespaces"
 date: 2024-01-11T22:01:58+05:30
 description: "Namespaces 用来做资源隔离，CGroups 用来做资源限制，两者加上 chroot 构成 Docker 的核心基础技术；本文列出各 namespace 类型、unshare 用法与 cgroup 内存限制的实操示例。"
 taxonomies:

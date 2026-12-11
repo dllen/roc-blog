@@ -1,5 +1,6 @@
 ---
 title: "How To Ask Questions The Smart Way"
+slug: "how-to-ask-questions-the-smart-way"
 date: 2023-11-11T09:01:58+05:30
 description: "《提问的智慧》中文全译：为什么先自己查文档和搜索、提问前该做哪些功课、怎样把问题写到让人愿意回答，以及「没被回答」多半是问题本身的错，附提问前的自查清单，以及发起提问时的用词建议。"
 taxonomies:

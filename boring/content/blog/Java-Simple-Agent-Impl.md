@@ -1,5 +1,6 @@
 ---
 title: "How to Write a Javaagent"
+slug: "java-simple-agent-impl"
 date: 2021-03-18T12:13:38+05:30
 description: "Java Agent 是 JVM 提供的字节码增强机制，基于 JVMTI 与 JPLISAgent 实现在类加载前或运行期修改字节码；本文从 Instrumentation API 原理、premain / agentmain 接入方式，到 APM 与热部署的典型应用场景系统讲解。"
 tldr: "Java Agent 是 JVM 提供的字节码增强机制，基于 JVMTI 与 JPLISAgent 实现在类加载前或运行期修改字节码；本文从 Instrumentation API 原理、premain / agentmain 接入方式，到 APM 与热部署的典型应用场景系统讲解。"

@@ -1,5 +1,6 @@
 ---
 title: "Apache Kafka, Purgatory, and Hierarchical Timing Wheels"
+slug: "kafka-purgatory-hierarchicaltimingwheels"
 date: 2023-11-12T23:01:58+05:30
 description: "How can we efficiently keep track of tens of thousands of requests that are being asynchronously satisfied by other activity in the cluster?"
 taxonomies:
