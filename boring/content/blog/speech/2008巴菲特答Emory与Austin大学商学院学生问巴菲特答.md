@@ -1,5 +1,6 @@
 +++
 title = "2008巴菲特答Emory与Austin大学商学院学生问巴菲特答"
+slug = "2008ba-fei-te-da-emoryyu-austinda-xue-shang-xue-yuan-xue-sheng-wen-ba-fei-te-da"
 date = 2008-01-01
 description = "2008 年 Emory 与 UT Austin 商学院学生问答实录：谈分散与集中、恐慌时买入、市场波动的本质与长期持有心态，也谈接班人与人生选择，问答顺序保持原样。"
 tldr = "Q: 巴菲特答 Emory 与 Austin 大学商学院学生问？"

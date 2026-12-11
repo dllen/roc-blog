@@ -1,5 +1,6 @@
 +++
 title = "段永平论快乐人生"
+slug = "extra-duan-yong-ping-lun-kuai-le-ren-sheng"
 date = 2024-01-24
 description = "段永平论快乐人生：投资只是享受生活的一种方式，谈家庭、健康、友情与「stop doing list」，以及为什么「成功」该由自己定义而不是别人的评价，赚钱为什么只是责任与乐趣。"
 tldr = "快乐人生才是最大的财富：赚钱只是责任和乐趣，成功是自己对自己的认可，不是别人的评价。"

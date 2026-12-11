@@ -1,5 +1,6 @@
 +++
 title = "2011年段永平学长在浙江大学的毕业演讲"
+slug = "extra-2011nian-duan-yong-ping-xue-chang-zai-zhe-jiang-da-xue-de-bi-ye-yan-jiang"
 date = 2011-01-01
 description = "2011 年段永平在浙江大学给毕业生的演讲：做对的事、把事做对与 stop doing list 的取舍，以及为什么最基本的还是做一个正直、坦然的人，全文按三个问题分节。"
 tldr = "段永平给毕业生的三点：胸无「大」志地做喜欢的事、有所不为（知道是错的事就别做，做错了马上改）、以及最基本的做个正直的人。"

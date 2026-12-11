@@ -1,5 +1,6 @@
 +++
 title = "2013_University_of_Maryland"
+slug = "extra-2013-university-of-maryland"
 date = 2013-01-01
 description = "2013 年巴菲特与马里兰大学 MBA 学生的完整问答实录：八所大学学生到场、十六个问题逐一记录，含现场 Q&A，谈规模如何拖累收益、护城河、投资错误与谈判风格，全部按提问顺序保留。"
 tldr = "Warren Buffett’s Meeting with University of Maryland MBA Students – November 15, 2013 December 8th, 2013 by dkass under Uncategorized."

@@ -1,5 +1,6 @@
 +++
 title = "2015沃伦·巴菲特答Ivey商学院MBA学生问沃伦·巴菲特答"
+slug = "2015wo-lun-ba-fei-te-da-iveyshang-xue-yuan-mbaxue-sheng-wen-wo-lun-ba-fei-te-da"
 date = 2015-01-01
 description = "2015 年 Ivey 商学院 MBA 学生问答实录：巴菲特谈如何挑选人才、如何定义成功、能力圈与逆向投资、在信息海洋里坚持独立思考，也谈公司治理、估值该问什么与财富慈善。"
 tldr = "选人的第一标准是「我愿意和他做朋友、当家人」；投资只做能力圈之内的事，好机会一辈子只有六次左右。"
