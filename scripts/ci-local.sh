@@ -6,6 +6,12 @@
 #   - Node.js / Python setup (use local)
 #   - Zola download (local binary)
 #   - Artifact upload, PR comment, deploy (CI-only)
+#
+# The step order mirrors CI exactly: `yarn test` runs after the CSS build and
+# before the frontmatter audit, `yarn test:site` runs after the zola build.
+# Keeping the order matters — the font subset build rewrites the binaries the
+# GSUB assertion checks, so running the tests in a different order gives a
+# different answer than CI does.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -24,29 +30,58 @@ step_fail()  { FAIL=$((FAIL + 1)); echo -e "${RED}[FAIL]${NC} $1"; }
 step_skip()  { SKIP=$((SKIP + 1)); echo -e "${YELLOW}[SKIP]${NC} $1"; }
 step_start() { echo -e "\n${GREEN}==>${NC} $1"; }
 
+# Prefer the package manager the project actually uses. CI enables corepack
+# and runs yarn; locally corepack may be missing, so fall back to npm for the
+# same scripts rather than skipping the step entirely.
+if command -v yarn &>/dev/null; then
+  RUN_SCRIPT() { yarn "$@"; }
+elif command -v npm &>/dev/null; then
+  RUN_SCRIPT() { npm run --silent "$@"; }
+else
+  RUN_SCRIPT() { echo "neither yarn nor npm is available" >&2; return 127; }
+fi
+
 # ── Step 1: Install frontend dependencies ──────────────────────────
-step_start "[1/7] yarn install"
+step_start "[1/9] yarn install"
 if [ -f "$BORING/yarn.lock" ] || [ -f "$BORING/package.json" ]; then
   cd "$BORING"
+  # corepack ships the yarn shim CI relies on; without it fall back to npm,
+  # which runs the same scripts from package.json.
   corepack enable 2>/dev/null || true
-  yarn install && step_pass "yarn install OK" || step_fail "yarn install"
+  if command -v yarn &>/dev/null; then
+    yarn install && step_pass "yarn install OK" || step_fail "yarn install"
+  elif command -v npm &>/dev/null; then
+    npm install && step_pass "npm install OK (yarn unavailable)" || step_fail "npm install"
+  else
+    step_fail "neither yarn nor npm is available"
+  fi
   cd "$ROOT"
 else
   step_skip "no package.json/yarn.lock in boring/"
 fi
 
 # ── Step 2: Install Python deps ────────────────────────────────────
-step_start "[2/7] pip install fonttools + brotli"
+step_start "[2/9] pip install fonttools + brotli"
 if command -v python3 &>/dev/null; then
-  pip install fonttools==4.47.0 brotli==1.1.0 2>&1 \
-    && step_pass "fonttools+brotli OK" \
-    || step_fail "pip install fonttools/brotli"
+  # `pip` on PATH can be a stale shim pointing at a removed interpreter, so
+  # prefer `python3 -m pip` which always matches the running interpreter.
+  if python3 -m pip --version &>/dev/null; then
+    python3 -m pip install fonttools==4.47.0 brotli==1.1.0 2>&1 \
+      && step_pass "fonttools+brotli OK" \
+      || step_fail "pip install fonttools/brotli"
+  elif command -v pip &>/dev/null; then
+    pip install fonttools==4.47.0 brotli==1.1.0 2>&1 \
+      && step_pass "fonttools+brotli OK" \
+      || step_fail "pip install fonttools/brotli"
+  else
+    step_skip "no usable pip; the fonts may already be installed"
+  fi
 else
   step_skip "python3 not found"
 fi
 
 # ── Step 3: Build subset fonts ─────────────────────────────────────
-step_start "[3/7] build subset fonts"
+step_start "[3/9] build subset fonts"
 if [ -f "$BORING/scripts/build-fonts.sh" ]; then
   cd "$BORING"
   bash scripts/build-fonts.sh && step_pass "fonts OK" || step_fail "fonts build"
@@ -56,21 +91,27 @@ else
 fi
 
 # ── Step 4: Build CSS with PostCSS (yarn build) ────────────────────
-step_start "[4/7] yarn build (PostCSS + related index)"
+step_start "[4/9] yarn build (icon sync + indexes + PostCSS)"
 cd "$BORING"
-yarn build && step_pass "yarn build OK" || step_fail "yarn build"
+RUN_SCRIPT build && step_pass "yarn build OK" || step_fail "yarn build"
 cd "$ROOT"
 
-# ── Step 5: Audit frontmatter ──────────────────────────────────────
-step_start "[5/7] audit frontmatter"
+# ── Step 5: Run tests ───────────────────────────────────────────────
+step_start "[5/9] yarn test (unit + script tests)"
+cd "$BORING"
+RUN_SCRIPT test && step_pass "yarn test OK" || step_fail "yarn test"
+cd "$ROOT"
+
+# ── Step 6: Audit frontmatter ──────────────────────────────────────
+step_start "[6/9] audit frontmatter"
 cd "$BORING"
 # local mode skips _audit output; treat non-zero exit as INFO, not error
 node scripts/audit-frontmatter.mjs content/blog --out _audit 2>&1 || true
 step_pass "audit frontmatter done (warnings OK)"
 cd "$ROOT"
 
-# ── Step 6: Generate OG images ─────────────────────────────────────
-step_start "[6/7] og-generator + cleanup-og"
+# ── Step 7: Generate OG images ─────────────────────────────────────
+step_start "[7/9] og-generator + cleanup-og"
 cd "$BORING"
 node scripts/og-generator.mjs content/blog --out static/og 2>&1 \
   && step_pass "OG images OK" \
@@ -80,8 +121,8 @@ node scripts/cleanup-og.mjs content/blog --out static/og 2>&1 \
   || step_fail "cleanup-og"
 cd "$ROOT"
 
-# ── Step 7: Build site with Zola ──────────────────────────────────
-step_start "[7/7] zola build"
+# ── Step 8: Build site with Zola ───────────────────────────────────
+step_start "[8/9] zola build"
 if command -v zola &>/dev/null; then
   zola --version
   cd "$BORING"
@@ -90,6 +131,12 @@ if command -v zola &>/dev/null; then
 else
   step_fail "zola not found"
 fi
+
+# ── Step 9: Test rendered site contracts ───────────────────────────
+step_start "[9/9] yarn test:site (integration against built HTML)"
+cd "$BORING"
+RUN_SCRIPT test:site && step_pass "yarn test:site OK" || step_fail "yarn test:site"
+cd "$ROOT"
 
 # ── Summary ────────────────────────────────────────────────────────
 echo -e "\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"

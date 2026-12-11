@@ -122,6 +122,7 @@ All JS is vanilla ES5/ES6, loaded via `<script defer>`:
 - **CI** (`.github/workflows/build.yml`): on push/PR to `main` — builds fonts, runs PostCSS, runs tests, audits frontmatter, then `peaceiris/actions-gh-pages` force-pushes `boring/roc-blog/` to the `release` branch
 - **Deploy**: release branch serves the site; cache headers live in `boring/static/_headers` (Cloudflare Pages / Netlify format)
 - **Local build script** (`build.sh`): `zola build -o roc-blog --force` then optional `encrypt-posts.mjs` (non-blocking on failure)
+- **Local CI mock** (`scripts/ci-local.sh`): runs all 9 CI steps in CI's order — including `yarn test` and `yarn test:site` — and exits non-zero on failure. Run it before pushing; the step order matters because the font build rewrites the binaries the GSUB assertion checks.
 
 ### Tests
 

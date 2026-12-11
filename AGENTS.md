@@ -25,7 +25,7 @@ yarn test:site     # integration: asserts on built HTML in roc-blog/  (run `zola
 yarn audit         # frontmatter completeness report → boring/_audit/frontmatter-audit.md
 ```
 
-Local build mock (mirrors `.github/workflows/build.yml` build steps including `cleanup-og.mjs`; **skips `yarn test` and `yarn test:site`** — run those manually before pushing): `bash scripts/ci-local.sh` from repo root.
+Local build mock — runs all 9 CI steps in CI's order, including `yarn test` and `yarn test:site`: `bash scripts/ci-local.sh` from repo root. It exits non-zero if any step fails, so run it before pushing. (Order matters: the font build rewrites the binaries the GSUB assertion checks, so the tests must run after it — the same order CI uses.)
 
 ## Conventions
 
