@@ -55,6 +55,9 @@ for (const file of walkMd(root)) {
   const { format, data } = parseFrontmatter(source);
   if (format === null) continue;
   if (!data.title) continue;
+  // Drafts are excluded by zola build (no page is emitted), so they must not
+  // appear in the index either -- otherwise the homepage links to a 404.
+  if (data.draft === true || data.draft === 'true') continue;
 
   const rel = relative(root, file);
   const parts = rel.split('/');

@@ -637,3 +637,45 @@ test('tipping script ships with the site', async () => {
     assert.match(html, /\/js\/tipping\.js/);
 });
 
+
+test('the built site never links to a draft article', async () => {
+    // zola emits no page for a draft, so a link to one is a 404. The index
+    // builders must therefore skip drafts -- both the homepage rows and the
+    // related-reading widget come from those JSON indexes.
+    const contentDir = new URL('../content/blog/', import.meta.url);
+    const draftSlugs = [];
+
+    for (const name of await readdir(contentDir)) {
+        if (!name.endsWith('.md') || name === '_index.md') continue;
+        const source = await readFile(new URL(name, contentDir), 'utf8');
+        if (!/^draft:\s*(true|'true'|"true")\s*$/m.test(source)) continue;
+        draftSlugs.push(name.replace(/\.md$/, ''));
+    }
+
+    if (draftSlugs.length === 0) {
+        // No drafts in the repo right now; nothing to assert.
+        return;
+    }
+
+    for (const slug of draftSlugs) {
+        const pagePath = new URL(`blog/${slug}/`, outputDirectory);
+        await assert.rejects(
+            () => stat(pagePath),
+            `draft ${slug} must not have a built page`
+        );
+
+        const homepage = await readOutput('index.html');
+        assert.ok(
+            !homepage.includes(slug),
+            `homepage must not link to draft ${slug}`
+        );
+
+        for (const indexFile of ['home-index.json', 'related-index.json']) {
+            const index = await readOutput(indexFile);
+            assert.ok(
+                !index.includes(slug),
+                `${indexFile} must not contain draft ${slug}`
+            );
+        }
+    }
+});

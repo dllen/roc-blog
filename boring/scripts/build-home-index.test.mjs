@@ -71,3 +71,28 @@ test('home-index: entries carry the permalink, dates, tags and topic a page carr
 
   rmSync(tmp, { recursive: true });
 });
+
+test('home-index: drafts are excluded, because zola emits no page for them', () => {
+  const { tmp, contentDir } = makeSite();
+  writeFileSync(
+    join(contentDir, 'draft.md'),
+    `${FM}\ntitle: Draft post\ndate: 2026-06-07\ndescription: Not ready yet.\ndraft: true\ntaxonomies:\n  tags: ["Alpha"]\n${FM}\n\n草稿正文。\n`
+  );
+  writeFileSync(
+    join(contentDir, 'draft-str.md'),
+    `${FM}\ntitle: Draft as string\ndate: 2026-06-08\ndescription: Not ready yet.\ndraft: "true"\ntaxonomies:\n  tags: ["Alpha"]\n${FM}\n\n草稿正文。\n`
+  );
+  const out = join(tmp, 'home-index.json');
+
+  const r = spawnSync('node', [scriptPath, '--content', contentDir, '--out', out], { encoding: 'utf8' });
+  assert.equal(r.status, 0, `stderr: ${r.stderr}`);
+
+  const entries = JSON.parse(readFileSync(out, 'utf8'));
+  assert.equal(entries.length, 2, 'drafts must not reach the index');
+  assert.ok(
+    !entries.some((entry) => entry.title.startsWith('Draft')),
+    'no draft entry may survive in the index'
+  );
+
+  rmSync(tmp, { recursive: true });
+});
