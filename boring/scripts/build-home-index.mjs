@@ -61,9 +61,14 @@ for (const file of walkMd(root)) {
 
   const rel = relative(root, file);
   const parts = rel.split('/');
-  const section = parts.length > 1 ? parts[0] : '';
+  // Nested subsections are real: content/blog/prompt/demo/x.md builds to
+  // /blog/prompt/demo/<slug>/, so the section is every directory segment.
+  const section = parts.slice(0, -1).join('/');
   const filename = parts[parts.length - 1].replace(/\.md$/, '');
-  const slug = filename === 'index' ? '' : filename;
+  // Zola uses the `slug` frontmatter field as the output directory name
+  // when present, so the permalink must follow it -- deriving it from the
+  // filename alone produces a link to a page that was never built.
+  const slug = data.slug ? String(data.slug) : (filename === 'index' ? '' : filename);
 
   // Permalink, matching Zola's layout: /blog/<slug>/ at the top level,
   // /blog/<section>/<slug>/ inside a section, /blog/<section>/ for index.md.

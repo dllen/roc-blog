@@ -679,3 +679,32 @@ test('the built site never links to a draft article', async () => {
         }
     }
 });
+
+test('every index permalink resolves to a built page', async () => {
+    // Zola names the output directory after the `slug` frontmatter field when
+    // it is present, not after the filename. The index builders must follow the
+    // same rule -- deriving permalinks from the filename alone produces links to
+    // pages that were never built, which render as 404s on the homepage.
+    for (const indexFile of ['home-index.json', 'related-index.json']) {
+        const entries = JSON.parse(await readOutput(indexFile));
+        assert.ok(entries.length > 0, `${indexFile} should not be empty`);
+
+        const unresolved = [];
+        for (const entry of entries) {
+            const permalink = entry.permalink;
+            assert.match(permalink, /^\/blog\//, `${indexFile} permalink should live under /blog/: ${permalink}`);
+            const pagePath = new URL(`${permalink.replace(/^\/+/, '')}index.html`, outputDirectory);
+            try {
+                await stat(pagePath);
+            } catch {
+                unresolved.push(permalink);
+            }
+        }
+
+        assert.deepEqual(
+            unresolved,
+            [],
+            `${indexFile} has permalinks with no built page: ${unresolved.join(', ')}`
+        );
+    }
+});
