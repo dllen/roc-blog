@@ -30,26 +30,58 @@ step_fail()  { FAIL=$((FAIL + 1)); echo -e "${RED}[FAIL]${NC} $1"; }
 step_skip()  { SKIP=$((SKIP + 1)); echo -e "${YELLOW}[SKIP]${NC} $1"; }
 step_start() { echo -e "\n${GREEN}==>${NC} $1"; }
 
-# Prefer the package manager the project actually uses. CI enables corepack
-# and runs yarn; locally corepack may be missing, so fall back to npm for the
-# same scripts rather than skipping the step entirely.
+# Match CI's package manager: CI runs `corepack enable` then yarn 1.x. corepack
+# ships with Node but is frequently not on PATH (only node/npm get linked into
+# the user bin dir), so look for the copy next to the node binary and drive it
+# directly -- `corepack yarn` resolves the same yarn release CI uses without
+# writing any shim. npm stays as the last resort: it builds a different
+# dependency tree, which is exactly the divergence this script exists to catch.
+NODE_BIN_DIR=""
+if command -v node &>/dev/null; then
+  # Resolve through symlinks: `node` on PATH is often a shim in ~/.local/bin
+  # while corepack ships next to the real binary. process.execPath points at the
+  # actual executable, so this works the same on macOS and Linux.
+  NODE_BIN_DIR="$(node -p 'require("path").dirname(process.execPath)' 2>/dev/null || true)"
+fi
+
+COREPACK_BIN=""
+if command -v corepack &>/dev/null; then
+  COREPACK_BIN="$(command -v corepack)"
+elif [ -n "$NODE_BIN_DIR" ] && [ -x "$NODE_BIN_DIR/corepack" ]; then
+  COREPACK_BIN="$NODE_BIN_DIR/corepack"
+fi
+
+# Runs yarn exactly the way CI does, whether or not the shim is on PATH.
 if command -v yarn &>/dev/null; then
-  RUN_SCRIPT() { yarn "$@"; }
-elif command -v npm &>/dev/null; then
-  RUN_SCRIPT() { npm run --silent "$@"; }
+  RUN_YARN() { yarn "$@"; }
+  YARN_LABEL="yarn"
+elif [ -n "$COREPACK_BIN" ]; then
+  RUN_YARN() { "$COREPACK_BIN" yarn "$@"; }
+  YARN_LABEL="corepack yarn ($("$COREPACK_BIN" yarn --version 2>/dev/null || echo unknown))"
 else
+  RUN_YARN() { echo "yarn is not available" >&2; return 127; }
+  YARN_LABEL="yarn (unavailable)"
+fi
+
+if [ "$YARN_LABEL" != "yarn (unavailable)" ]; then
+  HAVE_YARN=1
+  RUN_SCRIPT() { RUN_YARN "$@"; }
+elif command -v npm &>/dev/null; then
+  HAVE_YARN=0
+  RUN_SCRIPT() { npm run --silent "$@"; }
+  YARN_LABEL="npm (yarn unavailable)"
+else
+  HAVE_YARN=0
   RUN_SCRIPT() { echo "neither yarn nor npm is available" >&2; return 127; }
 fi
+echo "package manager: $YARN_LABEL"
 
 # ── Step 1: Install frontend dependencies ──────────────────────────
 step_start "[1/9] yarn install"
 if [ -f "$BORING/yarn.lock" ] || [ -f "$BORING/package.json" ]; then
   cd "$BORING"
-  # corepack ships the yarn shim CI relies on; without it fall back to npm,
-  # which runs the same scripts from package.json.
-  corepack enable 2>/dev/null || true
-  if command -v yarn &>/dev/null; then
-    yarn install && step_pass "yarn install OK" || step_fail "yarn install"
+  if [ "$HAVE_YARN" -eq 1 ]; then
+    RUN_YARN install && step_pass "yarn install OK ($YARN_LABEL)" || step_fail "yarn install"
   elif command -v npm &>/dev/null; then
     npm install && step_pass "npm install OK (yarn unavailable)" || step_fail "npm install"
   else

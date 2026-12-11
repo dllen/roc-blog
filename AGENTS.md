@@ -5,7 +5,7 @@ Zola (v0.23+) static site for a Chinese tech blog, themed with a custom `boring/
 ## Dev environment
 
 - **Node 22** (matches CI); **Python 3.11** for font subsetting; **Zola CLI** installed separately (CI downloads binary; locally: `brew install zola`).
-- Enable corepack before yarn: `corepack enable` (CI does it; `scripts/ci-local.sh` mirrors this).
+- Enable corepack before yarn: `corepack enable` (CI does it). `scripts/ci-local.sh` does not require it on PATH — it finds the corepack bundled with Node and runs `corepack yarn`, so it uses the same yarn 1.x as CI even when the `yarn` shim is missing.
 - Local dev server: `cd boring && bash start.sh` (kills any prior `zola`, serves on `0.0.0.0:1111`, base-url `/`). Or: `cd boring && zola serve`.
 
 ## Build & test (all run from `boring/`)
