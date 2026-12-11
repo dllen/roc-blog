@@ -5,7 +5,7 @@ description: "线程被 interrupt 之后，在 sleep 或 wait 里抛出 Interrup
 tldr: "相应阻塞调用抛出 InterruptedException 时会清除中断标志；传播通知与结束当前任务都需要明确控制流。"
 taxonomies: {"tags": ["Java", "线程中断"]}
 keywords: ["线程中断", "Java", "抓住 InterruptedException 之后"]
-draft: true
+draft: false
 slug: "java-interrupted-exception-cancellation"
 extra:
   update_date: "2026-12-10"

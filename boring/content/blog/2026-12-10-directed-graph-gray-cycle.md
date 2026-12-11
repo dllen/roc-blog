@@ -5,7 +5,7 @@ description: "在有向图里做深度优先遍历，看到一条边指向访问
 tldr: "有向图指向当前活动路径的灰色节点才闭合环；指向已完成的黑色共享后继不构成同样证据。"
 taxonomies: {"tags": ["算法", "图算法"]}
 keywords: ["图算法", "算法", "有向图里遇见访问过的节点"]
-draft: true
+draft: false
 slug: "directed-graph-gray-cycle"
 extra:
   update_date: "2026-12-10"

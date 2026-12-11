@@ -6,7 +6,7 @@ tldr: "缓存有效不等于版本正确。先确认请求的表示选择条件�
 taxonomies:
   tags: ["HTTP", "CDN", "缓存"]
 keywords: ["http-vary-identity", "HTTP", "CDN", "缓存"]
-draft: true
+draft: false
 slug: "http-vary-representation-identity"
 extra:
   update_date: "2026-12-10"

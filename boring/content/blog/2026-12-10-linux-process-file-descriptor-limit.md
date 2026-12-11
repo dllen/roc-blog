@@ -5,7 +5,7 @@ description: "在终端执行 ulimit 后，新开的命令显示上限变大，�
 tldr: "shell 的新限制不会自动改写已运行服务；进程 EMFILE 与系统 ENFILE 也要分别定位。"
 taxonomies: {"tags": ["系统", "文件描述符"]}
 keywords: ["文件描述符", "系统", "终端 ulimit 已经调大"]
-draft: true
+draft: false
 slug: "linux-process-file-descriptor-limit"
 extra:
   update_date: "2026-12-10"

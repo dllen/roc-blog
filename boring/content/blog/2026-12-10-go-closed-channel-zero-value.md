@@ -5,7 +5,7 @@ description: "Go 的 channel 关闭以后，接收并不会统一变成报错。
 tldr: "关闭 channel 会先排空缓冲，随后立即返回零值和 false；结束状态需要用 ok 或 range 表达。"
 taxonomies: {"tags": ["Go", "channel"]}
 keywords: ["channel", "Go", "Go channel 已经关闭"]
-draft: true
+draft: false
 slug: "go-closed-channel-zero-value"
 extra:
   update_date: "2026-12-10"

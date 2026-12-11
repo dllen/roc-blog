@@ -5,7 +5,7 @@ description: "为了防止同一资源被重复占用，应用先执行 SELECT F
 tldr: "PostgreSQL 的行锁针对返回行；空结果不能替代唯一约束或所有写入者共同遵守的协调协议。"
 taxonomies: {"tags": ["数据库", "数据库锁"]}
 keywords: ["数据库锁", "数据库", "SELECT FOR UPDATE 没查到行"]
-draft: true
+draft: false
 slug: "postgresql-for-update-empty-result"
 extra:
   update_date: "2026-12-10"
@@ -17,7 +17,7 @@ extra:
 
 假设占用表最初没有资源 R 的记录。会话 A 查询 R 并加 FOR UPDATE，结果为空；会话 B 做同样的查询，也得到空。两者随后都尝试插入，并没有一条已返回的资源行可以让它们通过行锁互相等待。
 
-PostgreSQL 的应用一致性文档明确说明，SELECT FOR UPDATE 和 FOR SHARE 锁住的是返回的行。[1] 查询也可能持有表级锁，但这类锁不等于把这个业务条件下的空位独占了。不能从“有锁”直接跳到“没有并发插入”。
+PostgreSQL 的应用一致性文档明确说明，SELECT FOR UPDATE 和 FOR SHARE 锁住的是返回的行。[2] 查询也可能持有表级锁，但这类锁不等于把这个业务条件下的空位独占了。不能从“有锁”直接跳到“没有并发插入”。
 
 ## 按不变量选约束
 

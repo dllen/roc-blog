@@ -5,7 +5,7 @@ description: "TCP keepalive 探测正常，业务请求却一直没有响应，�
 tldr: "TCP keepalive 回应不能证明应用处理进度；传输可达、业务超时和依赖健康需要不同信号。"
 taxonomies: {"tags": ["系统", "TCP keepalive"]}
 keywords: ["TCP keepalive", "系统", "TCP keepalive 探测正常"]
-draft: true
+draft: false
 slug: "tcp-keepalive-application-health"
 extra:
   update_date: "2026-12-10"

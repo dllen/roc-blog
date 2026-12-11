@@ -6,7 +6,7 @@ tldr: "排序键有重复时，游标必须携带完整且唯一的排序元组�
 taxonomies:
   tags: ["MySQL", "数据库", "分页"]
 keywords: ["复合游标", "确定性排序", "keyset pagination", "可变排序键"]
-draft: true
+draft: false
 slug: "composite-cursor-pagination-order"
 extra:
   update_date: "2026-12-10"

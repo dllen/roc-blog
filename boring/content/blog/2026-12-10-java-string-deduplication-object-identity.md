@@ -5,7 +5,7 @@ description: "开启字符串去重以后，两个内容相同的 String 仍然�
 tldr: "后台字符串存储去重保留 String 对象身份；intern 返回规范引用，两者不能用同一个身份测试验收。"
 taxonomies: {"tags": ["Java", "字符串去重"]}
 keywords: ["字符串去重", "Java", "开启字符串去重后"]
-draft: true
+draft: false
 slug: "java-string-deduplication-object-identity"
 extra:
   update_date: "2026-12-10"
