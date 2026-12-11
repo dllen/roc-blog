@@ -87,7 +87,21 @@ jobs:
 
       - name: Test rendered site contracts
         working-directory: boring
-        run: yarn test:site
+        # Surface the failing assertions as GitHub annotations: run logs need
+        # admin rights to download, but annotations are readable from the API,
+        # so a red build explains itself without anyone opening the UI.
+        run: |
+          set +e
+          yarn test:site 2>&1 | tee /tmp/site-test.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            grep -E '^not ok|AssertionError|error:|expected|actual' /tmp/site-test.log \
+              | head -20 \
+              | while IFS= read -r line; do
+                  echo "::error title=site-test::${line}"
+                done
+          fi
+          exit "$status"
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
