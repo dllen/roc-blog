@@ -27,6 +27,11 @@ const titleMap = {
   extra: 'Extra',
   speech: '巴菲特演讲集锦',
   prompt: 'Prompt Engineering',
+  'system-design': '系统设计与架构',
+  'ai-tooling': 'AI 工具链',
+  'software-craft': '软件工程方法论',
+  'systems-internals': 'Linux 与系统性能',
+  essays: '随笔与思考',
 };
 
 function collectStats(sectionDir) {
@@ -37,8 +42,13 @@ function collectStats(sectionDir) {
     const { data } = parseFrontmatter(readFileSync(f, 'utf8'));
     // In migrated articles, tags live in taxonomies.tags
     const tags = data.taxonomies?.tags || data.tags || [];
-    for (const t of tags) {
-      tagFreq.set(t, (tagFreq.get(t) || 0) + 1);
+    // A block-style list (tags: followed by "- item" lines) parses back as an
+    // object rather than an array, because the frontmatter parser only reads
+    // the inline form. Skip it rather than crashing the whole scan.
+    if (Array.isArray(tags)) {
+      for (const t of tags) {
+        tagFreq.set(t, (tagFreq.get(t) || 0) + 1);
+      }
     }
     if (data.description) descSamples.push(String(data.description));
   }

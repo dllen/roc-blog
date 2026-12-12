@@ -13,16 +13,31 @@ function rootArticles() {
         .filter((n) => n.endsWith('.md') && n !== '_index.md');
 }
 
-test('mapping covers every root-level article exactly once', () => {
-    const onDisk = rootArticles().sort();
+function sectionArticles(section) {
+    const dir = join(blogRoot, section);
+    if (!existsSync(dir)) return [];
+    return readdirSync(dir)
+        .filter((n) => n.endsWith('.md') && n !== '_index.md');
+}
+
+test('the mapping table lists every article exactly once', () => {
+    // Before the migration this compared against the root directory; after it
+    // the root is empty and the articles live in their sections, so the check
+    // is that every mapped article landed in the section it names.
     const inTable = Object.keys(ARTICLE_SECTIONS).sort();
-
-    const missing = onDisk.filter((f) => !inTable.includes(f));
-    const extra = inTable.filter((f) => !onDisk.includes(f));
-
-    assert.deepEqual(missing, [], 'every root article must appear in the mapping table');
-    assert.deepEqual(extra, [], 'the mapping table must not reference missing files');
     assert.equal(inTable.length, new Set(inTable).size, 'the mapping table must not list a file twice');
+
+    const missing = [];
+    for (const [file, section] of Object.entries(ARTICLE_SECTIONS)) {
+        if (!sectionArticles(section).includes(file)) {
+            missing.push(section + '/' + file);
+        }
+    }
+    assert.deepEqual(missing, [], 'every mapped article must sit in the section it is mapped to');
+});
+
+test('no article is left at the root of content/blog', () => {
+    assert.deepEqual(rootArticles(), [], 'the root must hold only _index.md');
 });
 
 test('every mapping target is a known section', () => {
@@ -48,20 +63,11 @@ test('existing targets are all real directories that already have an _index.md',
 });
 
 test('no section ends up empty or absurdly large', () => {
-    const counts = {};
-    for (const section of Object.values(ARTICLE_SECTIONS)) {
-        counts[section] = (counts[section] || 0) + 1;
-    }
+    // After the migration the sections exist on disk, so count what is
+    // actually there rather than adding the mapping's share on top.
     for (const name of Object.keys(NEW_SECTIONS)) {
-        // A new section does not exist on disk yet -- it is created by the
-        // migration -- so the articles already inside it are only the ones
-        // the mapping table sends there.
-        const dir = join(blogRoot, name);
-        const existing = existsSync(dir)
-            ? readdirSync(dir).filter((n) => n.endsWith('.md') && n !== '_index.md').length
-            : 0;
-        const total = existing + (counts[name] || 0);
-        assert.ok(total >= 5, name + ' would end up with only ' + total + ' articles');
-        assert.ok(total <= 60, name + ' would end up with ' + total + ' articles, too many');
+        const total = sectionArticles(name).length;
+        assert.ok(total >= 5, name + ' holds only ' + total + ' articles');
+        assert.ok(total <= 60, name + ' holds ' + total + ' articles, too many');
     }
 });
