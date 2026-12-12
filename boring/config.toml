@@ -62,15 +62,16 @@ nav_sections = [
   {
     name = "后端与基础设施",
     children = [
-      { name = "Spring 源码",   url = "/blog/spring/" },
-      { name = "Redis",         url = "/blog/redis/" },
-      { name = "Kafka",         url = "/blog/kafka/" },
-      { name = "Flink",         url = "/blog/flink/" },
-      { name = "ZooKeeper",     url = "/blog/zookeeper/" },
-      { name = "HBase",         url = "/blog/hbase/" },
-      { name = "HDFS",          url = "/blog/hdfs/" },
-      { name = "C/C++",         url = "/blog/cpp/" },
-      { name = "基础设施",      url = "/blog/infra/" },
+      { name = "Spring 源码",      url = "/blog/spring/" },
+      { name = "Redis",            url = "/blog/redis/" },
+      { name = "Kafka",            url = "/blog/kafka/" },
+      { name = "Flink",            url = "/blog/flink/" },
+      { name = "ZooKeeper",        url = "/blog/zookeeper/" },
+      { name = "HBase",            url = "/blog/hbase/" },
+      { name = "HDFS",             url = "/blog/hdfs/" },
+      { name = "C/C++",            url = "/blog/cpp/" },
+      { name = "基础设施",         url = "/blog/infra/" },
+      { name = "Linux 与系统性能", url = "/blog/systems-internals/" },
     ],
   },
   {
@@ -80,6 +81,14 @@ nav_sections = [
       { name = "AI Agent 工程", url = "/blog/ai-agent/" },
       { name = "Prompt",        url = "/blog/prompt/" },
       { name = "论文阅读",      url = "/blog/paper-reading/" },
+      { name = "AI 工具链",     url = "/blog/ai-tooling/" },
+    ],
+  },
+  {
+    name = "软件工程",
+    children = [
+      { name = "系统设计与架构", url = "/blog/system-design/" },
+      { name = "软件工程方法论", url = "/blog/software-craft/" },
     ],
   },
   {
@@ -93,9 +102,12 @@ nav_sections = [
   {
     name = "其他",
     children = [
-      { name = "SRE",           url = "/blog/sre/" },
-      { name = "Weekly",        url = "/blog/weekly/" },
-      { name = "Tutorial",      url = "/blog/tutorial/" },
+      { name = "SRE",                    url = "/blog/sre/" },
+      { name = "Weekly",                 url = "/blog/weekly/" },
+      { name = "Tutorial",               url = "/blog/tutorial/" },
+      { name = "Linux 是 Agent 的底层", url = "/blog/linux-is-the-agent/" },
+      { name = "SICP Python 版",        url = "/blog/sicp-with-python/" },
+      { name = "随笔与思考",             url = "/blog/essays/" },
     ],
   },
 ]
