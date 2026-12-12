@@ -1260,6 +1260,29 @@ ln -s /Users/shichaopeng/Work/self-dir/roc-blog/boring/node_modules node_modules
 
 ---
 
+## 本机环境的两个已知障碍
+
+`scripts/ci-local.sh` 在本机跑下来是 **9 步里 8 步通过、1 步失败**，失败的是 `yarn install`：
+
+```
+[FAIL] yarn install
+info There appears to be trouble with your network connection. Retrying...
+```
+
+原因是内网 npm registry (`npm.corp.kuaishou.com`) 在本机不可达。**这与本次改造无关**——`node_modules` 已经从主仓库软链过来，`yarn build`、`yarn test`、`yarn test:site` 全都跑得通。
+
+另外 `yarn.lock` 被 `.gitignore` 忽略，所以 `yarn install` 每次都要重新解析依赖，网络不通就必然失败。本机验证时用软链的 `node_modules` 即可：
+
+```bash
+cd boring
+ln -s /Users/shichaopeng/Work/self-dir/roc-blog/boring/node_modules node_modules
+echo "boring/node_modules" >> .git/info/exclude   # 软链不是目录，.gitignore 的 node_modules/ 匹配不到
+```
+
+其余 8 步（fonts / build / test / audit / OG / zola build / test:site）全部通过。
+
+---
+
 ## 完成标准
 
 全部任务完成后，以下必须同时成立：

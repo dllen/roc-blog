@@ -8,7 +8,7 @@ Roc's Blog — a Chinese-language technical blog powered by [Zola](https://www.g
 
 - **Live site**: `https://scp.net.cn`
 - **Theme**: `boring/` (a Zola theme forked from [ssiyad/boring](https://github.com/ssiyad/boring))
-- **Content**: 280+ 篇中文技术文章，位于 `boring/content/blog/` 下
+- **Content**: 518 篇中文技术文章，位于 `boring/content/blog/<section>/` 下（28 个内容分区）
 
 ## Common commands
 
@@ -42,7 +42,9 @@ cd boring && yarn audit
 
 ### Content model
 
-Articles live as flat `.md` files in `boring/content/blog/`, with some organized into Zola subsections (subdirectories like `flink/`, `spring/`, `redis/`, etc. — each with its own `_index.md`). The blog root `_index.md` enables pagination (20 posts/page) and sorts by `date` (`sort_by = "date"`).
+Articles live in `boring/content/blog/<section>/`, each section carrying its own `_index.md`. The root of `content/blog/` holds only `_index.md` — every article belongs to a section. Sections carry either curated series (with a dedicated template such as `paper-reading.html` / `inference-engineering.html`) or loose essays (the five sections added in the 2026-12-12 reorganization: `system-design/`, `ai-tooling/`, `software-craft/`, `systems-internals/`, `essays/`).
+
+The blog root `_index.md` enables pagination (20 posts/page) and sorts by `date` (`sort_by = "date"`). Since the reorganization the root section holds no articles of its own, so `/blog/` renders a section index rather than a paginated article list, and the homepage template guards on `home-index.json` instead of `blog.pages`.
 
 Article frontmatter uses **YAML** (`---` delimiters). TOML (`+++`) is legacy — the repo has been migrated via `scripts/migrate-toml-to-yaml.mjs`, and `yarn audit` flags any remaining TOML files:
 
@@ -66,6 +68,7 @@ extra:
 
 - **文章页**（非 `_index.md`）的标签必须写在 `taxonomies.tags`——主题只读 `page.taxonomies.tags`，写 `extra.tags` 不会渲染。
 - **分节索引 `_index.md` 不支持 `taxonomies` 字段**（`zola build` 会报 `unknown field taxonomies`）；分节级标签只能放 `extra`（惰性元数据，不渲染，属正常）。
+- **不要重新序列化 frontmatter**——`scripts/lib/parse-frontmatter.mjs` 只认行内数组（`tags: [a, b]`），块状列表会被解析成空对象。要加字段就往原文里追加，不要从解析结果重新生成。
 - 排序固定按 `date`；`extra.update_date` 只影响列表页**显示**的日期，不会改变排序。
 - `yarn audit` 硬性要求：`title` 与 `date` 必填（缺失则 CI 失败）；`description` 80–160 字符、`tags` 1–6 个为推荐项。
 
@@ -116,6 +119,8 @@ All JS is vanilla ES5/ES6, loaded via `<script defer>`:
 | `migrate-tags.mjs` | Batch tag migration/cleanup tool |
 | `migrate-toml-to-yaml.mjs` | One-off migration: converts legacy TOML (`+++`) frontmatter to YAML (`---`) |
 | `seed-section-meta.mjs` | Seeds `_index.md` metadata for new content subsections |
+| `reorganize-sections.mjs` | One-shot: moves root-level articles into their sections and injects `aliases:` to keep the old URLs alive (2026-12-12 reorganization) |
+| `lib/section-mapping.mjs` | The article → section mapping table, plus the metadata for the five new sections. Single source of truth for where an article lives |
 
 ### Build & deploy
 
@@ -132,6 +137,7 @@ Uses Node.js native test runner (`node --test`). Test files are co-located with 
 - `static/js/reading.test.mjs` — TOC generation, slugify, progress bar
 - `scripts/lib/*.test.mjs` — font assets, frontmatter parsing, OG colors, reading-lib
 - `tests/site-output.test.mjs` — integration test against built HTML output
+- `tests/section-coverage.test.mjs` — asserts the taxonomy invariants: every article sits in a section, every section is in the navigation, migrated articles keep their alias and their tags
 
 ### Optional: article encryption
 

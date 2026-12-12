@@ -1,6 +1,6 @@
 # AGENTS.md — Roc's Blog
 
-Zola (v0.23+) static site for a Chinese tech blog, themed with a custom `boring/` fork (Tailwind + vanilla JS). CI in `.github/workflows/build.yml` builds and force-pushes the site to the `release` branch via `peaceiris/actions-gh-pages`; cache policy lives in `boring/static/_headers` (Cloudflare Pages / Netlify format). Content lives at `boring/content/blog/*.md` (YAML frontmatter, dated articles, sectioned into Zola subsections). All toolchain commands run from `boring/`, never the repo root.
+Zola (v0.23+) static site for a Chinese tech blog, themed with a custom `boring/` fork (Tailwind + vanilla JS). CI in `.github/workflows/build.yml` builds and force-pushes the site to the `release` branch via `peaceiris/actions-gh-pages`; cache policy lives in `boring/static/_headers` (Cloudflare Pages / Netlify format). Content lives at `boring/content/blog/<section>/` (YAML frontmatter, dated articles). Every article sits in a section directory with its own `_index.md`; the root of `content/blog/` holds only `_index.md`. 28 content sections cover all 518 articles. All toolchain commands run from `boring/`, never the repo root.
 
 ## Dev environment
 
@@ -33,6 +33,7 @@ Local build mock — runs all 9 CI steps in CI's order, including `yarn test` an
 - **Articles**: tags go in `taxonomies.tags` (theme renders `page.taxonomies.tags` only — `extra.tags` is silent). Required: `title`, `date`. Recommended: `description` 80–160 chars, 1–6 tags, `extra.update_date` for list-page display (does not change sort, which is always by `date`).
 - **Section `_index.md`**: must NOT contain `taxonomies` (`zola build` errors). Section-level tags belong in `extra` (lazy metadata, not rendered).
 - **New subsection**: create a directory under `boring/content/blog/<name>/` with its own `_index.md` AND register it in `config.toml` under `[extra] nav_sections`, otherwise it won't appear in the nav.
+- **Article placement**: the mapping from article to section lives in `boring/scripts/lib/section-mapping.mjs` (`ARTICLE_SECTIONS`). Put a new article directly in its target section directory; the mapping table records where the reorganization put things and `boring/tests/section-coverage.test.mjs` asserts the invariants.
 - **CSS pipeline**: edit `boring/css/style.css` only. PostCSS chain (config in `boring/postcss.config.js`): `postcss-import` → `tailwindcss/nesting` → `tailwindcss` (scans `templates/**/*.html`) → `autoprefixer` → `cssnano`. Never hand-edit the generated `static/css/style.css`.
 - **JS**: vanilla ES5/ES6, loaded via `<script defer>`. Site-wide: `main.js` (dark mode, nav, back-to-top), `search.js` (Fuse.js), `consent.js` (AdSense consent banner + slot injection; needs `google_adsense_client_id` + ad-slot IDs in `config.toml`). Article pages: `reading.js` (progress bar, TOC, code-copy).
 - **Tailwind palette**: `editorial` (cream `#FBFAF7` bg, amber `#A16207` primary, stone text). Dark mode = `class` strategy.
@@ -42,6 +43,9 @@ Local build mock — runs all 9 CI steps in CI's order, including `yarn test` an
 ## Pitfalls
 
 - **Don't run yarn / zola from repo root** — every script assumes `boring/` as cwd; the site URL and relative paths break otherwise.
+- **`paper-reading/` has a hardcoded slug list** — `templates/paper-reading.html` renders three groups from literal slug arrays, so an article moved into `paper-reading/` does not appear on its landing page unless the template arrays AND the counts in `tests/site-output.test.mjs` are updated together.
+- **The root `blog/` section holds no articles** — every article lives in a subsection, so the root listing is a section index, not a paginated article list. The homepage template therefore guards on `home-index.json`, not on `blog.pages`; guarding on `blog.pages` blanks the whole homepage.
+- **`scripts/lib/parse-frontmatter.mjs` only reads inline arrays** — `tags: [a, b]` parses, a block list (`tags:` then `- item`) parses back as an empty object. Never re-serialize frontmatter from the parsed object: it silently drops tags. Append to the frontmatter textually instead.
 - **`yarn test:site` requires a fresh `zola build -o roc-blog --force`** — the integration test reads from `boring/roc-blog/`. If output dir is missing the test fails immediately.
 - **`yarn build` does four things in order**: syncs the icon manifest, then precomputes `related-index.json` and `home-index.json` BEFORE postcss. If postcss changes fail, the indexes may be stale for that run — re-run `yarn build:index` (or full `yarn build`). `home-index.json` feeds the homepage (the template reads it via `load_data`), so a bare `zola build` relies on the last `yarn build`'s copy.
 - **`draft: true` must be filtered by the index builders too** — `zola build` emits no page for a draft, so an index entry pointing at one renders a link that 404s on the homepage. Both `scripts/build-home-index.mjs` and `scripts/build-related-index.mjs` skip drafts; `tests/site-output.test.mjs` asserts the built site links to none. If you add a third index builder, do the same.
