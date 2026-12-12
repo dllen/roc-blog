@@ -19,7 +19,12 @@
 
 {% block content %}
 {% set blog = get_section(path='blog/_index.md') %}
-{% if blog and blog.pages %}
+{# The root section holds no articles of its own -- every article lives in a
+   subsection. Guarding on blog.pages alone therefore blanked the whole
+   homepage. The archive index is the real source of truth for "is there
+   anything to show". #}
+{% set_global archive = load_data(path="../static/home-index.json") %}
+{% if blog and archive and archive | length > 0 %}
     {% set limit = config.extra.homepage_latest_limit | default(value=10) %}
     {% set tags_tax = get_taxonomy(kind='tags') %}
     {% set_global tag_count = tags_tax.items | length %}
@@ -32,7 +37,6 @@
             {% set_global section_count = section_count + 1 %}
         {% endif %}
     {% endfor %}
-    {% set_global archive = load_data(path="../static/home-index.json") %}
     {% set_global latest = archive | sort(attribute="date") | reverse %}
 
     <header class="masthead">

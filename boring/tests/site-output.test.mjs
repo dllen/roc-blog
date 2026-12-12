@@ -260,9 +260,9 @@ test('top-level nav groups collapse the previous flat list into 5 group triggers
 
     assert.equal(flatItems.length, 2, '分类 与 三笔账 是仅有的两个平级单向链接');
     assert.deepEqual(flatItems.map((el) => el.getAttribute('href')), ['/blog/sections/', '/blog/talks/']);
-    assert.equal(groupTriggers.length, 4, 'four group triggers must be present (后端/AI/翻译/其他)');
-    assert.equal(dropdownPanels.length, 4, 'each group must render a dropdown panel');
-    assert.equal(dropdownItems.length, 19, 'all 19 grouped sections must be reachable as dropdown children');
+    assert.equal(groupTriggers.length, 5, 'five group triggers must be present (后端/AI/软件工程/翻译/其他)');
+    assert.equal(dropdownPanels.length, 5, 'each group must render a dropdown panel');
+    assert.equal(dropdownItems.length, 26, 'all 26 grouped sections must be reachable as dropdown children');
     assert.equal(
         groupTriggers.every((el) => el.getAttribute('aria-expanded') === 'false'),
         true,
@@ -301,7 +301,7 @@ test('sections landing exposes data-section slugs for future filtering', async (
     const { document } = (await loadOutput('blog/sections/index.html')).window;
     const sectionCards = [...document.querySelectorAll('a.section-card[href]')];
 
-    assert.equal(sectionCards.length, 23, '23 non-self subsections must remain after the self-ref guard');
+    assert.equal(sectionCards.length, 28, '28 non-self subsections must remain after the self-ref guard');
 
     const cardsWithDataSection = sectionCards.filter((card) => card.getAttribute('data-section'));
     assert.equal(cardsWithDataSection.length, sectionCards.length, 'every section card must declare data-section');
@@ -397,7 +397,13 @@ test('section navigation marks paper-reading group as current on its own page', 
 });
 
 test('section pagination uses canonical Zola URLs, one current page, and correct boundaries', async () => {
-    const sectionOutputDirectory = new URL('../roc-blog/blog/page/', import.meta.url);
+    // The root blog section holds no articles of its own -- every article
+    // lives in a subsection -- so the root listing is a section index, not a
+    // paginated article list. The pagination contract is therefore checked
+    // against a section that actually holds articles: ai-agent has 41 of
+    // them, more than one page worth at 20 per page.
+    const sectionSlug = 'ai-agent';
+    const sectionOutputDirectory = new URL(`../roc-blog/blog/${sectionSlug}/page/`, import.meta.url);
     const pageDirents = await readdir(sectionOutputDirectory, { withFileTypes: true });
     const pageNumbers = pageDirents
         .filter((entry) => entry.isDirectory() && /^\d+$/.test(entry.name))
@@ -405,15 +411,21 @@ test('section pagination uses canonical Zola URLs, one current page, and correct
         .filter((number) => number > 1)
         .sort((a, b) => a - b);
 
+    assert.ok(pageNumbers.length > 0, 'the section under test must actually paginate');
+
     const pagePaths = [
-        'blog/index.html',
-        ...pageNumbers.map((number) => `blog/page/${number}/index.html`)
+        `blog/${sectionSlug}/index.html`,
+        ...pageNumbers.map((number) => `blog/${sectionSlug}/page/${number}/index.html`)
     ];
-    const expectedPathnames = ['/blog/', ...pageNumbers.map((number) => `/blog/page/${number}/`)];
+    const expectedPathnames = [
+        `/blog/${sectionSlug}/`,
+        ...pageNumbers.map((number) => `/blog/${sectionSlug}/page/${number}/`)
+    ];
 
     for (const [pageOffset, outputPath] of pagePaths.entries()) {
         const { document } = (await loadOutput(outputPath)).window;
         const pagination = document.querySelector('.listing-pagination');
+        assert.ok(pagination, `${outputPath} must render a pagination block`);
         const numberLinks = [...pagination.querySelectorAll('a:not([aria-label])')];
         const currentLinks = numberLinks.filter((link) => link.getAttribute('aria-current') === 'page');
         const previous = pagination.querySelector('a[aria-label="上一页"]');

@@ -894,7 +894,9 @@ nav_sections = [
 - [ ] **Step 2: 验证条数**
 
 Run: `cd boring && grep -c 'url = "/blog/' config.toml`
-Expected: 27（迁移前 21 = 20 个分区 + `sections/` 自身；新增 5 个新分区 + 补注册 2 个漏掉的 = 27）
+Expected: **28**（迁移前 21 = 20 个已注册分区 + `sections/` 自身；新增 5 个新分区 + 补注册 `linux-is-the-agent` 与 `sicp-with-python` 两个漏掉的 = 28）
+
+注意：迁移后共有 **28 个内容分区** + `sections/` 索引页 = 29 个分区目录（另加 `prompt/demo/` 嵌套子分区）。导航覆盖除 `sections/` 自身外的全部 28 个内容分区。
 
 - [ ] **Step 3: 验证每个 url 都有对应目录**
 
@@ -1238,6 +1240,23 @@ git commit -m "docs: 同步分类体系重组后的内容结构说明
 记录「文章全部位于分区目录内、根目录不再有文章」这一新结构，
 并标注 paper-reading 模板硬编码 slug 这个坑。"
 ```
+
+---
+
+## 基线说明：worktree 需要链接 node_modules
+
+worktree 是独立检出，**不带 `node_modules/`**。直接跑 `yarn test` 会有 5 个 `static/js/*.test.mjs` 失败（找不到 `jsdom`），`yarn build` 的 postcss 步骤也会失败。
+
+**实施第一步**：
+
+```bash
+cd boring
+ln -s /Users/shichaopeng/Work/self-dir/roc-blog/boring/node_modules node_modules
+```
+
+链接之后 `yarn test` 与 `yarn build` 都正常，不需要 `yarn install`（本机没有可用的 npm registry）。
+
+另外 `npx` 会写 `~/.npm/_cacache`，该目录在本机是 root 所有、会报 EPERM。必要时加 `NPM_CONFIG_CACHE=/tmp/npm-cache`。
 
 ---
 
