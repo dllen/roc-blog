@@ -98,7 +98,11 @@ for (const file of walkMd(root)) {
   });
 }
 
-articles.sort((a, b) => b.date.localeCompare(a.date));
+// Newest first, by the update date: the homepage row shows
+// `extra.update_date`, and the client-side filter renders these entries in
+// the order they arrive here. Sorting by the publication date would put a
+// revised article below articles it now supersedes.
+articles.sort((a, b) => b.extra.update_date.localeCompare(a.extra.update_date));
 
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, JSON.stringify(articles), 'utf8');

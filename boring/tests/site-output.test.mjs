@@ -729,3 +729,40 @@ test('every index permalink resolves to a built page', async () => {
         );
     }
 });
+
+test('the homepage is ordered by update date, newest first', async () => {
+    // The homepage row shows `extra.update_date`, so the list has to be sorted
+    // by the same field -- otherwise a revised article displays an update date
+    // that is newer than the rows above it. The article index is stored in the
+    // same order because the client-side filter renders the entries in the
+    // order they arrive in the file.
+    const entries = JSON.parse(await readOutput('home-index.json'));
+    const dates = entries.map((e) => e.extra && e.extra.update_date);
+
+    assert.ok(
+        dates.every((d) => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)),
+        'every home-index entry needs an ISO update_date'
+    );
+
+    const outOfOrder = [];
+    for (let i = 0; i < dates.length - 1; i++) {
+        if (dates[i] < dates[i + 1]) outOfOrder.push(i + 1);
+    }
+    assert.deepEqual(
+        outOfOrder,
+        [],
+        'home-index must be sorted by update_date, descending'
+    );
+
+    // The rendered homepage must follow the same order.
+    const homepage = await readOutput('index.html');
+    const rendered = [...homepage.matchAll(/class=article-row__date datetime=(\d{4}-\d{2}-\d{2})/g)]
+        .map((m) => m[1]);
+    assert.ok(rendered.length > 0, 'the homepage must render article rows');
+    for (let i = 0; i < rendered.length - 1; i++) {
+        assert.ok(
+            rendered[i] >= rendered[i + 1],
+            `homepage row ${i + 1} (${rendered[i]}) must not be older than row ${i + 2} (${rendered[i + 1]})`
+        );
+    }
+});

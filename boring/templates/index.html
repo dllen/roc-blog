@@ -37,7 +37,13 @@
             {% set_global section_count = section_count + 1 %}
         {% endif %}
     {% endfor %}
-    {% set_global latest = archive | sort(attribute="date") | reverse %}
+    {# Order by the update date so that a revised article moves back to the
+       top -- the row already displays `extra.update_date`, so sorting by the
+       publication date would leave the list out of order with the dates it
+       shows. `sort` is ascending and `reverse` flips it, so the result is
+       newest-first. The nested attribute is the one the index builder writes;
+       a flat `update_date` does not exist on the entries. #}
+    {% set_global latest = archive | sort(attribute="extra.update_date") | reverse %}
 
     <header class="masthead">
         <div class="masthead__lead-col">
