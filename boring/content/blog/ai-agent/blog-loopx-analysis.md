@@ -2,11 +2,8 @@
 title: LoopX：给 AI Agent 装上「目标记忆」的控制平面
 date: 2025-08-06
 description: LoopX 是一个给 AI Agent 装「目标记忆」的本地控制平面：Goal、Todo、Gate、Evidence、Quota 都持久化成本地状态，让跨会话、跨 Agent 的长任务交接不靠口耳相传。
-tags:
-  - AI Agent
-  - 工作流
-  - 开源工具
-  - Python
+taxonomies:
+  tags: ["AI Agent", "工作流", "开源工具", "Python"]
 tldr: "LoopX 是一个轻量级本地控制平面，为长时间运行的 AI Agent 工作流提供目标级状态管理。"
 keywords: ["LoopX", "AI", "Agent", "装上「目标记忆」的控制平面"]
 aliases:

@@ -3,7 +3,8 @@ title: "两个类全名一样，为什么 Java 还是说不能强制转换"
 date: "2026-12-10"
 description: "插件里的对象类名看起来完全正确，强制转换却失败，同名类由不同加载器定义，也可能造成这种失败。Java 虚拟机识别一个运行时类时，同时考虑二进制名和定义加载器。只有名字一样，仍不足以说明两个对象属于调用方期望的同一个类型。"
 tldr: "Java 运行时类身份由二进制名与定义加载器共同确定；插件公共接口及边界类型需要共同定义来源。"
-taxonomies: {"tags": ["Java", "类加载器"]}
+taxonomies:
+  tags: ["Java", "类加载器"]
 keywords: ["类加载器", "Java", "两个类全名一样"]
 draft: false
 slug: "java-defining-classloader-identity"

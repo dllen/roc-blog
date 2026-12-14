@@ -3,7 +3,8 @@ title: "TCP keepalive 探测正常，为什么业务请求还是卡住"
 date: "2026-12-10"
 description: "TCP keepalive 探测正常，业务请求却一直没有响应，这不是互相冲突的结果。探测主要帮助发现空闲连接的对端是否仍能作出 TCP 层回应，并不要求应用已经处理请求。对端内核活着、连接仍存在，与应用线程能否推进工作，属于不同层次的健康条件。"
 tldr: "TCP keepalive 回应不能证明应用处理进度；传输可达、业务超时和依赖健康需要不同信号。"
-taxonomies: {"tags": ["系统", "TCP keepalive"]}
+taxonomies:
+  tags: ["系统", "TCP keepalive"]
 keywords: ["TCP keepalive", "系统", "TCP keepalive 探测正常"]
 draft: false
 slug: "tcp-keepalive-application-health"

@@ -3,7 +3,8 @@ title: "终端 ulimit 已经调大，为什么服务仍然 Too many open files"
 date: "2026-12-10"
 description: "在终端执行 ulimit 后，新开的命令显示上限变大，已经运行的服务却仍然报 Too many open files。这个现象通常并不矛盾：资源限制属于进程，新 shell 的设置只影响相应的继承链。要解释服务的实际行为，应先找到它正在使用的限制，而不是只看操作终端的值。"
 tldr: "shell 的新限制不会自动改写已运行服务；进程 EMFILE 与系统 ENFILE 也要分别定位。"
-taxonomies: {"tags": ["系统", "文件描述符"]}
+taxonomies:
+  tags: ["系统", "文件描述符"]
 keywords: ["文件描述符", "系统", "终端 ulimit 已经调大"]
 draft: false
 slug: "linux-process-file-descriptor-limit"

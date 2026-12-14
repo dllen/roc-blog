@@ -3,7 +3,8 @@ title: "抓住 InterruptedException 之后，为什么线程又不肯停了"
 date: "2026-12-10"
 description: "线程被 interrupt 之后，在 sleep 或 wait 里抛出 InterruptedException，看上去已经收到了停止通知。可 catch 只打印日志再继续循环，线程又会继续执行。原因不仅是没有 return：这些阻塞方法抛出异常时还会清除中断状态，后续代码可能连这个通知也观察不到。"
 tldr: "相应阻塞调用抛出 InterruptedException 时会清除中断标志；传播通知与结束当前任务都需要明确控制流。"
-taxonomies: {"tags": ["Java", "线程中断"]}
+taxonomies:
+  tags: ["Java", "线程中断"]
 keywords: ["线程中断", "Java", "抓住 InterruptedException 之后"]
 draft: false
 slug: "java-interrupted-exception-cancellation"

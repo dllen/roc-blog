@@ -1,9 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, existsSync } from 'node:fs';
+import { readdirSync, existsSync, readFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ARTICLE_SECTIONS, NEW_SECTIONS, EXISTING_TARGETS, ALL_TARGETS } from './section-mapping.mjs';
+import { parseFrontmatter } from './parse-frontmatter.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const blogRoot = resolve(__dirname, '../../content/blog');
@@ -18,6 +19,18 @@ function sectionArticles(section) {
     if (!existsSync(dir)) return [];
     return readdirSync(dir)
         .filter((n) => n.endsWith('.md') && n !== '_index.md');
+}
+
+// The articles of a section that Zola actually renders, i.e. the ones
+// without a `draft: true` frontmatter.
+function publishedArticles(section) {
+    const dir = join(blogRoot, section);
+    if (!existsSync(dir)) return [];
+    return sectionArticles(section).filter((name) => {
+        const source = readFileSync(join(dir, name), 'utf8');
+        const { data } = parseFrontmatter(source);
+        return data.draft !== true && data.draft !== 'true';
+    });
 }
 
 test('the mapping table lists every article exactly once', () => {
@@ -65,9 +78,14 @@ test('existing targets are all real directories that already have an _index.md',
 test('no section ends up empty or absurdly large', () => {
     // After the migration the sections exist on disk, so count what is
     // actually there rather than adding the mapping's share on top.
+    //
+    // Only published articles count: a draft is not rendered by Zola at
+    // all, so it never appears in the section listing the reader sees and
+    // cannot make the navigation unwieldy. Drafts are excluded here the
+    // same way the index builders exclude them.
     for (const name of Object.keys(NEW_SECTIONS)) {
-        const total = sectionArticles(name).length;
-        assert.ok(total >= 5, name + ' holds only ' + total + ' articles');
-        assert.ok(total <= 60, name + ' holds ' + total + ' articles, too many');
+        const total = publishedArticles(name).length;
+        assert.ok(total >= 5, name + ' holds only ' + total + ' published articles');
+        assert.ok(total <= 60, name + ' holds ' + total + ' published articles, too many');
     }
 });

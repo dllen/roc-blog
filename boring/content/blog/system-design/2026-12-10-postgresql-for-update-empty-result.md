@@ -3,7 +3,8 @@ title: "SELECT FOR UPDATE 没查到行，究竟锁住了什么"
 date: "2026-12-10"
 description: "为了防止同一资源被重复占用，应用先执行 SELECT FOR UPDATE，查不到记录才插入。名字里有 UPDATE，容易让人以为连“尚不存在的行”也被锁住了。在 PostgreSQL 里，这个推理不成立：查询返回的行与代表业务空位的条件，必须分开理解。"
 tldr: "PostgreSQL 的行锁针对返回行；空结果不能替代唯一约束或所有写入者共同遵守的协调协议。"
-taxonomies: {"tags": ["数据库", "数据库锁"]}
+taxonomies:
+  tags: ["数据库", "数据库锁"]
 keywords: ["数据库锁", "数据库", "SELECT FOR UPDATE 没查到行"]
 draft: false
 slug: "postgresql-for-update-empty-result"

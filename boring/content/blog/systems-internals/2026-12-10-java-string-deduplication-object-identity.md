@@ -3,7 +3,8 @@ title: "开启字符串去重后，为什么两个 String 的 == 还是 false"
 date: "2026-12-10"
 description: "开启字符串去重以后，两个内容相同的 String 仍然可能在 == 比较中得到 false。这并不说明去重没有生效：垃圾收集器可以共享字符串背后的内容存储，而保留两个 String 对象各自的身份。若把内存去重理解成所有引用都变成同一个对象，就会误读它的保证。"
 tldr: "后台字符串存储去重保留 String 对象身份；intern 返回规范引用，两者不能用同一个身份测试验收。"
-taxonomies: {"tags": ["Java", "字符串去重"]}
+taxonomies:
+  tags: ["Java", "字符串去重"]
 keywords: ["字符串去重", "Java", "开启字符串去重后"]
 draft: false
 slug: "java-string-deduplication-object-identity"

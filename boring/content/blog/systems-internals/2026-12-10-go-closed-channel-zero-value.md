@@ -3,7 +3,8 @@ title: "Go channel 已经关闭，为什么还能一直收到零"
 date: "2026-12-10"
 description: "Go 的 channel 关闭以后，接收并不会统一变成报错。如果还有缓冲数据，会先把它们交给接收者；等缓冲排空，接收又能立即得到元素类型的零值。循环只写一个接收表达式，却不检查关闭状态，就可能把结束信号误当成源源不断的合法业务数据。"
 tldr: "关闭 channel 会先排空缓冲，随后立即返回零值和 false；结束状态需要用 ok 或 range 表达。"
-taxonomies: {"tags": ["Go", "channel"]}
+taxonomies:
+  tags: ["Go", "channel"]
 keywords: ["channel", "Go", "Go channel 已经关闭"]
 draft: false
 slug: "go-closed-channel-zero-value"

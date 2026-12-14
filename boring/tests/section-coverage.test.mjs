@@ -6,6 +6,8 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ARTICLE_SECTIONS } from '../scripts/lib/section-mapping.mjs';
+import { parseFrontmatter } from '../scripts/lib/parse-frontmatter.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const boringRoot = resolve(__dirname, '..');
@@ -28,6 +30,35 @@ function sectionOf(file) {
 
 function articles() {
     return walk(blogRoot).filter((f) => !f.endsWith('_index.md'));
+}
+
+// The tag list of a parsed frontmatter, wherever it was written.
+//
+// The theme only renders `page.taxonomies.tags`, so that is where the tags
+// belong -- but the repository still holds articles that carry a top-level
+// `tags:` key, and this helper has to see both to be able to tell a
+// genuinely untagged article from one whose tags went missing.
+//
+// Returns the array when the tags are a real list, and null when the
+// frontmatter carries no tags at all. A `tags` key that parsed back as an
+// empty object -- the failure mode of a re-serialized frontmatter -- comes
+// back as an empty array, which the caller treats as a lost tag list.
+function tagList(data) {
+    const candidates = [
+        data.taxonomies && data.taxonomies.tags,
+        data.tags,
+    ];
+    for (const candidate of candidates) {
+        if (Array.isArray(candidate)) return candidate;
+        // A block list under `tags:` parses back as an object of the
+        // individual entries when the parser cannot read it as a list.
+        if (candidate && typeof candidate === 'object') {
+            const values = Object.values(candidate).filter((v) => typeof v === 'string');
+            if (values.length) return values;
+            return [];
+        }
+    }
+    return null;
 }
 
 test('no article is left at the root of content/blog', () => {
@@ -64,20 +95,18 @@ test('the section index page lists every new section', () => {
 });
 
 test('every article moved out of the root carries an alias for its old URL', () => {
-    // The five new sections are entirely made of migrated articles, so all of
-    // them need the alias that keeps the pre-migration /blog/<slug>/ URL
-    // alive. The six reused sections also hold articles that were already
-    // there before the move -- those never changed URL and correctly have no
-    // alias -- so only the migrated ones are checked.
-    const migrated = new Set([
-        'system-design', 'ai-tooling', 'software-craft', 'systems-internals', 'essays',
-    ]);
+    // The articles that the reorganization moved out of the root need the
+    // alias that keeps their pre-migration /blog/<slug>/ URL alive. The
+    // mapping table is the authoritative record of that move, so it -- not
+    // the section a file happens to sit in -- decides what counts as
+    // migrated. Articles written after the reorganization never had a root
+    // URL to preserve and correctly carry no alias.
     const missing = [];
-    for (const file of articles()) {
-        const section = sectionOf(file);
-        if (!migrated.has(section)) continue;
+    for (const [name, section] of Object.entries(ARTICLE_SECTIONS)) {
+        const file = join(blogRoot, section, name);
+        if (!existsSync(file)) continue;
         const source = readFileSync(file, 'utf8');
-        if (!/^aliases:\s*$/m.test(source)) missing.push(section + '/' + file.split('/').pop());
+        if (!/^aliases:\s*$/m.test(source)) missing.push(section + '/' + name);
     }
     assert.deepEqual(missing, [], 'migrated articles must keep an alias for the old URL');
 });
@@ -89,30 +118,30 @@ test('no migrated article lost its tags', () => {
     // block under taxonomies, inline under taxonomies, or inline on one
     // line -- all three are valid YAML and must survive.
     //
+    // Only the articles the reorganization actually moved are checked --
+    // the mapping table records that move. Articles written after the
+    // reorganization were never re-serialized by the migration.
+    //
     // Only articles that carry tags are checked. A handful of older posts
     // never had any, and the migration did not take that away from them.
-    const migrated = new Set([
-        'system-design', 'ai-tooling', 'software-craft', 'systems-internals', 'essays',
-    ]);
     const empty = [];
-    for (const file of articles()) {
-        const section = sectionOf(file);
-        if (!migrated.has(section)) continue;
+    for (const [name, section] of Object.entries(ARTICLE_SECTIONS)) {
+        const file = join(blogRoot, section, name);
+        if (!existsSync(file)) continue;
         const source = readFileSync(file, 'utf8');
-        const hasTags = /"tags"\s*:\s*\[[^\]]+\]/.test(source)      // inline object
-            || /^\s*tags:\s*\[[^\]]+\]\s*$/m.test(source)          // inline key
-            || /^\s*tags:\s*$/m.test(source);                          // block key
-        if (!hasTags) {
+        const { data } = parseFrontmatter(source);
+        const tags = tagList(data);
+        if (!tags) {
             // No tags at all is only a problem when the article used to have
             // some. An article that never had tags keeps none.
             const hadTags = /"tags"\s*:\s*\[[^\]]+\]/.test(source)
                 || /tags\s*=/.test(source);
             if (!hadTags) continue;
         }
-        // The tags must be a real list, not an empty object.
-        const tagBlock = source.match(/^\s*tags:\s*\[[^\]]*\]/m) || source.match(/"tags"\s*:\s*\[[^\]]*\]/);
-        if (!tagBlock || tagBlock[0].match(/\[\s*\]/)) {
-            empty.push(section + '/' + file.split('/').pop());
+        // The tags must be a real, non-empty list -- not an empty object
+        // left behind by a re-serialization of the frontmatter.
+        if (!tags || tags.length === 0) {
+            empty.push(section + '/' + name);
         }
     }
     assert.deepEqual(empty, [], 'migrated articles must keep a non-empty tags list');
