@@ -28,12 +28,19 @@
     {% set limit = config.extra.homepage_latest_limit | default(value=10) %}
     {% set tags_tax = get_taxonomy(kind='tags') %}
     {% set_global tag_count = tags_tax.items | length %}
-    {% set_global total = blog.pages | length %}
+    {# The article count comes from the archive index -- the same source the
+       rows below are rendered from -- so the number and the list cannot drift
+       apart. The previous version summed `blog.subsections` directly, which
+       missed the articles of nested subsections (content/blog/prompt/demo/)
+       and therefore undercounted by two. #}
+    {% set_global total = archive | length %}
+    {# A category is a top-level section that actually holds articles. The
+       count used to include every subsection that existed, which counted the
+       article-less `sections/` index as a category. #}
     {% set_global section_count = 0 %}
     {% for sub in blog.subsections %}
         {% set sect = get_section(path=sub) %}
-        {% if sect %}
-            {% set_global total = total + (sect.pages | length) %}
+        {% if sect and sect.pages %}
             {% set_global section_count = section_count + 1 %}
         {% endif %}
     {% endfor %}
