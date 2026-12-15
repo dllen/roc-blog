@@ -9,6 +9,7 @@ import { readdirSync, readFileSync, statSync, writeFileSync, mkdirSync } from 'n
 import { join, resolve, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseFrontmatter } from './lib/parse-frontmatter.mjs';
+import { articleSlug } from './lib/article-slug.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -43,9 +44,10 @@ for (const file of walkMd(root)) {
   const section = parts.slice(0, -1).join('/') || 'blog';
   const filename = parts[parts.length - 1];
   // Zola uses the `slug` frontmatter field as the output directory name
-  // when present, so the permalink must follow it -- deriving it from the
+  // when present, and otherwise the filename stem without its date prefix.
+  // The permalink must follow the same rule -- deriving it from the raw
   // filename alone produces a link to a page that was never built.
-  const slug = data.slug ? String(data.slug) : filename.replace(/\.md$/, '');
+  const slug = articleSlug(data, filename);
 
   // Permalink: /blog/<slug>/ at the top level, /blog/<section>/<slug>/ inside a
   // section (matches Zola's layout; home-index.mjs uses the same rule).

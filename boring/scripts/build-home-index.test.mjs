@@ -96,3 +96,32 @@ test('home-index: drafts are excluded, because zola emits no page for them', () 
 
   rmSync(tmp, { recursive: true });
 });
+
+test('home-index: the permalink follows the slug zola builds, not the raw filename', () => {
+  const { tmp, contentDir } = makeSite();
+  writeFileSync(
+    join(contentDir, 'nested', '2026-12-15-java-thread-join-before-start.md'),
+    `${FM}\ntitle: Dated post\ndate: 2026-12-15\ndescription: A dated post.\ntaxonomies:\n  tags: ["Alpha"]\n${FM}\n\n正文内容。\n`
+  );
+  writeFileSync(
+    join(contentDir, 'nested', '2026-12-15-explicit-slug.md'),
+    `${FM}\ntitle: Explicit slug\ndate: 2026-12-15\nslug: "my-own-slug"\ndescription: A post with a slug.\ntaxonomies:\n  tags: ["Alpha"]\n${FM}\n\n正文内容。\n`
+  );
+  const out = join(tmp, 'home-index.json');
+
+  const r = spawnSync('node', [scriptPath, '--content', contentDir, '--out', out], { encoding: 'utf8' });
+  assert.equal(r.status, 0, `stderr: ${r.stderr}`);
+
+  const entries = JSON.parse(readFileSync(out, 'utf8'));
+
+  const dated = entries.find((entry) => entry.title === 'Dated post');
+  // Zola strips the date prefix from the filename when it builds the page,
+  // so the permalink has to strip it too -- otherwise the homepage links to
+  // a page that was never built.
+  assert.equal(dated.permalink, '/blog/nested/java-thread-join-before-start/');
+
+  const explicit = entries.find((entry) => entry.title === 'Explicit slug');
+  assert.equal(explicit.permalink, '/blog/nested/my-own-slug/');
+
+  rmSync(tmp, { recursive: true });
+});
