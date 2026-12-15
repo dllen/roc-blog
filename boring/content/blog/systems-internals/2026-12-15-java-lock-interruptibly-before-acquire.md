@@ -1,7 +1,7 @@
 ---
 title: "锁明明空着，为什么申请时还会抛中断异常？"
 date: "2026-12-15"
-draft: true
+slug: "java-lock-interruptibly-before-acquire"
 extra:
   update_date: "2026-12-15"
 description: "任务在进入临界区之前收到了取消信号。此时没有竞争者，调用可中断的加锁方法，观察代码能否越过入口。方法在入口检查中断，走到异常分支并清除标志。最后一次尝试能成功，说明这个失败路径和锁被别人长期占用无关。"

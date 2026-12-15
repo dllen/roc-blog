@@ -1,7 +1,7 @@
 ---
 title: "先等再启动，为什么 join 没等到结果？"
 date: "2026-12-15"
-draft: true
+slug: "java-thread-join-before-start"
 extra:
   update_date: "2026-12-15"
 description: "报表要等后台填好行数。把等待放进公共方法后，偶尔读到默认值 0。把启动刻意挪到第一次等待之后，能稳定复现这个顺序。无参 join 在目标还没启动时就能返回。第一次打印时甚至没有写入者。第二次紧跟 start，线程终止后再读，普通数组里的 7 也能看见。"

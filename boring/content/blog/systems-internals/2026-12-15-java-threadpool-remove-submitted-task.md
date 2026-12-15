@@ -1,7 +1,7 @@
 ---
 title: "手里拿着原任务，怎么从线程池队列里删不掉它？"
 date: "2026-12-15"
-draft: true
+slug: "java-threadpool-remove-submitted-task"
 extra:
   update_date: "2026-12-15"
 description: "同一份 Runnable 用 submit 送进线程池。工作线程暂时占满，排队任务不可能被取走。分别试着删除原对象和提交返回的包装对象。队列里保存的是包装后的任务。原对象匹配不到，换成包装对象才能移走。成功移除以后，结果句柄仍然没有收到终止信号。"

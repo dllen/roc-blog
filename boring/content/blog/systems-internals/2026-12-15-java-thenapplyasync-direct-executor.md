@@ -1,7 +1,7 @@
 ---
 title: "方法名带 Async，就一定会换线程吗？"
 date: "2026-12-15"
-draft: true
+slug: "java-thenapplyasync-direct-executor"
 extra:
   update_date: "2026-12-15"
 description: "给后续计算传一个收到任务便直接执行的执行器。原始结果已经准备好，注册回调时记录执行者是否就是调用线程。传入的执行器调用任务本身的 run，没有另外安排工作线程。回调在原线程完成，返回句柄也已经就绪。这个反例只需要一个合法的执行器。"

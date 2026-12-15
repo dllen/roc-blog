@@ -1,7 +1,7 @@
 ---
 title: "超时处理线程能替工作线程释放锁吗？"
 date: "2026-12-15"
-draft: true
+slug: "java-reentrantlock-unlock-owner"
 extra:
   update_date: "2026-12-15"
 description: "看门线程发现任务超时，想替它做一次清理。让持有者主动等候，确保清理动作发生时锁还在手中。清理者调用 unlock 被拒绝。等它退出后，原线程依然持有锁。超时改变的是调用方的等待意愿，锁并没有随之转手。"

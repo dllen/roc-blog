@@ -1,7 +1,7 @@
 ---
 title: "失败重试时，能把原来的 Thread 再启动一次吗？"
 date: "2026-12-15"
-draft: true
+slug: "java-thread-restart-retry"
 extra:
   update_date: "2026-12-15"
 description: "第一次导出已经收尾，线程也不再存活。重试器看到 isAlive 为假便复用这个对象，结果第二次导出根本没进任务体。第一次 join 排除了两次运行重叠的可能。终止和从未启动都能得到 false，但再次启动已终止的对象会抛异常。最后复用同一份任务，新线程顺利执行。"

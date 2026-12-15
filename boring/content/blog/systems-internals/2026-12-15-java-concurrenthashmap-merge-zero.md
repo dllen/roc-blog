@@ -1,7 +1,7 @@
 ---
 title: "余额已经归零，为什么活跃账户数没减？"
 date: "2026-12-15"
-draft: true
+slug: "java-concurrenthashmap-merge-zero"
 extra:
   update_date: "2026-12-15"
 description: "有些报表直接拿映射的大小当活跃账户数。试着给两个账户各冲回全部余额，一个留下零，另一个在归零时返回空引用。求和得到零仍会留下键。第二个合并函数返回 null，映射才被移除。两边净余额相同，对是否存在账户的回答却不同。"
