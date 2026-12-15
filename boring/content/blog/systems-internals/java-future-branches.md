@@ -9,7 +9,7 @@ taxonomies:
   tags: ["Java", "并发编程", "CompletableFuture"]
 keywords: ["completeOnTimeout","CompletableFuture.copy","orTimeout","anyOf","exceptionally"]
 slug: "java-future-branches"
-draft: true
+draft: false
 ---
 
 共享查询的超时该设在哪个 `CompletableFuture` 上？商品列表里有个库存角标，查得慢就暂时画一条横线。点进详情页，用户想看到的是确切件数。两处用同一次库存查询可以省一次请求，但有个麻烦。角标等不及的时候，详情页可能也跟着拿到一条横线。

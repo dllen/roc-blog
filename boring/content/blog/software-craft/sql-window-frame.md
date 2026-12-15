@@ -9,7 +9,7 @@ taxonomies:
   tags: ["SQL", "SQLite", "窗口顺序与边界"]
 keywords: ["SQLite 窗口函数","ROWS","RANGE","lag"]
 slug: "sql-window-frame"
-draft: true
+draft: false
 ---
 
 第一笔入账之后，余额怎么已经算到第二笔了？一笔七十元、一笔五十元，时间都记作九点整。活动规定累计消费满一百元送一张券。客服查到第一笔旁边写着一百二十元，难道买七十元那次就能领券？

@@ -1,7 +1,7 @@
 ---
 title: "List<Integer> 为什么不能传给 List<Number>"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-14"
 description: "把整数列表交给一个能写入 Double 的方法，会破坏什么约定？用一次列表追加理解泛型不变性，再看 PECS 能保证什么，以及为什么同一列表传两次也能编译。"

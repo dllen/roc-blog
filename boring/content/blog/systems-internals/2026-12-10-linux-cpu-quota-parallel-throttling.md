@@ -1,7 +1,7 @@
 ---
 title: "容器只配一个 CPU，四个线程为什么会更早被限流"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "容器的一个 CPU 配额通常限制周期内累计消耗的 CPU 时间，并不直接等于只能在一个核心上运行。通过四线程同时消耗预算的理想模型，解释为何平均利用率不高仍可能出现限流，以及 cpu.max、祖先配额、burst 和监控统计各自能说明什么。"

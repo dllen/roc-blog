@@ -1,4 +1,5 @@
 ---
+draft: false
 title: "一个页面要超时默认值，怎么保住另一个页面的真实结果？"
 date: "2026-12-15"
 slug: "java-completablefuture-copy-timeout"

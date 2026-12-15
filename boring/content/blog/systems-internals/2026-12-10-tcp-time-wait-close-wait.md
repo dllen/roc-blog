@@ -1,7 +1,7 @@
 ---
 title: "TIME_WAIT 和 CLOSE_WAIT 都很多，为什么处理方向完全不同"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "监控里 TIME_WAIT 与 CLOSE_WAIT 都很多，不能把它们合并成一种“僵死连接”，再统一缩短超时。两个状态等待的事件不同：一个与连接终止后的协议保护有关，另一个在等待本地应用进一步关闭。先识别等待谁，才能判断应该看流量模式还是应用资源生命周期。"

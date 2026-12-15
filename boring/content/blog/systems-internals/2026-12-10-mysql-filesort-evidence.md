@@ -1,7 +1,7 @@
 ---
 title: "看到 Using filesort，先别给 MySQL 加内存"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "MySQL 执行计划里的 Using filesort 只能证明查询需要额外排序，无法单独证明落盘或内存不足。结合索引顺序、覆盖范围和 optimizer trace，说明如何区分计划与运行证据，并指出 MySQL 8.4 中已经无效的旧参数，避免用放大排序缓冲区代替定位瓶颈。"

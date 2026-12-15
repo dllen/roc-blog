@@ -9,7 +9,7 @@ taxonomies:
   tags: ["Java", "并发编程", "原子操作"]
 keywords: ["AtomicReference","AtomicStampedReference","CAS","ABA 问题","不可变快照"]
 slug: "java-cas-quote"
-draft: true
+draft: false
 ---
 
 Java 原子操作能认出改过又改回的报价吗？假设你在页面上看到一张 10 元的报价，提交前商家把它换成了 12 美元。发现配错了币种，商家又把原来那张 10 元的报价放了回去。你点确认时，页面和后台显示的价格完全一致。

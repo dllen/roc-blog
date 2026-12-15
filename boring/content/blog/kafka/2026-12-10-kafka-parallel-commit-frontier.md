@@ -1,7 +1,7 @@
 ---
 title: "Kafka 并行处理完了后面的消息，为什么仍不能提交最大 offset"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "同一 Kafka 分区里的三条记录并行执行，后面的先完成，并不意味着可以提交最大的完成位置。用乱序完成和稀疏 offset 两个例子，解释安全提交边界应怎样推进，以及为什么关闭自动提交、控制在途任务和处理分区撤销必须一起考虑。"

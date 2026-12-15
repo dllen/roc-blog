@@ -1,7 +1,7 @@
 ---
 title: "Sentinel 已判主库下线，为什么仍然没有切主"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "Sentinel 日志已经显示主库被判定下线，故障切换却没有发生，首先应区分两个门槛。一个门槛判断主库是否不可达，另一个门槛决定谁有权执行切换。quorum 配置参与前者，却不能取代后者所需的 Sentinel 多数派授权，降低一个数未必能恢复切主能力。"

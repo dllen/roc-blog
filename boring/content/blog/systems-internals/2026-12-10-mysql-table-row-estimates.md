@@ -1,7 +1,7 @@
 ---
 title: "information_schema 显示十万行，为什么 COUNT 不是这个数"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "盘点表规模时，information_schema.TABLES 很方便：一条查询就能拿到行数和空间。问题是，这些字段并非一张实时账单。对于 InnoDB，行数可以是估计，数据空间也按索引页分配来描述。把它们当成精确业务总量或磁盘全部占用，后续计算就会从口径上偏掉。"

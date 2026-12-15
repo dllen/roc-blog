@@ -1,4 +1,5 @@
 ---
+draft: false
 title: "锁明明空着，为什么申请时还会抛中断异常？"
 date: "2026-12-15"
 slug: "java-lock-interruptibly-before-acquire"

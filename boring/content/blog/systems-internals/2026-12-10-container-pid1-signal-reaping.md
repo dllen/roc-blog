@@ -1,7 +1,7 @@
 ---
 title: "容器停不下来，先看看谁是 PID 1"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "容器收到停止信号却迟迟没有退出，可能涉及启动 shell、PID 命名空间的 init 规则和子进程回收三个问题。本文区分 exec 替换进程、安装终止信号处理函数与等待子进程的职责，解释它们为什么不能互相代替，以及强制终止会失去哪些收尾机会。"

@@ -9,7 +9,7 @@ taxonomies:
   tags: ["SQL", "SQLite", "JSON 类型与局部更新"]
 keywords: ["SQLite JSON","json_type","json_extract","json_patch"]
 slug: "sqlite-json-missing-null-and-patch"
-draft: true
+draft: false
 ---
 
 用户没传昵称，怎么就把旧昵称清空了？假设编辑资料的页面允许单独改头像，客户端只发改过的字段。后端读取昵称得到空值，照例把昵称列也更新了。用户换完头像，原来填好的名字一起消失了。

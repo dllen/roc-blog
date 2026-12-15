@@ -1,7 +1,7 @@
 ---
 title: "NOT IN 列表里多了一个 NULL，为什么结果变空了"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "查询“没有被屏蔽的用户”，写成 NOT IN 子查询往往很顺手。测试时有结果，某次屏蔽表多了一条空值，结果却突然空了。这里没有隐藏的字符串转换：SQL 的 NULL 表示未知，NOT IN 又需要排除整个集合，所以一个未知值足以改变判断结果。"

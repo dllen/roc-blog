@@ -1,4 +1,5 @@
 ---
+draft: false
 title: "一个虚拟线程明明活着，为什么线程组查不到它？"
 date: "2026-12-15"
 slug: "java-thread-enumerate-virtual-threads"

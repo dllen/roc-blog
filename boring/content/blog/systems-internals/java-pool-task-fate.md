@@ -9,7 +9,7 @@ taxonomies:
   tags: ["Java", "并发编程", "线程池"]
 keywords: ["Future","线程池拒绝策略","shutdownNow","DiscardPolicy","purge"]
 slug: "java-pool-task-fate"
-draft: true
+draft: false
 ---
 
 线程池的队列空了，有个请求却一直等在 `Future.get()`。假如这时连工作线程都已退出，还要不要再多等几秒？

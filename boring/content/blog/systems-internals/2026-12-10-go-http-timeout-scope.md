@@ -1,7 +1,7 @@
 ---
 title: "Go 的超时设了十秒，持续传数据为什么还是会断"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "连接一直有数据流动，仍然可能超过 Go 配置的超时，因为总预算和绝对截止时间不会自动按流量续期。本文区分 Client.Timeout、连接 deadline、Server.IdleTimeout 与流式写入预算，并说明 ResponseController 如何改变早期文章里的接口限制。"

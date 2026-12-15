@@ -1,4 +1,5 @@
 ---
+draft: false
 title: "手里拿着原任务，怎么从线程池队列里删不掉它？"
 date: "2026-12-15"
 slug: "java-threadpool-remove-submitted-task"

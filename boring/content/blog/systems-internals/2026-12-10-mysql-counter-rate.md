@@ -1,7 +1,7 @@
 ---
 title: "MySQL 的累计计数，为什么不能直接当作 QPS"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "一个 MySQL 实例显示 Questions 已经达到几百万，这个数字能说明它累计处理过多少相关语句，却不能说明此刻有多忙。把它直接放进 QPS 图里，会让运行时间越长的实例看起来负载越高。速率需要明确计数对象，以及两次采样之间的实际时长。"

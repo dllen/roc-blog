@@ -9,7 +9,7 @@ taxonomies:
   tags: ["Java", "二进制兼容", "服务发现"]
 keywords: ["Java", "二进制兼容", "服务发现"]
 slug: "case-java-release-proof"
-draft: true
+draft: false
 ---
 
 导出工具发布了两项改动，一批可以处理二十条，还加了一种文档格式。发布前重新编译了整套程序，导出一条记录，拿到了一份能打开的表格。部署后老客户端仍然每十条拆一批，打开格式列表还会报错。

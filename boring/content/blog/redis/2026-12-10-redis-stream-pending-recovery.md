@@ -1,7 +1,7 @@
 ---
 title: "Redis Stream 消费者挂了，为什么新消费者读不到它的任务"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-14"
 description: "Redis Stream 消费者退出后，未确认任务可能还在原消费者名下。读新消息时能否顺手接管旧任务，取决于 Redis 版本和 XREADGROUP 的选项。"

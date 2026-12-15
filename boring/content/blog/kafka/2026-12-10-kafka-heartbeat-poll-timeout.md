@@ -1,7 +1,7 @@
 ---
 title: "Kafka 心跳还在，消费者为什么仍被移出组"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "Kafka 消费者的心跳仍然正常，却可能因为长时间不调用 poll 而失去分区。以 Kafka 4.0 Java 客户端为范围，区分会话存活与应用进展两种检查，说明静态成员和消费组协议的差异，并给出调整批量、处理时间和异步队列时需要保持的条件。"

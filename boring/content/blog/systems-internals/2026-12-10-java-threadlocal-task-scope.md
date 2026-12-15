@@ -1,7 +1,7 @@
 ---
 title: "ThreadLocal 没有跨线程，为什么还是读到了上个请求的数据"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "ThreadLocal 的值没有被其他线程直接访问，也可能在请求之间串用，因为线程池会让同一个线程处理多个任务。本文用两个连续任务说明线程隔离与请求隔离的差别，解释异常路径中的 remove、嵌套上下文恢复，以及为何垃圾回收不能替代任务边界清理。"

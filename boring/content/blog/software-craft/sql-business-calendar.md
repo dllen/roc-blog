@@ -9,7 +9,7 @@ taxonomies:
   tags: ["SQL", "SQLite", "营业日与日历边界"]
 keywords: ["SQLite date","营业日","时区","月末日期"]
 slug: "sql-business-calendar"
-draft: true
+draft: false
 ---
 
 凌晨的订单该进哪天的营业日报？一家通宵营业的店每天早上六点交接。二月一日凌晨一点，柜台刚收了一笔款。日历已经翻到二月，收银员却还在做一月三十一日的账。月底一汇总，问题就从“哪天收的钱”变成了“一月份到底有多少钱”。

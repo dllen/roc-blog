@@ -1,7 +1,7 @@
 ---
 title: "List<Integer> 编译通过，为什么取值时才 ClassCastException"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "某个变量声明成 List<Integer>，并不代表运行时容器会对每次写入都检查 Integer。如果另一段代码通过原生类型或不安全转换污染了同一个列表，错误可能直到取值时才出现。泛型擦除解释了检查为什么延后，也说明 unchecked 警告为何不能只为了让编译安静就屏蔽。"

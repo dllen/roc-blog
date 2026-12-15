@@ -1,7 +1,7 @@
 ---
 title: "调用 cancel 之后，goroutine 为什么还没退出"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "Go 的 cancel 返回，只表明发出了取消请求，不代表所有 goroutine 已经退出。通过通知、清理和退出确认三个时刻，解释 Context.Done 的职责，展示不依赖睡眠猜测的等待方式，并说明阻塞调用、共享资源和整体退出预算为何仍需各自处理。"

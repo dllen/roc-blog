@@ -1,7 +1,7 @@
 ---
 title: "Redis 复制偏移量一样，为什么数据仍可能不一样"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "两台 Redis 的复制偏移量都到了一百万，不能仅凭这个数字判断数据一致。偏移量只有放在同一条复制历史中才有意义。本文解释 replication ID 的作用、切主后为何同时保留新旧 ID，以及部分同步为什么还要检查历史边界和积压缓冲区。"

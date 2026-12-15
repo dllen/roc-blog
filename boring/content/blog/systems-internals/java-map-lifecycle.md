@@ -9,7 +9,7 @@ taxonomies:
   tags: ["Java", "并发编程", "并发容器"]
 keywords: ["ConcurrentHashMap","LongAdder","compute","merge","条件删除"]
 slug: "java-map-lifecycle"
-draft: true
+draft: false
 ---
 
 ConcurrentHashMap 里的计数器加了，为什么查表还是零？假设有一份按页统计的访问日报。记录请求的线程拿到了首页计数器。午夜一到，定时任务把首页那一项换成新的计数器。请求线程这才执行加一，没遇见任何错误。

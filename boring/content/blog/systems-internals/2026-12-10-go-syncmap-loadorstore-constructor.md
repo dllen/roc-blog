@@ -1,7 +1,7 @@
 ---
 title: "LoadOrStore 只存一次，为什么构造函数执行了好多次"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "sync.Map 的 LoadOrStore 能保证一个键在竞争下只采用某个值，但它并不会替调用方延迟执行传入值的构造过程。把昂贵的初始化直接写成第二个实参，即使最后只有一个值被保存，仍可能建立多个连接、分配多份资源，甚至重复触发构造函数里的外部动作。"

@@ -1,7 +1,7 @@
 ---
 title: "SynchronousQueue 的 size 总是零，任务真的没积压吗"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "线程池的工作队列是 SynchronousQueue，监控里的 size 长期为零，看起来似乎永远没有积压。但这个队列没有内部存储容量，零长度并不能证明所有任务都顺利完成。工作可能已经在执行，也可能有线程等待交接，或者提交者正在队列之外承担等待和执行成本。"

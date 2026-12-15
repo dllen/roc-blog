@@ -9,7 +9,7 @@ taxonomies:
   tags: ["Java", "并发编程", "并发同步工具"]
 keywords: ["CountDownLatch","CyclicBarrier","Phaser","Semaphore"]
 slug: "java-latch-barrier"
-draft: true
+draft: false
 ---
 
 Java 并发同步工具怎么选？想象两份文件到齐才能生成一张对账单。左边那份已经传完，右边那份迟迟没到。等了三十秒，页面请求超时。这时右边文件才传完，今天的对账单还该不该生成？

@@ -1,7 +1,7 @@
 ---
 title: "给 Go 对象装了 finalizer，为什么退出前还是得 Close"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "把文件或连接包装进 Go 对象，再给对象设置 finalizer，很容易让人误以为已经不用关心 Close。可 finalizer 依赖运行时发现对象不可达，也没有程序退出前一定执行的保证。资源有明确结束时刻时，应把释放动作放进正常控制流，而不是等待垃圾回收替业务决定。"

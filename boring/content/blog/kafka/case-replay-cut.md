@@ -9,7 +9,7 @@ taxonomies:
   tags: ["Kafka", "消息队列", "数据回放"]
 keywords: ["Kafka", "消息队列", "数据回放"]
 slug: "case-replay-cut"
-draft: true
+draft: false
 ---
 
 十点半，运营发现十点到十点零五分的活动点击漏算了。重新跑这五分钟，扫到十点零五分以后就停。程序很快交出一张结果表，用户却拿来一张十点零三分的截图，表里找不到这次点击。

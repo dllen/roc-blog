@@ -1,7 +1,7 @@
 ---
 title: "Go HTTP 连接复用了，为什么请求失败后没有自动重试"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-14"
 description: "同一笔下单请求，在复用连接上零写入和写完后丢失响应，重试条件有何不同？从 Go HTTP 客户端的写入进度、请求体和幂等判断查起。"

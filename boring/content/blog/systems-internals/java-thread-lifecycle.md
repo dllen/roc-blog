@@ -9,7 +9,7 @@ taxonomies:
   tags: ["Java", "并发编程", "线程生命周期"]
 keywords: ["Thread.join","未捕获异常","线程重试","Java 内存模型"]
 slug: "java-thread-lifecycle"
-draft: true
+draft: false
 ---
 
 线程已经结束，报表的零行可信吗？假设导出程序把行数存在一个初值为零的整数里。后台扫描订单，主线程调用 `join()`，回来后读这个数。今天恰好没有订单，输出零行很合理。要是连数据源都没打开呢？

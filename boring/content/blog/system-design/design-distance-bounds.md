@@ -9,7 +9,7 @@ taxonomies:
   tags: ["系统设计", "地理位置"]
 keywords: ["地理位置","位置时效","搜索半径","地理围栏"]
 slug: "design-distance-bounds"
-draft: true
+draft: false
 ---
 
 地图显示只隔八百米，这个位置还能信几秒？朋友发来一个点，你们约好相距一公里以内就互相提醒。地图上两个头像停在原地，发出位置的人却可能已经骑车离开。

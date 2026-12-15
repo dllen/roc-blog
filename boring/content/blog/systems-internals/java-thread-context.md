@@ -9,7 +9,7 @@ taxonomies:
   tags: ["Java", "并发编程", "线程上下文"]
 keywords: ["ScopedValue","ThreadLocal.remove","InheritableThreadLocal","Java 回调"]
 slug: "java-thread-context"
-draft: true
+draft: false
 ---
 
 回调里的语言设置，究竟在哪一刻生效？一张法语订单要生成两份东西。发给客户的收据得一直用法语，客服打开预览时，界面应该跟着客服当前选择的语言走。下单时把两份格式化逻辑都准备好，等客服切到德语后再执行，能得到两种结果吗？

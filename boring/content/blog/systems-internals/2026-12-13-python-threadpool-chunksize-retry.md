@@ -1,7 +1,7 @@
 ---
 title: "Python 线程池报错后，没收到结果的任务能重跑吗？"
 date: 2026-12-13
-draft: true
+draft: false
 extra:
   update_date: 2026-12-13
 description: "把 A、B、C 三条记录交给同一个工作线程，让 B 固定报错。只改分块大小，调用方收到的结果就和实际写入的记录对不上。沿着 CPython 源码找出差异发生在哪一步，再决定哪些任务可以安全补跑。"

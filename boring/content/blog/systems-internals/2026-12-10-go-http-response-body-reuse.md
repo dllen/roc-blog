@@ -1,7 +1,7 @@
 ---
 title: "Go HTTP 请求返回了，为什么响应体还需要认真收尾"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "Go 的 Client.Do 返回响应头后，响应体仍由调用方处理和关闭；读取完成、释放资源和连接复用也并非同一件事。本文解释 HTTP/1 持久连接的消息边界、循环内 defer 的作用域，以及遇到错误响应或巨大正文时，为何应优先遵守大小与时间预算。"

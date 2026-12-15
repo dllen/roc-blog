@@ -9,7 +9,7 @@ taxonomies:
   tags: ["SQL", "SQLite", "递归去重与路径计数"]
 keywords: ["递归 CTE","UNION ALL","物料清单","环路检测"]
 slug: "sql-recursive-paths"
-draft: true
+draft: false
 ---
 
 同一个零件装在两处，递归查询该去重吗？假设一套设备左右各有一个支架，两个支架都要装两颗同规格的螺丝。仓库只需要准备一种螺丝，装配工却要领走四颗。

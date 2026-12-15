@@ -1,4 +1,5 @@
 ---
+draft: false
 title: "先等再启动，为什么 join 没等到结果？"
 date: "2026-12-15"
 slug: "java-thread-join-before-start"

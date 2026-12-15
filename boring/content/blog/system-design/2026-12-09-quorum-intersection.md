@@ -1,7 +1,7 @@
 ---
 title: "Raft 换成员：共有节点为什么还不够"
 date: 2026-12-09
-draft: true
+draft: false
 extra:
   update_date: 2026-12-09
 description: "旧配置和新配置共有节点，不代表它们的任意多数派都相交。通过三节点替换的反例，推导跨配置多数派相交的充要条件，解释 Joint Consensus 如何衔接两套配置，再区分集合穷举能检查的性质与完整协议仍需保障的条件。"

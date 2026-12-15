@@ -1,7 +1,7 @@
 ---
 title: "DNS 记录刚加好，为什么客户端还说不存在"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "DNS 记录已经加到权威服务器，递归解析器却仍说域名不存在，问题可能出在此前缓存的失败答案。通过发布前后的一条时间线，区分 NXDOMAIN 与 NODATA，解释 SOA 怎样决定负缓存寿命，以及为何调低新记录的 TTL 无法立刻修复旧答案。"

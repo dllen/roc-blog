@@ -1,7 +1,7 @@
 ---
 title: "序列化失败后，为什么只重试最后一条 UPDATE 会改错"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "事务遇到序列化失败，很多重试代码只把最后一条 UPDATE 再发一次。这样可能绕过报错，却沿用了已经失效的业务判断。PostgreSQL 要求重试完整事务，包括决定执行哪条 SQL、使用哪些值的应用逻辑；重试边界应包住一次决策，而不仅包住一次数据库调用。"

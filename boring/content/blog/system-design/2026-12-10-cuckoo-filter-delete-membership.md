@@ -1,7 +1,7 @@
 ---
 title: "Cuckoo Filter 能删除，为什么不能先查一下再删"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "Cuckoo Filter 支持删除，并不意味着 Contain 返回真就能安全调用 Delete。用可控的指纹碰撞解释误删、近似查询去重导致的漏报，以及为什么真实成员各保留一次成功插入时仍可删除，进一步明确权威成员记录、重复消息和过滤器更新之间必须保持的前提。"

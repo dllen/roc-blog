@@ -1,7 +1,7 @@
 ---
 title: "换成 InheritableThreadLocal，为什么线程池仍读到旧上下文"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "把 ThreadLocal 换成 InheritableThreadLocal，直接创建子线程的例子能拿到上下文，换成线程池却还是读到旧值。差别在于继承发生的时机：它围绕子线程创建，而不是每次任务提交。线程池复用的是已经存在的线程，提交一个新请求不会再自动执行一次父子继承。"

@@ -1,7 +1,7 @@
 ---
 title: "notify 已经发了，为什么 wait 返回后还要再检查条件"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "wait 收到了 notify 并返回，并不表示线程已经拿到了它想要的业务资源。它还要重新竞争监视器，条件可能已经被别的线程改掉，甚至可能没有任何通知就醒来。因此围住 wait 的 while 负责验证业务条件，不能因为已经有人通知就改成一次性的 if。"

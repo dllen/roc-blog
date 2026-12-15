@@ -1,7 +1,7 @@
 ---
 title: "Shutdown 超时返回了，为什么请求处理还在继续"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "Go HTTP Server 的 Shutdown 达到截止时间后会返回错误，但不会因此自动结束所有处理函数。沿着停止监听、等待活跃请求、宽限期耗尽和进程退出解释各自的责任，说明 Close、Context 取消以及 WebSocket 等连接为何需要单独安排收尾。"

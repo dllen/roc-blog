@@ -1,7 +1,7 @@
 ---
 title: "插件对象都清空了，为什么 Metaspace 还是不下降"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-14"
 description: "清空插件对象后，Metaspace 可能仍然居高不下。排查普通插件类要追踪定义加载器，遇到动态生成的隐藏类还要看它的定义选项。"

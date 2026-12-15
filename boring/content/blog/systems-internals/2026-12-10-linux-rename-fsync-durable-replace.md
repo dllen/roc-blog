@@ -1,7 +1,7 @@
 ---
 title: "配置文件 rename 成功，为什么重启后还可能不对"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "通过临时文件加 rename 更新配置，可以避免读者看到半个文件，却不能单凭返回成功承诺掉电后仍是新版本。本文区分可见性的原子替换和持久化，解释文件 fsync 与目录 fsync 的先后关系，以及替换后同步失败为何属于结果不确定而非自动回滚。"

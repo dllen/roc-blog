@@ -9,7 +9,7 @@ taxonomies:
   tags: ["Java", "并发编程", "Future"]
 keywords: ["ExecutorCompletionService","invokeAll","invokeAny","Future.state"]
 slug: "java-future-collection"
-draft: true
+draft: false
 ---
 
 一批 Future，按提交顺序挨个调用 `get()`，写导出清单很方便。预览页面照搬这个循环，就可能出现一整排空白。最左边的封面还在生成，后面两张早有了结果，页面却连哪张图损坏了都说不出来。

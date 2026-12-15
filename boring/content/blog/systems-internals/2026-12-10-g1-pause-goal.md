@@ -1,7 +1,7 @@
 ---
 title: "MaxGCPauseMillis 设成二十毫秒，为什么停顿仍能超时"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "把 MaxGCPauseMillis 设成二十毫秒，不代表 JVM 已签下一份任何停顿都不超过二十毫秒的承诺。G1 用暂停目标参与回收决策，目标还受到存活数据、可用 CPU 和堆压力等条件制约。接口响应时延又包含排队和业务执行，不能直接拿这个参数当作完整延迟预算。"

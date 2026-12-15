@@ -1,7 +1,7 @@
 ---
 title: "把 ByteBuf 交给异步任务，为什么 slice 之后还是会失效"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "Netty 的 slice 可以共享原缓冲区，避免复制，却不会自动延长底层内存的生命周期。沿着接收线程、异步队列与工作线程之间的一次交接，解释引用计数怎样变化，提交失败和任务取消如何留下泄漏，以及为什么 retain 也不能保证数据不被并发修改。"

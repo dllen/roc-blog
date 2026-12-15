@@ -1,7 +1,7 @@
 ---
 title: "calloc 和 malloc 加 memset，差别不只在清零"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "数组分配失败并不总是因为内存不够，数量与元素大小的乘法也可能先溢出。本文用固定宽度算术说明 malloc 接收到的为何已是错误大小，比较 calloc 与手工检查的边界，并解释清零字节、检查返回值和验证业务长度为什么仍是不同的责任。"

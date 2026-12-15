@@ -1,7 +1,7 @@
 ---
 title: "Elasticsearch 别名切换是原子的，为什么新索引仍会缺数据"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "Elasticsearch 能在一次别名操作中切换索引指向，但这不能证明新索引已经包含迁移期间的所有变化。通过更新覆盖、删除遗漏和回滚后的新写入三个反例，解释 Reindex、增量追平与别名切换各自的承诺，以及动作列表部分成功为什么也需要检查。"

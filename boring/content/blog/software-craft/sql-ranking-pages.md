@@ -9,7 +9,7 @@ taxonomies:
   tags: ["SQL", "SQLite", "排序、并列与分页"]
 keywords: ["SQLite 游标分页","rank","dense_rank","row_number"]
 slug: "sql-ranking-pages"
-draft: true
+draft: false
 ---
 
 榜单翻到第二页，同分的人去哪儿了？设一场比赛按分数从高到低展示，同分时小号在前。首页放三个人，第三位是五号，九十分。七号也是九十分，往后翻却直接到了八十分。

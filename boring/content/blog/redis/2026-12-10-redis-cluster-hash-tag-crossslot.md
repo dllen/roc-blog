@@ -1,7 +1,7 @@
 ---
 title: "Redis Cluster 两个键在同一台机器，为什么仍然 CROSSSLOT"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "两个 Redis 键目前都由同一台节点保存，多键操作却返回 CROSSSLOT，这并不矛盾。Redis Cluster 的基本约束落在哈希槽，而节点只是当前承载一组槽的机器。同节点是一个部署事实，同槽才是相关多键操作要求满足的协议条件，二者不能互相替代。"

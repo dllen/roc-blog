@@ -9,7 +9,7 @@ taxonomies:
   tags: ["Java", "并发编程", "读写锁"]
 keywords: ["ReentrantReadWriteLock","锁降级","缓存并发更新","StampedLock"]
 slug: "java-read-write-locks"
-draft: true
+draft: false
 ---
 
 读锁放开后，缓存还缺那一项吗？假设线程甲负责填一份价目表。它查到缓存为空，准备写入本地留存的旧版 A。正好线程乙也在刷新同一个位置，手里有刚下载的新版 B。两边每次写入都老老实实加了写锁，最后仍然可能只剩下 A。

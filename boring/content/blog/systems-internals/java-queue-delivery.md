@@ -9,7 +9,7 @@ taxonomies:
   tags: ["Java", "并发编程", "阻塞队列"]
 keywords: ["BlockingQueue","ArrayBlockingQueue","addAll","LinkedTransferQueue","结束标记"]
 slug: "java-queue-delivery"
-draft: true
+draft: false
 ---
 
 阻塞队列装满了，三条任务一起交给 `addAll`，调用抛出容量异常。你打算等队列空下来，再把这三条推一遍。两秒后监控正好显示队列长度为零。现在重投，能保证每条只执行一次吗？

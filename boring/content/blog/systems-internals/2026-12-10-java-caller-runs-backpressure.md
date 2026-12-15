@@ -1,7 +1,7 @@
 ---
 title: "CallerRunsPolicy 配上了，为什么关闭后任务却悄悄消失"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "CallerRunsPolicy 常被理解成“线程池忙了，提交者自己做，任务就不会丢”。可它还有一个明确条件：线程池已经关闭时，任务会被丢弃。若调用方把 submit 返回的 Future 当成已经接收任务的保证，就可能遇到没有执行、没有完成，却一直等不到结果的情况。"

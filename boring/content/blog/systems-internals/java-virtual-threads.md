@@ -9,7 +9,7 @@ taxonomies:
   tags: ["Java", "并发编程", "虚拟线程"]
 keywords: ["Java 虚拟线程","ThreadGroup.enumerate","Thread.run","守护线程"]
 slug: "java-virtual-threads"
-draft: true
+draft: false
 ---
 
 虚拟线程还在写文件，为什么监控显示零？假设一个批处理程序约定，名字以 `save-` 开头的线程负责保存数据。主流程枚举线程组，发现名单里没有这样的线程，就打印“所有文件已保存”并退出。

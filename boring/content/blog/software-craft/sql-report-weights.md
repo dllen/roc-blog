@@ -9,7 +9,7 @@ taxonomies:
   tags: ["SQL", "SQLite", "报表分母与权重"]
 keywords: ["SQL 加权平均","AVG","分母","NULLIF"]
 slug: "sql-report-weights"
-draft: true
+draft: false
 ---
 
 合格率从六成变成七成，哪张报表算错了？假设甲车间每十件有八件合格，乙车间每十件有四件合格。两天里工艺没改，各自的比例也没动。周三早会上，质检负责人拿着六成的数字，仓库却说昨天收的货里有七成合格。

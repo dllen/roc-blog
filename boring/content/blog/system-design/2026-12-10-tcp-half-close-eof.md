@@ -1,7 +1,7 @@
 ---
 title: "TCP 读到 EOF 后，为什么还能把响应发回去"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "TCP 接收返回空字节，结束的是对方发送方向，未必意味着本端已经不能发送。通过一个真实回环请求与响应，说明半关闭、缓冲数据和 EOF 的先后关系，区分 shutdown、close、连接重置与超时，并解释为什么成功发送响应仍不能证明对端业务已经完成。"

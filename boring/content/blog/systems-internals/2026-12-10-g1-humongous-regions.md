@@ -1,7 +1,7 @@
 ---
 title: "G1 堆明明还有空间，为什么一个大数组就分配失败"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-14"
 description: "G1 分配大数组时，堆的总空闲量可能够用，却找不到足够长的连续空间。判断时先算上数组头和对齐填充，再看需要几个连续的 region。"

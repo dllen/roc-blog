@@ -1,7 +1,7 @@
 ---
 title: "Redis 发布返回成功，为什么重连后补不到消息"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "发布端调用 Redis PUBLISH 没报错，订阅端断线后却补不到那段时间的消息，这通常符合 Pub/Sub 的投递语义。它适合把通知发给当时在线的订阅者，并不维护可供每个订阅者恢复的消费进度。把网络调用成功等同于业务已经处理，会把这层差异藏起来。"

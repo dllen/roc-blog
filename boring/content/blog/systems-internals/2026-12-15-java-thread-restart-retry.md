@@ -1,4 +1,5 @@
 ---
+draft: false
 title: "失败重试时，能把原来的 Thread 再启动一次吗？"
 date: "2026-12-15"
 slug: "java-thread-restart-retry"

@@ -1,7 +1,7 @@
 ---
 title: "SQLite 把结果倒过来，哪条测试该失败？"
 date: 2026-12-13
-draft: true
+draft: false
 extra:
   update_date: 2026-12-13
 description: "同一张拣货表既用来算备货量，也用来决定下一张工单。用 SQLite 的顺序扰动开关跑两次查询，看看列表比较怎样误报、集合比较怎样漏报，以及为什么两条不同的工单恰好都写着 A，会让错误的队列通过测试。"

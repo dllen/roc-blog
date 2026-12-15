@@ -1,7 +1,7 @@
 ---
 title: "把整数 ID 放进 Redis score，为什么相邻两个数变相等了"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "Redis 的 sorted set 可以按 score 排序，因此把递增整数 ID 放进 score 看起来很方便。但 score 使用的是双精度浮点数，整数在足够大以后会失去逐个区分的能力。此时字符串 member 仍然不同，分数却可能相同，依赖分数严格递增的查询和续页就会出错。"

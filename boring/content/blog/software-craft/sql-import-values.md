@@ -9,7 +9,7 @@ taxonomies:
   tags: ["SQL", "SQLite", "文本清洗与数值类型"]
 keywords: ["SQLite CAST","文本比较","GLOB","金额校验"]
 slug: "sql-import-values"
-draft: true
+draft: false
 ---
 
 价格导进 SQLite，九元怎么过了十元的筛选？假设门店把价格按元导出，先以原始文本入库。价签上写的是 `9` 和 `12`，查询写的是大于 `10`，两条记录居然都在。试着加一个整数转换，九元没了，`12元起` 又进来了。

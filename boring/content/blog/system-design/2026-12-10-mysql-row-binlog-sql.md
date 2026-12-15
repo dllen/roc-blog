@@ -1,7 +1,7 @@
 ---
 title: "mysqlbinlog 打印出 UPDATE，为什么不能把它当原始 SQL"
 date: "2026-12-10"
-draft: true
+draft: false
 extra:
   update_date: "2026-12-10"
 description: "排查数据变化时，mysqlbinlog 的可读输出很像一份 SQL 审计记录：能看到 INSERT、UPDATE 和 WHERE。可是在行格式日志里，这些内容是工具把行事件展开后的伪 SQL。它能帮助理解哪些值发生了变化，却不能据此还原用户最初写下的完整查询和业务意图。"

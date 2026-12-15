@@ -9,7 +9,7 @@ taxonomies:
   tags: ["SQL", "SQLite", "集合、次数与缺报"]
 keywords: ["SQL EXCEPT","集合差集","NOT EXISTS","日报缺失"]
 slug: "sql-missing-pairs"
-draft: true
+draft: false
 ---
 
 每家门店都交过日报，怎么还缺两份？两家店各营业两天，总共收到了四条记录。系统统计，提交过的门店有两家，出现过的日期有两个。两位店长都连着按了两回提交，刚好把漏填的两张表挡住了。

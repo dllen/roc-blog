@@ -9,7 +9,7 @@ taxonomies:
   tags: ["SQL", "SQLite", "关联粒度与总额核对"]
 keywords: ["SQL JOIN","多对多关联","SUM DISTINCT","预聚合"]
 slug: "sql-join-grain"
-draft: true
+draft: false
 ---
 
 订单多发了一个包裹，实收金额怎么也涨了？假设一笔订单买了六件货，收银台先后收了两次五十元。仓库分三次寄出，分别寄了一件、两件、三件。财务想看每张订单已收多少钱、寄了多少件。
