@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/multi-agent-handoff-tax/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 lifcc 对 Anthropic 一篇架构博客的精读，加上他自己做 Rust 编排系统时的一线反思考。他引用的结论是：在绝大多数真实生产场景中，「单主代理加按需加载 Skills」在输出质量、Token 成本和端到端延迟上全面打赢多专家子代理架构。

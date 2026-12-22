@@ -1,7 +1,7 @@
 ---
 title: "软件工厂先做哪十二件事？把 Agent 变成可组合的生产线"
 date: "2026-12-21"
-draft: true
+draft: false
 description: "软件工厂的难点不在多开几个 Agent，而在固定任务、环境、验证和交付接口。用十二个问题检查一条能复用、可替换、可审计的 Agent 生产线，并判断何时值得搭建。"
 tldr: "把软件工厂看成一组可替换的生产接口。先固定输入、环境、验证和退出条件，再决定是否增加 Agent 数量。"
 slug: "12-factor-factory-agentic-coding"

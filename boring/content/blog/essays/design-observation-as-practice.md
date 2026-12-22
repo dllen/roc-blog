@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/design-observation-as-practice/"]
-draft: true
+draft: false
 ---
 
 这篇整理三份材料：一份是西西米修斯拆解苹果折叠屏图标的那篇 UI 揭秘，一份是 Jaden 抽象日志写的《AI 时代的审美提高手册（下）》，还有一份是 Dreameryanyan 整理的十个设计灵感网站。

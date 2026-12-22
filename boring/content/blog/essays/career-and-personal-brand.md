@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/career-and-personal-brand/"]
-draft: true
+draft: false
 ---
 
 这篇整理自三份材料——一份从 Naval Ravikant 的八条教训谈财富与职业、一份谈 AI 时代个人品牌如何替代简历、一份谈从零做个人品牌的五步手册——回应的是一个具体困惑：为什么同样有专业能力的人，最后拿到的结果差出几个数量级。

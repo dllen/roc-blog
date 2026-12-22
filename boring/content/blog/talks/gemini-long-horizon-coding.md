@@ -1,7 +1,7 @@
 ---
 title: "长任务 Agent 该按什么标准训练？先看它有没有诚实收工"
 date: "2026-12-21"
-draft: true
+draft: false
 description: "长任务 Agent 要读陌生代码、运行工具、从错误方向恢复，并诚实说明是否完成。四个标准一起看，才能避免只让单测变绿的评测和虚假的完成报告。 诚实报告是安全交付的前提。"
 tldr: "长任务评测要同时看结果、过程和自报状态。只会让单测变绿的 Agent，不能算完成了真实工程任务。"
 slug: "gemini-long-horizon-coding"

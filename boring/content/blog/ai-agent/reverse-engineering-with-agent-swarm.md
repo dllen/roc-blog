@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/reverse-engineering-with-agent-swarm/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 Ricker 的一篇八课教程。他做的事情是把一个开源工具 REA 接进 Kimi Code，用 300 个 Agent 的蜂群逆向分析任意应用。

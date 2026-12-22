@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/articulate-yourself-intelligibly/"]
-draft: true
+draft: false
 ---
 
 这篇整理自一篇关于「怎样聪明地表达自己」的写作方法论，回应的是一个具体困惑：为什么有些人的表达让人愿意听，而自己总觉得脑子里的东西撑不起一场像样的对话。

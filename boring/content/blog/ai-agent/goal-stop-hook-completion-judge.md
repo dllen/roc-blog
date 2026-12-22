@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/goal-stop-hook-completion-judge/"]
-draft: true
+draft: false
 ---
 
 这篇整理自川处安对 Goal 模式的实现拆解。触发他的是 LinearUncle 的一篇帖子——那位在帮团队电话面试垂直业务 agent 研发的候选人，开头一个问题就能筛掉 90% 的面试者：/goal 命令是如何实现的。真正做过 harness 的人都知道这件事有多难：完成判断、验收标准、状态持久化、异常兜底、预算控制、上下文压缩不丢任务、缓存命中不被打乱。

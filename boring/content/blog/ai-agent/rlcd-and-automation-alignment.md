@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/rlcd-and-automation-alignment/"]
-draft: true
+draft: false
 ---
 
 这篇合并了两份材料：金尘马对 Jev 这个模型的逐项拆解，和头雁整理的 TypeSafe AI 创始人 Diogo Almeida 在发布 Jev 之前的一次演讲。Diogo 曾在 OpenAI 参与聊天模型相关工作，Jev 背后的公司是 TypeSafe AI。

@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/fde-evals-to-delivery/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 meng shao 对 Eugene Yan 长文《Lessons from 12 Evals》的解读。Yan 曾任 Amazon 首席应用科学家，现为 Anthropic 技术团队成员。他把 12 项公开评估从任务来源、环境搭建、评分器设计到遗留盲区逐一拆开，回答一个问题：Agent 在评测里拿到 70%，到底意味着什么？

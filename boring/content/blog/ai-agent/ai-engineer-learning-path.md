@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/ai-engineer-learning-path/"]
-draft: true
+draft: false
 ---
 
 这篇整理自一份基于 4894 份岗位描述的 AI 工程领域指南，回应的是「怎么成为 AI Engineer」这个搜索结果里最常见的问题。

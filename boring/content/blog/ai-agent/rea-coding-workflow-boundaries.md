@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/rea-coding-workflow-boundaries/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 Researcher_王十三 分享的 Codex 软件开发工作流，用 REA、Reverse-skill 和 PentAGI 三个开源工具接成一条流水线，实现的是：看到一个喜欢的软件功能 → 搞懂它怎么实现 → 用自己的技术栈做出同样的版本 → 顺手确认它安全。

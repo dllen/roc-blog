@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/persuasion-needs-autonomy/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 Chris 翻译的一篇长文，标题是「为什么你讲得全是道理却没人愿意听」。

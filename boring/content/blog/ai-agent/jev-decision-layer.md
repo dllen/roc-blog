@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/jev-decision-layer/"]
-draft: true
+draft: false
 ---
 
 这篇整理自三份 Jev 解释材料（Akshay 的技术拆解、Bilgin Ibryam 的分工视角、Sumanth 的架构分析），要解决的是一个具体问题：为什么很多 LLM 调用其实不需要一个会写段落的模型。

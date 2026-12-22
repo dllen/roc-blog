@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/eval-optimization-order-context-systems/"]
-draft: true
+draft: false
 ---
 
 这篇整理自一份把 13 场讲座、9.5 小时课程压缩成约 20 分钟阅读量的笔记索引，回应的是一个很具体的困境：AI 产品效果不好时，团队到底该先动哪个旋钮。

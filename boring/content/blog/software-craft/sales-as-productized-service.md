@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/sales-as-productized-service/"]
-draft: true
+draft: false
 ---
 
 这篇整理自汪仔的《销售羞耻症克服指南》。她先给了一个反例：专业能力强、粉丝不少的人，不好意思收钱、不好意思介绍服务，结果只会吸引源源不断的白嫖。她自己辞职当天赚到第一笔 1000 块，辞职三周赚到过去三个月的工资——文章要拆的就是这套成交方法。

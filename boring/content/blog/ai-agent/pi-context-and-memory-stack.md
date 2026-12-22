@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/pi-context-and-memory-stack/"]
-draft: true
+draft: false
 ---
 
 这篇整理自诺鸭船长关于 Pi 工作台的几组记录，以及小墨同学、GitTrend 各自列出的插件清单。三份材料都把 Pi 的扩展当清单列了出来——六个别人的工具、五个社区插件、五个 DeepSeek Harness 插件——但清单本身没什么可读的，值得读的是这些扩展分别接管了工作流里的哪一段，以及作者自己用了哪些、为什么没用某些。

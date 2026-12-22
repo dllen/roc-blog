@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/delusion-as-testable-hypothesis/"]
-draft: true
+draft: false
 ---
 
 这篇整理自一篇关于「为什么必须有点妄想才能成功」的论述，回应的是一个具体困惑：明明知道自己该做什么，为什么一直做不出来。

@@ -10,7 +10,7 @@ extra:
   update_date: 2026-12-21
 aliases:
   - "/blog/ai-commercialization-needs-evidence/"
-draft: true
+draft: false
 ---
 
 这篇整理自 Ethan 关于「Token 供给—企业 FTE—垂直产品」三层模式和 100 天公开实验的讨论。原文把 Token 视为 AI 经济唯一的燃料，下面沿用它提出的结构，但把三层的成功指标拆开来看——因为这三层要证明的根本不是同一件事。

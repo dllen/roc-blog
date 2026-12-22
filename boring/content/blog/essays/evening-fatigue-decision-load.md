@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/evening-fatigue-decision-load/"]
-draft: true
+draft: false
 ---
 
 这篇整理自神经科学家 Dr. Dominic Ng 关于下班后疲劳与决策负荷的解释。

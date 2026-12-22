@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/tim-urban-thinking-models/"]
-draft: true
+draft: false
 ---
 
 这篇整理自龙海对 Tim Urban《What's Our Problem?》第一章"思维阶梯（The Thinking Ladder）"的解读。Tim Urban 是 Wait But Why 的作者，为写这本书停更网站研究了六年；龙海借助 AI 翻译啃完英文版，并把模型从政治语境剥离，落到个人成长、投资、创业和职场里。

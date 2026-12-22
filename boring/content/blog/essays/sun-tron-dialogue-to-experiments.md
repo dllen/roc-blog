@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/sun-tron-dialogue-to-experiments/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 Arthur C 对孙宇晨与邵艾伦对话的速通笔记。孙宇晨是波场 TRON 创始人，邵艾伦是英语口语博主。对话内容从健康管理的细节延伸到年轻人如何规划职业，但贯穿始终的是一种思维方式：把生活当成实验。

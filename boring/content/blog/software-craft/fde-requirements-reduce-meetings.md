@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/fde-requirements-reduce-meetings/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 Jacky 的一次企业内 FDE 实践：如何用 AI 加需求管理，让团队每个版本少开 5 次会。问题的一面很多人都熟——会赶会却解决不了问题，"对齐颗粒度"对齐完了，离客户反而更远。

@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/eval-framework-selection-by-decision/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 Sergii Makarevych 在 X 上关于评测框架选型的长文，覆盖了 16 个工具。它没有把问题变成「哪家工具最好」，而是先追问一件更具体的事：你准备把哪一种失败挡在发布之前？

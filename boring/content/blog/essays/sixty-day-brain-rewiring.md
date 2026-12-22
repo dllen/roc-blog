@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/sixty-day-brain-rewiring/"]
-draft: true
+draft: false
 ---
 
 这篇整理自一份以研究文献为骨架的六十天大脑重塑计划，回应的是一个具体问题：想改掉一个拖了很久的习惯或学会一项新技能，究竟哪些说法有证据支撑。

@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/jev-with-loops-and-harness/"]
-draft: true
+draft: false
 ---
 
 这篇整理自两份把 Jev 接进 Claude Code 循环的实战方案（9inches 的工作流拆分与 Mr.Buzzoni 的三个 hook 构建），要回答的是：为什么一个跑了一夜的 agent 循环，钱大多花在「决定」而不是「做事」上。

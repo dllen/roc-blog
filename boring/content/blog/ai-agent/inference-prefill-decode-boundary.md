@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/inference-prefill-decode-boundary/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 meng shao 对 Baseten 免费书《Inference Engineering》的逐章解读。作者是 [@philipkiely](https://x.com/@philipkiely)，书面向需要自托管开源模型的工程师和技术决策者，覆盖从 CUDA 内核到 Kubernetes 的完整栈。

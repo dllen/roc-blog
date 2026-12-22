@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/marriage-maintenance-daily-interactions/"]
-draft: true
+draft: false
 ---
 
 这篇整理自龙海解读戈特曼《幸福的婚姻》的文章。戈特曼在华盛顿大学的"爱情实验室"里用摄像机和生理监测设备追踪数百对夫妻数十年，得出一个推翻常识的数字：哪怕最恩爱的夫妻，也有约 69% 的分歧一辈子无法解决——花钱大手大脚还是精打细算、爱热闹还是爱宅家，这类来自性格和习惯的差异，不会因为道理讲透而消失。

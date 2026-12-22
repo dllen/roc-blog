@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/persistent-mode-state-boundaries/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 chengyongru 写的一篇长文《大致谈谈我对 persistent 模式的理解》。他为了讲清这件事，先把 reasoning effort、persistent 这些名词放到一边，从头推了一遍。

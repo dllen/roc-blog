@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/event-driven-live-streaming/"]
-draft: true
+draft: false
 ---
 
 这篇整理自老杨关于抖音整蛊美女无人直播的搭建教程。

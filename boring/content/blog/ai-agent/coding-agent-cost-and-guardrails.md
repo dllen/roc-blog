@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/coding-agent-cost-and-guardrails/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 slash1s、Roan、Kaiju 和 Yarchi 关于 Coding Agent 成本与使用方式的几组实践。它们分别谈低价 Worker、量化交易基础设施、Claude Code 的使用技巧和一次性配置。放在一起看，恰好能拆出成本账上的四个不同来源——它们彼此不能替代。

@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/jev-plugin-ecosystem/"]
-draft: true
+draft: false
 ---
 
 这篇整理自三个三列举的十个 Jev 项目，以及 ninety 是九零发布的 Dsh-jev 插件，讨论 Jev 如何进入 Agent 的决策位置而不替换执行模型。

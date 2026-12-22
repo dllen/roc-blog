@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/transformer-from-attention-to-token/"]
-draft: true
+draft: false
 ---
 
 这篇整理自两则材料——一篇从「预测下一个词的函数」一路推到 Agent 的完整拆解，和一篇以真实词表编号走一遍真实请求的 token 生命周期记录——回应的是一个很具体的困惑：那些名词（token、logits、prefill、decode）到底在描述同一次推理的哪一段。

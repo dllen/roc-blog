@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/jev-system-safety/"]
-draft: true
+draft: false
 ---
 
 这篇整理自四份材料——一份按热度排列的 Jev 开源项目清单、一份每周论文速览、一份在本地复现决策层的实测记录、一份把多 Bot 协作写成配置文件的实践记录——回应的是一个具体问题：把这些决策层接到会改动外部状态的系统里之前，先要验证什么。

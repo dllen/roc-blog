@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/fde-when-to-form-team/"]
-draft: true
+draft: false
 ---
 
 这篇整理自小互推荐的一段演讲视频：Kevin Bai 在 AI Engineer World's Fair 讲的《FDE 101》，小互把它称作「FDE 讲得最好的内容」。演讲的落点被推荐语点得很明确——企业什么时候才真的需要 FDE，组建 FDE 团队前要先通过两道闸门。

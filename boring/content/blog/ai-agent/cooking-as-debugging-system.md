@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/cooking-as-debugging-system/"]
-draft: true
+draft: false
 ---
 
 这篇整理自龙海离开大厂接管厨房半年后写的一篇长文，标题是「人人都能大厨：告别抽盲盒式下厨，讲透 22 条做菜的基本原理」。他把做菜当成工程学重写了一遍，整理成了 22 条可复述的规则。

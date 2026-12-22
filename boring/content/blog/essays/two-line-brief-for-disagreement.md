@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/two-line-brief-for-disagreement/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 Zephyr 的一篇长文，标题是 Get AI To Tell You When You're Wrong By Changing How You Ask，副标题写着「The 2-Line Brief」。

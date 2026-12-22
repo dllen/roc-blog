@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/social-skill-scenario-practice/"]
-draft: true
+draft: false
 ---
 
 这篇合并了两条材料：一份社交类开源项目的推荐，和陈吉宁 2015 年在清华研究生毕业典礼上的讲话《选择与坚持》。前者回答「有哪些工具可以练」，后者回答「为什么大部分人练不出来」。

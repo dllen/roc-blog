@@ -10,7 +10,7 @@ extra:
   update_date: 2026-12-21
 aliases:
   - "/blog/agent-labor-market-is-a-coordination-problem/"
-draft: true
+draft: false
 ---
 
 这篇整理自更夫・AI出海对 a16z Frontier 2027 年度判断的译介，其中一组判断专门谈 Agent 之间如何协作、为什么协作需要新市场。这里不把预测当成已发生的事实，而是把它当成一个值得拆解的系统设计问题：要让 Agent 互相雇佣，第一步到底要造什么。

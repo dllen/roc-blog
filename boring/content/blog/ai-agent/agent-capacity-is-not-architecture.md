@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/agent-capacity-is-not-architecture/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 NO1ennn 和 angel 关于「从大量 Agent 走向一张图」的两份讨论。它们的共同提醒是：执行者的数量只能说明容量，不能说明系统知道自己在做什么。

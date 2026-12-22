@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/fde-delivery-business-outcome/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 Miles Ma 拆解 Palantir 本体论的长文。他先描述了一幅常见的交付现场：售前、实施、驻场外包换个 FDE 的新名字上岗，进客户公司后先问数据库有几个、接口什么时候开，等几周拿到几张脱敏表，赶一个大屏接一个模型，开会演示"AI 已经理解公司业务"，散会之后没人再打开。

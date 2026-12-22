@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/attention-as-business-skill/"]
-draft: true
+draft: false
 ---
 
 这篇整理自一篇关于「2027 年最赚钱的 AI 生意」的分析，回应的是一个具体问题：当写一篇稿子的成本已经趋近于零，靠什么还能赚到钱。

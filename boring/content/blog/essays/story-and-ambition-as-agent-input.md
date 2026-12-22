@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/story-and-ambition-as-agent-input/"]
-draft: true
+draft: false
 ---
 
 这篇整理自两篇同一位译介者转译的长文——一篇拆解爆款短视频的叙事心理学，一篇讨论「你的野心就是 Agent 的瓶颈」——回应的是一个具体问题：为什么同一个模型，放在不同人手里，产出质量差一个量级。

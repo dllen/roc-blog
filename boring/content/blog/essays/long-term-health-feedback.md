@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/long-term-health-feedback/"]
-draft: true
+draft: false
 ---
 
 这篇整理自龙海对《超越百岁：长寿的科学与艺术》的拆解，加上他对开源健康数据引擎 Mirobody 的实测。这本书近 26 万字，作者彼得·阿提亚（Peter Attia）早年在约翰·霍普金斯做外科住院医，中途辞职去麦肯锡做风险分析，后来回到临床专攻长寿医学。

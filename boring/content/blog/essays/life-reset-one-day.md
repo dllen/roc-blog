@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/life-reset-one-day/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 DAN KOE 的《How to fix your entire life in 1 day》。表面是一份一天能做完的自我重置流程，底下是一套关于心智如何运作的假设：所有行为都是目标导向的，而多数目标是无意识的。作者的写作风格偏重（他自己说"我写东西通常比较刻薄"），但他的落脚点其实很具体——这份协议针对的是"立完新年决心，两周后放弃"这件事。

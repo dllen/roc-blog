@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/swarm-blackboard-coordination/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 Chasen 对 Antigravity 的 /swarm 功能做的源码级拆解。他翻了内置插件 swarm_board 的源码、4 份内置 Skill，又对照本机 6 场真实运行日志。触发他的是一次真实的翻车现场：他在修一个 PDF 导出工具时，页面肉眼看着完全正常，但复制出来的文字和 OCR 识别经常乱码、缺字，甚至整段文本顺序颠倒。

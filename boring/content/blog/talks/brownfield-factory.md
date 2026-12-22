@@ -1,7 +1,7 @@
 ---
 title: "旧系统为什么反而适合做 Agent 工厂？"
 date: "2026-12-21"
-draft: true
+draft: false
 description: "Brownfield 系统拥有真实规格、遥测和失败记录，能为 Agent 提供验证回路。代价是技术债治理必须分阶段推进，重写不能替代兼容性证据与回滚演练。 迁移决策还要保留失败样本。"
 tldr: "旧系统的可观测性可以变成 Agent 的训练和验证素材。先围绕可测边界建立小回路，再决定是否重写核心。"
 slug: "brownfield-factory"

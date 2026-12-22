@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/jev-reading-notes/"]
-draft: true
+draft: false
 ---
 
 这篇整理自一份 AI 论文周报和一个可直接抄的 harness 配置文件夹，用来说明 Jev 这类材料现在是以什么形态流通的，以及读它们时该怎么分层。

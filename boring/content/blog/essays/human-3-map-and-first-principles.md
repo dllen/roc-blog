@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/human-3-map-and-first-principles/"]
-draft: true
+draft: false
 ---
 
 这篇整理自一套名为 Human 3.0 的人生模型及其一份中文编译，回应的是一个很具体的困境：明明在各个领域都有努力，却总觉得在原地打转，而且说不清到底卡在哪。

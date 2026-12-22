@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/skills-as-quality-gate/"]
-draft: true
+draft: false
 ---
 
 这篇整理自生于 Ai 推荐的五个 GitHub Skill 仓库，以及小墨同学列出的五个 Pi 插件。两份都是清单，但值得讨论的不是"装什么"，而是它们各自改变了 Agent 工作流的哪个环节。

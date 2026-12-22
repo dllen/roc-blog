@@ -10,7 +10,7 @@ extra:
   update_date: 2026-12-21
 aliases:
   - "/blog/fde-delivery-boundary-acceptance/"
-draft: true
+draft: false
 ---
 
 这篇整理自 Miles Ma 拆解一笔百万级 FDE 订单的文章。他把 FDE 定义得很朴素：人带着技术进入业务现场，把一个具体问题做成能用、能验收、也有人接手的工具——这个工具可能是集团办公系统，也可能只是一个脚本，做多大取决于问题本身和双方约定的边界，不取决于"AI"两个字听起来有多大。

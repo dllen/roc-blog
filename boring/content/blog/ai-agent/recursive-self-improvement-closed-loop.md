@@ -10,7 +10,7 @@ extra:
   update_date: 2026-12-21
 aliases:
   - "/blog/recursive-self-improvement-closed-loop/"
-draft: true
+draft: false
 ---
 
 这篇整理自 Cloris 在 X 上写的一篇 RSI 科普，标题是《一文读懂 RSI：AI 能自己变得越来越聪明吗？》。

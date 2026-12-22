@@ -10,7 +10,7 @@ extra:
   update_date: 2026-12-21
 aliases:
   ["/blog/harness-as-agent-system-boundary/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 Mr. Buzzoni 关于 Kimi K3 Harness 的一篇长文。它给出的定义是：Harness 是模型周围的一整圈系统——能调用的工具、开工前先读的文件、允许写入的目录、输出必须通过的检查、唤醒它的调度、以及结束这一轮的规则。

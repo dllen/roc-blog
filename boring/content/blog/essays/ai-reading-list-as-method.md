@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/ai-reading-list-as-method/"]
-draft: true
+draft: false
 ---
 
 这篇整理自两则材料——一篇用钢铁与蒸汽机为 AI 画的三个尺度图，一份按主题分组并逐条附注的 28 篇好文清单——回应的是一个具体问题：收集了很多好文章，为什么并没有因此变强。

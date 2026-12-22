@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/graph-engineering-shape-of-work/"]
-draft: true
+draft: false
 ---
 
 这篇整理自六篇关于 Graph Engineering 的剪藏——Mahax、seeco、Anatoli Kopadze、Sumanth、Mr. Buzzoni 各一篇，以及他关于 300 个 agent 与一张图的长文。它们发布时间前后只差几天，观点却分成两派：一派在教怎么建图，一派在说这词是旧概念换名。读下来，最有价值的部分恰好是两派都同意的那个前提——先把依赖关系看清楚。

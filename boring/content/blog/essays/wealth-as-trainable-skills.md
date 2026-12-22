@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/wealth-as-trainable-skills/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 Devon Canup 的《Your Entire Life Changes When You Realize Getting Rich Is A Skill Issue》。作者 27 岁、线上累计赚过超过一千万美元、有过单日超过十万美元的收入，他把这套经验拆成三块可训练的东西。需要留意的是：这是一份强主张的个人经验叙事，方法本身有明确的成功者偏差，但它内部给出了一条相当完整的因果链，值得当作一条主张来读，而不是当作放之四海皆准的方法。

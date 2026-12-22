@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/memory-and-interview-preparation/"]
-draft: true
+draft: false
 ---
 
 这篇整理两篇材料：一篇是 Bruce Jinji 尽己写的记忆力完全指南，另一篇是美研芒格君写的《2026 面试指南》，一位硅谷大厂面试官看完几百场之后写的技术轮攻略。

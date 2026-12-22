@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/liang-wenfeng-vision-and-research/"]
-draft: true
+draft: false
 ---
 
 这篇整理自大宇对梁文锋一次内部四小时发言的精校整理稿，谈的是一家 AI 公司怎么把「对世界有大善意」这句话变成每天都要付账的具体决定。

@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/uber-agent-skill-evals/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 Uber 工程团队关于其 Agent 技能市场的一篇长文，回应的是一个很具体的问题：一家公司有几千个人在写 Agent 技能之后，怎么保证这些技能不是一堆自嗨的 Markdown。

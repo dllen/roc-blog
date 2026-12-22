@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/first-principles-problem-solving/"]
-draft: true
+draft: false
 ---
 
 这篇整理两篇材料：一篇是龙海翻译的 BookNote《How to use First Principles Thinking to solve any problem》，另一篇是 Chris 翻译的 Dan Koe《我求求你，多写点真正动脑子的深度随笔吧》。

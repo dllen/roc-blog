@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/motion-engineering-studio/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 Mori 的 Motion Engineering 项目记录，讲的是怎样把一个编码 Agent 组织成能产出成片的产品动效生产线。

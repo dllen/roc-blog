@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/shared-memory-for-coding-agents/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 Arindam Majumder、Mr. Buzzoni、Bober Smart 关于 Coding Agent 共享记忆和第二大脑的四份实践。它们共同面对一个场景：人可以在多个 Agent 之间切换，却不想重复解释项目约束。

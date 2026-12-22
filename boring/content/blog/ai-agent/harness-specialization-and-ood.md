@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/harness-specialization-and-ood/"]
-draft: true
+draft: false
 ---
 
 这篇整理自三则材料——一篇介绍把面向对象设计引入 Agent 脚手架自演化的论文解读、一篇讲递归语言模型如何化解上下文腐化的科普、一篇梳理五篇自改进论文的综述——回应的是一个很具体的困境：Agent 的脚手架做到什么程度算够。

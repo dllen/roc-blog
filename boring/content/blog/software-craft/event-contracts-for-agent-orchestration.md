@@ -10,7 +10,7 @@ extra:
   update_date: 2026-12-21
 aliases:
   - "/blog/event-contracts-for-agent-orchestration/"
-draft: true
+draft: false
 ---
 
 这篇整理自 David Boyne 关于事件驱动架构的笔记。他曾在 AWS 和 Postman 工作，后来做了开源工具 EventCatalog 帮团队记录事件。他的观察很直白：很多团队搭事件驱动系统时先把消息发起来，设计留到以后，几年后没人说得清某个事件的载荷到底表达什么。

@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/agent-learning-system/"]
-draft: true
+draft: false
 ---
 
 这篇整理自一份面向零基础的四段式 AI 认知教程和一份按面试一手面经统计的 Agent 题单，回应的是一个具体的困境：Agent 的产品名和名词多到让人无法判断该学什么。

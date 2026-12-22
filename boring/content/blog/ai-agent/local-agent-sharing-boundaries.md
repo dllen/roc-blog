@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/local-agent-sharing-boundaries/"]
-draft: true
+draft: false
 ---
 
 这篇整理自一篇把本地小工具接成团队链接的完整实操记录，回应的是一个具体困境：手里有个自己用得顺的小工具，想让同事也能用，但一想起买服务器、配域名、等备案就退缩了。

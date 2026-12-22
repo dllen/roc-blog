@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/self-learning-loop/"]
-draft: true
+draft: false
 ---
 
 这篇整理两篇材料：一篇是 Aaryan Kakad 写的 how to self learn anything，另一篇是 Paul Klay 写的 how to use AI without getting dumber。一个讲怎么起步，一个讲怎么别把脑子交出去。

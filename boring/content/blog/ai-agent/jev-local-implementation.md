@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/jev-local-implementation/"]
-draft: true
+draft: false
 ---
 
 这篇整理自三份本地复现材料（codila 的十步搭建路线、yibie 对两条路的划分、Avi Chawla 的 SGLang 打分实测），回答的是一个很具体的工程问题：决策层这件事，能不能不依赖闭源服务自己跑起来。

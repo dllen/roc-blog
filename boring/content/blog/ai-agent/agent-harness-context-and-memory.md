@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/agent-harness-context-and-memory/"]
-draft: true
+draft: false
 ---
 
 这篇整理自一篇从「预测下一个 Token」一路推到 Agent 工程实现的入门长文，回应的是一个几乎人人都有过的困惑：为什么跟 AI 聊着聊着，它就变笨了。

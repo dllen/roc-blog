@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/open-repositories-for-side-business/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 candy 分享的六个 GitHub 仓库。她出海折腾一年多，这些仓库反复翻过不少次，加起来两万多星，覆盖一人公司、出海收款、AI 副业和 SaaS 启动。核心问题是：怎么把"想做副业"变成一次能动手验证的实验。

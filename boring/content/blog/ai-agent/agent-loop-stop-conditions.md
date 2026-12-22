@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/agent-loop-stop-conditions/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 VerySmallWoods 对 Pi、Codex 和 DeepSeek Harness Agent Loop 的比较，起点是一个很实际的问题：把循环上限设为 4 步会不会过早截断任务，设为 100 步又是否只是延后失控。

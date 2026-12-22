@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/eval-release-gate-evidence/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 Cloris 在 X 上关于「AI Agent 跑通了，怎么证明它真的可以上线」的讨论。它从一个很朴素的事故开始：研究 Agent 交回结构完整、带引用的报告，页面显示「已完成」，但点开引用后，一条失效、一条不能支撑结论，另一条只是搜索结果的转述。同一个问题重跑一遍，结论还变了。

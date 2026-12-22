@@ -10,7 +10,7 @@ extra:
   update_date: 2026-12-21
 aliases:
   - "/blog/observability-before-ai-agent/"
-draft: true
+draft: false
 ---
 
 这篇整理自 lifcc 对一场演讲的转述。演讲者是 Bryan Cantrill，DTrace 主要创造者之一，曾在 Sun Microsystems 开发操作系统内核，后来创办 Oxide Computer。他把近三十年踩过的坑压成 16 页 PPT，题目叫《Things I Learned the Hard Way》。帖子下一位读者的评论很形象：16 页踩了 30 年的坑，压缩率有点狠。lifcc 的感慨是：这份 2023 年的演讲，可能比很多 2026 年的 AI 编程教程更值得看。

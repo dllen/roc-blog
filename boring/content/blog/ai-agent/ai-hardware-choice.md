@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/ai-hardware-choice/"]
-draft: true
+draft: false
 ---
 
 这篇整理自黄小木关于 DGX Spark 与 AMD 395 两款桌面 AI 机器的选型对比，核心要解决的是「两台都能跑 70B，为什么评测结论完全相反」这个困惑。

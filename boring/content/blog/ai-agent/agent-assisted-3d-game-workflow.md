@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/agent-assisted-3d-game-workflow/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 Sac 手把手分享的 AI 3D 游戏制作流程。他用 16 天把《小王子》的星际旅行做成了一款可以亲自探索的 3D 游戏，发布后全网累计近 300 万浏览，从场景搭建、人物制作到代码开发和调试，主要制作工作都交给了 AI。

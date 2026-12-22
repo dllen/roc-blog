@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/skills-ecosystem-needs-curation/"]
-draft: true
+draft: false
 ---
 
 这篇整理自四份 Skill 与插件清单——生于Ai 的五个公众号写作 Skill、周览资源的六个自媒体 Skill、Ian 的小红书图文 Skill、苏茶从 6254 个插件里挑出的 50 多个常用项——以及躺着废墟里 Lieflat 那个用 283 万字语料做出来的"去 AI 味"Skill。前四份告诉你有哪些工具可选，最后一份告诉你一件事：清单里的规则本身，大部分没被检验过。

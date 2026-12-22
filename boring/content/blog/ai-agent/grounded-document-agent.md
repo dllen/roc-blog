@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/grounded-document-agent/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 Sumanth 写的一篇 How to Build a Grounded Document Agent。

@@ -1,7 +1,7 @@
 ---
 title: "把公司围着 Agent 设计，先拆掉哪些旧角色？"
 date: "2026-12-21"
-draft: true
+draft: false
 description: "把公司围着 Agent 设计，可能减少岗位和会议，却不能删除目标、审查、权限与责任。用四个控制点检查组织变化是否真的降低了协调成本和失败代价。 组织实验必须带着结果数据复盘。"
 tldr: "组织可以减少角色和会议，却不能删除目标、审查、权限和责任。先把控制点写成可观察的机制，再谈围绕 Agent 重画公司。"
 slug: "company-built-around-agent"

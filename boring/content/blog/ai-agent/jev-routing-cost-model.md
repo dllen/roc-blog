@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/jev-routing-cost-model/"]
-draft: true
+draft: false
 ---
 
 这篇整理自三份关于 Jev 与 Agent 决策层成本的材料：Hanako 的完整课程、Mr. Buzzoni 的实践手册、Ryven 的入门拆解。它们讲的是同一件事——你付生成模型的钱，有一大部分买的是「是/否」和一个分支。

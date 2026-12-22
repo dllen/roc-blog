@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/mastering-money-game/"]
-draft: true
+draft: false
 ---
 
 这篇整理自一篇长文的投资方法论，回应的是一个具体问题：不学金融的人，到底该在哪几件事上把决定权拿回来。

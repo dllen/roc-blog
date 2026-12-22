@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/lost-in-twenties-as-iteration/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 DAN KOE 写给「在二十多岁里感到迷茫的人」的一封信，回应的是那个最具体的困惑：不知道该学什么技能、该做什么工作。

@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/high-agency-as-a-practice/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 Chris 翻译的 Dan Koe 长文，原文标题是「未来 10 年最值得死磕的唯一底层能力」。Dan Koe 的账号有 650 万关注。

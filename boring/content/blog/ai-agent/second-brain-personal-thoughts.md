@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/second-brain-personal-thoughts/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 Walk In The Clouds 的一篇长文，标题是「别再折腾 Obsidian 了」，作者自嘲在硅谷，写政治 reluctantly。

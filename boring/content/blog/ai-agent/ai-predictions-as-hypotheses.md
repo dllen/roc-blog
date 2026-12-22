@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/ai-predictions-as-hypotheses/"]
-draft: true
+draft: false
 ---
 
 这篇整理自两份对 a16z Frontier《Big Ideas 2027》的中文译介，一份按原报告逐条转述 25 条判断，另一份把它们归成六大主线共 45 条。它们的用法不是当预言读，而是当一份「押注清单」读——每条都押在了某个具体机制上，而机制会留下可观察的痕迹。

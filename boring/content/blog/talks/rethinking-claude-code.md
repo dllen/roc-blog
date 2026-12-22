@@ -1,7 +1,7 @@
 ---
 title: "模型会自我验证以后，哪些 Agent 习惯该删掉？"
 date: "2026-12-21"
-draft: true
+draft: false
 description: "模型会自我验证以后，过去堆在 Claude Code 周围的规则可能变成配置债务。用失败证据和维护成本决定哪些脚手架继续保留，哪些应当退出默认流程。 每条规则都需要新的证据。"
 tldr: "脚手架的数量与安全性没有简单正相关。每条规则都要能指出它防住的失败，否则模型能力提升后它可能只剩维护成本。"
 slug: "rethinking-claude-code"

@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/four-layers-prompt-context-loop-harness/"]
-draft: true
+draft: false
 ---
 
 这篇整理自三份材料：beamnxw 的四层 Agent 栈图解，santi 从零讲清 Harness Engineering 的长文，以及 Mahax 关于 agent、loop、graph 分级的文章。三份的立场其实一致：把"换个模型"或"重写提示词"当默认答案，早晚会在某一层上撞墙，而撞到哪一层决定了你要改什么。

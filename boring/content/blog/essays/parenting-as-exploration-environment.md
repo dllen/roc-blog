@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/parenting-as-exploration-environment/"]
-draft: true
+draft: false
 ---
 
 这篇整理自一篇长文的读书笔记式转述（内容节选自《你，是孩子的前传》一书的「缘起」部分），回应的是一个具体困惑：孩子的问题到底该从哪一层动手修。

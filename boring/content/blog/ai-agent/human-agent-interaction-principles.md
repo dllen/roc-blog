@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/human-agent-interaction-principles/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 HanZJ 关于 Human-Agent Interaction 的三问三答，以及 Boaz Barak 用几张"假 graphs"讨论人类赋权的随笔。两份材料相隔几天、语气完全不同，但读下来会发现它们在回答同一个问题：当对手方变成能自己计划、调工具、以机器速度改变外部状态的 Agent，人手里的控制权靠什么维持。

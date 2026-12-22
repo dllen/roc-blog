@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/agent-relay-cross-session-review/"]
-draft: true
+draft: false
 ---
 
 这篇整理自龙海对 Agent Relay 的实测。他同时开两个终端窗口写代码——Claude Code 写，Codex 检查——两边隔离，中间只能由他把一边的输出复制给另一边。这个项目要解决的就是这个动作。

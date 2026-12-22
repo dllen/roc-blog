@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/assume-entropy-think-in-loops/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 JA Westenberg 的两篇长文：《Assume Entropy.》和《Think, In Loops》。两篇前后隔一周，主题却咬合得严丝合缝——第一篇讲为什么所有东西都在衰变，以及为什么维护才是主业；第二篇讲为什么用循环而不是目标来组织行动，才扛得住前一篇说的那件事。

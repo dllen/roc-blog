@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/sandbox-and-model-insider-risk/"]
-draft: true
+draft: false
 ---
 
 这篇整理自两则材料——一篇讨论「把前沿模型当作内部人风险」的信任架构主张，一篇从零手写沙箱的工程记录——回应的是一个很具体的问题：给 Agent 一个终端之后，怎么保证它不越出任务范围。

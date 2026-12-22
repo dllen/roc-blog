@@ -1,7 +1,7 @@
 ---
 title: "Agent 为什么要搜索？每次搜索都是知识边界的自白"
 date: "2026-12-21"
-draft: true
+draft: false
 description: "Agent 搜索是知识边界的地图。查询从教程转向源码、issue、API 和工具，说明模型能力在变强，却仍追不上版本更新与当前运行环境，需要记录时间与版本。 增加版本追踪后，搜索结果才能被复盘。"
 tldr: "把搜索看成决策的一部分，用来暴露事实、版本或工具缺口。先判断缺的是事实、版本还是工具，再选择源码、API 或运行时证据。"
 slug: "agent-search-knowledge-cutoff"

@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/fast-learning-through-use/"]
-draft: true
+draft: false
 ---
 
 这篇整理自一篇关于「学什么都快到让人觉得你在作弊」的长文，回应的是一个很具体的困惑：明明花了很多时间学习，为什么一到真正要用的时候，手里什么都没有。

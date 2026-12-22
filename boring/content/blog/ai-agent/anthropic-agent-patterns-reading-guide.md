@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/anthropic-agent-patterns-reading-guide/"]
-draft: true
+draft: false
 ---
 
 这篇整理自牧枫推荐的一份免费公开的 Anthropic Agent 工程目录：20 篇文章，全部无付费墙，从基础 Agent 循环和 MCP 一路覆盖到用 16 个并行 Claude 写 C 编译器、把 Messages API 迁到 Rust。牧枫给了一个起步顺序：先读 Building effective agents、Context engineering、Code execution with MCP。

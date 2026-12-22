@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/working-with-agents-workflow/"]
-draft: true
+draft: false
 ---
 
 这篇整理自 Thorsten Ball 公开的一份个人工作方式清单，原本是他私下发给朋友的私信。他说这是「截至 2026 年 10 月」的状态。

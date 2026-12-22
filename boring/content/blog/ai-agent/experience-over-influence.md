@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/experience-over-influence/"]
-draft: true
+draft: false
 ---
 
 这篇整理自一篇关于「影响者已死、经验时代到来」的论述，回应的是一个具体困惑：在一个所有人都在发同样内容的平台上，一个人凭什么被记住。

@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/learning-with-obsidian-retrieval/"]
-draft: true
+draft: false
 ---
 
 这篇整理自一套用 ChatGPT 搭配 Obsidian 搭建的英语听力训练方案，以及一个把两千多年历史做成交互地图的开源项目，回应的是一个具体问题：练习做了很多，为什么过几天又像第一次遇见。

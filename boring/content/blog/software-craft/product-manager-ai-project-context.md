@@ -9,7 +9,7 @@ taxonomies:
 extra:
   update_date: 2026-12-21
 aliases: ["/blog/product-manager-ai-project-context/"]
-draft: true
+draft: false
 ---
 
 这篇整理自奔跑的大毛腿的《2026 产品经理 AI 实践手册》。他把自己用 AI 的进程分成三段：先让它写 PPT、整理材料，再让它参与单个功能的需求分析和 PRD，现在走到第三段——让 AI 参与一个产品从需求定义到上线的完整过程。文章按真实工作流程拆开讲，从项目初始化一直写到运营反馈。
